@@ -3,6 +3,32 @@ title: PL - Dziennik Zmian
 description: "Pełna historia wydań Altera: nowe funkcje, usprawnienia KSeF, integracje bankowe, poprawki w aplikacji webowej i mobilnej. Sprawdź, co się zmieniło."
 ---
 
+### 3.3.0 - 2026-12-24 - Wyraźnie szybsza aplikacja, rozliczenia faktur i nowe Wiadomości
+W Altera 3.3 skupiliśmy się przede wszystkim na szybkości i płynności codziennej pracy. Aplikacja szybciej startuje, Pulpit oraz listy faktur wczytują się wyraźnie krócej, a powrót do otwartych wcześniej widoków działa bez czekania na ponowne ładowanie. Do tego dodajemy rozliczenia i wpłaty częściowe na fakturach, nowe Wiadomości oraz odświeżone Ustawienia i Powiadomienia.
+
+- Szybkość i płynność działania
+    - Przyspieszyliśmy uruchamianie aplikacji i odświeżyliśmy ekran startowy z animowanym sygnetem Altera.
+    - Przyspieszyliśmy ładowanie Pulpitu. Widoczne sekcje sprzedaży, kosztów, płatności i przepływów pieniężnych pobierają się naraz w jednym odczycie zamiast w kilku osobnych krokach.
+    - Przyspieszyliśmy listy faktur sprzedaży, kosztów, plików i płatności. Serwer zwraca lżejsze, skompresowane odpowiedzi, nowe indeksy przyspieszają sortowanie i podsumowania kwot, a liczba nieprzeczytanych komentarzy pobiera się dopiero przy otwarciu dokumentu.
+    - Powrót do przeglądanych wcześniej list i Pulpitu wyświetla dane od razu bez ekranu ładowania i odświeża je po cichu w tle po zmianach.
+    - Usprawniliśmy przełączanie modułów na komputerze. Pasek boczny i górny pasek zostają na miejscu bez przebudowywania, a w przeglądarce przyciski Wstecz i Dalej działają także dla podglądu faktur, plików i płatności.
+    - Przyspieszyliśmy oznaczanie powiadomień jako zrobione (zmiana jest widoczna od razu po kliknięciu) oraz otwieranie formularza „Zgłoś problem” w przeglądarce.
+    - Ograniczyliśmy zbędną pracę w tle. Gdy aplikacja jest ukryta lub nieużywana, wstrzymuje automatyczne odświeżanie danych i sesji, oszczędzając baterię i transfer.
+
+- Rozliczenia, KSeF i automatyzacja kosztów
+    - W Kosztach i Sprzedaży dodaliśmy rozliczenia kwoty do zapłaty: obciążenia, odliczenia, wpłaty częściowe i kompensaty z osobnymi kolumnami „Do zapłaty” i „Pozostało” oraz obsługą w KSeF i na wydruku PDF.
+    - W Kosztach dodaliśmy przycisk „Pobierz z KSeF”, a w Moim Biurze znacznik statusu KSeF przy każdej firmie. Usprawniliśmy też obsługę realnych wzorców rozliczeń i zaokrągleń VAT z KSeF.
+    - Dodaliśmy reguły i propozycje kategorii kosztów (z historii firmy i AI) oraz miesięczne podsumowanie automatyzacji w pakiecie Business.
+    - W Sprzedaży dodaliśmy filtr podstawy prawnej zwolnienia z VAT oraz wygodniejsze ustawienie domyślnej podstawy zwolnienia dla firm zwolnionych z VAT.
+    - W Płatnościach i Rozrachunkach dodaliśmy kwoty w walucie faktury z przeliczanym kursem dla dopasowań międzywalutowych oraz osobne wpisywanie VAT w częściowych przelewach MPP.
+
+- Nowe Wiadomości, Ustawienia, Powiadomienia i Pliki
+    - Przebudowaliśmy moduł Wiadomości i komentarze dokumentów: na komputerze lista wątków i rozmowa stoją obok siebie, na telefonie rozmowa zajmuje cały ekran, a codzienne działania przyspieszają filtry i skróty klawiszowe.
+    - Odświeżyliśmy Ustawienia na telefonie i komputerze, przeprojektowaliśmy okno „Kontakt” z biurem rachunkowym oraz ujednoliciliśmy menu rozwijane w całej aplikacji.
+    - Uprościliśmy widok Powiadomień na telefonie (zwijany tytuł, pełna wysokość listy, oznaczanie przesunięciem w lewo i odświeżanie przeciągnięciem w dół).
+    - W Plikach dodaliśmy przeciąganie całych folderów na komputerze i w przeglądarce.
+    - Dodaliśmy subtelne zimowe akcenty i świąteczne powitanie w interfejsie oraz szereg drobnych poprawek (m.in. podgląd PDF w trybie ciemnym i gesty gładzika na macOS).
+
 ### 3.2.0 - 2026-12-09 - Zbiorcze zatwierdzanie e-Obiegu, PDF w innym języku i usprawnienia Mojego Biura
 W Altera 3.2 dodajemy zbiorcze zatwierdzanie faktur w e-Obiegu oraz pobieranie faktur sprzedaży w innym języku. Odświeżamy kluczowe widoki w Moim Biurze i poprawiamy działanie powiadomień oraz kontrahentów. Szykujemy się też do wdrożenia zmian w module Wiadomości, które poprawią jego użyteczność i płynność działania.
 

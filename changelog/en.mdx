@@ -3,6 +3,31 @@ title: EN - Changelog
 description: Track every Altera release with detailed notes on new features, improvements, KSeF updates, and bug fixes shipped across web and mobile apps.
 ---
 
+### 3.3.0 - 2026-12-24 - Faster app experience, invoice settlements, and redesigned Messages
+In Altera 3.3, our main focus is everyday speed and responsiveness. The app starts faster, the Dashboard and invoice lists load noticeably quicker, and returning to previously viewed lists is instant without waiting for full reloads. We also add invoice settlements and partial payments, redesigned Messages, and refreshed Settings and Notifications.
+
+- Speed and responsiveness
+    - We sped up app startup and refreshed the splash screen with an animated Altera mark.
+    - We accelerated Dashboard loading. Sales, expenses, payments, and cash-flow summaries now load together in one request instead of several separate calls.
+    - We sped up Sales, Expenses, Files, and Payments lists with lighter compressed API responses, new database indexes for sorting and totals, and deferred comment-count lookups until a document is opened.
+    - Returning to recently viewed lists and the Dashboard shows data immediately without a loading screen and refreshes quietly in the background after edits.
+    - We made switching modules on desktop smoother by keeping the sidebar and top header persistent without rebuilding them, and added browser Back/Forward support for document previews.
+    - We made marking notifications as done respond immediately and sped up opening the "Report a problem" dialog on web.
+    - We reduced background activity when the app is hidden or idle by pausing periodic data and session refreshes to save battery and bandwidth.
+
+- Settlements, KSeF, and cost automation
+    - We added invoice settlements in Expenses and Sales, covering payable charges and deductions, partial payments and compensations, separate "Payable" and "Remaining" balances, and KSeF/PDF export support.
+    - We added a "Fetch from KSeF" action directly in Expenses, a KSeF status badge per company in My Office, and broader handling of real-world KSeF settlement and VAT rounding patterns.
+    - We introduced cost category rules and suggestions (from company history and AI) along with a monthly automation summary for Business plans.
+    - We added a VAT exemption legal-basis filter in Sales and streamlined default exemption settings for VAT-exempt companies.
+    - We added document-currency amounts with live implied FX rates in cross-currency reconciliation matches and per-invoice VAT amounts for partial MPP transfers.
+
+- Redesigned Messages, Settings, Notifications, and Files
+    - We rebuilt Messages and document comments with a side-by-side layout on desktop, full-screen threads on phones, quick filters, and keyboard shortcuts.
+    - We refreshed Settings on mobile and desktop, redesigned the accounting office Contact popover, and unified dropdown menus across the app.
+    - We simplified mobile Notifications with a collapsible header, full-height lists, swipe-to-complete, and pull-to-refresh.
+    - We added folder drag-and-drop in Files on web and desktop, subtle winter accents, and bug fixes including dark-mode PDF rendering and macOS trackpad gestures.
+
 ### 3.2.0 - 2026-12-09 - Bulk e-Obieg approvals, multilingual PDFs, and My Office updates
 In Altera 3.2, we introduce bulk expense approvals in the new workflow and multilingual sales invoice PDF downloads. We also refresh key My Office views and improve notifications and contractor handling. Next up, we are preparing an update to the Messages module to further improve its usability and responsiveness.
 
