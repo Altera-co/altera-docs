@@ -1,0 +1,20 @@
+{
+  "persona": "accountant",
+  "theme": "office",
+  "prefs": {
+    "office_first_entry_v1_8": true
+  },
+  "shots": [
+    {
+      "id": "office/expenses-desktop",
+      "route": "/organization/expenses",
+      "viewport": "desktop",
+      "waitMs": 2200,
+      "annotations": [
+        { "find": "Koszty firm", "badge": 1, "pad": 6 },
+        { "find": "Filtry", "exact": true, "badge": 2, "pad": 6 }
+      ],
+      "dimOutside": false
+    }
+  ]
+}

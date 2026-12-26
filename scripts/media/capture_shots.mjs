@@ -150,6 +150,10 @@ async function runAction(page, step) {
   } else if (step.action === 'key') {
     await page.keyboard.press(step.key);
     await page.waitForTimeout(step.waitMs || 500);
+  } else if (step.action === 'scroll') {
+    await page.mouse.move(step.x ?? 720, step.y ?? 540);
+    await page.mouse.wheel(step.dx ?? 0, step.dy ?? 400);
+    await page.waitForTimeout(step.waitMs || 700);
   } else {
     throw new Error(`Unknown pre-shot action: ${step.action}`);
   }

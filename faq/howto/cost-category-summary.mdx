@@ -3,6 +3,8 @@ title: "Jak sprawdzić miesięczne koszty według kategorii?"
 description: "Wybierz miesiąc, odczytaj strukturę kosztów netto i znajdź dokumenty, które trafiły do wiersza Bez kategorii."
 ---
 
+import { DocVideo } from "/snippets/doc-video.mdx";
+
 <Info>
 **Dla kogo:** właściciele firm i osoby kontrolujące koszty.<br />
 **Uprawnienie:** dostęp do modułu **Finanse**. Do sprawdzenia dokumentów także **Koszty**, a do zmiany kategorii **Edycja danych dokumentów**.<br />
@@ -12,11 +14,21 @@ description: "Wybierz miesiąc, odczytaj strukturę kosztów netto i znajdź dok
 
 **W skrócie:** **Podsumowanie miesiąca** pokazuje strukturę kosztów firmy w kwotach netto. Zanim porównasz kwoty, sprawdź okres i projekt oraz uporządkuj koszty z wiersza **Bez kategorii**. Raport nie potwierdza wykonania przelewów.
 
+<DocVideo
+  src="https://media.docs.altera.co/videos/v3/finances/vid-12-v1.mp4"
+  poster="https://media.docs.altera.co/videos/v3/finances/vid-12-v1-poster.webp"
+  captions="https://media.docs.altera.co/videos/v3/finances/vid-12-v1-pl.vtt"
+  title="Finanse: podsumowanie miesiąca, filtr Projekt i Księgowość"
+  caption="Moduł Finanse: wybór okresu, filtr Projekt i podsumowanie według kategorii (12 s)."
+/>
+
 ## 1. Wybierz miesiąc
 
 W menu firmy otwórz **Finanse** i pozostań w zakładce **Finanse**. W sekcji **Podsumowanie miesiąca** kliknij kalendarz i wybierz miesiąc. W przykładzie analizujemy **09.2026**.
 
-<img src="/images/instructions-20260928/finance-cost-month-action.jpg" alt="Kalendarz wyboru miesiąca w podsumowaniu finansowym" />
+<Frame caption="Podsumowanie miesiąca i wybór okresu w module Finanse.">
+  <img src="/images/v3/finances/home-desktop.webp" alt="Podsumowanie miesiąca i wybór okresu w module Finanse" />
+</Frame>
 
 Sprawdź **Projekt: Wszystkie**, jeśli chcesz przeanalizować koszty całej firmy. Wybrany projekt zawęża raport do przypisanych do niego dokumentów. Osobny filtr w sekcji **Podsumowanie roczne** dotyczy tylko tej drugiej sekcji.
 
@@ -24,7 +36,9 @@ Sprawdź **Projekt: Wszystkie**, jeśli chcesz przeanalizować koszty całej fir
 
 Przewiń do tabeli **KOSZTY**. Sprawdź zakres dat przy jej nagłówku oraz wiersze kategorii. W przykładzie jest jeden koszt: **100 zł netto**, ujęty jako **Bez kategorii**, w okresie 1–30 września.
 
-<img src="/images/instructions-20260928/finance-cost-category-total.jpg" alt="Tabela miesięcznych kosztów z wierszem Bez kategorii 100 zł i sumą 100 zł" />
+<Frame caption="Sekcje przychodów i kosztów według kategorii wraz z polem zaznaczenia przy każdej pozycji.">
+  <img src="/images/v3/finances/costs-desktop.webp" alt="Kategorie przychodów i kosztów w module Finanse z polami wyboru" />
+</Frame>
 
 Kwota netto tego dokumentu wynosi 100 zł, a brutto 123 zł. Porównuj kwoty na tej samej podstawie. Nie uzgadniaj tej sumy bezpośrednio z przelewem brutto ani z saldem banku.
 
@@ -33,8 +47,6 @@ Kwota netto tego dokumentu wynosi 100 zł, a brutto 123 zł. Porównuj kwoty na 
 ## 3. Sprawdź znaczenie checkboxów
 
 Odznaczenie kategorii wyłącza ją z **SUMY** tabeli. W przykładzie po odznaczeniu jedynego wiersza suma wynosi **0 zł**. Dokument nadal istnieje, a jego kwota pozostaje widoczna przy kategorii.
-
-<img src="/images/instructions-20260928/finance-cost-category-unchecked.jpg" alt="Odznaczona kategoria i suma wybranych kategorii równa zero" />
 
 Ponownie zaznacz kategorię, aby uwzględnić ją w sumie. Przed porównaniem miesięcy upewnij się, że w obu uwzględniasz te same kategorie i zakres projektu.
 

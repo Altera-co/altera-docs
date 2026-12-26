@@ -1,0 +1,50 @@
+{
+  "id": "vid-15",
+  "version": "v1",
+  "title": "Pliki: filtry, Kosz 30 dni i akcje na dokumentach",
+  "persona": "owner",
+  "theme": "company",
+  "layout": "desktop",
+  "route": "/c/:companyUsername/files",
+  "startWaitMs": 2600,
+  "beats": [
+    {
+      "title": "Przeglądaj Dokumenty w module Pliki",
+      "action": "hold",
+      "target": "Dokumenty",
+      "exact": true,
+      "zoom": 1.12,
+      "holdMs": 2200
+    },
+    {
+      "title": "Otwórz Filtry, aby wyszukać po tagach lub okresie",
+      "action": "click-text",
+      "target": "Filtry",
+      "exact": true,
+      "zoom": 1.16,
+      "holdMs": 2200
+    },
+    {
+      "title": "Zamknij panel filtrów klawiszem Esc",
+      "action": "key",
+      "key": "Escape",
+      "hud": "Esc",
+      "holdMs": 1400
+    },
+    {
+      "title": "Przejdź do zakładki Kosz z 30-dniowym przywracaniem",
+      "action": "click-text",
+      "target": "Kosz",
+      "exact": true,
+      "zoom": 1.15,
+      "holdMs": 2500
+    },
+    {
+      "title": "Wróć do zakładki Dokumenty",
+      "action": "click-text",
+      "target": "Dokumenty",
+      "exact": true,
+      "holdMs": 2000
+    }
+  ]
+}

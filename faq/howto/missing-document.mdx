@@ -20,13 +20,13 @@ Faktury kosztowej szukaj w **Kosztach**, wystawionej faktury w **Sprzedaży**, a
 
 W **Kosztach** zwróć uwagę na zakładki nad tabelą: **Faktury**, **Do weryfikacji**, **Odrzucone** i **Usunięte**.
 
-<img src="/images/instructions-20260921/missing-document-start.png" alt="Koszty przed wyborem zakładki: Faktury, Do weryfikacji, Odrzucone i Usunięte oraz nazwa firmy przy profilu" />
+<Frame caption="Lista kosztów: zakładki Faktury, Do weryfikacji, Odrzucone i Usunięte oraz przycisk Filtry.">
+  <img src="/images/v3/expenses/list-desktop.webp" alt="Lista kosztów w Altera z zakładkami i filtrami" />
+</Frame>
 
 ## 2. Otwórz Do weryfikacji
 
 Kliknij **Do weryfikacji**. Dokument może być już w Altera, ale czekać na sprawdzenie danych odczytanych z pliku. W przykładzie odnajdujemy tutaj fakturę przesłaną e-mailem **DEMO/EMAIL/2026/001**, 123,00 zł brutto, oraz dokument dodany ręcznie.
-
-<img src="/images/instructions-20260921/missing-document-verification.png" alt="Do weryfikacji: dwie odnalezione faktury i komunikaty o weryfikacji kontrahenta" />
 
 Komunikat **Błąd danych kontrahenta** nie oznacza braku pliku. Otwórz dokument, porównaj dane z podglądem i wyjaśnij wskazany problem. Nie zatwierdzaj błędnego dokumentu tylko po to, aby przenieść go na listę **Faktury**. Dalej prowadzi [instrukcja sprawdzenia OCR](/faq/intro/add-expense).
 
@@ -36,11 +36,7 @@ Jeżeli widzisz aktywne etykiety filtrów, kliknij **Wyczyść filtry**. Ogranic
 
 Sprawdź również zakres dat. Data dodania dokumentu do Altera i data wystawienia faktury to osobne filtry.
 
-<img src="/images/instructions-20260921/filter-cost-empty.png" alt="Przykład pustej listy z dwoma warunkami i przyciskiem Wyczyść filtry" />
-
 W **Kosztach**, **Sprzedaży** i **Płatnościach** wpisz w polu **Wyszukaj** co najmniej **2 znaki** numeru, a następnie wybierz podpowiedź **Wyszukaj: [numer]**. Jeden znak nie uruchamia wyszukiwania, a samo wpisanie numeru nie stosuje filtra. Sprawdź wynik we właściwej zakładce.
-
-<img src="/images/instructions-20260921/filter-cost-search-action.png" alt="Wpisany numer faktury i podpowiedź Wyszukaj, którą należy wybrać" />
 
 Jeśli wynik nadal jest pusty, sprawdź też **Odrzucone** i **Usunięte**. W **Sprzedaży** zajrzyj do **Szkiców**, gdy faktura nie została jeszcze wystawiona. Szczegółowe kroki zawiera [instrukcja filtrów](/faq/howto/search-filters).
 
@@ -79,7 +75,9 @@ Przycisk widzą osoby z uprawnieniami **Koszty**, **Ustawienia firmy** i **Zarz�
 
 Porównaj adres odbiorcy z adresem w **Ustawienia → Integracje → E-mail** właściwej firmy. Sprawdź w wysłanej wiadomości, czy zawierała załącznik **PDF**. Następnie sprawdź **Koszty** i powiadomienia w aplikacji.
 
-<img src="/images/instructions-20260921/email-notification.png" alt="Powiadomienie o dokumencie przesłanym e-mailem, wymagającym weryfikacji" />
+<Frame caption="Ustawienia → Integracje → E-mail: adresy odbiorcze i Historia dostarczonych dokumentów.">
+  <img src="/images/v3/settings/email-import-desktop.webp" alt="Ustawienia importu dokumentów e-mailem i historia dostarczenia" />
+</Frame>
 
 W sekcji **Historia dostarczonych dokumentów** ustaw skrzynkę, okres i nadawcę. Status pokaże, czy wiadomość przyjęto i czy powstał koszt. Jeśli wpisu nie ma, wyczyść filtry i ponownie porównaj adres odbiorcy. [Pełna instrukcja importu e-mailem](/faq/howto/email).
 

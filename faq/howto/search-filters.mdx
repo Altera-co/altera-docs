@@ -3,7 +3,17 @@ title: "Jak znaleźć fakturę i zapisać filtry?"
 description: "Wyszukaj numer dokumentu, zawęź listę według płatności lub podstawy zwolnienia z VAT i zapisz widok."
 ---
 
+import { DocVideo } from "/snippets/doc-video.mdx";
+
 Sprawdź firmę i zakładkę nad tabelą. Koszt, którego dane czekają na sprawdzenie, może być w **Do weryfikacji**, a niewystawiona faktura sprzedaży w **Szkicach**.
+
+<DocVideo
+  src="https://media.docs.altera.co/videos/v3/sales/vid-13-v1.mp4"
+  poster="https://media.docs.altera.co/videos/v3/sales/vid-13-v1-poster.webp"
+  captions="https://media.docs.altera.co/videos/v3/sales/vid-13-v1-pl.vtt"
+  title="Sprzedaż: Filtry, Dostosuj kolumny i Eksportuj"
+  caption="Lista sprzedaży: otwieranie panelu Filtry, wybór kolumn i okno eksportu (14 s)."
+/>
 
 ## 1. Wyszukaj numer faktury
 
@@ -11,19 +21,11 @@ W **Sprzedaży**, **Kosztach** i **Płatnościach** wpisz co najmniej **2 znaki*
 
 W **Koszty → Faktury** wpisz numer w polu **Wyszukaj** i wybierz podpowiedź wyszukiwania. W przykładzie szukamy **DEMO/OCR/2026/002**.
 
-<img src="/images/instructions-20260921/filter-cost-search-action.png" alt="Koszty: wpisany numer faktury i rozwinięta lista sposobów wyszukiwania" />
-
 Sprawdź etykietę pod polem oraz numer i sprzedawcę na liście. Kliknij wiersz, aby otworzyć szczegóły.
-
-<img src="/images/instructions-20260921/filter-cost-result.png" alt="Koszty: aktywny filtr numeru, jeden pasujący dokument i przycisk Wyczyść filtry" />
 
 W **Sprzedaż → Faktury** numer **2/9/2026** przypomina datę. Wybierz podpowiedź **Wyszukaj: 2/9/2026**, jeśli szukasz numeru dokumentu.
 
-<img src="/images/instructions-20260921/filter-sales-search-action-qa577.png" alt="Sprzedaż: podpowiedź Wyszukaj obok alternatywnych filtrów dat" />
-
 Ten sam fragment może wystąpić w numerze faktury, pro formy i zaliczki. Przed otwarciem sprawdź pełny numer, typ i nabywcę.
-
-<img src="/images/instructions-20260921/filter-sales-result-qa577.png" alt="Sprzedaż: trzy wyniki wyszukiwania numeru 2/9/2026 w różnych typach dokumentów" />
 
 ## 2. Zawęź listę
 
@@ -31,19 +33,15 @@ Po zastosowaniu warunków napis **Filtry** zmienia się na **Filtry · N**, gdzi
 
 Aby wyświetlić zaległe koszty, usuń wcześniejsze wyszukiwanie przyciskiem **Wyczyść filtry**. Kliknij **Filtry**. W oknie **Wszystkie filtry** rozwiń pole **Płatność**.
 
-<img src="/images/instructions-20260921/filter-cost-options.png" alt="Panel Wszystkie filtry z rozwiniętym wyborem statusu płatności" />
+<Frame caption="Panel Wszystkie filtry w module Sprzedaż: wybór płatności, statusu, KSeF, podstawy zwolnienia z VAT i projektu.">
+  <img src="/images/v3/sales/filters-desktop.webp" alt="Panel Wszystkie filtry na liście faktur sprzedaży w Altera" />
+</Frame>
 
 Wybierz **Po terminie** i kliknij **Zastosuj**.
 
-<img src="/images/instructions-20260921/filter-cost-apply.png" alt="Ustawiony filtr Płatność: Po terminie oraz przycisk Zastosuj" />
-
 Sprawdź aktywny warunek nad tabelą i daty dokumentów. W **Kosztach** odróżnij datę dodania pliku od daty wystawienia faktury.
 
-<img src="/images/instructions-20260921/filter-cost-overdue.png" alt="Koszty po terminie z widocznym aktywnym filtrem" />
-
 W **Sprzedaży** możesz też skorzystać ze skrótu **Po terminie** nad tabelą.
-
-<img src="/images/instructions-20260921/filter-sales-overdue-qa577.png" alt="Sprzedaż: aktywny przycisk Po terminie, etykieta filtra i pusta lista" />
 
 ### Jak sprawdzić sprzedaż zwolnioną z VAT?
 
@@ -58,7 +56,5 @@ Menu widoku otworzysz strzałką przy aktywnej nazwie, prawym przyciskiem myszy 
 ## 4. Sprawdź, dlaczego lista jest pusta
 
 Warunki działają razem. Jeśli szukasz faktury z przyszłym terminem płatności przy aktywnym filtrze **Po terminie**, lista będzie pusta.
-
-<img src="/images/instructions-20260921/filter-cost-empty.png" alt="Pusta lista wynikająca z połączenia numeru faktury i filtra Po terminie; widoczne krzyżyki i Wyczyść filtry" />
 
 Kliknij **×** przy etykiecie płatności, aby zostawić wyszukiwanie numeru. **Wyczyść filtry** usuwa wszystkie warunki. Jeśli dokumentu wciąż brakuje, [sprawdź inne możliwe przyczyny](/faq/howto/missing-document).

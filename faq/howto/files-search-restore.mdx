@@ -3,6 +3,8 @@ title: "Jak znaleźć plik i przywrócić go z Kosza?"
 description: "Wyszukaj dokument po nazwie lub tagach, sprawdź aktywne filtry i odzyskaj plik przeniesiony do Kosza."
 ---
 
+import { DocVideo } from "/snippets/doc-video.mdx";
+
 <Info>
 **Dla kogo:** osoby szukające dokumentów firmy lub odzyskujące usunięte pliki.<br />
 **Uprawnienie:** **Pliki** i dostęp do kategorii dokumentu. Usunięcie i przywrócenie wymagają uprawnienia **Usuwanie plików**.<br />
@@ -12,11 +14,21 @@ description: "Wyszukaj dokument po nazwie lub tagach, sprawdź aktywne filtry i 
 
 **W skrócie:** szukaj pliku po nazwie, kategorii lub tagach. Jeśli został usunięty, masz **30 dni** na przywrócenie go z **Kosza**. Ta instrukcja dotyczy modułu **Pliki**; faktury kosztowej szukaj zgodnie z [instrukcją wyszukiwania dokumentów](/faq/howto/search-filters).
 
+<DocVideo
+  src="https://media.docs.altera.co/videos/v3/files/vid-15-v1.mp4"
+  poster="https://media.docs.altera.co/videos/v3/files/vid-15-v1-poster.webp"
+  captions="https://media.docs.altera.co/videos/v3/files/vid-15-v1-pl.vtt"
+  title="Pliki: Dokumenty, Filtry i Kosz"
+  caption="Wyszukiwanie, Filtry i przejście do zakładki Kosz w module Pliki (12 s)."
+/>
+
 ## 1. Wyszukaj dokument po nazwie
 
 Otwórz **Pliki → Dokumenty**. W polu **Wyszukaj** wpisz nazwę lub jej fragment i zatwierdź Enterem albo wybierz podpowiedź. Sprawdź kryterium **Nazwa zawiera** nad listą, a następnie nazwę pliku i datę dodania w wyniku.
 
-<img src="/images/instructions-20260928/files-search-action.jpg" alt="Wyszukiwanie plan-archiwum-demo-1, aktywny filtr Nazwa zawiera i znaleziony plik" />
+<Frame caption="Moduł Pliki: wyszukiwarka, szybkie filtry kategorii i przycisk Filtry.">
+  <img src="/images/v3/files/list-desktop.webp" alt="Lista plików z polem Wyszukaj i przyciskiem Filtry" />
+</Frame>
 
 Jeśli wynik jest pusty, sprawdź firmę, zakładkę i pozostałe kryteria. **Wyczyść filtry** usuwa aktywne filtry wyszukiwania. Filtr **Moje dokumenty** zawęża widok; nie jest potwierdzeniem, że dokument jest prywatny.
 
@@ -37,8 +49,6 @@ W **Filtrach** możesz również wybrać kategorię, rodzaj dokumentu, okres, da
 
 Zaznacz checkbox przy właściwym dokumencie. Sprawdź liczbę zaznaczonych elementów na dolnym pasku. Zależnie od uprawnień zobaczysz **Pobierz**, **Potwierdź odczytanie**, **Skopiuj link** i menu **Więcej**.
 
-<img src="/images/instructions-20260928/files-selected-actions.jpg" alt="Wybrany plik i pasek akcji z Pobierz, Potwierdź odczytanie, Skopiuj link i Więcej" />
-
 Wiele z tych czynności wykonasz też w podglądzie pliku (menu **Więcej akcji** na komputerze wymaga uprawnienia **Edycja plików**, a **Skopiuj link** na liście działa dla pojedynczego zaznaczonego pliku). Kliknij nazwę pliku. **Pobierz** jest przy podglądzie, a pozostałe dostępne akcje w menu **Więcej akcji**. Przyciski **Poprzedni** i **Następny** pozwalają sprawdzić kolejne wyniki bez powrotu do listy.
 
 [Pobranie wybranych dokumentów](/faq/howto/doc-export) jest osobną czynnością. Skopiowanie linku nie zastępuje nadania odbiorcy odpowiednich uprawnień.
@@ -47,19 +57,17 @@ Wiele z tych czynności wykonasz też w podglądzie pliku (menu **Więcej akcji*
 
 Otwórz zakładkę **Kosz**. Pliki w **Koszu** są automatycznie usuwane po **30 dniach**, a w tym czasie można je przywrócić. W szczegółach pliku zobaczysz, ile czasu zostało. Nie odkładaj odzyskania potrzebnego dokumentu na koniec tego okresu.
 
+<Frame caption="Zakładka Kosz w module Pliki z informacją o 30 dniach na przywrócenie dokumentów.">
+  <img src="/images/v3/files/trash-desktop.webp" alt="Zakładka Kosz w module Pliki w Altera" />
+</Frame>
+
 Znajdź dokument, zaznacz jego checkbox i kliknij **Przywróć**. Przycisk zobaczysz tylko z uprawnieniem **Usuwanie plików**.
 
-<img src="/images/instructions-20260928/files-restore-action.jpg" alt="Plik w Koszu, informacja o 30 dniach i przycisk Przywróć na pasku wyboru" />
-
 W oknie **Przywrócić plik?** sprawdź nazwę i potwierdź **Przywróć**. Jeśli wybrano niewłaściwy dokument, kliknij **Anuluj**.
-
-<img src="/images/instructions-20260928/files-restore-confirm.jpg" alt="Okno potwierdzenia przywrócenia wskazanego pliku z Kosza" />
 
 ## 5. Potwierdź odzyskanie dokumentu
 
 Wróć do **Dokumentów**. Sprawdź, czy plik jest ponownie na liście. W razie potrzeby wyszukaj jego nazwę jeszcze raz.
-
-<img src="/images/instructions-20260928/files-restored-result.jpg" alt="Przywrócony plan-archiwum-demo-1 ponownie widoczny w Dokumentach" />
 
 <Check>
 Plik zniknął z **Kosza** i jest widoczny w **Dokumentach** z tą samą nazwą i kategorią.
@@ -69,11 +77,7 @@ Plik zniknął z **Kosza** i jest widoczny w **Dokumentach** z tą samą nazwą 
 
 Dla dokumentu w zakładce **Dokumenty** zaznacz checkbox i wybierz **Więcej → Usuń**. Najpierw sprawdź, czy plik jest jeszcze potrzebny.
 
-<img src="/images/instructions-20260928/files-trash-action.jpg" alt="Menu Więcej dla wybranego dokumentu z akcją Usuń" />
-
 Okno **Usunąć plik?** wskazuje nazwę dokumentu i informuje o przeniesieniu do zakładki **Kosz**. Dopiero po sprawdzeniu nazwy kliknij **Usuń**; aby wycofać operację, wybierz **Anuluj**.
-
-<img src="/images/instructions-20260928/files-trash-confirm.jpg" alt="Potwierdzenie przeniesienia wskazanego pliku do Kosza" />
 
 Zaraz po usunięciu możesz też cofnąć operację z komunikatu, który pojawi się na ekranie.
 
