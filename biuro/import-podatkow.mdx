@@ -1,0 +1,116 @@
+---
+title: "Jak zaimportować podatki dla wielu firm z pliku?"
+description: "Pobierz szablon CSV lub Excel, uzupełnij kwoty, sprawdź dopasowanie firm i zapisz tylko właściwe zmiany."
+---
+
+<Info>
+**Dla kogo:** osoby wpisujące podatki i wyniki wielu firm w biurze rachunkowym.<br />
+**Uprawnienie:** aktywne członkostwo w biurze i dostęp do kwot importowanych firm.<br />
+**Pakiet:** moduł nie zależy od pakietu firmy: Solo, Team lub Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** najwygodniej na komputerze · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** w oknie [Wpisz podatki](/biuro/podatki) wybierz **Importuj plik**, pobierz szablon i uzupełnij kwoty. Altera pokaże podgląd dopasowań, a zapisze dane dopiero po Twoim potwierdzeniu. Puste pole jest pomijane, a wpisane `0` zapisuje zero.
+
+## Przygotuj plik
+
+<Steps>
+  <Step title="Wybierz okres">
+    Otwórz **Wpisz podatki** i ustaw miesiąc, za który importujesz kwoty. Wybierz **Importuj plik**.
+  </Step>
+  <Step title="Pobierz szablon">
+    W oknie **Importuj podatki i kwoty** wybierz **Pobierz CSV** albo **Pobierz Excel**. Szablon zawiera już identyfikatory, nazwy i NIP firm, a pola kwot są puste.
+  </Step>
+  <Step title="Uzupełnij kwoty">
+    Jeden wiersz to jedna firma w jednym okresie. Nie zmieniaj nagłówków, identyfikatorów ani NIP.
+  </Step>
+</Steps>
+
+| Kolumna | Co wpisać |
+| --- | --- |
+| `Id firmy`, `Firma`, `NIP` | Pozostaw wartości z szablonu. |
+| `Okres` | Miesiąc w formacie `RRRR-MM`, na przykład `2026-09`. |
+| `Podatek PLN`, `VAT PLN` | PIT lub CIT oraz VAT do zapłaty. |
+| `ZUS PLN`, `PIT od wynagrodzeń PLN` | Kwoty z kadr i płac. |
+| `Przychody netto PLN`, `Koszty netto PLN` | Kwoty do zatwierdzenia za miesiąc. |
+
+Jeśli firmy mają własne kategorie podatków, szablon zawiera także kolumny zaczynające się od `Księgowość:` lub `Kadry:`.
+
+## Puste pole czy zero?
+
+| W pliku | Wynik |
+| --- | --- |
+| Puste pole | Dotychczasowa kwota zostaje bez zmian. |
+| `0` | Zapisze się zero, także w miejsce wcześniejszej kwoty. |
+
+## Sprawdź podgląd i zapisz
+
+<Steps>
+  <Step title="Wybierz Wczytaj plik">
+    Altera dopasuje wiersze do firm i pokaże obecną kwotę obok kwoty z pliku.
+  </Step>
+  <Step title="Sprawdź każdą pozycję">
+    Zwróć uwagę na nazwę firmy, NIP i pozycje oznaczone **Do zastąpienia**.
+  </Step>
+  <Step title="Potwierdź zastąpienie">
+    Jeśli import zmienia zapisane kwoty, zaznacz „Potwierdzam zastąpienie istniejących kwot pokazanych w podglądzie.”.
+  </Step>
+  <Step title="Wybierz Zapisz i zatwierdź kwoty">
+    Poczekaj na zakończenie i sprawdź statusy pozycji.
+  </Step>
+</Steps>
+
+| Status w podglądzie | Znaczenie |
+| --- | --- |
+| **Nowa kwota** | Firma nie miała jeszcze tej wartości. |
+| **Do zastąpienia** | Kwota z pliku zastąpi zapisaną. |
+| **Kwota bez zmian** | Wartości są takie same. |
+| **Pusta kwota, pomijamy** | Pole w pliku jest puste. |
+| **Zapisano** | Kwota została zapisana. |
+
+<Check>
+Import się zakończył, gdy pozycje do zapisania mają status **Zapisano**. Dla pewności otwórz **Firmy → Kwoty** i porównaj kilka firm z plikiem.
+</Check>
+
+<Warning>
+Import zatwierdza też przychody i koszty z pliku. Nie wysyła wiadomości do firm, ale zapisane podatki mogą być dla nich widoczne. Sprawdź podgląd przed zapisem.
+</Warning>
+
+## Limity pliku
+
+- CSV lub XLSX do 2 MB,
+- do 1000 wierszy, 50 firm i 100 kolumn,
+- jeden arkusz, bez formuł,
+- kwoty z najwyżej dwoma miejscami po przecinku.
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Nie udało się wczytać pliku lub pobrać szablonu">
+    Sprawdź limity i nagłówki. Jeśli masz dostęp do ponad 50 firm, pobranie szablonu może się nie udać. Wtedy uzupełnij kwoty grupami przez **Firmy → Kwoty → Wpisz kwoty**.
+  </Accordion>
+  <Accordion title="Firma lub NIP nie pasuje do dostępnej firmy biura.">
+    Przywróć identyfikator i NIP z szablonu. Sprawdź też, czy masz dostęp do tej firmy.
+  </Accordion>
+  <Accordion title="Okres w wierszu różni się od okresu importu.">
+    Popraw kolumnę `Okres` albo zamknij import i wybierz właściwy miesiąc w oknie **Wpisz podatki**.
+  </Accordion>
+  <Accordion title="Usuń formułę. Wpisz gotową wartość.">
+    W Excelu wklej kwoty jako wartości i ponownie wczytaj plik.
+  </Accordion>
+  <Accordion title="Ta sama firma i okres występują w więcej niż jednym wierszu.">
+    Zostaw jeden wiersz z właściwymi kwotami.
+  </Accordion>
+  <Accordion title="Nie zapisano: firma nie obsługuje tego parametru lub jego przypisanie jest niejednoznaczne.">
+    Pozostałe kwoty możesz zapisać. Tę pozycję uzupełnij osobno po sprawdzeniu [kategorii podatków](/biuro/podatki) firmy.
+  </Accordion>
+  <Accordion title="Zapisała się tylko część kwot">
+    Zapisane pozycje mają status **Zapisano**. Wybierz **Odśwież podgląd**, sprawdź pozostałe i ponów zapis.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Wpisz podatki pojedynczej firmy](/biuro/podatki)
+- [Sprawdź kwoty wszystkich firm](/biuro/firmy)
+- [Dokończ pracę nad miesiącem](/biuro/zamykanie-miesiaca)

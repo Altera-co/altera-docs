@@ -1,38 +1,76 @@
 ---
-title: "Faktury kosztowe i lista zaufanych kontrahentów"
-description: "Altera automatycznie pobiera faktury kosztowe z KSeF i weryfikuje kontrahentów. Sprawdź dokument i wybierz jednorazowe zatwierdzenie lub dodanie dostawcy do zaufanych."
+title: "Faktury kosztowe z KSeF i lista zaufanych kontrahentów"
+description: "Włącz odbiór dokumentów z KSeF (Podmiot 2 i Podmiot 3), pobieraj koszty ręcznie przez Pobierz z KSeF i bezpiecznie weryfikuj kontrahentów oraz rachunki bankowe."
 ---
 
-Po uruchomieniu KSeF w zakładce Koszty zaczną pojawiać się faktury zewnętrzne, także od nieznanych kontrahentów. W Altera wprowadziliśmy **listę zaufanych kontrahentów**, aby ułatwić codzienną pracę i zwiększyć bezpieczeństwo.
+<Info>
+**Dla kogo:** osoby odbierające faktury kosztowe z KSeF, weryfikujące dostawców i zarządzające integracją KSeF.<br />
+**Uprawnienie:** do przeglądania i zapisywania kosztów potrzebujesz **Koszty** oraz **Edycja danych dokumentów**. Dodanie dostawcy lub rachunku do listy zaufanych wymaga **Ustawienia firmy** albo **Edycja danych dokumentów**. Ręczne **Pobierz z KSeF** wymaga jednocześnie **Ustawienia firmy** i **Zarządzanie integracjami**.<br />
+**Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+Po włączeniu odbioru z KSeF w module **Koszty** pojawiają się faktury od dostawców, także od nieznanych wcześniej kontrahentów. W Altera działa **lista zaufanych kontrahentów**, która ułatwia codzienną pracę i chroni przed niezweryfikowanymi dokumentami oraz zmianą numeru rachunku.
+
+## Włącz odbiór dokumentów i sprawdź zakresy
+
+Aby faktury zakupowe trafiały do modułu **Koszty**, w **Ustawienia → Integracje → KSeF** włącz przełącznik **Pobieranie dokumentów z KSeF** oraz wybierz odpowiednie role w sekcji **Zakres pobierania dokumentów**:
+
+- **Podmiot 2, firma jako nabywca:** podstawowy zakres dla faktur kosztowych, na których firma jest kupującym.
+- **Podmiot 3, firma jako podmiot trzeci:** dodatkowy zakres, gdy firma występuje na fakturze jako odbiorca, płatnik, oddział, jednostka JST lub członek grupy VAT (zobacz też [Podmiot3 na fakturach](/kontrahenci/podmiot3)).
+
+Połączenie z KSeF i konfigurację zakresów opisuje strona [KSeF w Altera](/ksef/overview).
+
+## Ręczne pobieranie faktur (Pobierz z KSeF)
+
+Nowe dokumenty z włączonych zakresów spływają automatycznie w tle. Jeśli nie chcesz czekać na kolejną synchronizację, uruchom ręczne pobranie bezpośrednio w **Koszty → Faktury**:
+
+- **Na komputerze:** kliknij **Pobierz z KSeF** na górnym pasku nad tabelą (obok **Eksportuj**).
+- **Na telefonie:** otwórz menu **Więcej** na pasku ekranu i wybierz **Pobierz z KSeF**.
+
+Akcja jest widoczna dla osób z uprawnieniami **Koszty**, **Ustawienia firmy** oraz **Zarządzanie integracjami**, gdy firma ma aktywny odbiór z KSeF. Między kolejnymi ręcznymi pobraniami obowiązuje **15-minutowa przerwa** dla tej samej firmy (automatyczne pobieranie w tle działa w tym czasie bez zmian). Wszystkie stany przycisku, w tym **Ponów pobieranie z KSeF** i **KSeF wymaga uwagi**, opisuje instrukcja [Jak ręcznie pobrać faktury kosztowe z KSeF?](/koszty/pobierz-z-ksef).
 
 ## Najpierw sprawdź dokument
 
-Wybierz właściwą firmę i otwórz **Koszty**. Odszukaj fakturę po numerze dostawcy. Otwórz jej szczegóły i porównaj kontrahenta, daty, kwoty oraz dane płatności z rzeczywistym zakupem. Samo pobranie dokumentu z KSeF nie potwierdza zasadności wydatku.
+Wybierz właściwą firmę i otwórz **Koszty → Faktury** (sprawdź również zakładkę **Do weryfikacji**). Odszukaj fakturę po numerze lub nazwie dostawcy. Otwórz szczegóły i porównaj kontrahenta, daty, kwoty, metodę płatności oraz numer rachunku z rzeczywistym zakupem. Samo pobranie dokumentu z KSeF nie potwierdza zasadności wydatku.
 
 ## Wybierz zakres zatwierdzenia
 
-Jeśli przy zapisie faktury pojawi się **Weryfikacja kontrahenta**, przeczytaj ostrzeżenie. Następnie wybierz opcję odpowiednią dla tego dostawcy i dokumentu.
+Gdy zapisujesz fakturę ze statusem **Do weryfikacji**, otwiera się okno **Weryfikacja kontrahenta**. Przeczytaj komunikat i wybierz opcję odpowiednią dla dostawcy i dokumentu.
 
 <img alt="Weryfikacja kontrahenta: akcje Zatwierdź jednorazowo, Dodaj do zaufanych oraz Anuluj" src="/images/ksef/contractor-confirmation.png"></img>
 
 ### Zatwierdź jednorazowo
 
-Wybierz **Zatwierdź jednorazowo**, aby zapisać tę fakturę bez dodawania kontrahenta do listy zaufanych. Decyzja dotyczy tego dokumentu i nie ustanawia zaufania dla kolejnych faktur dostawcy.
+Wybierz **Zatwierdź jednorazowo**, aby zapisać tę fakturę bez dodawania kontrahenta do listy zaufanych. Decyzja dotyczy wyłącznie tego dokumentu i nie obejmuje kolejnych faktur od tego samego sprzedawcy.
 
 ### Dodaj do zaufanych
 
-Wybierz **Dodaj do zaufanych**, jeśli sprawdzony dostawca ma być obsługiwany według zapisanych ustawień listy zaufanych. Dokumenty spełniające te warunki, między innymi zgodność z zapisanymi rachunkami bankowymi, nie wymagają ponownego potwierdzania kontrahenta.
+Wybierz **Dodaj do zaufanych**, jeśli sprawdzony dostawca ma trafić na listę zaufanych w firmie. Akcja wymaga uprawnienia **Ustawienia firmy** albo **Edycja danych dokumentów** (w kartotece **Kontrahenci** potrzebujesz też dostępu do modułu **Kontrahenci**).
 
-Sprawdzaj rachunek na fakturze. Dodanie dostawcy do zaufanych nie oznacza, że każdy nowy rachunek jest poprawny ani że każdy jego dokument dotyczy rzeczywistego zakupu.
+W formularzu zaufania możesz zapisać zaufane rachunki bankowe dostawcy, poziom ryzyka oraz domyślne ustawienia płatności. Kontrahenta można dodać również bez zapisanych rachunków. **Kontrola zgodności numeru rachunku działa wyłącznie przy metodzie płatności Przelew z wpisanym numerem konta.**
+
+### Nowy rachunek bankowy zaufanego kontrahenta
+
+Jeśli zaufany dostawca wystawi fakturę z metodą płatności **Przelew** oraz numerem rachunku spoza zapisanej listy jego kont, Altera oznaczy koszt statusem **Do weryfikacji** z komunikatem `Konto bankowe nie jest na liście zaufanych.`.
+
+<Warning>
+Zmiana numeru rachunku u stałego dostawcy może oznaczać próbę wyłudzenia przelewu. Zanim dodasz nowe konto do zaufanych, zweryfikuj rachunek na białej liście VAT i potwierdź zmianę z dostawcą niezależnym kanałem (na przykład telefonicznie).
+</Warning>
+
+Po potwierdzeniu poprawności konta wybierz **Dodaj do zaufanych** na fakturze albo **Edytuj ustawienia** w kartotece dostawcy i zapisz nowy rachunek w ustawieniach zaufanego kontrahenta. Szczegóły białej listy VAT, statusów i historii zmian znajdziesz w poradniku [Jak weryfikować kontrahenta i rachunek bankowy na fakturze kosztowej?](/koszty/weryfikacja-kontrahenta).
 
 ### Anuluj
 
-Jeśli nie możesz potwierdzić kontrahenta lub zakupu, wybierz **Anuluj** i wyjaśnij dokument z osobą odpowiedzialną za zamówienie. Nie zatwierdzaj faktury tylko po to, aby zamknąć ostrzeżenie.
+Jeśli nie możesz potwierdzić kontrahenta, rachunku lub samego zakupu, wybierz **Anuluj** i wyjaśnij dokument z osobą odpowiedzialną za zamówienie. Nie zatwierdzaj faktury tylko po to, aby zamknąć okno weryfikacji.
 
 ## Co dalej z kosztem?
 
 Zatwierdzenie kontrahenta, akceptacja kosztu do płatności i wykonanie przelewu to osobne czynności. Lista zaufanych wspiera weryfikację, ale nie gwarantuje poprawności każdego dokumentu.
 
-Przejdź do [instrukcji obiegu kosztu](/faq/howto/cost-to-settlement), aby uzupełnić kategorię i projekt oraz wykonać wymagane akceptacje. [Instrukcja płatności](/faq/modules/payments) opisuje dwie ścieżki: szybki przelew przez kod QR oraz przygotowanie płatności w module Płatności.
-
-Jeśli brakuje konkretnego dokumentu, sprawdź [wskazówki w FAQ KSeF](/ksef/faq).
+- [Jak ręcznie pobrać faktury kosztowe z KSeF?](/koszty/pobierz-z-ksef)
+- [Co zrobić, gdy KSeF zwraca błąd?](/pomoc/bledy-ksef)
+- [Jak weryfikować kontrahenta i rachunek bankowy na fakturze kosztowej?](/koszty/weryfikacja-kontrahenta)
+- [Od dodania kosztu do potwierdzenia zapłaty](/faq/howto/cost-to-settlement)
+- [Kod QR i przygotowanie przelewów w Płatnościach](/faq/modules/payments)
+- [Najczęstsze pytania o KSeF](/ksef/faq)

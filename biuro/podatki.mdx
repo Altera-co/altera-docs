@@ -1,0 +1,115 @@
+---
+title: "Jak wpisać podatki, przychody i koszty firmy?"
+description: "Zapisz kwoty PIT, CIT i VAT, zatwierdź przychody i koszty i sprawdź, co firma zobaczy w Finansach i Zadaniach."
+---
+
+<Info>
+**Dla kogo:** osoby prowadzące rozliczenia firm w biurze rachunkowym.<br />
+**Uprawnienie:** aktywne członkostwo w biurze i dostęp księgowy do firmy.<br />
+**Pakiet:** moduł nie zależy od pakietu firmy: Solo, Team lub Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** w oknie **Wpisz podatki** wybierz firmę i okres, a potem zapisz osobno dwie części: **Podatki do zapłaty** oraz **Przychody i koszty**. Zapis nie wysyła wiadomości do firmy.
+
+## Gdzie znajdziesz Wpisz podatki?
+
+| Miejsce | Kiedy wybrać |
+| --- | --- |
+| **Moja praca** | Chcesz szybko wpisać kwoty dla dowolnej firmy. |
+| **Firmy** | Przeglądasz listę i uzupełniasz kwoty dla wybranego miesiąca. |
+| **Szczegóły firmy → Praca w okresie** | Kończysz pracę nad konkretnym okresem. |
+
+## Wpisz kwoty podatków
+
+<Steps>
+  <Step title="Otwórz Wpisz podatki">
+    Sprawdź nazwę firmy i okres u góry okna. Domyślnie jest to bieżący miesiąc albo okres, z którego otwierasz okno.
+  </Step>
+  <Step title="Uzupełnij Podatki do zapłaty">
+    Wpisz kwoty w dostępnych kategoriach, standardowo **Podatek** (PIT lub CIT) i **VAT**.
+  </Step>
+  <Step title="Wybierz Zapisz podatki">
+    Jeśli zmieniasz zapisaną wcześniej kwotę, zobaczysz okno **Potwierdź zmianę kwot**. Porównaj wartości i wybierz **Zastąp kwoty**.
+  </Step>
+</Steps>
+
+<Check>
+Zobaczysz komunikat „Zapisano.”. Okno pozostaje otwarte, więc możesz od razu przejść do przychodów i kosztów.
+</Check>
+
+Puste pole nie zapisuje się i nie usuwa wcześniejszej kwoty. Jeśli podatek wynosi zero, wpisz `0`.
+
+### Dodaj własną kategorię
+
+Wybierz **Kategorie podatków**, aby włączyć nieaktywną kategorię albo dodać własną, na przykład podatek od nieruchomości. Kategoria dotyczy tylko tej firmy i będzie dostępna także w kolejnych okresach.
+
+## Gdzie wpisać ZUS i PIT od wynagrodzeń?
+
+Okno **Wpisz podatki** pokazuje kategorie księgowe. **ZUS** i PIT od wynagrodzeń należą do kadr i płac, dlatego nie ma ich w tym oknie. Możesz je zapisać na dwa sposoby:
+
+- w pliku [importu podatków](/biuro/import-podatkow), w kolumnach `ZUS PLN` i `PIT od wynagrodzeń PLN`,
+- w firmie, w module **Finanse → Kadry i płace**.
+
+## Zatwierdź przychody i koszty
+
+<Steps>
+  <Step title="Uzupełnij kwoty netto">
+    W panelu **Przychody i koszty** wpisz przychody i koszty netto w PLN.
+  </Step>
+  <Step title="Skorzystaj z podpowiedzi, jeśli jest dostępna">
+    **Przyjmij z Finanse** wstawia kwoty wyliczone z dokumentów firmy. Podpowiedź nie potwierdza, że firma dostarczyła wszystkie dokumenty.
+  </Step>
+  <Step title="Wybierz Zatwierdź przychody i koszty">
+    Przyjęcie podpowiedzi nie wystarcza. Kwoty zapiszą się dopiero po zatwierdzeniu, razem z autorem i czasem zmiany.
+  </Step>
+</Steps>
+
+<Check>
+Zobaczysz komunikat „Zatwierdzono przychody i koszty.”. Wynik to przychody minus koszty. Podatki go nie pomniejszają.
+</Check>
+
+<Warning>
+Przed zapisem porównaj kwoty z deklaracją oraz sprawdź firmę i okres. Zapisane podatki mogą być widoczne dla firmy, zanim wyślesz jej informację podatkową.
+</Warning>
+
+## Co zobaczy firma?
+
+| Miejsce w firmie | Co się pojawi |
+| --- | --- |
+| **Finanse** | Podsumowanie podatków za miesiąc |
+| **Pulpit** i **Zadania** | Terminy zapłaty czterech standardowych pozycji: podatek dochodowy, VAT, ZUS i PIT od wynagrodzeń |
+
+Osoba w firmie potrzebuje uprawnienia **Finanse**. Własne kategorie podatków nie mają terminów w kalendarzu. Oznaczenie **Oznacz jako zapłacone** jest notatką użytkownika i nie wykonuje przelewu.
+
+Informację do firmy przygotujesz osobno, w [karcie firmy](/biuro/karta-firmy), przyciskiem **Przygotuj informację podatkową**.
+
+## Wpisz kwoty dla wielu firm
+
+W **Firmy → Kwoty** wybierz **Wpisz kwoty**. Formularz obejmuje od 1 do 50 firm. Przed zapisem sprawdź podgląd zmian i potwierdź zastąpienie wcześniejszych kwot. Jeśli masz dane w arkuszu, szybszy będzie [import z pliku](/biuro/import-podatkow).
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Brak uprawnień do tych kwot.">
+    Członkostwo w biurze nie wystarcza. Poproś właściciela lub administratora biura o [dostęp księgowy do firmy](/biuro/zespol).
+  </Accordion>
+  <Accordion title="Dla tej firmy nie ma kategorii podatkowych do uzupełnienia.">
+    Otwórz **Kategorie podatków** i włącz potrzebną kategorię albo dodaj nową.
+  </Accordion>
+  <Accordion title="Taka kategoria już istnieje w tej firmie. Włącz ją na liście lub wpisz inną nazwę.">
+    Poszukaj jej wśród wyłączonych kategorii i wybierz **Włącz**.
+  </Accordion>
+  <Accordion title="Ktoś zmienił kwoty w trakcie mojej pracy">
+    Wybierz **Sprawdź aktualne kwoty**, porównaj je ze swoimi i zapisz ponownie tylko właściwe wartości.
+  </Accordion>
+  <Accordion title="Zmiana firmy lub okresu usunie wprowadzone wartości. Odrzucić je?">
+    Najpierw zapisz dane obecnej firmy. Po odrzuceniu trzeba będzie wpisać je ponownie.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Zaimportuj kwoty dla wielu firm](/biuro/import-podatkow)
+- [Dokończ pracę nad miesiącem](/biuro/zamykanie-miesiaca)
+- [Sprawdź kwoty wszystkich firm](/biuro/firmy)

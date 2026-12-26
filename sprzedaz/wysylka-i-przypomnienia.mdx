@@ -1,0 +1,58 @@
+---
+title: "Jak wysłać fakturę i przypomnieć o płatności?"
+description: "Wyślij e-mail z fakturą, przygotuj szablon i zaplanuj przypomnienia przed terminem płatności lub po nim."
+---
+
+<Info>
+**Dla kogo:** osoby wysyłające faktury i monitorujące należności firmy.<br />
+**Uprawnienie:** **Sprzedaż** i **Wystawianie faktury**. Do zmiany szablonów i reguł potrzebne jest uprawnienie **Ustawienia firmy**.<br />
+**Pakiet:** Solo, Team i Business.<br />
+**Gdzie:** **Sprzedaż → Faktury** oraz **Ustawienia → Sprzedaż → Wiadomości e-mail** · komputer i telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** wybierz **Wyślij**, aby przekazać wystawioną fakturę. Przy wysłanej i nadal niezapłaconej fakturze możesz użyć **Przypomnij o płatności** albo ustawić reguły dla całej firmy.
+
+## Wyślij jedną wiadomość
+
+1. Otwórz wystawioną fakturę i wybierz **Wyślij**. Jeśli chcesz ponowić kontakt w sprawie należności, sprawdź saldo i wybierz **Przypomnij o płatności**.
+2. Skontroluj pole **Adres e-mail**, listę dokumentów, **Temat** i **Treść**. Możesz zmienić podpowiedziany tekst dla tej wysyłki.
+3. Jeżeli chcesz otrzymać kopię, zaznacz **Wyślij kopię do mnie**. Wybierz **Wyślij**. Przy obsłudze kilku kontrahentów **Wyślij wszystkie** obejmuje wszystkie przygotowane wiadomości.
+
+<Warning>
+Przed wysłaniem sprawdź adresy i dokumenty każdego odbiorcy. Status **Wysłana** i przyjęcie faktury przez KSeF sprawdzaj oddzielnie. E-mail do kontrahenta nie zastępuje wysyłki do KSeF.
+</Warning>
+
+## Przygotuj szablon i adres do odpowiedzi
+
+W **Ustawienia → Sprzedaż → Wiadomości e-mail** uzupełnij **Wysyłanie faktury do kontrahenta**. Wstaw `%N`, aby podać numer faktury, albo `%D`, aby podać numer, kwotę i termin płatności. Dla kilku faktur jednego kontrahenta skrót zamieni się w listę.
+
+W polu **Adres zwrotny (reply-to)** wpisz skrzynkę, którą ktoś regularnie sprawdza. Tam trafią odpowiedzi kontrahentów. Ustawienia zapisują się automatycznie.
+
+## Zaplanuj przypomnienia
+
+1. Otwórz **Przypomnienia o płatności**. Przygotuj osobne treści przed terminem, w dniu płatności i po terminie.
+2. W polu **Dni przed** lub **Dni po** wpisz liczbę od 1 do 365. Reguła na dzień płatności ma stały termin.
+3. Aby ponowić kontakt np. po 7 i 14 dniach, ustaw pierwszą regułę po terminie na 7 dni. Wybierz **Dodaj kolejne przypomnienie po terminie** i ustaw 14 dni. Możesz dodać do 10 dodatkowych reguł.
+4. Zaznacz **Automatyczne wysyłanie wiadomości** przy regułach, które mają działać. Zadbaj o bieżące rozliczanie wpłat.
+
+<Check>
+Jeśli termin płatności przypada 10 maja, reguły 7 i 14 dni po terminie przypadają 17 i 24 maja. W każdym z tych dni Altera sprawdza, czy wysłana faktura pozostaje niezapłacona i ma saldo większe niż 0,01 w walucie dokumentu.
+</Check>
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Dlaczego przypomnienie jest niedostępne?">
+    Sprawdź, czy faktura ma status **Wysłana** i nie została oznaczona jako zapłacona. Przy automatycznej wysyłce sprawdź także adres e-mail, termin oraz włączenie reguły.
+  </Accordion>
+  <Accordion title="Czy włączenie reguły dziś nadrobi wcześniejsze terminy?">
+    Reguła działa w konkretnym dniu względem terminu płatności. Jeżeli ten dzień minął, sprawdź historię kontaktu i w razie potrzeby wyślij przypomnienie ręcznie.
+  </Accordion>
+  <Accordion title="Dlaczego nie mogę zapisać kolejnej reguły?">
+    Dwie reguły po terminie nie mogą mieć tej samej liczby dni. Zmień istniejącą treść lub wybierz inny dzień.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+Sprawdź, [jak rozliczyć wpłatę](/sprzedaz/rozliczenia-na-fakturze) lub [przygotować notę obciążeniową](/sprzedaz/nota-obciazeniowa).

@@ -1,0 +1,50 @@
+---
+title: "Jak podać podstawę zwolnienia z VAT na fakturze?"
+description: "Uzupełnij podstawę dla stawki „zw”, ustaw wartość domyślną i odfiltruj sprzedaż według podstawy zwolnienia."
+---
+
+<Info>
+**Dla kogo:** osoby wystawiające faktury za sprzedaż zwolnioną z VAT.<br />
+**Uprawnienie:** **Sprzedaż** i **Wystawianie faktury**. Do zmiany ustawień potrzebne jest uprawnienie **Ustawienia firmy**.<br />
+**Pakiet:** Solo, Team i Business.<br />
+**Gdzie:** **Sprzedaż → Faktury** oraz **Ustawienia → Sprzedaż → Faktury** · komputer i telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** gdy pozycja ma stawkę „zw”, wypełnij pole **Podstawa prawna zwolnienia**. Jeśli zwykle korzystasz z tej samej podstawy, ustaw ją jako domyślną dla nowych faktur.
+
+## Uzupełnij jedną fakturę
+
+1. Na odpowiedniej pozycji faktury wybierz stawkę „zw”.
+2. W polu **Podstawa prawna zwolnienia** wybierz podstawę właściwą dla tej sprzedaży. Na liście znajdziesz zwolnienie podmiotowe z art. 113 ust. 1 i 9 oraz zwolnienia przedmiotowe z art. 43 ust. 1 lub art. 82 ust. 3.
+3. Jeśli potrzebne jest doprecyzowanie, uzupełnij pole **Szczegółowa treść**, np. o konkretny punkt przepisu. Sprawdź treść w podglądzie faktury.
+
+<Warning>
+Sama stawka „zw” nie określa podstawy zwolnienia. Przy oznaczeniu zwolnienia w [strukturze FA(3)](https://ksef.podatki.gov.pl/media/jknpcymf/broszura-informacyjna-dotyczaca-struktury-logicznej-fa-3-04032026.pdf#page=57) trzeba podać jedną podstawę. Altera może zatrzymać wysyłkę jeszcze przed przekazaniem dokumentu do KSeF. W razie wątpliwości ustal właściwy przepis z księgowością.
+</Warning>
+
+## Ustaw domyślną podstawę
+
+Przejdź do **Ustawienia → Sprzedaż → Faktury** i znajdź sekcję **Domyślne ustawienia wystawianych faktur**. Sprawdź pole **Domyślna stawka VAT** i uzupełnij **Podstawa prawna zwolnienia**. Jeśli firma nie jest oznaczona jako czynny podatnik VAT, pole podstawy jest widoczne niezależnie od domyślnej stawki. Dla czynnego podatnika VAT w ustawieniach domyślnych dostępne są podstawy przedmiotowe. Z sekcji **Dane firmy** możesz też użyć przycisku **Ustawienia faktur**.
+
+<Check>
+Otwórz nową fakturę i dodaj pozycję ze stawką „zw”. Sprawdź podpowiedź w polu podstawy. Możesz ją zmienić na tej fakturze bez zmiany ustawień firmy.
+</Check>
+
+## Sprawdź sprzedaż według podstawy
+
+Na liście **Sprzedaż → Faktury** ustaw okres, otwórz filtry i wybierz **Podstawa prawna zwolnienia z VAT**. Wskaż właściwą podstawę. Lista i podsumowanie kwot obejmą pasujące faktury. Przed wykorzystaniem sumy do kontroli obrotu sprawdź też zawartość faktur z różnymi stawkami.
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Dlaczego mimo ustawienia „zw” nadal widzę błąd?">
+    Sprawdź pole podstawy na konkretnej fakturze. Zmiana ustawień dla nowych faktur nie uzupełnia automatycznie wcześniej zapisanego dokumentu.
+  </Accordion>
+  <Accordion title="Jak sprawdzić, czy problem zgłosił KSeF?">
+    Otwórz status wysyłki. Jeśli walidacja w Altera zatrzymała dokument, popraw wskazane pole i ponów wysyłkę. Jeśli KSeF odrzucił dokument, sprawdź także treść odpowiedzi.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+Zobacz, [jak wysłać fakturę do KSeF i sprawdzić wynik](/ksef/invoices).

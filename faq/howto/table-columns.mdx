@@ -3,31 +3,44 @@ title: "Jak wyświetlić potrzebne kolumny na liście faktur?"
 description: "Dodaj kolumnę do tabeli, sprawdź ją na liście i odróżnij ustawienie widoku od filtrowania dokumentów."
 ---
 
-Jeśli na liście faktur nie widzisz projektu lub kwoty netto, sprawdź ustawienia kolumn. Dodanie kolumny zmienia sposób prezentacji tabeli; nie uzupełnia danych faktury ani nie zmienia uprawnień do dokumentów.
+W **Sprzedaż → Faktury** możesz zdecydować, które dane widać przy każdym dokumencie. Zmiana układu kolumn nie zmienia faktur ani uprawnień użytkowników.
 
 ## 1. Otwórz ustawienia kolumn
 
-Wybierz właściwą firmę i otwórz **Sprzedaż → Faktury**. Po prawej stronie nagłówka tabeli kliknij menu **Dostosuj kolumny**, oznaczone trzema kropkami. Gdy tabela jest szersza od ekranu, przewiń ją w poziomie.
+- Na komputerze kliknij trzy pionowe kropki przy prawej krawędzi nagłówka tabeli. Po najechaniu na ikonę zobaczysz **Dostosuj kolumny**. Panel otworzy się pod ikoną.
+- W wąskim widoku mobilnym wybierz **Dostosuj kolumny** nad listą, obok ikony sortowania. Jeśli nadal widzisz tabelę z nagłówkami, przewiń ją w poziomie, aby odczytać dalsze kolumny.
 
 <img src="/images/instructions-20260928/columns-entry.jpg" alt="Lista faktur i menu Dostosuj kolumny przy prawej krawędzi nagłówka tabeli" />
 
 ## 2. Włącz potrzebną kolumnę
 
-W panelu znajdziesz kolumny widoczne i dostępne do dodania. Zaznacz checkbox przy **Projekt**, aby pokazać tę kolumnę w tabeli. Odznaczenie checkboxa ukrywa kolumnę.
+W polu **Szukaj...** wpisz nazwę kolumny, np. **Projekt**. Na liście najpierw widzisz włączone kolumny, a niżej te, które możesz dodać. Zaznacz pole przy nazwie kolumny, aby ją pokazać. Odznacz je, aby ją ukryć.
 
 <img src="/images/instructions-20260928/columns-panel.jpg" alt="Panel Dostosuj kolumny z checkboxami widocznych i dostępnych kolumn" />
 
-Kolumna **Numer faktury** jest w tym widoku obowiązkowa; jej checkbox jest nieaktywny. Nie musisz wyłączać innych kolumn, aby dodać Projekt.
+Pierwsza kolumna **Numer faktury** pozostaje widoczna. Kolejność pozostałych włączonych kolumn zmienisz, przeciągając je za uchwyty w panelu.
 
 <img src="/images/instructions-20260928/columns-project-selected.jpg" alt="Zaznaczona kolumna Projekt w panelu ustawień tabeli" />
 
 ## 3. Sprawdź tabelę
 
-Zamknij panel przyciskiem **Wstecz**. Przewiń tabelę w prawo i znajdź **Projekt**. Zmiana jest stosowana bez osobnego przycisku zapisu.
+Zamknij panel, klikając poza nim. Jeśli kolumna **Projekt** jest poza ekranem, przewiń tabelę w prawo. Zmiana jest stosowana bez osobnego przycisku zapisu.
 
 <img src="/images/instructions-20260928/columns-result.jpg" alt="Lista faktur po dodaniu kolumny Projekt i przewinięciu tabeli w prawo" />
 
 W przykładzie dokumenty nie mają przypisanego projektu, więc kolumna pokazuje kreskę. Włączenie kolumny nie przypisuje projektu do faktury.
+
+## Które kolumny włączyć?
+
+| Co chcesz sprawdzić | Kolumny w zakładce **Faktury** |
+| --- | --- |
+| Należność i saldo | **Do zapłaty** pokazuje kwotę po obciążeniach i odliczeniach. **Pozostało** uwzględnia też wpłaty i kompensaty. [Zobacz przykład rozliczenia](/sprzedaz/rozliczenia-na-fakturze). |
+| Przebieg wysyłki do KSeF | **KSeF: Status** i **KSeF: Data** pomagają sprawdzić stan i datę wysyłki. |
+| Identyfikatory | **KSeF: ID** i **KSeF: UPO ID** pozwalają odczytać identyfikatory faktury i potwierdzenia. [Sprawdź status w KSeF](/ksef/invoices). |
+
+Kreska w kolumnie **Pozostało** oznacza brak informacji o saldzie. Nie traktuj jej jako potwierdzenia zapłaty.
+
+W zakładce **Zamówienia** kolumny **Zafakturowano** i **Pozostało** dotyczą wartości zamówienia do rozliczenia fakturami. W zakładce **Faktury** kolumna **Pozostało** dotyczy zapłaty.
 
 ## Kolumna, filtr i dostęp to różne rzeczy
 

@@ -1,0 +1,86 @@
+---
+title: "Jak skonfigurować dane firmy i wyeksportować JPK_FA(4)?"
+description: "Uzupełnij urząd skarbowy, województwo, powiat, gminę oraz dane rejestrowe firmy w Ustawieniach, a następnie wyeksportuj plik JPK_FA(4) ze sprzedaży."
+---
+
+<Info>
+**Dla kogo:** właściciele firm, administratorzy i osoby przygotowujące plik JPK_FA(4) na wezwanie urzędu skarbowego lub dla księgowości.<br />
+**Uprawnienie:** **Ustawienia firmy** do uzupełnienia danych firmy; **Sprzedaż** oraz **Generowanie raportów** do wyeksportowania pliku **JPK_FA(4)**.<br />
+**Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** przed pierwszym eksportem pliku **JPK_FA(4)** uzupełnij sekcję **Dane do JPK_FA** (w tym kod urzędu skarbowego z oficjalnej wyszukiwarki) w **Ustawienia → Firma → Dane firmy**. Sam eksport wykonujesz wyłącznie w module **Sprzedaż → Faktury**.
+
+## Jakie dane firmy są wymagane do JPK_FA(4)?
+
+Schemat Ministerstwa Finansów dla **JPK_FA(4)** wymaga kompletnego nagłówka podmiotu. Zanim wygenerujesz plik, sprawdź w **Ustawienia → Firma → Dane firmy**, czy uzupełnione są wszystkie poniższe pola:
+
+| Sekcja w Dane firmy | Wymagane pola | Uwagi |
+| --- | --- | --- |
+| Podstawowe dane firmy | **Nazwa firmy**, **NIP** | Nazwa firmy może mieć maksymalnie 240 znaków (limit schematu XSD), a NIP musi mieć poprawny format. |
+| Adres firmy | **Miasto**, **Kod pocztowy** (oraz ulica i numer, jeśli występują) | Dane adresowe firmy trafiają bezpośrednio do nagłówka JPK_FA(4). |
+| **Dane do JPK_FA** | **Urząd skarbowy**, **Województwo**, **Powiat**, **Gmina** | **Urząd skarbowy** wybierasz z oficjalnej listy 400 polskich urzędów skarbowych (`TKodUS`). |
+
+## Jak uzupełnić sekcję Dane do JPK_FA?
+
+<Steps>
+  <Step title="Otwórz Dane firmy">
+    Przejdź do **Ustawienia → Firma → Dane firmy** i przewiń do sekcji **Dane do JPK_FA**.
+  </Step>
+  <Step title="Wybierz Urząd skarbowy z wyszukiwarki">
+    Kliknij pole **Urząd skarbowy** („Wybierz lub wyszukaj urząd skarbowy”) i zacznij wpisywać nazwę urzędu, miasto lub czterocyfrowy kod. Wyszukiwarka automatycznie podpowiada wyżej urzędy pasujące do wpisanego miasta i województwa firmy.
+  </Step>
+  <Step title="Skorzystaj z podpowiedzi księgowości (jeśli jest dostępna)">
+    Jeśli współpracujesz z biurem rachunkowym w Altera i urząd został już wpisany w danych księgowych firmy, pod polem zobaczysz komunikat „Podpowiedź z danych księgowych: ...”. Kliknij **Zastosuj**, aby wstawić właściwy urząd jednym kliknięciem.
+  </Step>
+  <Step title="Uzupełnij Województwo, Powiat i Gminę oraz zapisz">
+    Wpisz **Województwo**, **Powiat** i **Gmina**, zweryfikuj **NIP**, **Nazwę firmy**, **Miasto** oraz **Kod pocztowy**, a następnie zapisz formularz.
+  </Step>
+</Steps>
+
+## Jak wyeksportować plik JPK_FA(4)?
+
+<Steps>
+  <Step title="Otwórz faktury sprzedaży">
+    Przejdź do **Sprzedaż → Faktury**.
+  </Step>
+  <Step title="Ustaw okres lub zaznacz faktury">
+    Wybierz w filtrach okres, którego dotyczy żądanie (np. konkretny miesiąc lub kwartał). Upewnij się, że potrzebne dokumenty są wystawione i nie zostały w zakładce **Szkice**.
+  </Step>
+  <Step title="Wybierz format JPK_FA(4)">
+    Kliknij **Eksportuj** (na telefonie w menu **Więcej**), w polu **Format eksportu** wybierz **JPK_FA(4)** i kliknij **Eksportuj plik**.
+  </Step>
+</Steps>
+
+<Check>
+Altera zweryfikuje kompletność danych firmy oraz faktur w wybranym okresie i wygeneruje plik XML zgodny ze strukturą **JPK_FA(4)**. Pobieranie uruchomi się automatycznie po przygotowaniu pliku.
+</Check>
+
+<Warning>
+Format **JPK_FA(4)** jest dostępny **wyłącznie w module Sprzedaż → Faktury**. Nie wyeksportujesz go z modułu **Koszty** (do wymiany faktur kosztowych służą formaty opisane w poradniku [Eksport faktur kosztowych](/koszty/eksport)).
+</Warning>
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Eksport zatrzymuje się z komunikatem „Uzupełnij w ustawieniach firmy: kod urzędu skarbowego / województwo / powiat / gmina”">
+    Brakuje jednego z obowiązkowych pól w **Ustawienia → Firma → Dane firmy** w sekcji **Dane do JPK_FA**. Uzupełnij wskazane pole, zapisz dane firmy i powtórz eksport w **Sprzedaż → Faktury**.
+  </Accordion>
+  <Accordion title="Widzę błąd „Wybierz urząd skarbowy z listy.”">
+    Wpisany ręcznie tekst nie został zatwierdzony jako pozycja z oficjalnego słownika urzędów. Wpisz fragment nazwy urzędu lub miasta i kliknij konkretny urząd z rozwijanej listy.
+  </Accordion>
+  <Accordion title="Nie widzę formatu JPK_FA(4) w oknie eksportu">
+    Sprawdź, czy na pewno uruchamiasz eksport z **Sprzedaż → Faktury**, a nie z **Koszty → Faktury** ani z zakładek **Zamówienia** czy **Reguły cykliczne**.
+  </Accordion>
+  <Accordion title="Eksport jest pusty lub brakuje części faktur">
+    Sprawdź aktywne filtry (zwłaszcza zakres dat i ewentualne pojedyncze zaznaczenie na liście) oraz upewnij się, że masz uprawnienie **Podgląd faktur dodanych przez innych użytkowników** w module Sprzedaż. Zobacz też [Co zrobić, gdy eksport jest pusty lub brakuje pliku?](/pomoc/bledy-eksportu).
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Jak wyeksportować faktury sprzedaży?](/faq/howto/invoice-export)
+- [Co zrobić, gdy eksport jest pusty lub brakuje pliku?](/pomoc/bledy-eksportu)
+- [Pierwsze ustawienia firmy w Altera](/start/pierwsze-ustawienia-firmy)
+- [Jak pracować ze szkicami faktur sprzedaży?](/sprzedaz/szkice)

@@ -1,57 +1,54 @@
 ---
-title: "Sprzedaż: faktury i należności"
-description: "Wybierz zadanie: wystaw fakturę, otwórz dokument lub zapisz pełną albo częściową wpłatę."
+title: "Sprzedaż w Altera"
+description: "Znajdź fakturę, zamówienie lub szkic, wybierz typ dokumentu i sprawdź kwotę pozostałą do zapłaty."
 ---
 
-W module **Sprzedaż** pracujesz z fakturami wystawianymi klientom i ich rozliczeniem. Zacznij od czynności, którą chcesz wykonać.
+## W której zakładce szukać dokumentu?
 
-## Wystaw fakturę dla firmy lub osoby fizycznej
+| Zakładka | Co tu zrobisz |
+| --- | --- |
+| **Faktury** | Otworzysz wystawione dokumenty, sprawdzisz płatności i [status w KSeF](/ksef/invoices). |
+| **Zamówienia** | Utworzysz zamówienie i sprawdzisz, jaką część jego wartości pokrywają [zaliczki](/sprzedaz/zamowienia-i-zaliczki). |
+| **Szkice** | Dokończysz [ręcznie zapisany dokument](/sprzedaz/szkice). Zakładka wymaga uprawnienia **Wystawianie faktury**. |
+| **Reguły cykliczne** | Sprawdzisz harmonogram i następny termin [automatycznego wystawienia faktury](/sprzedaz/faktury-cykliczne). |
+| **Usunięte** | Sprawdzisz, czy brakujący dokument został usunięty. |
 
-Otwórz **Sprzedaż** i wybierz **Nowa faktura**. Instrukcja prowadzi przez dane dokumentu, wybór rodzaju nabywcy, pozycje, płatność i sprawdzenie wystawionej faktury.
+## Jaki dokument wystawić?
+
+W zakładce **Faktury** kliknij **Nowa faktura**, aby otworzyć formularz z [domyślnymi ustawieniami firmy](/faq/howto/invoice-defaults-check). Aby wybrać konkretny rodzaj dokumentu, rozwiń menu obok przycisku.
 
 <img src="/images/instructions-20260921/payment-list-start-qa577.png" alt="Lista Sprzedaż i przycisk Nowa faktura, od którego rozpoczynasz wystawianie" />
 
-[Przejdź do instrukcji wystawienia faktury](/faq/intro/first-invoice).
+| Sekcja menu | Dostępne opcje |
+| --- | --- |
+| **Od podstaw** | [Faktura sprzedaży](/faq/intro/first-invoice), [Faktura zaliczkowa](/faq/howto/advance-invoice), [Faktura pro forma](/faq/howto/proforma), [Zamówienie](/sprzedaz/zamowienia-i-zaliczki) |
+| **Na podstawie wystawionego dokumentu** | [Faktura korygująca](/faq/howto/correction), [Faktura zaliczkowa końcowa](/faq/howto/final-invoice), [Faktura do pro formy](/faq/howto/proforma) |
+| **Inne dokumenty** | [Nota obciążeniowa](/sprzedaz/nota-obciazeniowa) |
 
-## Wystaw zaliczkę z zamówienia
+Po wybraniu opcji **Faktura do pro formy** wskaż w formularzu wystawioną pro formę. **Nota obciążeniowa** ma osobny formularz. Pro formy, zamówienia i noty obciążeniowe nie trafiają do KSeF.
 
-Zamówienie możesz utworzyć w osobnej zakładce i wystawić z niego zaliczkę prostym formularzem. Możesz też zacząć od typu **Zaliczkowa** i dodać zamówienie w pełnym edytorze.
+Jeśli chcesz później dokończyć fakturę sprzedaży, wybierz **Zapisz szkic** przed zamknięciem formularza. Szkic nie zapisuje się automatycznie.
 
-[Zobacz obie ścieżki wystawienia zaliczki](/faq/howto/advance-invoice).
+## Jak otworzyć lub pobrać fakturę?
 
-Gdy chcesz rozliczyć zamówienie po zaliczce, [wystaw fakturę końcową z zaliczki](/faq/howto/final-invoice).
-
-## Otwórz dokument lub wybierz akcję z listy
-
-Kliknięcie wiersza otwiera szczegóły faktury. Checkbox po lewej zaznacza dokument i pokazuje pasek akcji. Wybierz sposób zależnie od tego, czy chcesz najpierw obejrzeć dokument, czy wykonać czynność na odnalezionej fakturze.
+[Znajdź dokument po numerze lub nabywcy](/faq/howto/search-filters). Na komputerze kliknij wiersz, aby otworzyć szczegóły. Zaznacz pole po lewej stronie, aby skorzystać z paska akcji. Przed wykonaniem operacji sprawdź liczbę wybranych faktur.
 
 <img src="/images/instructions-20260921/payment-list-actions-qa577.png" alt="Zaznaczona faktura i dolny pasek z przyciskiem Więcej" />
 
-Przed zmianą sprawdź firmę, numer faktury, nabywcę i kwotę. Nie zaznaczaj całej listy, jeśli operacja dotyczy jednego dokumentu.
+Przy jednej fakturze rozwiń menu **Pobierz** i wybierz **Pobierz w innym języku…**, aby uzyskać [osobny PDF](/sprzedaz/pdf-w-innym-jezyku). Jeśli chcesz przekazać dokument nabywcy, [wyślij go e-mailem](/sprzedaz/wysylka-i-przypomnienia).
 
-## Zapisz pełną lub częściową wpłatę
+## Ile zostało do zapłaty?
 
-Gdy klient wpłacił część należności, dodaj kwotę tej wpłaty. Możesz zacząć w szczegółach faktury albo na pasku wyboru na liście. Jeśli zapłacił całość od razu, oznacz fakturę jako opłaconą. W obu przypadkach najpierw potwierdź otrzymanie pieniędzy.
+W zakładce **Faktury** otwórz [Dostosuj kolumny](/faq/howto/table-columns) i włącz **Do zapłaty** oraz **Pozostało**.
 
-[Zobacz sposoby zapisu pełnej i częściowej wpłaty](/faq/intro/partial-payment).
+- **Do zapłaty** pokazuje należność po uwzględnieniu [obciążeń i odliczeń](/sprzedaz/rozliczenia-na-fakturze).
+- **Pozostało** uwzględnia też wpłaty i kompensaty. Przy należności 1000 zł i wpłacie 300 zł zobaczysz 700 zł.
 
-## Przejdź od faktury do analizy
+Przed [ręcznym dodaniem wpłaty](/faq/intro/partial-payment) sprawdź w [Rozrachunkach](/rozrachunki/przeglad), czy przelew jest już powiązany z fakturą.
 
-Do przeglądu przychodów i kosztów przejdź do **Finansów**. Instrukcja pokazuje wybór miesiąca, roku i projektu oraz odczyt danych raportu.
+## Co dalej?
 
-[Sprawdź przychody i koszty](/faq/modules/finance).
-
-## Powiązane tematy
-
-- [Faktury i KSeF](/ksef/invoices).
-- [Eksport danych sprzedaży](/faq/howto/invoice-export).
-- [Wystawienie faktury pro forma](/faq/howto/proforma).
-- [Wystawienie faktury korygującej](/faq/howto/correction).
-- [Konfiguracja i zatrzymanie faktur cyklicznych](/faq/howto/recurring-invoices).
-- [Centrum pomocy: wybierz zadanie](/faq/index).
-
-## Wyszukiwanie i filtry
-
-[Znajdź fakturę i ustaw lub wyczyść filtry](/faq/howto/search-filters).
-
-[Kilka zaliczek do jednego zamówienia](/faq/howto/multiple-advances): sprawdź wcześniejsze kwoty i dodaj wszystkie właściwe zaliczki do faktury końcowej.
+- [Wystaw fakturę w walucie obcej](/sprzedaz/faktura-w-walucie).
+- [Rozlicz kilka zaliczek do jednego zamówienia](/faq/howto/multiple-advances).
+- [Sprawdź, kiedy możesz zmienić dokument lub wystawić korektę](/sprzedaz/korekty-i-anulowanie).
+- [Wyeksportuj dokumenty sprzedaży](/faq/howto/invoice-export).

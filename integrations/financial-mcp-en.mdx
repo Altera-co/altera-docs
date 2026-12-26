@@ -112,13 +112,12 @@ request a comparison of several authorized companies. Each conversation has its 
 | --- | --- |
 | Companies | Names of consented companies you can still access |
 | Monthly summary | Net revenue, net expenses and their difference from Altera analytics, in PLN |
-| Sales invoices | Number, available type/status, dates, buyer name, net/VAT/gross, currency, due date and document payment flag |
-| Cost documents | Equivalent document fields with the seller name |
-| Document details | Header and up to 50 lines with available names, quantities, units and amounts |
+| Sales invoices | Number, available type/status, issue and sale dates, buyer name, net/VAT/gross, currency, due date and document payment flag |
+| Cost documents | Equivalent document fields with the seller name (cost documents in `ERROR` status are excluded) |
+| Document details | Header and line items with available names, quantities, units and amounts; up to 50 lines per page (first 50 lines by default, or paginated with `itemsPage` and `itemsHasMore`) |
+| Document reports (sales and costs) | Aggregated stored document-header totals across 1 to 5 explicitly selected companies, for an inclusive period of up to 366 days, with optional period comparison (`compareWith`), grouping (`none`, `month`, `counterpartyName`, `counterpartyTaxId`) and top-N ranking (up to 50 entries when grouped by tax ID and filtered to an explicit currency) |
 
-Document lists filter by issue date. They do not expose scans, PDFs, bank accounts,
-bank transactions, KSeF data or a complete ledger. Some fields may be unknown.
-MCP does not modify invoices or execute payments.
+Document lists and reports filter by **issue date** (`issueDate`) by default, with **sale date** (`saleDate`) as an alternative, for an inclusive period of at most **366 days**. Shared filters include `search`, `counterpartyName`, exact `counterpartyTaxId` (`country` and `taxId`), `currency`, `grossMin` / `grossMax`, `statuses` and `invoiceTypes`. They do not expose scans, PDFs, bank accounts, bank transactions, KSeF data or a complete ledger. Some fields may be unknown. MCP does not modify invoices or execute payments.
 
 ## Request an answer, report or interactive view
 
@@ -129,8 +128,12 @@ Replace these example company names with your own:
 > Create a table of Company A's cost documents issued in September 2026. Include
 > number, date, seller, net, VAT, gross and currency. Retrieve all available pages.
 
+> Build an aggregated sales report for Company A for Q3 2026 by sale date (`saleDate`), grouped by month and currency, and compare it with Q2 2026.
+
+> Show the top 10 suppliers for Company A in PLN by net amount in Q3 2026 (grouped by tax identifier) with a comparison against the previous quarter.
+
 > Prepare an XLSX from these documents with totals by seller and currency.
-> Include the source, period and data coverage. Do not open a widget.
+> Include the source, period, date basis and data coverage. Do not open a widget.
 
 > Compare monthly net revenue for Company A and Company B from July through September 2026.
 
@@ -146,23 +149,18 @@ Custom reports can also be prepared without a skill.
 
 ## Read the results
 
-Check the company, date basis and period, currency, net/gross basis, retrieval
-time and coverage. Your permissions may limit the available data.
+Check the company, date basis (`issueDate` or `saleDate`) and period, currency, net/VAT/gross basis, retrieval time, `warnings` and completeness flags (`hasMore`, `itemsTotal`, `itemsTruncated`, `itemsHasMore`). Available data may be limited by your current permissions, company policy and own/workflow or private-document visibility rules.
 
-<Accordion title="Coverage, updates and calculations">
-Lists contain up to 50 documents per page. The agent should retrieve further
-pages when the report requires the full accessible set. An interrupted read or
-client limit makes the report partial. Document details contain at most 50 lines;
-a complete header total does not mean all lines were returned.
+<Accordion title="Coverage, pagination, reports and completeness checks">
+**List and report pagination:** document lists (default 20, up to 50 per page) and report groups (default and maximum 50 per page) have a limit of **50 entries per page** and up to 1,000 pages. The agent should retrieve further pages while `hasMore` is `true` when the report requires the full accessible set. An interrupted read or client limit makes the report partial. Each returned report group aggregates all matching document headers for that group, while a single page need not contain all groups.
 
-Retrieval time identifies the read. Analytics summaries may update with a delay;
-response time is not the last aggregate recalculation time. Separate pages and
-calls do not form a single frozen database snapshot.
+**Document lines (`itemsPage` / `itemsHasMore`):** document details return up to **50 lines per page**. Without pagination parameters, only the first 50 lines are returned (with `itemsTotal` and `itemsTruncated`). Passing `itemsPage` (and optionally `itemsPageSize` from 1 to 50) opts into paged line results and returns `itemsHasMore` and `itemsTotal`. `itemsTruncated` means the individual response does not include every line of the document (even on the last page). Header totals remain independent of line pagination.
 
-Keep different currencies separate. Cost document totals may differ from analytics
-expenses. The payment flag comes from the document and does not confirm a bank
-transfer. A report of accessible documents does not establish accounting
-completeness or the tax amount.
+**Aggregated reports and missing values:** `get_sales_report` and `get_cost_report` sum stored document headers without FX conversion. Currency, document type and status always remain separate, including corrections, drafts and proformas. VAT is the stored gross-minus-net difference. If a document has a missing net or gross value, the corresponding group total remains unknown and missing-value counts are returned.
+
+**Counterparty grouping and ranking:** `counterpartyName` groups by the recorded name only, not a verified legal identity. `counterpartyTaxId` uses the stored tax number and explicit two-letter country code without registry validation or format normalization; documents without a usable tax number or country go into a shared unidentified bucket (`counterparty: null`) that does not represent a single counterparty. When using top-N ranking (requires `counterpartyTaxId` and an explicit currency), `rank: null` groups (unidentified, missing ranking amount or baseline-only) remain outside top-N, so a result can contain more than N groups and must not be presented as ranked counterparties. In period comparisons, percentage changes carry `percentageStatus: available` only for a known positive baseline (otherwise `zero_baseline`, `negative_baseline` or `missing_amount`).
+
+**Consistency, retrieval time and analytics differences:** retrieval time identifies the read. Monthly analytics summaries (in PLN) may update with a delay; response time is not the last aggregate recalculation time. Separate pages, calls and companies do not form a single frozen database snapshot (only paired periods in `counterpartyTaxId` mode share one SQL query per company). An access, query or audit failure rejects the entire report rather than returning a partial portfolio as success. Keep different currencies separate. Cost document totals may differ from analytics expenses. The payment flag comes from the Altera document status only and does not confirm a bank transfer. A report of accessible documents does not establish accounting completeness or the tax amount.
 </Accordion>
 
 ## Change access or disconnect

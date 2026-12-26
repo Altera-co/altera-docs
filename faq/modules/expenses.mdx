@@ -1,54 +1,102 @@
 ---
 title: "Koszty: dokumenty, akceptacja i płatności"
-description: "Znajdź koszt, sprawdź jego dane i wybierz dalszy krok: akceptację, płatność lub analizę."
+description: "Dodaj lub pobierz koszt, sprawdź dane, wykonaj bieżące zadanie w e-Obiegu, rozlicz płatność i wyeksportuj dokumenty."
 ---
 
-Moduł **Koszty** jest punktem wejścia do pracy z dokumentami od dostawców. Najpierw sprawdź właściwy dokument, następnie wybierz czynność zgodną z procesem Twojej firmy.
+<Info>
+**Dla kogo:** osoby dodające, opisujące, akceptujące i rozliczające faktury od dostawców.<br />
+**Uprawnienie:** **Koszty**. Do poprawiania danych, odrzucania i usuwania także **Edycja danych dokumentów**, do dodawania plików **Dodawanie plików do przetworzenia**. Etapy e-Obiegu mają osobne uprawnienia.<br />
+**Pakiet:** Solo, Team i Business. **e-Obieg** działa w pakietach Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
 
-## Dodaj nowy koszt
+**W skrócie:** w module **Koszty** dokument przechodzi od dodania i sprawdzenia danych, przez akceptację, do płatności i eksportu. Zacznij od znalezienia właściwej faktury, a potem wybierz czynność z tabeli.
 
-[Dodaj plik faktury i sprawdź dane OCR](/faq/intro/add-expense). Instrukcja prowadzi od przycisku **Nowy koszt** przez porównanie pól z PDF-em aż do zapisania dokumentu.
+## Wybierz zadanie
 
-Jeśli jeden plik zawiera kilka faktur, [podziel PDF przed importem](/faq/howto/pdf-split).
+| Chcę | Gdzie w Altera | Instrukcja |
+| --- | --- | --- |
+| Dodać fakturę z pliku | **Nowy koszt** | [Dodaj koszt i sprawdź OCR](/faq/intro/add-expense) |
+| Pobrać nowe faktury z KSeF | **Pobierz z KSeF** | [Ręczne pobieranie z KSeF](/koszty/pobierz-z-ksef) |
+| Rozdzielić kilka faktur z jednego PDF-a | **Podziel dokument** | [Podział PDF](/faq/howto/pdf-split) |
+| Zaakceptować lub zwrócić jeden koszt | Szczegóły → **e-Obieg** | [Akceptacja, zwrot i komentarze](/koszty/akceptacja-i-komentarze) |
+| Zatwierdzić wiele kosztów naraz | Lista → akcja etapu | [Zbiorcze zatwierdzanie](/koszty/zbiorcze-zatwierdzanie) |
+| Zapisać wpłatę lub kompensatę | Szczegóły → **Rozliczenia i płatności** | [Rozliczenia i wpłaty](/koszty/rozliczenia-i-wplaty) |
+| Sprawdzić sumy VAT | **Koszty** | [Podsumowanie VAT](/koszty/podsumowanie-vat) |
+| Przekazać dokumenty lub zestawienie | **Eksportuj** | [Eksport kosztów](/koszty/eksport) |
 
 ## Znajdź i sprawdź dokument
 
-[Znajdź fakturę i ustaw lub wyczyść filtry](/faq/howto/search-filters).
+Otwórz **Koszty** we właściwej firmie. Lista ma zakładki **Faktury**, **Do weryfikacji**, **Odrzucone** i **Usunięte**. Porównaj numer faktury, sprzedawcę, termin i kwotę. [Filtry i zapisane widoki](/faq/howto/search-filters) pomogą zawęzić listę.
 
-Otwórz **Koszty** we właściwej firmie. Na liście porównaj numer faktury, sprzedawcę, termin i kwotę. Kliknij wiersz, aby otworzyć szczegóły; checkbox służy do zaznaczenia dokumentu i pokazania paska akcji.
+Kliknij wiersz, aby otworzyć szczegóły. Checkbox służy do zaznaczenia dokumentu i pokazania paska akcji.
 
 <img src="/images/instructions-20260921/cost-payments-costs-start.png" alt="Lista Koszty z numerami dokumentów, sprzedawcami, terminami i checkboxami" />
 
-W szczegółach porównaj dane z podglądem faktury. Przed przygotowaniem przelewu sprawdź szczególnie odbiorcę, numer rachunku, kwotę do zapłaty i termin.
+W szczegółach porównaj dane z podglądem faktury. Przed przygotowaniem przelewu sprawdź szczególnie odbiorcę, numer rachunku, kwotę do zapłaty i termin. Jeśli coś poprawisz, kliknij **Zapisz**. Przycisk **Zatwierdź** pojawia się tylko wtedy, gdy dokument ma błąd wymagający sprawdzenia.
 
 <img src="/images/instructions-20260921/cost-payments-details-qr-action.png" alt="Szczegóły kosztu: podgląd dokumentu oraz dane sprzedawcy, termin i rachunek" />
 
-## Wybierz sposób przygotowania płatności
+<Note>
+Danych nabywcy nie zmienisz w formularzu kosztu. Jeśli NIP nie zgadza się z Twoją firmą, przejdź do instrukcji [niezgodnego nabywcy](/pomoc/niezgodny-nabywca).
+</Note>
 
-**Kod QR** ułatwia wprowadzenie pojedynczego przelewu w aplikacji bankowej. **Akceptacja i moduł Płatności** pozwalają oddzielić zatwierdzenie kosztu od przygotowania przelewów, również zbiorczych. Wybór zależy od podziału obowiązków i pilności płatności.
+## Wykonaj bieżące zadanie w e-Obiegu
 
-[Przejdź do instrukcji: QR albo akceptacja i Płatności](/faq/modules/payments).
+Zakładka **e-Obieg** w szczegółach kosztu pokazuje, co jest do zrobienia i kto za to odpowiada:
 
-Instrukcja pokazuje akcje w Kosztach, przejście tego samego dokumentu do Płatności, wybór rachunku i daty oraz przygotowanie pliku do banku. Samo zaakceptowanie kosztu lub wygenerowanie pliku nie oznacza zapłaty.
+- **Bieżące zadanie** to krok, na który teraz czeka dokument. Zależnie od etapu zobaczysz **Opisz fakturę**, **Zaakceptuj koszt** albo **Zaakceptuj do płatności**.
+- **Pozostałe sprawdzenia** to dodatkowe kontrole wynikające z zasad firmy. Potwierdzasz je przyciskiem **Potwierdź sprawdzenie**. Takie potwierdzenie nie jest zgodą na płatność.
+- **Zakończone sprawdzenia** pokazują, co zostało już potwierdzone.
 
-## Rozróżnij akceptację i rozliczenie
+Liczba etapów zależy od ustawień firmy. Obieg może obejmować samą akceptację płatności, dwa etapy albo trzy. [Zobacz konfigurację e-Obiegu](/faq/howto/eobieg).
 
-**Zaakceptuj do płatności** przekazuje koszt do przygotowania płatności. **Oznacz jako opłaconą** zapisuje informację o rozliczeniu i wymaga potwierdzenia rzeczywistej zapłaty. Nie stosuj tych czynności zamiennie.
+Jeśli brakuje danych lub opisu, użyj **Zwróć** i podaj powód. Dokument, który w ogóle nie powinien być rozliczany, [odrzuć](/faq/howto/reject-cost).
 
-Jeżeli nie widzisz oczekiwanej akcji, sprawdź etap obiegu i uprawnienia z osobą odpowiedzialną za dokument. QR nie zastępuje akceptacji wymaganej w firmie.
+## Skorzystaj z akcji na liście lub w szczegółach
 
-[Sprawdź dokument oznaczony jako Duplikat](/faq/howto/duplicate-cost) przed dalszą akceptacją lub płatnością.
+Większość czynności znajdziesz w dwóch miejscach: na pasku po zaznaczeniu dokumentu na liście oraz w menu **Więcej akcji** w szczegółach. Należą do nich między innymi **Pobierz**, **Podziel dokument** i **Odzyskaj**. Wyjątkiem jest **Odrzuć** (przeniesienie kosztu do zakładki **Odrzucone**), które wykonujesz wyłącznie z poziomu listy **Koszty → Faktury**. Lista akcji zależy od zakładki, stanu dokumentu i Twoich uprawnień.
 
-## Wyjaśnij koszt, który nie powinien przejść dalej
+| Akcja | Limit zaznaczenia |
+| --- | --- |
+| **Odrzuć**, **Odzyskaj**, **Pobierz** | 50 dokumentów |
+| Akceptacja w e-Obiegu | 50 dokumentów na tym samym etapie |
+| **Usuń** | 10 dokumentów |
+| **Podziel dokument** | 1 dokument |
 
-[Odrzuć dokument z podaniem powodu i przywróć go po wyjaśnieniu](/faq/howto/reject-cost). Instrukcja pokazuje akcję na liście, potwierdzenie, zapisany powód i przycisk **Odzyskaj**.
+Gdy akcja jest nieaktywna, sprawdź podpowiedź przy przycisku. Zawiera powód blokady, na przykład dokument tylko do odczytu lub zbyt dużą liczbę zaznaczonych pozycji.
 
-## Sprawdź wpływ kosztów na wyniki firmy
+## Przygotuj płatność i zapisz rozliczenie
 
-[Instrukcja modułu Finanse](/faq/modules/finance) prowadzi przez raport, okres i filtr projektu. To kolejny krok po uporządkowaniu dokumentów: porównanie kosztów i przychodów.
+**Kod QR** ułatwia wprowadzenie pojedynczego przelewu w aplikacji bankowej. Moduł **Płatności** służy do przygotowania przelewów, również zbiorczych. [Porównaj oba sposoby](/faq/modules/payments).
 
-## Powiązane tematy
+<Warning>
+**Zaakceptuj do płatności** przekazuje koszt do przygotowania płatności. Nie wykonuje przelewu. **Oznacz jako opłaconą** zapisuje informację o zapłacie, dlatego użyj tej akcji dopiero po sprawdzeniu przelewu w banku.
+</Warning>
 
-- [Dokumenty kosztowe z KSeF](/ksef/costs).
-- [Elektroniczny obieg dokumentów](/faq/howto/eobieg).
-- [Centrum pomocy: wybierz zadanie](/faq/index).
+Przy częściowej zapłacie nie oznaczaj całej faktury jako opłaconej. W szczegółach kosztu przejdź do sekcji **Rozliczenia i płatności**, wybierz **Dodaj wpłatę lub kompensatę** i sprawdź **Pozostało do zapłaty**. Szczegóły zawiera instrukcja [rozliczeń i wpłat](/koszty/rozliczenia-i-wplaty).
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Nie widzę dokumentu na liście">
+    Sprawdź firmę, zakładki i filtry. Pełną kolejność opisuje instrukcja [brakującego dokumentu](/faq/howto/missing-document).
+  </Accordion>
+  <Accordion title="Nie widzę przycisku akceptacji">
+    Dokument może czekać na inny etap lub na inną osobę. Sprawdź **Bieżące zadanie** w zakładce **e-Obieg**, a potem [uprawnienia i pakiet](/pomoc/brak-modulu-lub-akcji). Kod QR nie zastępuje akceptacji wymaganej w firmie.
+  </Accordion>
+  <Accordion title="Koszt ma oznaczenie Duplikat">
+    [Porównaj oba dokumenty](/faq/howto/duplicate-cost) przed dalszą akceptacją lub płatnością.
+  </Accordion>
+  <Accordion title="Dane dokumentu są zablokowane">
+    Księgowość potwierdziła już dane tego kosztu. Kategorię, projekt i status płatności możesz nadal zmienić. Inną poprawkę uzgodnij z księgowością.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Przypisz kategorie i projekty](/koszty/kategorie-i-projekty)
+- [Sprawdź kontrahenta i jego rachunek](/koszty/weryfikacja-kontrahenta)
+- [Odbieraj koszty z KSeF](/ksef/costs)
+- [Porównaj koszty i przychody w Finansach](/faq/modules/finance)
+- [Centrum pomocy: wybierz zadanie](/faq/index)

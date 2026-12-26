@@ -1,15 +1,14 @@
 ---
 title: "Jak wystawić fakturę końcową po zaliczce?"
-description: "Otwórz zaliczkę powiązaną z zamówieniem, sprawdź rozliczenie i wystaw fakturę końcową."
+description: "Wystaw fakturę końcową z zamówienia lub zaliczki. Sprawdź korekty, VAT i saldo, także przy pokryciu całego zamówienia."
 ---
 
-Fakturę końcową wystawisz z **faktury zaliczkowej powiązanej z zamówieniem**. Jeśli dopiero przygotowujesz dokumenty, zacznij od [zamówienia i zaliczki](/faq/howto/advance-invoice). Poniższe zrzuty pokazują fikcyjnego nabywcę i kwoty testowe. W firmie korzystającej z KSeF najpierw sprawdź status zaliczki: gdy jej wysyłka zakończyła się błędem, akcja wystawienia faktury końcowej jest niedostępna i Altera prosi o wysłanie dokumentu pierwotnego.
+## 1. Zacznij od zamówienia lub zaliczki
 
-## 1. Otwórz zaliczkę
+- **Z zamówienia**. W **Sprzedaż → Zamówienia** zaznacz zamówienie z co najmniej jedną zaliczką i wybierz **Wystaw fakturę końcową**. Ta ścieżka działa także wtedy, gdy zaliczki pokrywają 100% wartości zamówienia. Jeśli wystawiono już fakturę końcową, otwórz powiązane dokumenty.
+- **Z zaliczki**. W **Sprzedaż → Faktury** otwórz wysłaną zaliczkę i wybierz **Więcej akcji → Wystaw fakturę końcową**. Jeśli akcja jest zablokowana, sprawdź status wysyłki i powiązania. W firmie korzystającej z KSeF sprawdź też [odpowiedź KSeF](/ksef/invoices).
 
-W **Sprzedaż → Faktury** znajdź zaliczkę, sprawdź jej numer, nabywcę i kwotę, a następnie otwórz szczegóły. W przykładzie **ZAL 2/9/2026** na **100 zł** jest powiązana z zamówieniem **ZAM 2/9/2026** na **1000 zł**.
-
-W szczegółach kliknij **Więcej akcji → Wystaw fakturę końcową**.
+W przykładzie zaliczka **ZAL 2/9/2026** na **100 zł** dotyczy zamówienia **ZAM 2/9/2026** na **1000 zł**. Jeśli do zamówienia nie ma zaliczek, wybierz **Wystaw fakturę sprzedaży** albo [zacznij od zaliczki](/faq/howto/advance-invoice).
 
 <img src="/images/instructions-20260921/final-invoice-action.jpg" alt="Szczegóły zaliczki ZAL 2/9/2026 z otwartym menu Więcej akcji i widoczną akcją Wystaw fakturę końcową" />
 
@@ -19,26 +18,32 @@ Otworzy się pełny formularz z typem **ZAL. KOŃCOWA**. Sprawdź nabywcę, dat�
 
 <img src="/images/instructions-20260921/final-invoice-form-start.jpg" alt="Początek formularza faktury końcowej z wybranym typem ZAL. KOŃCOWA i danymi nabywcy" />
 
-W sekcji **Faktury powiązane** sprawdź, czy widnieje właściwa zaliczka. Formularz pozwala dodać kolejny powiązany dokument w polu **Numer powiązanej faktury**. Zanim go wybierzesz, sprawdź, czy dotyczy tego samego zamówienia. W pokazanym teście rozliczono jedną zaliczkę.
+W sekcji **Faktury powiązane** porównaj listę z historią zamówienia. Altera pobiera powiązane zaliczki wraz z korektami. Sprawdź każdy numer i znak kwoty. Na przykład przy zaliczce 100 zł i korekcie −20 zł do rozliczenia przypada 80 zł. Nie odejmuj korekty drugi raz i nie dołączaj zaliczki z innego zamówienia.
 
 <img src="/images/instructions-20260921/final-invoice-related.jpg" alt="Sekcja Faktury powiązane z zaliczką ZAL 2/9/2026 na 100 zł i polem dodania kolejnej faktury" />
 
 ## 3. Porównaj kwoty i ustaw płatność
 
-W **Podsumowaniu** porównaj trzy wartości: wcześniejsze zaliczki, wartość całego zamówienia i **kwotę do zapłaty na fakturze końcowej**. W przykładzie **1000 zł − 100 zł = 900 zł**. Przy innej liczbie zaliczek sprawdź sumę wszystkich powiązanych dokumentów przed wystawieniem.
+W sekcji **Podsumowanie** porównaj wartość całej sprzedaży i sumę zaliczek po korektach. Na zrzucie nie ma korekt, więc **1000 zł − 100 zł = 900 zł**.
+
+W podglądzie faktury końcowej sprawdź **VAT rozliczenia**. Pozycje mogą pokazywać całą sprzedaż, a ta sekcja pokazuje kwoty po odliczeniu zaliczek według stawek. Od kwot netto i VAT za całą sprzedaż odejmij odpowiednio netto i VAT z zaliczek po korektach. Przykładowo przy sprzedaży za 1230 zł brutto ze stawką 23% i zaliczce 246 zł brutto w tej samej stawce pozostaje 800 zł netto i 184 zł VAT, czyli 984 zł brutto.
 
 <img src="/images/instructions-20260921/final-invoice-summary.jpg" alt="Podsumowanie faktury końcowej: zaliczka 100 zł, wartość 1000 zł i kwota do zapłaty 900 zł" />
 
-W sekcji **Płatności** wybierz formę i termin płatności. Przy **przelewie** formularz wymaga rachunku bankowego firmy. W przykładzie wybrano **gotówkę**, zgodnie z testowym zamówieniem; nie oznaczono faktury jako opłaconej.
+Altera podpowiada formę płatności, rachunek i ustawienie podzielonej płatności z ostatnio dodanej zaliczki. Sprawdź te dane i termin płatności. Status opłacenia zaliczki nie przenosi się na fakturę końcową.
+
+<Tip>
+Przy zamówieniu za 1000 zł i zaliczkach po korektach na 1000 zł **Kwota do zapłaty** wynosi **0 zł**. Sprawdź, czy rozliczenie VAT również się zgadza. Nie dodawaj ponownie wpłat z zaliczek.
+</Tip>
 
 Kliknij **Wystaw fakturę**. Przed ponowieniem po niepewnym wyniku sprawdź listę faktur, żeby nie utworzyć duplikatu.
 
 ## 4. Sprawdź wystawiony dokument
 
-W podglądzie potwierdź numer, nabywcę, powiązaną zaliczkę i kwotę końcową. W teście wystawiono **ZAL-K 1/9/2026** na **900 zł do zapłaty**, z powiązaną zaliczką **ZAL 2/9/2026**. Status **NIEOPŁACONA** pozostał osobny od rozliczenia zaliczki. Sama faktura końcowa nie potwierdza, że klient zapłacił zaliczkę lub resztę należności.
+W podglądzie potwierdź numer, nabywcę, powiązaną zaliczkę i kwotę końcową. W przykładzie wystawiono **ZAL-K 1/9/2026** na **900 zł do zapłaty**, z powiązaną zaliczką **ZAL 2/9/2026**. Status **NIEOPŁACONA** pozostał osobny od rozliczenia zaliczki. Sama faktura końcowa nie potwierdza, że klient zapłacił zaliczkę lub resztę należności.
 
 <img src="/images/instructions-20260921/final-invoice-issued.jpg" alt="Wystawiona faktura końcowa ZAL-K 1/9/2026 z zaliczką 100 zł, kwotą 900 zł do zapłaty i statusem nieopłacona" />
 
-Jeśli firma korzysta z KSeF, sprawdź osobno jego status. Na zrzucie dokument ma stan **Zaakceptowana** oraz numer KSeF. Bezpośrednio po wystawieniu może mieć stan **Oczekuje na wysłanie**; sprawdź późniejsze potwierdzenie przyjęcia. [Zobacz, jak zapisać późniejszą wpłatę](/faq/intro/partial-payment).
+Jeśli firma korzysta z KSeF, sprawdź osobno jego status. Na zrzucie dokument ma stan **Zaakceptowana** oraz numer KSeF. Bezpośrednio po wystawieniu może mieć stan **Oczekuje na wysłanie**. Sprawdź później potwierdzenie przyjęcia. [Zobacz, jak zapisać późniejszą wpłatę](/faq/intro/partial-payment).
 
 [Sprawdź przykład kilku zaliczek do jednego zamówienia i ich wspólnego rozliczenia](/faq/howto/multiple-advances).

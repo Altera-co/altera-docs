@@ -1,0 +1,58 @@
+---
+title: "Jak dopasować przelew w innej walucie niż faktura?"
+description: "Wpisz kwotę z banku i kwotę rozliczaną na fakturze, sprawdź kurs i uzupełnij brakujące dane."
+---
+
+<Info>
+**Dla kogo:** osoby rozliczające przelewy po przewalutowaniu.<br />
+**Uprawnienie:** **Rozrachunki** oraz **Zarządzanie rozliczeniami**.<br />
+**Pakiet:** Team i Business.<br />
+**Gdzie:** **Rozrachunki** → szczegóły transakcji → **Edytuj dopasowanie** · komputer i telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** podaj dwie kwoty dla tego samego rozliczenia. Jedna określa, ile z przelewu przypisujesz do faktury. Druga mówi, o ile zmniejszy się saldo faktury w jej walucie. Altera wyliczy kurs z tych dwóch wartości.
+
+## Przypisz kwotę z banku i kwotę z faktury
+
+Załóżmy, że na rachunek wpłynęło 447,88 zł, a potwierdzenie przewalutowania wskazuje zapłatę za całe 100 EUR należności.
+
+1. Otwórz przelew i wybierz **Edytuj dopasowanie**. Jeśli ma status **Bez propozycji**, użyj **Dopasuj** i wyszukaj fakturę.
+2. Przy wybranej fakturze sprawdź symbole walut. Uzupełnij oba pola.
+
+   | Pole | Wartość w przykładzie |
+   | --- | ---: |
+   | **Kwota alokacji** w walucie przelewu | 447,88 PLN |
+   | **Kwota w walucie dokumentu** | 100,00 EUR |
+
+3. Sprawdź **Orientacyjny kurs**. W przykładzie zobaczysz 1 EUR ≈ 4,4788 PLN. Przy zmianie którejkolwiek kwoty kurs przeliczy się ponownie.
+4. Wybierz **Zapisz dopasowanie**. W szczegółach potwierdzonego dopasowania sprawdź pozycję **W walucie dokumentu** i **Kurs**.
+
+<Check>
+Jeśli przed wpłatą pozostawało 100 EUR, po takim dopasowaniu saldo faktury powinno wynieść 0 EUR. Gdy przelew obejmuje kilka faktur, sprawdź obie kwoty osobno przy każdym dokumencie.
+</Check>
+
+## Jak odczytać różnicę kursową?
+
+Kurs dopasowania wynika z kwoty zapłaty. Może się różnić od kursu NBP na fakturze. Jeśli przeliczenie 100 EUR na fakturze dało 440 zł, a bank zaksięgował 447,88 zł, różnica między tymi wartościami wynosi 7,88 zł. Przy potwierdzonej zapłacie 100 EUR nie dopisuj drugiej wpłaty na 7,88 zł.
+
+<Warning>
+Przed rozliczeniem różnicy kursowej przekaż księgowości fakturę i potwierdzenie przewalutowania. Sprawdź, czy bank nie potrącił prowizji. Sam kurs pokazany przy dopasowaniu nie potwierdza zaksięgowania różnicy kursowej.
+</Warning>
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Na fakturze widzę „Brak kursu”. Co uzupełnić?">
+    Otwórz powiązaną transakcję w module **Rozrachunki**. Wybierz **Edytuj dopasowanie** i sprawdź, czy podano kwotę w walucie dokumentu. Jeśli edytor pozwala na zmianę, uzupełnij ją na podstawie potwierdzenia zapłaty i zapisz dopasowanie. Jeśli zapis wcześniejszego dopasowania jest zablokowany, przekaż pomocy technicznej numer dokumentu i dane transakcji. Nie dodawaj ponownie tej samej wpłaty.
+  </Accordion>
+  <Accordion title="Dlaczego kurs znika podczas wpisywania?">
+    Kurs pojawia się przy dwóch różnych walutach i dwóch dodatnich kwotach. Jeśli jedno z pól jest puste lub zawiera zero, Altera nie wyświetli przeliczenia.
+  </Accordion>
+  <Accordion title="Która waluta jest po lewej stronie kursu?">
+    Dla pary z PLN Altera pokazuje wartość jednej jednostki waluty obcej w złotych. Dla dwóch walut obcych punktem odniesienia jest jedna jednostka waluty dokumentu.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+Zobacz, [jak podzielić przelew między faktury](/rozrachunki/reczne-dopasowanie) oraz [jak sprawdzić kurs na fakturze sprzedaży](/sprzedaz/faktura-w-walucie).

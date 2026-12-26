@@ -1,34 +1,94 @@
 ---
 title: "Co zrobić, gdy koszt ma status Duplikat?"
-description: "Porównaj dokument z wcześniej dodaną fakturą i usuń wyłącznie zbędną kopię."
+description: "Porównaj dokument z wcześniej dodaną fakturą, sprawdź źródło danych i usuń wyłącznie zbędną kopię."
 ---
 
-Status **Duplikat** wymaga porównania dokumentów. Nie potwierdzaj drugiej kopii tylko po to, aby zniknął komunikat. Najpierw ustal, czy w firmie jest już ta sama faktura.
+<Info>
+**Dla kogo:** osoby sprawdzające faktury kosztowe.<br />
+**Uprawnienie:** **Koszty**. Do usunięcia kopii także **Edycja danych dokumentów**.<br />
+**Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon, porównywanie najwygodniej na komputerze · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** oznaczenie **Duplikat** wymaga porównania dokumentów. Najpierw ustal, czy w firmie jest już ta sama faktura, a dopiero potem usuń zbędną kopię. Nie potwierdzaj drugiej kopii tylko po to, aby zniknął komunikat.
 
 ## 1. Otwórz dokument do sprawdzenia
 
-Przejdź do **Koszty → Do weryfikacji**. Odszukaj wiersz z oznaczeniem **Duplikat**. Jeśli status znajduje się poza ekranem, przewiń tabelę w poziomie.
+Przejdź do **Koszty → Do weryfikacji** i odszukaj wiersz z oznaczeniem **Duplikat**. Jeśli status znajduje się poza ekranem, przewiń tabelę w poziomie. Możesz też zacząć od **Pulpitu**: w sekcji **Do zrobienia** taki koszt ma opis „Problem z dokumentem: Duplikat” i przycisk **Rozwiąż problem**.
 
 <img src="/images/instructions-20260921/cost-duplicate-list-light.jpg" alt="Koszt w zakładce Do weryfikacji oznaczony jako Duplikat" />
 
-Kliknij wiersz. Formularz pokaże komunikat **Uwaga! Dokument jest duplikatem**. Odczytaj numer, sprzedawcę, NIP i kwotę z podglądu dokumentu, a nie wyłącznie z pól OCR.
+Kliknij wiersz. Formularz pokaże komunikat **Uwaga! Dokument jest duplikatem.** Odczytaj numer, sprzedawcę, NIP i kwotę z podglądu dokumentu, a nie wyłącznie z pól OCR.
 
 <img src="/images/instructions-20260921/cost-duplicate-warning-light.jpg" alt="Podgląd dokumentu z ostrzeżeniem o duplikacie i przyciskiem Usuń fakturę" />
 
+<Note>
+Zadanie **Sprawdź duplikat** na **Pulpicie** dotyczy czegoś innego: faktury sprzedaży, dla której KSeF zgłosił możliwy duplikat. Otwiera ono **Szczegóły błędu KSeF**. Nie wysyłaj tej faktury ponownie, dopóki nie sprawdzisz, czy jest już w KSeF. Pomoże Ci instrukcja [błędów KSeF](/pomoc/bledy-ksef).
+</Note>
+
 ## 2. Porównaj z wcześniejszą fakturą
 
-Wróć przyciskiem **Wstecz** do listy. W **Fakturach** wyszukaj numer i sprawdź sprzedawcę, NIP, datę oraz kwotę. Otwórz wcześniejszy dokument i porównaj PDF-y. Sprawdź również zakładki **Odrzucone** i **Usunięte**, jeśli wcześniejszej kopii nie ma w Fakturach.
+W panelu **Do sprawdzenia** kliknij **Zobacz**, aby otworzyć listę dokumentów pasujących do tej faktury. Jeśli nie ma tam linku, wróć do listy i wyszukaj numer w **Fakturach**, a potem w **Odrzuconych** i **Usuniętych**.
 
-W przykładzie ponownie przesłano fakturę **DEMO/PDF/2026/001** na **123 zł brutto**, która była już zapisana. Drugi import otrzymał oznaczenie **Duplikat**. Inny dokument z podobną kwotą nie jest sam w sobie dowodem powtórnego importu.
+Porównaj pełny numer, sprzedawcę, NIP, datę wystawienia i kwotę brutto. W przykładzie ponownie przesłano fakturę **DEMO/PDF/2026/001** na **123 zł brutto**, która była już zapisana. Inny dokument z podobną kwotą nie jest sam w sobie dowodem powtórnego importu.
+
+### Sprawdź, skąd pochodzą dane
+
+Ta sama faktura może trafić do Kosztów dwiema drogami, na przykład z KSeF i jako PDF z e-maila.
+
+| Źródło | Na czym opierają się dane | Na co uważać |
+| --- | --- | --- |
+| **KSeF** | Dane pochodzą z faktury ustrukturyzowanej. W szczegółach zobaczysz **Podgląd FA(3)**. | Porównaj numer nadany przez sprzedawcę, a nie sam numer KSeF. |
+| **Plik z dysku, skanu lub e-maila** | OCR odczytuje dane z obrazu dokumentu. | Błędnie odczytany znak w numerze lub NIP-ie może ukryć duplikat albo fałszywie go wskazać. |
+
+Przy różnicy porównaj podgląd PDF-a z danymi z KSeF. Nie poprawiaj numeru tak, aby ominąć ostrzeżenie.
+
+<Warning>
+Zanim wybierzesz kopię do usunięcia, sprawdź, która ma już opis, akceptacje, załączniki lub zapisaną płatność. Jeśli obie wersje były używane, ustal z księgowością, którą zachować.
+</Warning>
 
 ## 3. Usuń tylko zbędną kopię
 
-Po potwierdzeniu, że to ta sama faktura, wróć do nowej kopii w **Do weryfikacji** i otwórz jej szczegóły. Sprawdź, czy pracujesz na dodatkowej kopii, a następnie kliknij **Usuń fakturę** u góry formularza.
+Po potwierdzeniu, że to ta sama faktura, wróć do nowej kopii w **Do weryfikacji** i otwórz jej szczegóły. Upewnij się, że pracujesz na dodatkowej kopii, a następnie kliknij **Usuń fakturę**.
 
-Po operacji sprawdź komunikat **Usunięto fakturę**, zakładkę **Usunięte** oraz obecność zachowanego dokumentu w **Fakturach**. Nie usuwaj obu kopii.
+Usuwanie ma ograniczenia:
+
+- Potrzebujesz uprawnienia **Edycja danych dokumentów**.
+- Usuniesz koszt z błędem, na przykład **Duplikat**, albo koszt odrzucony. Jeśli zbędna kopia jest już w **Fakturach**, najpierw [odrzuć ją](/faq/howto/reject-cost), a potem usuń z zakładki **Odrzucone**.
+- Dokumentu tylko do odczytu nie usuniesz.
+- Z listy usuniesz najwyżej **10 dokumentów** naraz.
+
+<Check>
+Zobaczysz komunikat **Usunięto fakturę.** Dodatkowa kopia jest w zakładce **Usunięte**, a zachowany dokument w **Fakturach**.
+</Check>
 
 <img src="/images/instructions-20260921/cost-duplicate-deleted-light.jpg" alt="Dodatkowa kopia w Usuniętych po potwierdzonym usunięciu" />
 
-Jeżeli dokumenty się różnią lub nie znajdujesz wcześniejszej faktury, pozostaw koszt do wyjaśnienia. Zgłoś problem z numerem, sprzedawcą i opisem różnicy. Oznaczenie duplikatu nie zastępuje kontroli przed przygotowaniem płatności.
+Jeżeli dokumenty się różnią lub nie znajdujesz wcześniejszej faktury, pozostaw koszt do wyjaśnienia. Zgłoś problem z numerem, sprzedawcą i opisem różnicy.
 
-[Zobacz dodawanie i sprawdzanie kosztu](/faq/intro/add-expense).
+## Duplikat w Kosztach a kontrola w programie księgowym
+
+Oznaczenie **Duplikat** porównuje dokumenty w Altera. **Kontrola duplikatów** w integracji księgowej to osobne sprawdzenie, czy dokument jest już w programie księgowym. Wynik jednej kontroli nie zastępuje drugiej. Znaczenie werdyktów opisuje instrukcja [mapowania i duplikatów](/integrations/mapowanie-i-duplikaty).
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Możesz usunąć tylko koszty z błędem.">
+    Dokument nie ma błędu i nie jest odrzucony. Odrzuć go z powodem, a następnie usuń z zakładki **Odrzucone**.
+  </Accordion>
+  <Accordion title="Nie możesz usunąć faktury tylko do odczytu.">
+    Dokument jest zablokowany. Przekaż księgowości numery obu kopii i ustal dalszy krok.
+  </Accordion>
+  <Accordion title="Ta akcja wymaga uprawnienia Edycja danych dokumentów.">
+    Poproś administratora firmy o uprawnienie albo przekaż sprawę osobie, która je ma.
+  </Accordion>
+  <Accordion title="Obie kopie są już opłacone">
+    Nie usuwaj żadnej z nich. Sprawdź w banku, czy przelew wykonano raz, czy dwa razy, i skontaktuj się z księgowością.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Dodaj i sprawdź koszt](/faq/intro/add-expense)
+- [Popraw błędny odczyt OCR](/pomoc/ocr-i-pdf)
+- [Odbieraj koszty z KSeF](/ksef/costs)

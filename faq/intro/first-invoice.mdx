@@ -1,76 +1,75 @@
 ---
 title: "Jak wystawić pierwszą fakturę w Altera?"
-description: "Wystaw fakturę dla firmy lub osoby fizycznej: uzupełnij nabywcę, dodaj usługę, sprawdź płatność i odszukaj zapisany dokument."
+description: "Wprowadź dane nabywcy, sprawdź VAT i płatność, zapisz szkic lub wystaw fakturę i sprawdź wysyłkę do KSeF."
 ---
 
-W tej instrukcji wystawisz fakturę dla firmy albo osoby fizycznej i sprawdzisz zapisany dokument. Wybierz jeden wariant nabywcy, a następnie wykonaj wspólne kroki dotyczące pozycji i płatności. Przykład obejmuje dwie jednostki usługi po 500 zł netto, z VAT 23%. Wynik to 1000 zł netto, 230 zł VAT i 1230 zł brutto. Dobierz dane i stawkę do własnej sprzedaży.
+W przykładzie sprzedajesz dwie konsultacje po 500 zł netto. Przy stawce 23% otrzymasz **1000 zł netto + 230 zł VAT = 1230 zł brutto**. W swoim dokumencie wpisz uzgodnioną cenę i właściwą stawkę.
 
 ## Zanim zaczniesz
 
-Wybierz właściwą firmę. Potrzebujesz dostępu do wystawiania faktur, uzupełnionych danych sprzedawcy oraz danych nabywcy. Przy płatności przelewem sprawdź rachunek swojej firmy.
-
-Ten przykład nie obejmuje wysyłki e-mail ani przekazania faktury do KSeF. Sprawdź konfigurację KSeF swojej firmy przed wystawieniem dokumentu; komunikat o nieaktywnej integracji oznacza, że faktura nie zostanie do niego przekazana.
+Sprawdź nazwę firmy, dane sprzedawcy i rachunek do przelewu. Potrzebujesz dostępu do modułu **Sprzedaż** i uprawnienia **Wystawianie faktury**. W **Ustawienia → Integracje → KSeF** sprawdź opcję **Wysyłanie faktur do KSeF**.
 
 ## 1. Otwórz formularz
 
-Wejdź do **Sprzedaż** i kliknij **Nowa faktura**. Formularz możesz też otworzyć przyciskiem **Nowa faktura** na pulpicie.
+Otwórz moduł **Sprzedaż** i kliknij **Nowa faktura**. Formularz możesz też otworzyć przyciskiem **Nowa faktura** na pulpicie.
 
 <img src="/images/instructions-20260921/payment-list-start-qa577.png" alt="Lista Sprzedaż z przyciskiem Nowa faktura u góry" />
 
-Na zrzucie przycisk **Nowa faktura** znajduje się u góry. Po jego kliknięciu sprawdź proponowany numer, datę wystawienia i datę sprzedaży.
+Sprawdź typ dokumentu, proponowany numer, datę wystawienia i datę sprzedaży. Jeśli domyślny typ jest inny, w menu obok **Nowa faktura** wybierz **Faktura sprzedaży**.
 
 <img src="/images/instructions-20260921/invoice-basic-start-qa577.png" alt="Początek formularza: typ faktury, numeracja, daty i wybór rodzaju nabywcy" />
 
 ## 2. Wprowadź dane nabywcy
 
-### Wariant A: faktura dla firmy
+### Faktura dla firmy
 
 W sekcji **Dane nabywcy** wybierz **Firma**, a dla krajowego nabywcy **Klient z Polski**. Wpisz NIP i sprawdź wynik wyszukiwania danych. Jeśli aplikacja nie znajdzie kontrahenta, uzupełnij nazwę i adres ręcznie. Porównaj wszystkie pola z danymi otrzymanymi od klienta.
 
-W przykładzie firma demonstracyjna ma nazwę **Przykładowa Firma Demo**, adres **Przykładowa 11, 00-001 Warszawa** i testowy NIP. Nie kopiuj danych ze zrzutu na rzeczywistą fakturę. Ten przykład pokazuje ręczne uzupełnienie danych firmy.
+Porównaj NIP nabywcy z danymi zamówienia. Jeśli masz włączoną wysyłkę do KSeF, przy wystawianiu możesz wybrać **Wyślij do KSeF**.
 
 <img src="/images/instructions-20260921/invoice-company-buyer.png" alt="Wybrana opcja Firma: NIP, nazwa oraz adres demonstracyjnego nabywcy" />
 
-### Wariant B: faktura dla osoby fizycznej
+### Faktura dla osoby fizycznej
 
-Wybierz **Osoba fizyczna**. Wpisz imię i nazwisko oraz adres: ulicę, numer domu, kod pocztowy i miasto. Sprawdź kraj.
+Wybierz **Osoba fizyczna**. Wpisz imię, nazwisko, ulicę, numer domu, kod pocztowy i miasto. Sprawdź kraj.
 
-W przykładzie używamy nabywcy Aleksander Wzorowy, ul. Przykładowa 11, 00-001 Warszawa. Nie wpisuj tych danych na rzeczywistej fakturze.
+Dla osoby prywatnej sprawdź dodatkowo **Wysyłanie faktur dla osób prywatnych** w ustawieniach KSeF. Gdy ta opcja jest wyłączona, nową fakturę wystawisz bez wysyłki do KSeF. Gdy obie opcje są włączone, możesz wybrać wysyłkę tak jak dla firmy.
 
 <img src="/images/instructions-20260921/invoice-person-buyer.png" alt="Wybrana opcja Osoba fizyczna: imię i nazwisko oraz adres nabywcy, bez pola NIP" />
 
-Po uzupełnieniu wybranego wariantu przejdź do pozycji faktury.
+<Tip>
+Jeśli chcesz wrócić do pracy później, uzupełnij nazwę nabywcy i wybierz **Zapisz szkic**. Od wersji 3.1 Altera nie zapisuje zmian automatycznie. [Otwórz zapisany dokument](/sprzedaz/szkice) w **Sprzedaż → Szkice**.
+</Tip>
 
 ## 3. Dodaj usługę
 
 W sekcji pozycji wybierz **Usługa**. Wprowadź nazwę **Konsultacja projektowa**, ilość **2**, jednostkę **szt.** wybraną z listy podpowiedzi, cenę netto **500** i VAT **23%**.
 
-Sprawdź podgląd: pozycja powinna mieć 1000 zł netto, 230 zł VAT i 1230 zł brutto. Jeśli dodajesz kolejne pozycje, ponownie sprawdź sumę dokumentu.
+Sprawdź kwoty w podglądzie. Dla stawki 23% w przykładzie zobaczysz 1000 zł netto, 230 zł VAT i 1230 zł brutto. Jeśli dokument zawiera sekcję **Podsumowanie VAT**, porównaj kwoty dla każdej stawki z pozycjami faktury.
 
 <img src="/images/instructions-20260921/invoice-item-action.png" alt="Pozycja usługi: 2 sztuki po 500 zł netto i VAT 23%, razem 1230 zł brutto" />
 
 ## 4. Sprawdź płatność
 
-Wybierz sposób płatności **Przelew**, ustaw uzgodniony termin i wybierz właściwy rachunek. W przykładzie termin to 5 października 2026 r.
+Wybierz **Przelew**, ustaw uzgodniony termin i wskaż rachunek firmy. Jeśli pieniądze jeszcze nie wpłynęły, pozostaw pole **Faktura jest już opłacona** niezaznaczone.
 
-Jeśli wpłata jeszcze nie nastąpiła, pozostaw **Faktura jest już opłacona** niezaznaczone. Opcjonalnie dodaj uwagi.
+Aby uwzględnić częściową wpłatę przed wystawieniem, zapisz szkic i otwórz go do edycji. W sekcji **Rozliczenia i płatności** wybierz **Dodaj wpłatę lub kompensatę**. Po wpłacie 300 zł w tym przykładzie **Do zapłaty** nadal wynosi 1230 zł, a **Pozostało** wynosi 930 zł. [Sprawdź też, jak wykazać dodatkowe obciążenie lub odliczenie](/sprzedaz/rozliczenia-na-fakturze).
 
 <img src="/images/instructions-20260921/invoice-payment-before-issue.png" alt="Sekcja Płatności: Przelew, termin, rachunek i niezaznaczone pole Faktura jest już opłacona; na dole przycisk Wystaw fakturę" />
 
 ## 5. Wystaw i sprawdź dokument
 
-Porównaj nabywcę, adres, daty, pozycje, sumy i rachunek z danymi sprzedaży. Kliknij **Wystaw fakturę** jeden raz i zaczekaj na wynik.
+Porównaj nabywcę, daty, pozycje, podsumowanie VAT, saldo i rachunek. Wybierz jedną z dostępnych akcji.
 
-Odszukaj dokument w **Sprzedaż** i otwórz go. Sprawdź numer, dane nabywcy, kwoty oraz statusy **WYSTAWIONA** i **NIEOPŁACONA**. Obejrzyj podgląd PDF. Sam zapis faktury nie potwierdza doręczenia e-maila ani przyjęcia przez KSeF.
+- **Wyślij do KSeF** wystawia fakturę i od razu przekazuje ją do KSeF.
+- **Wystaw fakturę** wystawia dokument bez natychmiastowej wysyłki. Przy aktywnej integracji sprawdź w szczegółach, czy faktura czeka na wysyłkę w trybie offline24.
+
+W **Sprzedaż → Faktury** otwórz dokument i sprawdź numer, PDF oraz [status wysyłki do KSeF](/ksef/invoices). Na zrzucie pokazano wariant bez wpłaty.
 
 <img src="/images/instructions-20260921/invoice-company-result.png" alt="Zapisana faktura demonstracyjna na 1230 zł brutto, wystawiona i nieopłacona" />
 
-## Gdy wynik jest inny
+## 6. Wyślij fakturę e-mailem
 
-- **Nieprawidłowy numer NIP:** sprawdź dane nabywcy. Nie zmieniaj firmy na osobę fizyczną tylko po to, aby ominąć błąd. Rodzaj nabywcy musi odpowiadać rzeczywistej sprzedaży.
-- **Kwota się nie zgadza:** sprawdź ilość, cenę netto, VAT i ewentualny rabat przed wystawieniem.
-- **Nie ma potwierdzenia zapisu:** najpierw sprawdź listę faktur. Ponowne wystawienie bez sprawdzenia może utworzyć drugi dokument.
+Jeśli chcesz przekazać fakturę nabywcy e-mailem, otwórz ją i wybierz **Wyślij**. Sprawdź adres, treść i załącznik, a następnie potwierdź wysyłkę. [Wysłanie wiadomości](/sprzedaz/wysylka-i-przypomnienia) to osobna czynność. Status KSeF nie potwierdza doręczenia e-maila.
 
-## Co dalej
-
-Po otrzymaniu wpłaty [uaktualnij jej status](/faq/intro/partial-payment). Do oceny przychodów i kosztów przejdź do [modułu Finanse](/faq/modules/finance).
+Jeśli po wystawieniu brakuje potwierdzenia, najpierw sprawdź listę faktur, aby uniknąć duplikatu. Po otrzymaniu pieniędzy [zapisz wpłatę](/faq/intro/partial-payment), o ile nie ma jej już w rozliczeniach.

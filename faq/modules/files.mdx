@@ -1,46 +1,122 @@
 ---
 title: "Jak dodać dokument do modułu Pliki?"
-description: "Prześlij dokument, sprawdź go na liście i wybierz dalszą czynność."
+description: "Prześlij plik lub folder, uzupełnij opis, sprawdź podgląd i wybierz dalszą czynność."
 ---
 
-Moduł **Pliki** służy do przechowywania dokumentów firmy, np. planów projektu i umów. Fakturę kosztową, którą chcesz odczytać przez OCR, dodaj zgodnie z [instrukcją Kosztów](/faq/intro/add-expense).
+<Info>
+**Dla kogo:** osoby przechowujące i porządkujące dokumenty firmy.<br />
+**Uprawnienie:** **Pliki** i dostęp do kategorii dokumentu. Do przesyłania **Dodawanie plików**, do zmiany opisu **Edycja plików**, do usuwania i przywracania **Usuwanie plików**.<br />
+**Pakiet:** Solo, Team i Business. Automatyczna klasyfikacja z AI wymaga pakietu Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** moduł **Pliki** służy do przechowywania dokumentów firmy, np. planów projektu i umów. Kliknij **Prześlij plik**, wybierz dokument, sprawdź kategorię i potwierdź przyciskiem **Dodaj pliki**. Fakturę kosztową, którą chcesz odczytać przez OCR, dodaj zgodnie z [instrukcją Kosztów](/faq/intro/add-expense).
 
 ## 1. Otwórz Pliki i wybierz Prześlij plik
 
-Sprawdź firmę w prawym górnym rogu. W menu wybierz **Pliki**, a na górze **Prześlij plik**. Otworzy się panel przesyłania.
+Sprawdź aktywną firmę. W menu wybierz **Pliki**, a na górze **Prześlij plik**. Otworzy się okno **Prześlij pliki**.
 
 <img src="/images/instructions-20260921/files-upload.png" alt="Pliki: otwarty panel Prześlij pliki, wybór kategorii i przycisk Dodaj pliki z dysku" />
 
+<Note>
+Zrzuty pokazują wcześniejszy układ okna. W wersji 3.3 dokument wybierzesz przyciskiem **Wybierz pliki**, a kolejne dołożysz przyciskiem **Dodaj pliki** na liście.
+</Note>
+
 ## 2. Wybierz dokument i sprawdź parametry
 
-Kliknij **Dodaj pliki z dysku** i wybierz dokument. Panel pokazuje limit **10 MB** na plik. Sprawdź nazwę załącznika przed wysłaniem.
+Kliknij **Wybierz pliki** albo przeciągnij dokument do okna. Maksymalna wielkość pliku to **10 MB**. Na telefonie możesz też zeskanować dokument aparatem.
 
-Możesz wybrać **Kategorię**. Po zaznaczeniu **Pokaż dodatkowe parametry** zobaczysz również pola rodzaju dokumentu, powiązanego okresu i tagów. Dostępność pól zależy od wybranych parametrów. W przykładzie dodajemy demonstracyjny plan projektu bez ręcznego opisu.
+Sprawdź nazwę załącznika, a potem uzupełnij opis:
+
+- **Kategoria** określa rodzaj dokumentów, np. Księgowość lub Wdrożenia. Decyduje też o tym, kto może mieć do nich dostęp.
+- **Rodzaj dokumentu** wybierzesz dla kategorii, które mają zdefiniowane rodzaje.
+- **Pokaż dodatkowe parametry** odsłania pola **Powiązany okres** i **Tagi**.
+
+Wybrane parametry dotyczą wszystkich plików przesyłanych w tym oknie. W przykładzie dodajemy demonstracyjny plan projektu bez ręcznego opisu.
 
 <img src="/images/instructions-20260921/files-selected.png" alt="Wybrany plik planu projektu, dodatkowe parametry i aktywny przycisk Dodaj pliki" />
 
+### Przeciągnij kilka plików lub cały folder
+
+Na komputerze możesz upuścić pliki albo folder bezpośrednio na ekran modułu **Pliki**. Aplikacja doda pliki z folderu i jego podfolderów do listy przesyłania, ale nie odtworzy układu folderów.
+
+| Ograniczenie | Co zobaczysz |
+| --- | --- |
+| Więcej niż **200 plików** w jednym upuszczeniu | Komunikat, że dodano tylko pierwsze pliki. Resztę prześlij osobno. |
+| Więcej niż **8 poziomów** podfolderów | Informację o pominięciu głębiej położonych plików. |
+| Pusty folder | Komunikat, że nie ma w nim plików do dodania. |
+| Załącznik przeciągnięty z programu pocztowego | Czasem błąd odczytu. Zapisz załącznik na komputerze i spróbuj ponownie. |
+
+Po upuszczeniu folderu porównaj listę plików z zawartością folderu, zanim ją prześlesz.
+
 ## 3. Kliknij Dodaj pliki i sprawdź wynik
 
-Kliknij **Dodaj pliki** na dole. Po przesłaniu aplikacja potwierdzi dodanie do zakładki **Dokumenty**. Sprawdź nazwę i datę dodania na liście.
+Kliknij **Dodaj pliki** na dole okna. Po przesłaniu aplikacja potwierdzi dodanie do zakładki **Dokumenty**.
 
 <img src="/images/instructions-20260921/files-result.png" alt="Plik plan-projektu-demo-1.txt dodany do zakładki Dokumenty" />
 
-Aplikacja może później zaproponować kategorię; sugestia nie zastępuje sprawdzenia opisu dokumentu.
+<Check>
+Plik jest na liście **Dokumenty** z właściwą nazwą, datą dodania i kategorią.
+</Check>
+
+### Sprawdź klasyfikację z AI
+
+W pakiecie Business Altera może uzupełnić kategorię, rodzaj dokumentu, okres i tagi pliku dodanego bez kategorii i rodzaju. Dzieje się to w tle, więc opis może pojawić się po chwili. Jeśli wynik jest niepewny, pola pozostaną puste.
+
+Taki plik ma w szczegółach oznaczenie **Klasyfikacja z AI**. Sprawdź proponowany opis i popraw go, jeśli nie pasuje do treści. [Zobacz, jak zmienić dane pliku](/faq/howto/files-metadata).
 
 ## 4. Wybierz dalszą czynność
 
-Zaznacz checkbox przy pliku, aby pokazać pasek akcji. Znajdziesz tam m.in. **Pobierz**, **Potwierdź odczytanie** i **Skopiuj link**. Sprawdź liczbę zaznaczonych elementów.
+Zaznacz checkbox przy pliku, aby pokazać pasek akcji. Sprawdź liczbę zaznaczonych elementów.
 
 <img src="/images/instructions-20260921/files-download-action.png" alt="Zaznaczony dokument i pasek akcji z przyciskiem Pobierz" />
 
-[Instrukcja pobierania wybranych plików](/faq/howto/doc-export) pokazuje także zaznaczenie kilku dokumentów.
+| Akcja | Kiedy jest dostępna |
+| --- | --- |
+| **Pobierz** | Dla plików, do których masz dostęp |
+| **Potwierdź odczytanie** | Z uprawnieniem **Edycja plików** |
+| **Masowa edycja** | Z uprawnieniem **Edycja plików**, po zaznaczeniu co najmniej 2 plików |
+| **Skopiuj link** | Po zaznaczeniu 1 pliku |
+| **Usuń** | Z uprawnieniem **Usuwanie plików** |
 
-## Zakładki i filtry
+### Pracuj w podglądzie pliku
 
-Widok zawiera **Dokumenty**, **Szablony i Instrukcje** oraz **Kosz**. **Moje dokumenty** jest filtrem nad listą. Nie traktuj nazwy filtra jako potwierdzenia prywatności pliku; zakres dostępu zależy od uprawnień.
+Kliknij nazwę, aby otworzyć podgląd. Przyciski **Poprzedni** i **Następny** pozwalają przejść do sąsiednich plików. **Pobierz** i **Potwierdź odczytanie** są przy podglądzie. Z uprawnieniem **Edycja plików** zobaczysz też zapis danych i menu **Więcej akcji**. Na telefonie przełączasz się między widokami **Podgląd** i **Szczegóły**.
 
-Plan projektu, umowa lub instrukcja przechowywana przy firmie ułatwia wspólną pracę nad kontekstem dokumentów, nie tylko samo przekazywanie faktur.
+### Omów dokument w komentarzach
 
-Jeśli szukasz wcześniej dodanego dokumentu albo chcesz odzyskać usunięty plik, przejdź do [wyszukiwania i przywracania z Kosza](/faq/howto/files-search-restore).
+W podglądzie pliku z zakładki **Dokumenty** otwórz **Komentarze**. Potrzebujesz uprawnienia **Wiadomości**. Wątek pozostanie powiązany z plikiem. [Zobacz, jak komentować dokumenty](/wiadomosci/komentarze-do-dokumentow).
 
-[Uporządkuj metadane pliku](/faq/howto/files-metadata) albo [potwierdź jego odczytanie](/faq/howto/files-confirm-read).
+## Zakładki, filtry i dostęp
+
+Widok zawiera **Dokumenty**, **Szablony i Instrukcje** oraz **Kosz**. Przejście do innej zakładki usuwa aktywne filtry.
+
+**Moje dokumenty** to nazwa kategorii i filtra. Nie traktuj jej jako potwierdzenia prywatności pliku. To, co widzi dana osoba, zależy od uprawnień do poszczególnych kategorii, np. Księgowość, Kadry lub Płace.
+
+<Warning>
+Zmiana kategorii może zmienić grupę osób, które widzą plik. Przed dodaniem dokumentów kadrowych lub płacowych sprawdź kategorię i [uprawnienia użytkowników](/start/uzytkownicy-i-uprawnienia).
+</Warning>
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Nie widzę przycisku Prześlij plik">
+    Potrzebujesz uprawnienia **Dodawanie plików**. Sam dostęp do modułu **Pliki** pozwala tylko przeglądać i pobierać dokumenty.
+  </Accordion>
+  <Accordion title="Plik jest za duży">
+    Zmniejsz go poniżej 10 MB, na przykład przez zapisanie PDF-a w niższej rozdzielczości, albo podziel na części.
+  </Accordion>
+  <Accordion title="Nie widzę kategorii lub plików innej osoby">
+    Sprawdź filtry, a potem poproś administratora firmy o dostęp do właściwej kategorii.
+  </Accordion>
+  <Accordion title="Plik nie dostał klasyfikacji z AI">
+    Funkcja wymaga pakietu Business i działa dla plików dodanych bez kategorii oraz rodzaju. Jeśli wynik był niepewny, uzupełnij dane ręcznie.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Uporządkuj nazwę, kategorię i tagi](/faq/howto/files-metadata)
+- [Pobierz wybrane pliki](/faq/howto/doc-export)
+- [Znajdź plik lub przywróć go z Kosza](/faq/howto/files-search-restore)
+- [Potwierdź odczytanie pliku](/faq/howto/files-confirm-read)

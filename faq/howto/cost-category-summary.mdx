@@ -1,17 +1,24 @@
 ---
 title: "Jak sprawdzić miesięczne koszty według kategorii?"
-description: "Wybierz miesiąc, odczytaj strukturę kosztów i sprawdź, co oznacza suma wybranych kategorii."
+description: "Wybierz miesiąc, odczytaj strukturę kosztów netto i znajdź dokumenty, które trafiły do wiersza Bez kategorii."
 ---
 
-Podsumowanie miesięczne pomaga zobaczyć strukturę kosztów firmy i wychwycić dokumenty bez kategorii. Zanim porównasz kwoty, sprawdź okres oraz zakres projektu. Raport kosztów nie potwierdza wykonania przelewów.
+<Info>
+**Dla kogo:** właściciele firm i osoby kontrolujące koszty.<br />
+**Uprawnienie:** dostęp do modułu **Finanse**. Do sprawdzenia dokumentów także **Koszty**, a do zmiany kategorii **Edycja danych dokumentów**.<br />
+**Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** **Podsumowanie miesiąca** pokazuje strukturę kosztów firmy w kwotach netto. Zanim porównasz kwoty, sprawdź okres i projekt oraz uporządkuj koszty z wiersza **Bez kategorii**. Raport nie potwierdza wykonania przelewów.
 
 ## 1. Wybierz miesiąc
 
-W menu firmy otwórz **Finanse** i pozostań w zakładce **Finanse**. W **Podsumowaniu miesiąca** kliknij kalendarz i wybierz miesiąc. W przykładzie analizujemy **09.2026**.
+W menu firmy otwórz **Finanse** i pozostań w zakładce **Finanse**. W sekcji **Podsumowanie miesiąca** kliknij kalendarz i wybierz miesiąc. W przykładzie analizujemy **09.2026**.
 
 <img src="/images/instructions-20260928/finance-cost-month-action.jpg" alt="Kalendarz wyboru miesiąca w podsumowaniu finansowym" />
 
-Sprawdź **Projekt: Wszystkie**, jeśli chcesz przeanalizować koszty całej firmy. Wybrany projekt zawęża raport do przypisanych do niego dokumentów. Osobny filtr w Podsumowaniu rocznym dotyczy tej drugiej sekcji.
+Sprawdź **Projekt: Wszystkie**, jeśli chcesz przeanalizować koszty całej firmy. Wybrany projekt zawęża raport do przypisanych do niego dokumentów. Osobny filtr w sekcji **Podsumowanie roczne** dotyczy tylko tej drugiej sekcji.
 
 ## 2. Odczytaj strukturę kosztów
 
@@ -21,7 +28,7 @@ Przewiń do tabeli **KOSZTY**. Sprawdź zakres dat przy jej nagłówku oraz wier
 
 Kwota netto tego dokumentu wynosi 100 zł, a brutto 123 zł. Porównuj kwoty na tej samej podstawie. Nie uzgadniaj tej sumy bezpośrednio z przelewem brutto ani z saldem banku.
 
-**Bez kategorii** oznacza, że dane wymagają uporządkowania przed porównywaniem rodzajów wydatków. Brak kategorii nie oznacza braku kosztu w raporcie.
+**Bez kategorii** oznacza, że koszt jest w raporcie, ale nie ma jeszcze przypisanego rodzaju wydatku.
 
 ## 3. Sprawdź znaczenie checkboxów
 
@@ -31,8 +38,54 @@ Odznaczenie kategorii wyłącza ją z **SUMY** tabeli. W przykładzie po odznacz
 
 Ponownie zaznacz kategorię, aby uwzględnić ją w sumie. Przed porównaniem miesięcy upewnij się, że w obu uwzględniasz te same kategorie i zakres projektu.
 
-## 4. Wyjaśnij różnicę na dokumentach
+## 4. Znajdź dokumenty z wiersza Bez kategorii
 
-Jeśli kwota zaskakuje, przejdź do [Kosztów](/faq/modules/expenses) i sprawdź kompletność dokumentów, daty, kwoty oraz przypisania. [Filtry pomagają znaleźć właściwy koszt](/faq/howto/search-filters).
+Kliknięcie wiersza w tabeli zmienia tylko zaznaczenie. Listę dokumentów otworzysz w module **Koszty**:
+
+<Steps>
+  <Step title="Otwórz filtry kosztów">
+    Przejdź do **Koszty → Faktury** i kliknij **Filtry**.
+  </Step>
+  <Step title="Pokaż koszty bez kategorii">
+    W części dotyczącej kategorii zaznacz **Pokaż tylko faktury bez kategorii kosztu**. Ustaw też daty odpowiadające miesiącowi z raportu. Jeśli raport był zawężony do projektu, wybierz ten sam projekt.
+  </Step>
+  <Step title="Sprawdź pozycje">
+    Otwórz dokument i sprawdź **Kategorię kosztu** oraz pozycje faktury. Jedna faktura może mieć pozycje z różnymi kategoriami.
+  </Step>
+  <Step title="Przypisz kategorię">
+    Wybierz kategorię i kliknij **Zapisz**. Kilka podobnych faktur możesz zaznaczyć na liście i użyć akcji **Wybierz kategorię**.
+  </Step>
+  <Step title="Wróć do Finansów">
+    Otwórz ponownie ten sam miesiąc. Kwota powinna przejść z wiersza **Bez kategorii** do wybranej kategorii.
+  </Step>
+</Steps>
+
+<Warning>
+Kategoria ustawiona dla całej faktury nadpisuje kategorie jej pozycji. Jeśli koszt jest podzielony, popraw tylko właściwą pozycję. Zasady opisuje instrukcja [kategorii i projektów](/koszty/kategorie-i-projekty).
+</Warning>
+
+## 5. Wyjaśnij pozostałą różnicę
+
+Jeśli kwota nadal zaskakuje, sprawdź kompletność dokumentów, daty, kwoty netto oraz przypisania. Zajrzyj też do **Koszty → Do weryfikacji**. [Filtry pomagają znaleźć właściwy koszt](/faq/howto/search-filters).
 
 Raport obejmuje dane ujęte w danym widoku. Nie traktuj go jako potwierdzenia pełnej księgowości, zapłaty zobowiązań ani wszystkich kosztów realizacji zlecenia. Do oceny projektu użyj również [instrukcji wyniku projektu](/faq/howto/project-result).
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Suma nie zgadza się z przelewami">
+    Raport pokazuje kwoty netto, a przelew zwykle obejmuje kwotę brutto. Data kosztu może też różnić się od daty zapłaty.
+  </Accordion>
+  <Accordion title="Suma jest niższa niż wszystkie wiersze razem">
+    Sprawdź, czy każda kategoria jest zaznaczona. Odznaczone wiersze nie wchodzą do **SUMY**.
+  </Accordion>
+  <Accordion title="Filtr nie pokazuje żadnej faktury bez kategorii">
+    Sprawdź okres, projekt i zakładkę. Otwórz też faktury z kilkoma pozycjami. Możesz nie widzieć kosztów innych osób lub faktur poufnych, jeśli nie masz do nich dostępu.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Przypisuj kategorie kosztów i projekty](/koszty/kategorie-i-projekty)
+- [Sprawdź wynik projektu](/faq/howto/project-result)
+- [Poznaj moduł Finanse](/faq/modules/finance)

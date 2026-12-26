@@ -1,21 +1,34 @@
 ---
-title: "Jak dodać projekt i wybrać go przy nowej fakturze?"
-description: "Utwórz projekt w ustawieniach firmy i wybierz go w formularzu sprzedaży."
+title: "Jak dodać projekt i wybrać go przy fakturze?"
+description: "Utwórz projekt z nazwą i kolorem, wybierz go w nowej fakturze i przypisz do dokumentów, które są już zapisane."
 ---
 
-Projekt pomaga zebrać dokumenty dotyczące tego samego zlecenia. Najpierw dodaj go do właściwej firmy, a następnie wybierz w formularzu faktury. Samo utworzenie projektu nie przypisuje do niego wcześniejszych dokumentów.
+<Info>
+**Dla kogo:** osoby prowadzące projekty oraz opisujące faktury sprzedaży i koszty.<br />
+**Uprawnienie:** lista projektów wymaga **Ustawienia firmy** i **Zarządzanie projektami**. Przypisanie do kosztu wymaga **Edycja danych dokumentów**, a do faktury sprzedaży **Wystawianie faktury**.<br />
+**Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** projekt pomaga zebrać dokumenty dotyczące tego samego zlecenia. Najpierw dodaj go do właściwej firmy, a następnie wybierz przy fakturze. Samo utworzenie projektu nie przypisuje do niego wcześniejszych dokumentów.
 
 ## 1. Otwórz Projekty w ustawieniach
 
-Sprawdź firmę w prawym górnym rogu. Kliknij ikonę **Ustawienia**, rozwiń **Finanse** i wybierz **Projekty**.
+Sprawdź aktywną firmę, otwórz **Ustawienia** i wybierz **Finanse**. Grupa zawiera tylko jedną stronę, więc aplikacja od razu otworzy **Projekty**.
 
 <img src="/images/instructions-20260928/projects-settings-entry.jpg" alt="Ustawienia Finanse Projekty i pole Nowy projekt" />
 
-## 2. Dodaj czytelną nazwę
+## 2. Dodaj nazwę i kolor
 
-W **Nowy projekt** wpisz nazwę rozpoznawalną dla zespołu. W przykładzie jest to **Wdrożenie demo**. Kliknij **Dodaj** i poczekaj na komunikat potwierdzający dodanie projektu. Sprawdź jego obecność na liście przed przejściem dalej.
+W **Nowy projekt** wpisz nazwę rozpoznawalną dla zespołu. W przykładzie jest to **Wdrożenie demo**.
+
+Aplikacja sama proponuje kolor. Aby go zmienić, kliknij pole **Kolor** i wybierz odcień z palety, ustaw własny albo wylosuj inny. Różne kolory ułatwiają rozpoznanie projektów na listach.
+
+Kliknij **Dodaj** i poczekaj na komunikat o dodaniu projektu. Sprawdź jego obecność na liście.
 
 <img src="/images/instructions-20260928/projects-add-action.jpg" alt="Wpisana nazwa Wdrożenie demo i przycisk Dodaj przed utworzeniem projektu" />
+
+Na liście możesz później zmienić nazwę i kolor. Po zmianie kliknij **Zapisz** przy tym projekcie. Zakończony projekt możesz **Dezaktywować**, a w razie potrzeby ponownie **Aktywować**.
 
 ## 3. Wybierz projekt w nowej fakturze
 
@@ -27,8 +40,55 @@ Sprawdź wybraną nazwę przed wystawieniem dokumentu. Sam wybór projektu nie w
 
 <img src="/images/instructions-20260928/projects-sales-selected.jpg" alt="Projekt Wdrożenie demo wybrany w danych podstawowych nowej faktury" />
 
+## 4. Przypisz projekt do zapisanej faktury
+
+<Tabs>
+  <Tab title="Faktura sprzedaży">
+    <Steps>
+      <Step title="Zaznacz dokument">
+        W **Sprzedaż → Faktury** zaznacz jedną lub więcej faktur, najwyżej 50.
+      </Step>
+      <Step title="Wybierz projekt">
+        Na pasku akcji kliknij **Wybierz projekt** (może być w menu **Więcej**) i wskaż nazwę z listy.
+      </Step>
+      <Step title="Sprawdź wynik">
+        Poczekaj na komunikat o oznaczeniu faktury projektem i sprawdź kolumnę **Projekt**.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Koszt">
+    Zaznacz dokument w **Koszty → Faktury** i kliknij **Wybierz projekt**. Możesz też otworzyć szczegóły, wybrać **Projekt** w sekcji **Kategoryzacja** i kliknąć **Zapisz**.
+
+    Projekt ustawiony dla całej faktury nadpisze projekty wybrane wcześniej w jej pozycjach. Podział jednego kosztu między kilka projektów opisuje instrukcja [kategorii i projektów](/koszty/kategorie-i-projekty).
+  </Tab>
+</Tabs>
+
+<Check>
+Projekt jest widoczny na dokumencie, a po wybraniu go w filtrze **Projekt** faktura pojawia się na liście.
+</Check>
+
 ## Projekt na dokumencie a filtr raportu
 
 Przypisanie wiąże dokument z projektem. Filtr w raporcie tylko wybiera, które przypisane dokumenty chcesz zobaczyć. Kreska w [kolumnie Projekt](/faq/howto/table-columns) oznacza brak przypisania, a nie brak wyświetlanej kolumny.
 
 Po uzupełnieniu dokumentów możesz [sprawdzić wynik projektu](/faq/howto/project-result). Nie oceniaj całego zlecenia na podstawie jednego niepełnego miesiąca.
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Nie widzę Projektów w ustawieniach">
+    Poproś administratora firmy o uprawnienia **Ustawienia firmy** i **Zarządzanie projektami**. Jeśli masz oba, sprawdź [pakiet firmy](/start/pakiety-i-subskrypcja).
+  </Accordion>
+  <Accordion title="Nazwa projektu już w użyciu.">
+    Wyszukaj istniejący projekt na liście. Może być nieaktywny. Jeśli to inne zlecenie, użyj dokładniejszej nazwy, na przykład z rokiem lub nazwą klienta.
+  </Accordion>
+  <Accordion title="Raport projektu nie pokazuje starszych faktur">
+    Przypisz projekt do wcześniejszych dokumentów. Aplikacja nie robi tego automatycznie po dodaniu projektu.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Przypisz kategorie i projekty do kosztów](/koszty/kategorie-i-projekty)
+- [Sprawdź wynik projektu](/faq/howto/project-result)
+- [Wystaw pierwszą fakturę](/faq/intro/first-invoice)

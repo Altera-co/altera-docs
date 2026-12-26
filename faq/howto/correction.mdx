@@ -11,7 +11,12 @@ W **Sprzedaż → Faktury** znajdź dokument i otwórz jego szczegóły. Sprawd�
 
 <img src="/images/instructions-20260921/correction-action-light.jpg" alt="Otwarte menu Więcej akcji faktury końcowej z przyciskiem Wystaw fakturę korygującą" />
 
-Jeżeli firma korzysta z KSeF, sprawdź status dokumentu pierwotnego. Gdy nie został jeszcze wysłany, Altera może zablokować tworzenie dokumentu powiązanego i wyświetlić informację o konieczności wysłania faktury pierwotnej. [Sprawdź status i komunikat KSeF](/ksef/invoices).
+### Gdy Altera blokuje zmianę
+
+- Przy komunikacie „Przed powiązaniem musisz wysłać fakturę pierwotną” sprawdź status dokumentu. Jeśli ma status **WYSTAWIONA**, wybierz **Wyślij**, sprawdź odbiorcę i potwierdź wysyłkę. Gdy faktura ma status **WYSŁANA**, ponownie wybierz **Wystaw fakturę korygującą**. Przycisk **Wyślij** otwiera okno wysyłki do odbiorcy. [Status w KSeF](/ksef/invoices) sprawdzasz osobno.
+- Jeśli KSeF nadal przetwarza fakturę (**PRZETWARZANA**), edycja i usuwanie są zablokowane. Poczekaj i wybierz **Odśwież**. Po przyjęciu dokumentu przez KSeF do zmiany danych służy korekta.
+- **ODRZUCONA** w polu **KSeF: Status** oznacza, że KSeF nie przyjął dokumentu. Odczytaj przyczynę, popraw dane, jeśli edycja jest dostępna, i ponów wysyłkę. Gdy zapisany XML w trybie offline24 blokuje edycję, [sprawdź dalsze kroki dla błędów KSeF](/pomoc/bledy-ksef).
+- Jeśli istnieje już powiązana korekta, wybierz **Zobacz powiązane faktury** i sprawdź ostatni dokument przed kolejną zmianą. [Porównaj zasady edycji, korekty i anulowania](/sprzedaz/korekty-i-anulowanie).
 
 ## 2. Sprawdź dane i powiązanie
 
@@ -21,7 +26,7 @@ Formularz ma typ **KORYGUJĄCA**. Sprawdź nabywcę, datę sprzedaży i sekcję 
 
 ## 3. Popraw dane po prawej stronie
 
-W sekcji **Pozycje faktury** lewa strona pokazuje dane pierwotne, a prawa dane po korekcie. Zmień właściwe dostępne pole po prawej stronie. W przykładzie jednostkę **u** poprawiono na **szt.**, pozostawiając ilość, cenę i VAT bez zmian.
+Na komputerze w sekcji **Pozycje faktury** lewa strona pokazuje dane pierwotne, a prawa dane po korekcie. Zmień właściwe dostępne pole po prawej stronie. W przykładzie jednostkę **u** poprawiono na **szt.**, pozostawiając ilość, cenę i VAT bez zmian.
 
 <img src="/images/instructions-20260921/correction-comparison-light.jpg" alt="Porównanie pozycji: pierwotna jednostka u po lewej oraz poprawiona jednostka szt. po prawej" />
 
@@ -33,7 +38,14 @@ Uzupełnij **Powód korekty**, opisując rzeczywistą przyczynę. W przykładzie
 
 <img src="/images/instructions-20260921/correction-reason-light.jpg" alt="Uzupełniony powód korekty Pomyłka w opisie" />
 
-W **Podsumowaniu** porównaj wartości **Przed korektą**, **Po korekcie** oraz **Różnicę**. Poprawa samej jednostki w tym przykładzie daje różnicę **0 zł**. Przy zmianie ilości, ceny lub VAT sprawdź wynik przed wystawieniem. Skontroluj również formę i termin płatności.
+W sekcji **Podsumowanie** porównaj **Przed korektą**, **Po korekcie** i **Różnica**. Sprawdź też warunki płatności. W podglądzie korekty sekcja **VAT rozliczenia** pokazuje zmianę kwot według stawek.
+
+| Zmiana | Oczekiwana różnica |
+| --- | --- |
+| Poprawa jednostki bez zmiany ilości, ceny ani VAT | 0 zł netto, VAT i brutto |
+| Obniżka ceny netto o 100 zł przy VAT 23% | −100 zł netto, −23 zł VAT, −123 zł brutto |
+| Zwiększenie wartości netto o 100 zł przy VAT 23% | +100 zł netto, +23 zł VAT, +123 zł brutto |
+| Zmiana stawki z 23% na 8% przy niezmienionym netto 100 zł | 0 zł netto, −15 zł VAT i −15 zł brutto. Sprawdź obie stawki w podsumowaniu. |
 
 <img src="/images/instructions-20260921/correction-summary-light.jpg" alt="Podsumowanie korekty z niezmienionymi kwotami i różnicą 0 zł oraz przyciskiem Wystaw fakturę" />
 

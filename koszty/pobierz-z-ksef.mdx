@@ -1,0 +1,102 @@
+---
+title: "Jak ręcznie pobrać faktury kosztowe z KSeF?"
+description: "Uruchom ręczne pobieranie z KSeF w module Koszty na komputerze lub telefonie, sprawdź uprawnienia, przerwę między pobraniami i stan KSeF wymaga uwagi."
+---
+
+<Info>
+**Dla kogo:** osoby pilnujące bieżącego odbioru faktur kosztowych z KSeF i obsługujące połączenie KSeF w firmie.<br />
+**Uprawnienie:** **Koszty** oraz oba uprawnienia konfiguracyjne: **Ustawienia firmy** i **Zarządzanie integracjami**.<br />
+**Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** gdy firma ma włączony odbiór faktur z KSeF, nie musisz czekać na automatyczną synchronizację. Przycisk **Pobierz z KSeF** w **Koszty → Faktury** (na telefonie w menu **Więcej**) natychmiast zleca pobranie nowych dokumentów ze wszystkich aktywnych zakresów.
+
+## Kiedy przycisk Pobierz z KSeF jest widoczny?
+
+Akcja pojawia się tylko wtedy, gdy spełnione są jednocześnie wszystkie warunki:
+
+- Firma ma włączoną integrację z KSeF oraz aktywne pobieranie faktur z KSeF w **Ustawienia → Integracje → KSeF**.
+- Twoje konto w tej firmie ma uprawnienia **Ustawienia firmy** oraz **Zarządzanie integracjami** (oprócz dostępu do modułu **Koszty**).
+- Serwer udostępnia w danym momencie ręczne pobranie lub wymaga Twojej reakcji na błąd synchronizacji.
+
+Jeśli ktoś ma wyłącznie dostęp do **Kosztów** bez uprawnień do integracji, przycisk jest ukryty. Nowe dokumenty nadal trafiają wtedy na listę automatycznie w tle.
+
+## Jak uruchomić ręczne pobieranie?
+
+<Tabs>
+  <Tab title="Komputer">
+    <Steps>
+      <Step title="Otwórz listę kosztów">
+        Przejdź do **Koszty → Faktury**.
+      </Step>
+      <Step title="Kliknij Pobierz z KSeF">
+        W prawym górnym pasku nad tabelą (obok przycisku **Eksportuj**) kliknij **Pobierz z KSeF**.
+      </Step>
+      <Step title="Poczekaj na odświeżenie listy">
+        Przycisk zmieni opis na **Pobieranie z KSeF**, a w rogu zobaczysz komunikat: „Zlecono pobieranie faktur z KSeF. Nowe faktury pojawią się na liście po jego zakończeniu.”
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Telefon">
+    <Steps>
+      <Step title="Otwórz listę kosztów">
+        Przejdź do **Koszty → Faktury**.
+      </Step>
+      <Step title="Otwórz menu Więcej">
+        Kliknij **Więcej** na pasku ekranu i wybierz **Pobierz z KSeF**.
+      </Step>
+      <Step title="Poczekaj na zakończenie">
+        Po zleceniu pozycja przejdzie w stan **Pobieranie z KSeF**. Gdy pobieranie się skończy, lista kosztów odświeży się automatycznie.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+<Check>
+Po zakończeniu pobierania zobaczysz komunikat „Zakończono pobieranie faktur z KSeF.”, a nowe dokumenty pojawią się na liście kosztów bez konieczności ręcznego odświeżania strony.
+</Check>
+
+## Co oznaczają poszczególne stany przycisku?
+
+| Etykieta w aplikacji | Co oznacza | Co zrobić |
+| --- | --- | --- |
+| **Pobierz z KSeF** (aktywny) | Ręczne pobieranie jest dostępne. | Kliknij, aby od razu sprawdzić i pobrać nowe faktury ze wszystkich aktywnych zakresów. |
+| **Pobierz z KSeF** (nieaktywny) | Trwa 15-minutowa przerwa między kolejnymi ręcznymi pobraniami. | Najedź na przycisk (lub sprawdź opis w menu **Więcej**), aby zobaczyć dokładną godzinę z komunikatu „Następne ręczne pobieranie będzie dostępne: ...”. |
+| **Pobieranie z KSeF** | Zlecone pobieranie jest w trakcie realizacji. | Zaczekaj na zakończenie. Altera sprawdza stan automatycznie i odświeży listę. |
+| **Ponów pobieranie z KSeF** | Co najmniej jeden aktywny zakres zakończył się błędem technicznym, ale autoryzacja KSeF działa. | Kliknij przycisk, aby ponowić pobieranie wyłącznie dla zakresów z błędem technicznym. |
+| **KSeF wymaga uwagi** (czerwony) | Synchronizacja wymaga interwencji w ustawieniach (np. odświeżenia autoryzacji KSeF, sprawdzenia pakietu albo zgłoszenia błędu). | Kliknij przycisk, aby przejść bezpośrednio do **Ustawienia → Integracje → KSeF** i usunąć blokadę. |
+
+## Przerwa między ręcznymi pobraniami
+
+Po każdym ręcznym zleceniu obowiązuje **15-minutowa przerwa** przed kolejnym ręcznym pobraniem dla tej samej firmy. Chroni to połączenie przed przekroczeniem limitów zapytań po stronie KSeF. W czasie przerwy automatyczne pobieranie w tle nadal działa normalnie.
+
+To samo ręczne pobranie możesz uruchomić także w **Ustawienia → Integracje → KSeF** przyciskiem **Pobierz teraz** (a dla pojedynczego zakresu z błędem przyciskiem **Spróbuj ponownie**).
+
+<Warning>
+Jeśli przycisk pokazuje **KSeF wymaga uwagi**, samo ponowienie pobierania nie zadziała. Otwórz ustawienia KSeF i sprawdź, czy wygasła autoryzacja lub czy wyłączono dostęp dla firmy.
+</Warning>
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Nie widzę przycisku Pobierz z KSeF w module Koszty">
+    Sprawdź w **Ustawienia → Firma → Użytkownicy**, czy Twoje konto ma jednocześnie **Ustawienia firmy** oraz **Zarządzanie integracjami**. Następnie sprawdź w **Ustawienia → Integracje → KSeF**, czy pobieranie faktur z KSeF jest włączone dla tej firmy.
+  </Accordion>
+  <Accordion title="Przycisk Pobierz z KSeF jest wyszarzony">
+    Najczęściej trwa 15-minutowa przerwa po poprzednim ręcznym pobraniu (podpowiedź wskazuje godzinę kolejnej próby) albo trwa już bieżąca synchronizacja (**Pobieranie z KSeF**). Poczekaj do wskazanej godziny.
+  </Accordion>
+  <Accordion title="Pojawia się stan KSeF wymaga uwagi">
+    Kliknij przycisk, aby otworzyć **Ustawienia → Integracje → KSeF**. Sprawdź komunikaty przy sekcji **Synchronizacja faktur z KSeF**: odśwież autoryzację (**Odśwież autoryzację**), sprawdź status subskrypcji (**Sprawdź subskrypcję**) albo użyj **Zgłoś problem**, jeśli błąd wymaga diagnostyki wsparcia.
+  </Accordion>
+  <Accordion title="Pobieranie zakończyło się sukcesem, ale nie widzę konkretnej faktury">
+    Sprawdź aktywne filtry i zakładki w **Koszty → Faktury** (w tym **Do weryfikacji** i **Odrzucone**). Upewnij się też, czy w ustawieniach KSeF włączono właściwą rolę podmiotu (np. Podmiot2 jako nabywca lub Podmiot3), w której wystawiono dokument.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Jak odbierać koszty z KSeF?](/ksef/costs)
+- [Jak rozwiązać błędy KSeF?](/pomoc/bledy-ksef)
+- [Jak ustawić Podmiot3 na fakturach?](/kontrahenci/podmiot3)
+- [Jak połączyć firmę z KSeF?](/ksef/connect)

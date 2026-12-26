@@ -1,11 +1,11 @@
 ---
-title: "Jak sprawdzić numerację właściwego typu faktury?"
-description: "Wybierz typ dokumentu, odczytaj format numeracji i odróżnij podgląd serii od numeru nowej faktury."
+title: "Jak sprawdzić i ustawić numerację faktur?"
+description: "Sprawdź serię dokumentu, ustaw numerację dzienną, miesięczną lub roczną i popraw błędy w formacie numeru."
 ---
 
 Faktury sprzedaży, zaliczki, korekty i zamówienia mogą mieć różne formaty numeracji. Zanim wystawisz dokument, sprawdź serię przeznaczoną dla jego typu.
 
-## 1. Otwórz Numerację faktur
+## 1. Otwórz ustawienia numeracji
 
 Wybierz właściwą firmę. Przejdź przez ikonę **Ustawienia** do **Sprzedaż → Faktury** i przewiń do **Numeracja faktur**.
 
@@ -13,18 +13,42 @@ Wybierz właściwą firmę. Przejdź przez ikonę **Ustawienia** do **Sprzedaż 
 
 ## 2. Wybierz właściwy typ dokumentu
 
-Kliknij na przykład **ZALICZKOWA**. Sprawdź **Domyślną numerację faktur** i **Podgląd numeracji**. W przykładzie format zawiera tekst **ZAL**, numer, miesiąc i rok.
+Kliknij na przykład **ZALICZKOWA**. Sprawdź pola **Domyślna numeracja faktur** i **Podgląd numeracji**. W przykładzie format zawiera tekst **ZAL**, numer, miesiąc i rok.
 
 <img src="/images/instructions-20260928/invoice-numbering-advance.jpg" alt="Wybrany typ ZALICZKOWA oraz format ZAL Numer Miesiąc Rok i jego podgląd" />
 
-Nie odczytuj ustawienia dla Sprzedaży jako ustawienia zaliczek. Osobne przyciski pokazują też PRO FORMA, ZAL. KOŃCOWA, KORYGUJĄCA i ZAMÓWIENIE.
+Każdy typ dokumentu ma własne ustawienia. Jeśli chcesz tylko sprawdzić numer, przejdź do formularza faktury bez zmiany serii.
 
-## 3. Sprawdź numer w formularzu
+## 3. Dodaj serię, jeśli jest potrzebna
 
-Po otwarciu nowej faktury sprawdź jej **Typ faktury** oraz **Format numeracji faktury**. Formularz pokazuje informację, jaki numer zostanie wygenerowany. Podgląd formatu w ustawieniach jest przykładem; nie rezerwuje kolejnego numeru dokumentu.
+Wybierz **Dodaj nową numerację faktur** dla właściwego typu dokumentu. Określ, kiedy licznik ma rozpoczynać się od nowa.
+
+| Tryb | Wymagane elementy | Przykład formatu |
+| --- | --- | --- |
+| **Rocznie** | numer kolejny i rok | `FV/%N/%Y` |
+| **Miesięcznie** | numer kolejny, miesiąc i rok | `FV/%N/%M/%Y` |
+| **Dziennie** | numer kolejny, dzień, miesiąc i rok | `FV/%N/%D/%M/%Y` |
+
+Przy numeracji dziennej licznik zaczyna się od 1 każdego dnia. W tym trybie nie można kontynuować numeracji z poprzedniego systemu. Przy przenoszeniu serii miesięcznej lub rocznej sprawdź opcję **Kontynuuję numerację z poprzedniego systemu** i pole **Ostatni numer faktury**.
+
+### Ułóż format i sprawdź podgląd
+
+- W trybie **Kreator** dodawaj elementy przyciskiem **+** i przeciągaj je w odpowiedniej kolejności. Jeśli po prefiksie ma być odstęp, dodaj element **Spacja**.
+- W trybie **Edycja ręczna** wpisz cały wzór w polu **Format numeru**. Wpisz spacje dokładnie tam, gdzie mają się pojawić. Wzory `FV %N/%Y` i `FV%N/%Y` dają różne numery.
+- Znacznik `%CID` wstawia zewnętrzny identyfikator kontrahenta. Przykładowa seria roczna to `FV/%CID/%N/%Y`. Bez identyfikatora nie wystawisz faktury w tej serii. Uzupełnij go w danych właściwego kontrahenta albo wybierz serię bez tego znacznika.
+
+### Jeśli formularz zgłasza błąd
+
+Sprawdź, czy jest numer kolejny `%N` i rok `%Y` lub `%SY`. Przy numeracji miesięcznej i dziennej dodaj miesiąc `%M` lub `%LM`, a tylko przy dziennej także dzień `%D` lub `%LD`. Usuń nieznane lub powtórzone znaczniki. W serii rocznej usuń miesiąc i dzień.
+
+Po sprawdzeniu podglądu wybierz **Dodaj**. Sprawdź, która seria jest domyślna dla wybranego typu dokumentu.
+
+## 4. Sprawdź numer w formularzu
+
+Otwórz **Nowa faktura** i sprawdź **Typ faktury** oraz **Format numeracji faktury**. Porównaj proponowany numer z wybraną serią i datą wystawienia. Podgląd w ustawieniach nie rezerwuje kolejnego numeru.
 
 <img src="/images/instructions-20260928/projects-sales-select-action.jpg" alt="Dane podstawowe nowej faktury z typem, formatem numeracji i informacją o generowanym numerze" />
 
-Jeśli potrzebujesz innej serii albo przenosisz fakturowanie z innego systemu, ustal docelową numerację z osobą odpowiedzialną za fakturowanie. Ta instrukcja dotyczy sprawdzenia istniejącej konfiguracji. Nie zmieniaj serii wyłącznie po to, aby obejrzeć podgląd.
+Jeśli numer jest inny niż oczekiwany, sprawdź ostatni wystawiony dokument w tej samej serii i okresie.
 
 [Wystaw pierwszą fakturę](/faq/intro/first-invoice) lub [przejdź do zaliczki z zamówienia](/faq/howto/advance-invoice).
