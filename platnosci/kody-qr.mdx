@@ -1,0 +1,106 @@
+---
+title: "Jak zapłacić pojedynczą fakturę kosztową kodem QR?"
+description: "Wyświetl kod QR płatności dla faktury w PLN, zeskanuj go aplikacją bankową i oznacz koszt jako opłacony po wykonaniu przelewu."
+---
+
+<Info>
+**Dla kogo:** osoby opłacające pojedyncze faktury kosztowe w PLN z aplikacji mobilnej banku.<br />
+**Uprawnienie:** **Koszty** oraz **Edycja danych dokumentów**.<br />
+**Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon (najwygodniej wyświetlić kod na komputerze i zeskanować telefonem) · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** Altera generuje kod QR w polskim standardzie bankowym (ZBP Standard 2D) dla jednej nieopłaconej faktury kosztowej w PLN. Zeskanowanie kodu wypełnia formularz przelewu w aplikacji banku, ale nie wykonuje płatności automatycznie.
+
+## Kiedy kod QR jest dostępny?
+
+Aby otworzyć **Kod QR płatności**, faktura kosztowa musi spełniać wszystkie warunki naraz:
+
+| Warunek | Komunikat, gdy warunek nie jest spełniony |
+| --- | --- |
+| Zaznaczona dokładnie jedna faktura | Akcja dotyczy pojedynczego dokumentu. |
+| Faktura nie jest jeszcze opłacona | `Akcja dostępna dla nieopłaconych kosztów.` |
+| Waluta dokumentu to PLN | `Akcja dostępna dla waluty PLN.` |
+| Poprawny polski rachunek odbiorcy (26 cyfr NRB lub `PL` + 26 cyfr) | `Akcja dostępna dla kosztów z polskim nr rachunku bankowego.` |
+| Dodatnia kwota pozostała do zapłaty | `Ta faktura nie ma dodatniej kwoty pozostałej do zapłaty.` |
+| Brak niepełnego dopasowania walutowego z banku | `Dopasowanie bankowe nie ma przeliczonej kwoty w walucie faktury. Uzupełnij je w Rozrachunkach.` |
+
+Przed opłaceniem faktury sprawdź [status weryfikacji kontrahenta i białej listy VAT](/koszty/weryfikacja-kontrahenta) oraz wymagane akceptacje w [e-Obiegu](/koszty/akceptacja-i-komentarze).
+
+## Jak wygenerować i zeskanować kod QR?
+
+<Tabs>
+  <Tab title="Ze szczegółów kosztu">
+    <Steps>
+      <Step title="Otwórz fakturę kosztową">
+        W **Koszty → Faktury** kliknij dokument i sprawdź sprzedawcę, numer rachunku, termin oraz pozostałą kwotę do zapłaty.
+      </Step>
+      <Step title="Otwórz okno Kod QR płatności">
+        Przy polu numeru rachunku kliknij ikonę **Pokaż kod QR płatności**.
+      </Step>
+      <Step title="Zeskanuj kod w aplikacji banku">
+        Otwórz skaner QR w aplikacji swojego banku i zeskanuj kod z ekranu. W oknie zobaczysz także **Odbiorcę**, **Konto** (z przyciskiem **Kopiuj numer konta**), **Kwotę** oraz **Tytuł przelewu**.
+      </Step>
+      <Step title="Zatwierdź przelew w banku i oznacz zapłatę">
+        Sprawdź dane w aplikacji banku i wyślij przelew. Dopiero po potwierdzeniu pełnej zapłaty kliknij **Oznacz jako opłacone** w oknie kodu QR (lub poczekaj na rozliczenie w [Rozrachunkach](/rozrachunki/przeglad)).
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Z listy kosztów">
+    <Steps>
+      <Step title="Zaznacz jedną fakturę">
+        W **Koszty → Faktury** zaznacz pole wyboru przy dokładnie jednym nieopłaconym dokumencie w PLN.
+      </Step>
+      <Step title="Wybierz Kod QR płatności">
+        Na pasku akcji kliknij **Kod QR płatności**.
+      </Step>
+      <Step title="Zeskanuj i zweryfikuj dane w banku">
+        Zeskanuj kod aplikacją bankową, porównaj numer konta, odbiorcę, kwotę i tytuł przelewu z fakturą, a następnie zatwierdź przelew w banku.
+      </Step>
+      <Step title="Zapisz zapłatę po przelewie">
+        Po wykonaniu przelewu na pełną kwotę kliknij **Oznacz jako opłacone**.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+<Check>
+Po skopiowaniu numeru rachunku zobaczysz komunikat `Numer konta skopiowany do schowka`. Po kliknięciu **Oznacz jako opłacone** pojawi się komunikat `Faktura oznaczona jako opłacona`, a okno kodu QR zamknie się automatycznie.
+</Check>
+
+<Warning>
+Samo wyświetlenie lub zeskanowanie kodu QR nie zleca ani nie potwierdza przelewu. Nie klikaj **Oznacz jako opłacone** przed wysłaniem pieniędzy w banku. Jeśli korzystasz z [Rozrachunków](/rozrachunki/przeglad), samo zaksięgowanie transakcji nie zmienia jeszcze statusu faktury: status aktualizuje się dopiero po potwierdzeniu dopasowania (automatyczne potwierdzanie działa wyłącznie w pakiecie **Business** przy włączonej automatyzacji i spełnieniu warunków dopasowania).
+</Warning>
+
+## Co zawiera kod QR i o czym pamiętać?
+
+- Kod korzysta z polskiego standardu **ZBP Standard 2D**, obsługiwanego przez główne polskie aplikacje bankowe.
+- Ze względu na limity standardu 2D nazwa odbiorcy jest skracana do 20 znaków, a tytuł przelewu (numer faktury) do 32 znaków. Zawsze sprawdź tytuł i odbiorcę w aplikacji banku przed wysłaniem przelewu.
+- Standard 2D nie przekazuje osobnej kwoty VAT dla Mechanizmu Podzielonej Płatności (MPP). Jeśli faktura wymaga MPP albo płacisz wiele faktur naraz, przygotuj [paczkę przelewów](/platnosci/paczki-przelewow) w module **Płatności**.
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Akcja dostępna dla kosztów z polskim nr rachunku bankowego.">
+    Na fakturze brakuje numeru rachunku albo wpisany numer nie jest polskim 26-cyfrowym numerem NRB / IBAN (`PL` + 26 cyfr). Otwórz szczegóły kosztu, uzupełnij poprawny rachunek, zapisz zmiany i spróbuj ponownie.
+  </Accordion>
+  <Accordion title="Akcja dostępna dla waluty PLN.">
+    Polski standard QR działa wyłącznie dla przelewów krajowych w PLN. Dla faktur walutowych i zagranicznych użyj przelewu w formacie **ISO 20022 XML (UTF-8)** w module [Płatności](/platnosci/paczki-przelewow).
+  </Accordion>
+  <Accordion title="Akcja dostępna dla nieopłaconych kosztów. / Ta faktura nie ma dodatniej kwoty pozostałej do zapłaty.">
+    Faktura jest już oznaczona jako opłacona albo dotychczasowe wpłaty pokryły jej kwotę. Sprawdź historię płatności na dokumencie.
+  </Accordion>
+  <Accordion title="Nie widzę przycisku Kod QR płatności">
+    Sprawdź, czy masz uprawnienie **Edycja danych dokumentów** w module **Koszty** oraz czy zaznaczyłeś dokładnie jeden wiersz na liście.
+  </Accordion>
+  <Accordion title="Faktura wymaga płatności w Mechanizmie Podzielonej Płatności (MPP)">
+    Kod QR nie przenosi osobnej kwoty VAT dla przelewu MPP. Zleć taki przelew ręcznie w banku albo wygeneruj plik ELIXIR z opcją **Mechanizm podzielonej płatności** w module [Płatności](/platnosci/paczki-przelewow).
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Jak wygenerować paczkę przelewów ELIXIR lub ISO 20022?](/platnosci/paczki-przelewow)
+- [Instrukcja ze zrzutami: przygotowanie przelewu za koszt](/faq/modules/payments)
+- [Jak weryfikować kontrahenta i białą listę VAT?](/koszty/weryfikacja-kontrahenta)
+- [Jak działają Rozrachunki?](/rozrachunki/przeglad)

@@ -1,0 +1,93 @@
+---
+title: "Dlaczego brakuje transakcji z banku lub nie można jej rozliczyć?"
+description: "Sprawdź połączenie EasyCheck, zgodę bankową i wyciąg MT940. Wyjaśnij konflikty dopasowań i ręczny status płatności."
+---
+
+<Info>
+**Dla kogo:** osoby obsługujące rachunki firmy i rozliczające płatności.<br />
+**Uprawnienie:** **Ustawienia firmy** do rachunków, **Finanse** do eksportu wyciągu. Do potwierdzania dopasowań wymagane są **Rozrachunki** i **Zarządzanie rozliczeniami**.<br />
+**Pakiet:** Open Banking i wyciągi od Solo, Rozrachunki od Team, automatyczne rozliczanie w Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** znajdź konkretny przelew po dacie, kwocie i rachunku. Jeśli go brakuje, sprawdź połączenie z bankiem. Jeśli jest na liście, ale faktura nadal ma saldo do zapłaty, sprawdź dopasowanie i wcześniejsze wpłaty.
+
+## Znajdź miejsce, w którym pojawił się problem
+
+<Tabs>
+  <Tab title="Brakuje transakcji">
+    <Steps>
+      <Step title="Sprawdź rachunek i okres">
+        W **Ustawienia → Firma → Rachunki bankowe** porównaj numer konta z wyciągiem banku. W kolumnie **Open Banking** sprawdź daty **Dane od** i **Integracja do**. Porównaj je z datą zaksięgowania przelewu.
+      </Step>
+      <Step title="Sprawdź zgodę w banku">
+        Jeśli przy rachunku widzisz **Przedawnione** lub połączenie nie jest aktywne, zaznacz jeden rachunek i wybierz **Połącz**. Przeczytaj warunki EasyCheck. Jeśli je akceptujesz, wybierz **Potwierdzam** i dokończ autoryzację w banku.
+      </Step>
+      <Step title="Sprawdź wynik synchronizacji">
+        Jeśli masz dostęp do modułu **Rozrachunki**, sprawdź czas ostatniej synchronizacji na karcie **Synchronizacja bankowa**. Przy statusie **Oczekuje na weryfikację** poczekaj na zakończenie weryfikacji. Wybierz **Odśwież**, aby zobaczyć aktualny stan połączenia. W Solo sprawdź status przy rachunku w ustawieniach firmy.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Problem z MT940">
+    Altera 3.3 pobiera transakcje przez Open Banking. Plik MT940 możesz wygenerować z tych danych do importu w programie księgowym. Na ekranie rachunków nie ma importu MT940 do Altera.
+
+    <Steps>
+      <Step title="Sprawdź źródło wyciągu">
+        W sekcji **Rachunki bankowe** zaznacz na próbę jeden rachunek z włączoną synchronizacją. Wybierz **Generuj Wyciąg**. Przy większym wyborze każdy rachunek musi mieć włączoną synchronizację. Jednocześnie możesz zaznaczyć do 10 rachunków.
+      </Step>
+      <Step title="Wygeneruj wyciąg za krótki okres">
+        W polu **Format** wybierz **MT940**. Ustaw **Od** i **Do** tak, aby objąć dzień ze znaną transakcją. Wybierz **Generuj**.
+      </Step>
+      <Step title="Sprawdź import u odbiorcy">
+        Porównaj numer rachunku, daty i kwoty z bankiem. Jeśli program księgowy odrzuca plik, sprawdź wybrany w nim format importu oraz rachunek docelowy. Zachowaj oryginalny plik i treść błędu. Przed kolejną próbą sprawdź, czy część operacji już trafiła do programu.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Przelew jest, faktura ma saldo">
+    <Steps>
+      <Step title="Otwórz transakcję w Rozrachunkach">
+        Porównaj kontrahenta, tytuł, kwotę i walutę z fakturą. Status **Automatyczne** oznacza propozycję. Jeśli dane się zgadzają, wybierz **Potwierdź** i sprawdź podsumowanie.
+      </Step>
+      <Step title="Wskaż dokument, jeśli brakuje propozycji">
+        Przy statusie **Bez propozycji** wybierz **Dopasuj**. Wskaż dokument, sprawdź kwotę przypisaną do faktury i wybierz **Zapisz dopasowanie**. Sprawdź, czy rozliczenie wymaga jeszcze potwierdzenia.
+      </Step>
+      <Step title="Porównaj wynik z wpłatami">
+        Sprawdź pozycje rozliczenia na fakturze. Przy częściowej wpłacie saldo powinno odpowiadać niezapłaconej części dokumentu.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+<Warning>
+Jeśli pojawi się **Ręczny status płatności**, porównaj ręczny wpis z historią rachunku. **Użyj danych bankowych** przyjmuje kwotę i status wynikające z rozliczenia bankowego. Jeśli wpis dotyczy innej wpłaty, przerwij operację i wyjaśnij różnicę z osobą, która go dodała.
+</Warning>
+
+<Check>
+Przelew jest na właściwym rachunku, a kwota na fakturze uwzględnia go tylko raz. Przy eksporcie MT940 sprawdź też liczbę operacji przyjętych przez program księgowy.
+</Check>
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Połączenie z bankiem wymaga pozwolenia biura na pokrycie kosztów. Skontaktuj się z właścicielem lub administratorem biura.">
+    Poproś biuro o sprawdzenie pozwolenia dla tej firmy. Kiedy biuro zgodzi się pokryć koszt połączenia, nadal trzeba udzielić zgody w banku.
+  </Accordion>
+  <Accordion title="Błąd synchronizacji">
+    Sprawdź, czy karta **Synchronizacja bankowa** podaje przyczynę błędu. Przy statusie **Autoryzacja wygasła** odnów zgodę w ustawieniach rachunku. Jeśli zgoda jest ważna i błąd się powtarza, przekaż wsparciu nazwę banku, końcówkę numeru rachunku, czas ostatniej synchronizacji i komunikat.
+  </Accordion>
+  <Accordion title="Dopasowania zmieniły się w międzyczasie. Odśwież dane i spróbuj ponownie.">
+    Wybierz **Odśwież**. Sprawdź, czy ktoś już rozliczył przelew, i porównaj aktualne kwoty przed kolejną próbą.
+  </Accordion>
+  <Accordion title="Suma dopasowań przekracza kwotę transakcji.">
+    Zsumuj części przypisane do dokumentów. Sprawdź, czy ta sama faktura nie została ujęta dwukrotnie. Przy różnych walutach sprawdź osobno kwotę w walucie przelewu i w walucie dokumentu.
+  </Accordion>
+  <Accordion title="Rozliczenie przekroczyłoby kwotę dokumentu (nadpłata).">
+    Sprawdź wcześniejsze wpłaty i kwotę pozostałą na fakturze. Jeśli przelew obejmuje kilka faktur, przypisz każdej właściwą część.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Sprawdź konfigurację Open Banking](/faq/howto/openBanking)
+- [Przejdź przez rozliczenie transakcji](/rozrachunki/przeglad)
+- [Sprawdź błędy pliku przelewów i kodu QR](/pomoc/bledy-platnosci)

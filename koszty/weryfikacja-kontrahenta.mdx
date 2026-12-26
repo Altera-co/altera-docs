@@ -1,0 +1,113 @@
+---
+title: "Jak weryfikować kontrahenta i rachunek bankowy na fakturze kosztowej?"
+description: "Rozróżnij Zatwierdź jednorazowo i Dodaj do zaufanych, sprawdź rachunek na białej liście VAT i reaguj na alert o nowym koncie."
+---
+
+<Info>
+**Dla kogo:** osoby weryfikujące faktury kosztowe, rachunki bankowe dostawców i listę zaufanych kontrahentów.<br />
+**Uprawnienie:** **Koszty** oraz **Edycja danych dokumentów** (do zapisywania faktur i dodawania do zaufanych podczas weryfikacji kosztu). W kartotece potrzebujesz uprawnienia **Kontrahenci**, a sam zapis na liście zaufanych wymaga **Ustawienia firmy** albo **Edycja danych dokumentów**.<br />
+**Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** gdy na koszcie pojawi się nowy dostawca albo (przy metodzie płatności **Przelew**) nieznany numer rachunku, Altera oznacza dokument statusem **Do weryfikacji**. Przy zapisie wybierasz **Zatwierdź jednorazowo** albo **Dodaj do zaufanych**. Zaufanie do dostawcy, zaufanie do konkretnego rachunku i sprawdzenie na **białej liście VAT** to trzy osobne mechanizmy.
+
+## Co oznaczają statusy weryfikacji kontrahenta?
+
+Na liście kosztów (kolumna **Weryfikacja kontrahenta**) oraz w szczegółach faktury (oznaczenie **KONTRAHENT: DO WERYFIKACJI**) zobaczysz jeden z trzech statusów:
+
+| Status | Co oznacza |
+| --- | --- |
+| **Do weryfikacji** | Sprzedawca nie jest zaufany (`Kontrahent nie jest na liście zaufanych.`) albo numer konta z faktury nie znajduje się na liście zaufanych kont tego dostawcy (`Konto bankowe nie jest na liście zaufanych.`). |
+| **Jednorazowo zatwierdzono** | Faktura została zapisana po ręcznym sprawdzeniu bez dodawania dostawcy do zaufanych. Kolejna faktura od tego samego sprzedawcy znów trafi do weryfikacji. |
+| **Zaufany kontrahent** | Dostawca jest na liście zaufanych w firmie. Kontrahenta można dodać także bez zapisanych rachunków; weryfikacja numeru rachunku działa wyłącznie przy metodzie płatności **Przelew** z podanym numerem konta. Sprawdzenie białej listy VAT jest osobną akcją. |
+
+## Zatwierdź jednorazowo czy Dodaj do zaufanych?
+
+Podczas zapisu kosztu ze statusem **Do weryfikacji** otworzy się okno **Weryfikacja kontrahenta** z pytaniem **Co chcesz zrobić?**.
+
+<Tabs>
+  <Tab title="Zatwierdź jednorazowo">
+    Wybierz przy jednorazowym zakupie, przy sprzedawcy będącym osobą fizyczną albo wtedy, gdy nie chcesz jeszcze ufać dostawcy na przyszłość. Faktura zostanie zapisana bez dodawania kontrahenta do listy zaufanych.
+  </Tab>
+  <Tab title="Dodaj do zaufanych">
+    Wybierz dla stałych dostawców po sprawdzeniu ich danych (NIP, nazwy i numeru rachunku). W formularzu określisz:
+    - **Poziom ryzyka** (**Niski**, **Średni** lub **Wysoki**),
+    - **Numery kont bankowych** (możesz je sprawdzić lub pobrać z białej listy),
+    - **Domyślne ustawienia płatności** (**Metoda płatności**, **Termin płatności (dni)** oraz opcję **Oznaczaj jako opłacona**),
+    - **Notatki**.
+  </Tab>
+</Tabs>
+
+<Steps>
+  <Step title="Otwórz koszt ze statusem Do weryfikacji">
+    Sprawdź nazwę sprzedawcy, NIP oraz numer konta z podglądu faktury (PDF lub FA(3)).
+  </Step>
+  <Step title="Zweryfikuj rachunek na białej liście VAT">
+    Przy polskim rachunku bankowym kliknij ikonę **Weryfikuj rachunek na białej liście VAT** (na liście lub w szczegółach dokumentu). Zaczekaj na wynik sprawdzenia.
+  </Step>
+  <Step title="Zapisz koszt i podejmij decyzję">
+    Kliknij **Zapisz** (przycisk **Zatwierdź** pojawia się wyłącznie przy wybranych błędach walidacji dokumentu). W oknie **Weryfikacja kontrahenta** wybierz **Zatwierdź jednorazowo** albo **Dodaj do zaufanych** i dokończ formularz zaufania.
+  </Step>
+</Steps>
+
+<Check>
+Po dodaniu dostawcy zobaczysz komunikat zaczynający się od `Kontrahent ... został dodany do listy zaufanych`. Po sprawdzeniu rachunku pojawi się komunikat `Rachunek jest zgodny z białą listą VAT.` albo ostrzeżenie `Rachunek nie figuruje na białej liście VAT.`.
+</Check>
+
+## Sprawdzenie rachunku na białej liście VAT
+
+Przy numerze rachunku na fakturze kosztowej Altera pokazuje aktualny stan weryfikacji w wykazie podatników VAT:
+
+- `Rachunek jest zgodny z białą listą VAT (...)`: rachunek był obecny na białej liście w dniu sprawdzenia.
+- `Rachunek był zgodny z białą listą VAT w dniu ...`: sprawdzenie pochodzi z wcześniejszego dnia; kliknij ikonę ponownie, aby odświeżyć wynik przed przelewem.
+- `Rachunek nie figuruje na białej liście VAT (...)`: numeru nie ma na białej liście dla tego NIP. Przed zapłatą wyjaśnij to z dostawcą.
+
+W oknie dodawania lub edycji zaufanego kontrahenta możesz też użyć przycisku **Sprawdź** przy konkretnym rachunku albo **Pobierz z białej listy**, aby automatycznie dopisać wszystkie rachunki widoczne dla tego NIP w rejestrze.
+
+## Nowy rachunek bankowy zaufanego kontrahenta
+
+Jeśli dostawca jest już na liście zaufanych, ale nowa faktura ma metodę płatności **Przelew** oraz numer rachunku spoza zapisanej listy kont tego dostawcy, Altera oznaczy ją statusem **Do weryfikacji** z informacją `Konto bankowe nie jest na liście zaufanych.`.
+
+<Warning>
+Zmiana numeru rachunku na fakturze stałego dostawcy to jeden z najczęstszych sygnałów próby wyłudzenia przelewu. Zanim dodasz nowe konto do zaufanych, potwierdź zmianę z kontrahentem niezależnym kanałem (na przykład telefonicznie) oraz sprawdź rachunek na białej liście VAT.
+</Warning>
+
+Po potwierdzeniu poprawności rachunku użyj opcji **Dodaj do zaufanych** na fakturze albo **Edytuj ustawienia** w kartotece dostawcy. Formularz podpowie numer rachunku z faktury przelewowej, abyś mógł zapisać go na liście zaufanych kont i zaktualizować status dokumentu.
+
+## Jak zmienić ustawienia lub usunąć kontrahenta z zaufanych?
+
+W module **Kontrahenci** otwórz kartotekę dostawcy i przewiń do sekcji zaufania:
+
+- **Edytuj ustawienia**: pozwala dodać lub usunąć rachunki bankowe, zmienić poziom ryzyka albo domyślne warunki płatności.
+- **Historia zmian**: otwiera **Historię zaufanego kontrahenta** z datami dodania, zmian rachunków, weryfikacji i anulowania.
+- **Usuń z zaufanych**: trwale cofa status zaufania po wpisaniu **Powodu usunięcia** (co najmniej 10 znaków) i kliknięciu **Potwierdź usunięcie**.
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Przycisk Dodaj do zaufanych jest nieaktywny">
+    Sprawdź komunikat pod przyciskiem:
+    - `Uzupełnij nazwę firmy, numer podatkowy i kraj jego nadania, aby dodać sprzedawcę do zaufanych.` (uzupełnij brakujące dane sprzedawcy; wcześniejsze istnienie kartoteki nie jest wymagane),
+    - `Dla osoby fizycznej dostępne jest zatwierdzenie jednorazowe. Jeśli sprzedawca jest firmą, wybierz typ „Firma”.`.
+  </Accordion>
+  <Accordion title="Rachunek nie figuruje na białej liście VAT.">
+    Sprawdź, czy numer NIP i numer rachunku zostały odczytane z faktury bez literówek. Jeśli dane są poprawne, skontaktuj się z dostawcą i nie zatwierdzaj płatności do czasu wyjaśnienia (dotyczy to zwłaszcza faktur powyżej progu ustawowego lub od czynnych podatników VAT).
+  </Accordion>
+  <Accordion title="Dodaję do zaufanych mimo braku danych w GUS lub różnic z kartoteką">
+    W formularzu zaufania możesz świadomie zaznaczyć jedną z opcji potwierdzenia (`Potwierdzam zaufanie mimo różnic danych. Zachowaj dane faktury i dotychczasowe dane kartoteki.` albo `Dodaję do zaufanych mimo braku potwierdzenia w GUS. Ta decyzja zostanie zapisana w historii.`). Decyzja zapisuje się w historii zmian.
+  </Accordion>
+  <Accordion title="Powód musi mieć co najmniej 10 znaków.">
+    Przy usuwaniu kontrahenta z listy zaufanych wpisz pełniejszy **Powód usunięcia** (minimum 10 znaków), aby przycisk **Potwierdź usunięcie** stał się aktywny.
+  </Accordion>
+  <Accordion title="Kontrahent jest zaufany, ale nie potwierdzono zatwierdzenia faktury. Odśwież dokument i sprawdź jego status.">
+    Odśwież szczegóły faktury i upewnij się, że numer rachunku na dokumencie zgadza się z kontem zapisanym u zaufanego kontrahenta.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Jak zarządzać bazą kontrahentów?](/kontrahenci/przeglad)
+- [Jak akceptować, zwracać i komentować koszty?](/koszty/akceptacja-i-komentarze)
+- [Jak przygotować przelew za koszt?](/platnosci/paczki-przelewow)
+- [Co oznaczają statusy w Altera?](/pomoc/slownik-statusow)

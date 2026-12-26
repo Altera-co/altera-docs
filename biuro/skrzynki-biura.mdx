@@ -1,0 +1,118 @@
+---
+title: "Jak podłączyć wspólną skrzynkę biura?"
+description: "Dodaj wspólny adres e-mail, ustaw przekierowanie poczty i rekordy DNS oraz wskaż, kto automatycznie dostaje nowe rozmowy."
+---
+
+<Info>
+**Dla kogo:** osoby konfigurujące pocztę biura rachunkowego.<br />
+**Uprawnienie:** właściciel lub administrator biura. Potrzebny jest też dostęp do ustawień poczty i domeny.<br />
+**Pakiet:** moduł nie zależy od pakietu firmy: Solo, Team lub Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** najwygodniej na komputerze, dostępne też na telefonie · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** w **Komunikacja → Skrzynki** dodaj adres, na przykład `biuro@twojadomena.pl`, przekieruj z niego pocztę do Altera i potwierdź rekordy DNS. Wiadomości od firm pojawią się wtedy w [Komunikacji](/biuro/komunikacja), a zespół odpowie z tego samego adresu.
+
+<Frame caption="Skrzynki biura: przycisk Dodaj skrzynkę (1) oraz kroki przekierowania poczty i DNS.">
+  <img src="/images/v3/office/mailboxes-desktop.webp" alt="Konfiguracja wspólnych skrzynek biura w Altera" />
+</Frame>
+
+## Dodaj skrzynkę
+
+<Steps>
+  <Step title="Otwórz Skrzynki">
+    W Biurze przejdź do **Komunikacja** i wybierz **Skrzynki**.
+  </Step>
+  <Step title="Wybierz Dodaj skrzynkę">
+    Wpisz **Nazwa skrzynki** i **Adres e-mail skrzynki**. Sprawdź adres dokładnie, bo później nie można go zmienić.
+  </Step>
+  <Step title="Ustaw automatyczne przypisanie">
+    W polu **Automatyczne przypisanie** wybierz, do kogo mają trafiać nowe rozmowy.
+  </Step>
+</Steps>
+
+<Check>
+Zobaczysz komunikat „Dodano wspólną skrzynkę.”, a pod wierszem skrzynki kolejne kroki konfiguracji.
+</Check>
+
+## Komu przypisywać nowe rozmowy?
+
+Wybierasz rolę, a nie konkretną osobę. Rozmowę dostaje ten, kto ma tę rolę w firmie nadawcy.
+
+| Ustawienie | Kiedy wybrać |
+| --- | --- |
+| **Nie przypisuj automatycznie** | Ktoś z zespołu rozdziela wiadomości ręcznie z kolejki **Nieprzypisane**. |
+| **Księgowy** lub **Księgowy (zastępstwo)** | Skrzynka służy do spraw księgowych. |
+| **Kadry i płace** lub **Kadry i płace (zastępstwo)** | Skrzynka służy do spraw kadrowych. |
+| **Opiekun** | Firma ma jedną osobę prowadzącą. |
+
+Automatyczne przypisanie działa, gdy Altera rozpozna firmę nadawcy, a firma ma [osobę w wybranej roli](/biuro/zespol). Połączenie adresu nadawcy z firmą zapamiętasz podczas [przypisywania rozmowy](/biuro/komunikacja). Nie ma osobnego ekranu z regułami.
+
+## Przekieruj pocztę do Altera
+
+Szczegóły konfiguracji otworzysz przez **Pokaż konfigurację**.
+
+<Steps>
+  <Step title="Skopiuj adres przekierowania">
+    W kroku **Przekierowanie poczty do Altera** wybierz **Kopiuj adres**.
+  </Step>
+  <Step title="Wybierz swojego dostawcę poczty">
+    Skorzystaj z instrukcji na ekranie dla Google Workspace, Microsoft 365 albo innego serwera.
+  </Step>
+  <Step title="Ustaw przekierowanie">
+    Zrób to w panelu poczty, zgodnie z wyświetloną instrukcją. Kod potwierdzenia z Gmaila przyjdzie do **Komunikacji** jako nowa rozmowa.
+  </Step>
+  <Step title="Wyślij wiadomość próbną">
+    Napisz na adres skrzynki z innego konta. Po odebraniu pierwszej wiadomości kolumna **Odbiór** pokaże **Aktywny**.
+  </Step>
+</Steps>
+
+<Warning>
+Microsoft 365 domyślnie blokuje przekierowania na zewnątrz organizacji. Jeśli widzisz błąd 5.7.520, administrator Twojej domeny musi zezwolić na przekierowanie.
+</Warning>
+
+## Włącz wysyłkę z adresu biura
+
+<Steps>
+  <Step title="Dodaj rekordy DNS">
+    Skopiuj wartości z tabeli **Typ**, **Host** i **Wartość** do panelu, w którym zarządzasz domeną.
+  </Step>
+  <Step title="Sprawdź DNS">
+    Wróć do Altera i wybierz **Sprawdź DNS**. Zmiany mogą zacząć działać dopiero po kilku godzinach.
+  </Step>
+</Steps>
+
+<Check>
+Skrzynka jest gotowa, gdy **Odbiór** ma stan **Aktywny**, a **Wysyłka** stan **Gotowa**.
+</Check>
+
+## Zarządzaj istniejącą skrzynką
+
+W menu skrzynki możesz zmienić jej nazwę i przypisanie, wrócić do instrukcji przekierowania i rekordów DNS albo wyłączyć skrzynkę.
+
+<Warning>
+**Wygeneruj nowy adres…** od razu wyłącza poprzedni adres przekierowania. Po tej zmianie popraw przekierowanie w panelu poczty, inaczej nowe wiadomości nie dotrą do Altera.
+</Warning>
+
+Odpowiedzi wysłane z Altera zobaczysz w **Komunikacji**. Nie pojawią się w folderze wysłanych Twojego programu pocztowego.
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Nie widzę widoku Skrzynki">
+    Widok mają tylko właściciel i administrator biura.
+  </Accordion>
+  <Accordion title="Odbiór pokazuje Czeka na przekierowanie">
+    Sprawdź, czy przekierowanie jest włączone i prowadzi na aktualny adres z Altera. Następnie wyślij wiadomość próbną.
+  </Accordion>
+  <Accordion title="Rekordy DNS nie są jeszcze aktywne.">
+    Porównaj wpisy w panelu domeny z tabelą w Altera. Jeśli się zgadzają, odczekaj kilka godzin i ponownie wybierz **Sprawdź DNS**.
+  </Accordion>
+  <Accordion title="Wiadomości przychodzą, ale nikt ich nie dostaje">
+    Sprawdź **Automatyczne przypisanie** oraz to, czy firma ma osobę w tej roli. Rozmowy nierozpoznanych nadawców są w kolejce **Bez firmy**.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Odpowiadaj na wiadomości w Komunikacji](/biuro/komunikacja)
+- [Przypisz opiekunów firm](/biuro/zespol)

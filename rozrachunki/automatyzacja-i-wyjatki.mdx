@@ -1,0 +1,155 @@
+---
+title: "Jak ustawić automatyzację i obsługiwać wyjątki w Rozrachunkach?"
+description: "Skonfiguruj automatyczne rozliczanie w pakiecie Business, rozlicz transakcje bez faktury, inne koszty, płatności częściowe i podzielone oraz cofnij błędy."
+---
+
+import { DocVideo } from "/snippets/doc-video.mdx";
+
+<Info>
+**Dla kogo:** osoby rozliczające wyciągi bankowe, konfigurujące reguły automatyzacji i wyjaśniające nietypowe transakcje.<br />
+**Uprawnienie:** **Rozrachunki** oraz **Zarządzanie rozliczeniami**. Konfiguracja automatycznego rozliczania wymaga dodatkowo uprawnienia **Zarządzanie automatyzacją**.<br />
+**Pakiet:** obsługa wyjątków i ręcznych dopasowań działa w pakietach **Team** i **Business**; przełącznik **Włącz automatyczne rozliczanie** jest dostępny wyłącznie w pakiecie **Business** ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon, dopasowania wielokrotne i konfigurację najwygodniej wykonać na komputerze · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** podstawowy obieg potwierdzania propozycji opisuje [przegląd Rozrachunków](/rozrachunki/przeglad). Gdy transakcja nie odpowiada jednej fakturze 1:1, używasz wyjątków (**Nie wymaga faktury**, **Utwórz inny koszt**, dopasowania **Częściowe** lub **Podzielone**), a w pakiecie Business możesz włączyć **Automatyczne rozliczanie** bardzo pewnych propozycji.
+
+<DocVideo
+  src="https://media.docs.altera.co/videos/v3/reconciliation/vid-07-v1.mp4"
+  poster="https://media.docs.altera.co/videos/v3/reconciliation/vid-07-v1-poster.webp"
+  captions="https://media.docs.altera.co/videos/v3/reconciliation/vid-07-v1-pl.vtt"
+  title="Rozrachunki: Pewność, potwierdzenie propozycji i Nie wymaga faktury"
+  caption="Rozrachunki: kolumna Pewność, filtr Automatyczne i obsługa wyjątku Nie wymaga faktury (25 s)."
+/>
+
+<Frame caption="Rozrachunki: kolumna Pewność (1) i przycisk Potwierdź automatyczne (2).">
+  <img src="/images/v3/payments/reconciliation-desktop.webp" alt="Lista transakcji w module Rozrachunki" />
+</Frame>
+
+## Automatyczne rozliczanie w pakiecie Business
+
+W pakiecie Business Altera może samodzielnie potwierdzać bardzo pewne dopasowania tą samą ścieżką, co ręczne potwierdzenie. Takie transakcje od razu otrzymują status **Rozliczone**.
+
+<Steps>
+  <Step title="Otwórz ustawienia automatyzacji">
+    W module **Rozrachunki** kliknij **Automatyzacja**. Przycisk wymaga uprawnienia **Zarządzanie automatyzacją**.
+  </Step>
+  <Step title="Włącz lub wyłącz automatyczne potwierdzanie">
+    Ustaw przełącznik **Włącz automatyczne rozliczanie**. Jeśli wolisz potwierdzać każdą transakcję ręcznie, pozostaw go wyłączony.
+  </Step>
+  <Step title="Dostosuj progi">
+    Po włączeniu przełącznika możesz wyregulować dwa parametry:
+    - **Próg pewności** (do 100%): minimalna pewność propozycji wymagana do automatycznego potwierdzenia.
+    - **Tolerancja procentowa** (od 0%): maksymalna dopuszczalna różnica procentowa kwoty.
+  </Step>
+  <Step title="Zapisz konfigurację">
+    Kliknij **Zapisz ustawienia**.
+  </Step>
+</Steps>
+
+<Check>
+Zobaczysz komunikat `Zapisano ustawienia automatyzacji.`. Transakcje niejednoznaczne, wymagające sprawdzenia walutowego albo kolidujące z ręcznym statusem płatności nadal poczekają na Twoją ręczną decyzję.
+</Check>
+
+## Wyjątek 1: Transakcja „Nie wymaga faktury”
+
+Użyj tej ścieżki dla operacji, do których nie ma i nie będzie faktury, na przykład podatków, składek ZUS albo przelewów między własnymi rachunkami firmy.
+
+<Steps>
+  <Step title="Otwórz transakcję">
+    Wybierz nierozliczoną transakcję i wskaż rodzaj operacji bez faktury (na przykład **Płatność podatku**, **Płatność ZUS** lub **Przelew własny**).
+  </Step>
+  <Step title="Potwierdź oznaczenie">
+    Kliknij **Potwierdź: nie wymaga faktury**.
+  </Step>
+</Steps>
+
+<Check>
+Transakcja otrzyma status **Nie wymaga faktury**. Altera nie utworzy dla niej kosztu w Finansach. Jeśli oznaczysz ją omyłkowo, użyj przycisku **Cofnij oznaczenie** (komunikat `Cofnięto oznaczenie „Nie wymaga faktury”`).
+</Check>
+
+## Wyjątek 2: Wydatek bez faktury („Utwórz inny koszt”)
+
+Dla transakcji wychodzącej, która stanowi rzeczywisty koszt firmy, ale nie ma faktury (na przykład prowizja lub opłata bankowa), użyj **Utwórz inny koszt**.
+
+<Steps>
+  <Step title="Uruchom formularz innego kosztu">
+    Otwórz nierozliczoną transakcję wychodzącą i wybierz **Utwórz inny koszt** (albo **Sprawdź i utwórz koszt** przy proponowanej opłacie bankowej).
+  </Step>
+  <Step title="Uzupełnij opis i klasyfikację">
+    **Kwota**, waluta i **Data** pochodzą z banku i nie podlegają edycji. Wybierz **Kategorię**, opcjonalnie **Projekt**, **Kontrahenta**, **Opis** oraz **Powód rozliczenia**.
+  </Step>
+  <Step title="Zapisz i rozlicz">
+    Kliknij **Utwórz i rozlicz**.
+  </Step>
+</Steps>
+
+<Check>
+Zobaczysz komunikat `Utworzono inny koszt i rozliczono transakcję.`. Powstaje prosty zapis kosztu powiązany z transakcją bez tworzenia faktury kosztowej.
+</Check>
+
+<Warning>
+Nie używaj **Utwórz inny koszt**, jeśli po prostu czekasz jeszcze na fakturę od dostawcy. Po jej otrzymaniu i dodaniu do **Kosztów** wydatek zostałby ujęty podwójnie.
+</Warning>
+
+## Wyjątek 3: Płatności częściowe, podzielone i walutowe
+
+| Przypadek | Jak go rozliczyć w Edytuj dopasowanie / Dopasuj | Na co zwrócić uwagę |
+| --- | --- | --- |
+| **Płatność częściowa** | Dopasuj fakturę i wpisz faktycznie zapłaconą część kwoty. Zapisz przyciskiem **Zapisz dopasowanie**. | Gdy suma dopasowań jest mniejsza od kwoty transakcji, rozliczenie zapisze się ze statusem **Częściowe**. |
+| **Płatność podzielona (kilka faktur jednym przelewem)** | Dodaj wszystkie opłacone dokumenty i ustaw przy każdym właściwą kwotę. | Suma dopasowań nie może przekroczyć kwoty transakcji (`Suma dopasowań przekracza kwotę transakcji. Zmniejsz kwoty dopasowań, aby zapisać.`). Gdy do transakcji przypiszesz więcej niż jeden dokument, pierwszeństwo ma status **Podzielone**, nawet przy pełnym rozliczeniu kwoty. |
+| **Inna waluta transakcji i dokumentu** | Po dopasowaniu dokumentu w innej walucie wpisz także kwotę w walucie dokumentu. | Bez tej kwoty nie zapiszesz dopasowania (`Podaj kwotę w walucie dokumentu dla dopasowań w innej walucie.`). |
+
+## Wyjątek 4: Konflikt „Ręczny status płatności”
+
+Jeśli faktura została wcześniej ręcznie oznaczona jako opłacona w **Sprzedaży** lub **Kosztach**, podczas potwierdzania rozliczenia Altera zapyta: `Dokument ma ręczny status płatności. Użyć kwoty i statusu wynikających z rozliczenia bankowego?`.
+
+1. Sprawdź w szczegółach faktury, czy ręczne oznaczenie dotyczy tej samej wpłaty z banku.
+2. Jeśli tak, kliknij **Użyj danych bankowych**.
+3. Przy pełnej zapłacie faktury możesz dodatkowo zaznaczyć **Zapamiętaj tę decyzję na 30 dni dla tej firmy**. Wybór działa tylko na tym urządzeniu, dla Twojego konta i przy pełnej zapłacie; częściowa zapłata lub cofnięcie rozliczenia nadal wymagają każdorazowego potwierdzenia.
+
+## Jak cofnąć błędne rozliczenie?
+
+<Steps>
+  <Step title="Otwórz rozliczoną transakcję">
+    Znajdź transakcję i kliknij **Cofnij rozliczenie**.
+  </Step>
+  <Step title="Podaj powód i potwierdź">
+    Wpisz **Powód cofnięcia** (zostanie zapisany w sekcji **Historia operacji**) i kliknij **Cofnij rozliczenie**.
+  </Step>
+</Steps>
+
+<Check>
+Zobaczysz komunikat `Cofnięto rozliczenie.`. Dopasowanie zostanie usunięte, a status płatności faktury przeliczony na nowo. Jeśli transakcja była rozliczona z innym kosztem, rekord innego kosztu pozostanie w Rozrachunkach, ale przestanie być rozliczony z tą transakcją.
+</Check>
+
+<Warning>
+**Cofnij rozliczenie** zmienia wyłącznie zapisy w Altera. Nie cofa przelewu ani nie zwraca pieniędzy w banku.
+</Warning>
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Inny koszt można utworzyć tylko dla transakcji wychodzącej">
+    Opcja **Utwórz inny koszt** nie działa dla wpływów na rachunek. Dla transakcji przychodzącej bez faktury sprawdź, czy brakuje faktury sprzedaży, albo użyj oznaczenia **Nie wymaga faktury** (na przykład przy przelewie własnym).
+  </Accordion>
+  <Accordion title="To rozliczenie zawiera inny koszt. Aby zmienić dopasowania, najpierw cofnij rozliczenie innego kosztu w panelu transakcji.">
+    Edytor dopasowań blokuje mieszanie faktur z już rozliczonym innym kosztem. Najpierw użyj **Cofnij rozliczenie** w panelu transakcji, a potem utwórz właściwe dopasowanie.
+  </Accordion>
+  <Accordion title="Automatyczne potwierdzanie nie jest dostępne w tym pakiecie.">
+    Przełącznik **Włącz automatyczne rozliczanie** oraz zbiorcza akcja **Potwierdź automatyczne** wymagają pakietu **Business** (funkcja `settlementsAdvanced`). Dla zbiorczego potwierdzania potrzebujesz dodatkowo obu uprawnień: **Zarządzanie rozliczeniami** oraz **Masowe potwierdzanie**. W pakiecie **Team** potwierdzaj propozycje pojedynczo i ręcznie.
+  </Accordion>
+  <Accordion title="Propozycja rozliczenia zmieniła się w międzyczasie. Odśwież dane i spróbuj ponownie.">
+    Podczas Twojej pracy zmieniła się transakcja lub dokument. Odśwież widok Rozrachunków, sprawdź aktualną propozycję i potwierdź ponownie.
+  </Accordion>
+  <Accordion title="Nie widzę przycisku Automatyzacja">
+    Sprawdź, czy firma ma pakiet **Business**, czy masz uprawnienie **Zarządzanie automatyzacją** w ustawieniach użytkowników oraz czy firma ma aktywną zgodę bankową i co najmniej jeden rachunek z włączoną synchronizacją.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Jak rozliczyć transakcje z banku z fakturami?](/rozrachunki/przeglad)
+- [Sprawdź rachunki i Open Banking](/faq/howto/openBanking)
+- [Co oznaczają statusy w Altera?](/pomoc/slownik-statusow)
+- [Jak zaprosić użytkownika i ustawić uprawnienia?](/start/uzytkownicy-i-uprawnienia)

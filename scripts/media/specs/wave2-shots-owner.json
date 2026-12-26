@@ -1,0 +1,30 @@
+{
+  "persona": "owner",
+  "theme": "company",
+  "shots": [
+    {
+      "id": "sales/recurring-desktop",
+      "route": "/c/:companyUsername/sales",
+      "viewport": "desktop",
+      "steps": [
+        { "action": "click-text", "target": "Reguły cykliczne", "exact": true, "waitMs": 1000 }
+      ],
+      "annotations": [
+        { "find": "Reguły cykliczne", "exact": true, "badge": 1, "pad": 6 },
+        { "find": "Filtry", "exact": true, "badge": 2, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "settings/contractors-desktop",
+      "route": "/c/:companyUsername/contractors",
+      "viewport": "desktop",
+      "annotations": [
+        { "find": "Kontrahenci", "badge": 1, "pad": 6 },
+        { "find": "Dodaj kontrahenta", "badge": 2, "pad": 6 },
+        { "find": "Filtry", "exact": true, "badge": 3, "pad": 6 }
+      ],
+      "dimOutside": false
+    }
+  ]
+}

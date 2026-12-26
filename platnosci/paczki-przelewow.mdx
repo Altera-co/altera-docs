@@ -1,0 +1,135 @@
+---
+title: "Jak wygenerować paczkę przelewów ELIXIR lub ISO 20022?"
+description: "Wybierz zaakceptowane faktury w Do płatności, dobierz kodowanie ELIXIR lub ISO 20022 XML, ustaw MPP i numer KSeF oraz sprawdź zakładkę Wygenerowane."
+---
+
+import { DocVideo } from "/snippets/doc-video.mdx";
+
+<Info>
+**Dla kogo:** osoby przygotowujące pojedyncze lub zbiorcze paczki przelewów do importu w bankowości elektronicznej.<br />
+**Uprawnienie:** **Płatności** oraz **Generowanie płatności** (dodawanie płatności ręcznych wymaga **Dodawanie płatności**).<br />
+**Pakiet:** Team i Business. W pakiecie Solo możesz opłacać pojedyncze faktury w PLN za pomocą [kodów QR płatności](/platnosci/kody-qr) ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon, eksport plików najwygodniej wykonać na komputerze · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** w **Płatności → Do płatności** zaznaczasz faktury (do 50 naraz), wskazujesz rachunek źródłowy firmy i generujesz plik **ELIXIR** (dla PLN) albo **ISO 20022 XML (UTF-8)** (dla walut obcych i przelewów zagranicznych). Wygenerowane pozycje trafiają do zakładki **Wygenerowane**, ale przelew wykonasz dopiero po imporcie pliku w banku.
+
+<DocVideo
+  src="https://media.docs.altera.co/videos/v3/payments/vid-06-v1.mp4"
+  poster="https://media.docs.altera.co/videos/v3/payments/vid-06-v1-poster.webp"
+  captions="https://media.docs.altera.co/videos/v3/payments/vid-06-v1-pl.vtt"
+  title="Płatności: lista Do płatności, zaznaczenie i paczka przelewów"
+  caption="Płatności: zaznaczenie faktur, podgląd paczki przelewów i zakładka Wygenerowane (17 s)."
+/>
+
+<Tabs>
+  <Tab title="Komputer">
+    <Frame caption="Płatności: Do płatności (1), Wygenerowane (2) i Filtry (3).">
+      <img src="/images/v3/payments/list-desktop.webp" alt="Lista faktur w module Płatności na komputerze" />
+    </Frame>
+  </Tab>
+  <Tab title="Telefon">
+    <Frame caption="Płatności na telefonie: Do płatności (1) i Wygenerowane (2).">
+      <img src="/images/v3/payments/list-mobile.webp" alt="Lista faktur w module Płatności na telefonie" />
+    </Frame>
+  </Tab>
+</Tabs>
+
+## Zanim zaczniesz
+
+- Upewnij się, że firma ma dodany co najmniej jeden rachunek w **Ustawienia → Firma → Rachunki bankowe** ([rachunki i Open Banking](/faq/howto/openBanking)). Bez rachunku źródłowego Altera zablokuje eksport komunikatem `Brak rachunku bankowego w ustawieniach firmy z którego ma zostać wykonany przelew`.
+- Sprawdź, czy faktury przeszły wymagany [e-Obieg](/koszty/akceptacja-i-komentarze) i mają status **Dane kompletne**.
+- W przypadku nowych dostawców lub zmienionych numerów kont sprawdź [weryfikację kontrahenta i białą listę VAT](/koszty/weryfikacja-kontrahenta).
+
+## Wygeneruj paczkę przelewów
+
+<Steps>
+  <Step title="Zaznacz faktury w zakładce Do płatności">
+    Otwórz **Płatności → Do płatności**, odfiltruj dokumenty według terminu, sprzedawcy lub statusu i zaznacz od 1 do 50 pozycji.
+  </Step>
+  <Step title="Otwórz okno Zapłać">
+    Kliknij **Utwórz płatność do kontrahenta** na pasku akcji. Jeśli którejś płatności brakuje danych odbiorcy, uzupełnij sekcję **Brakujące dane odbiorcy**.
+  </Step>
+  <Step title="Wybierz rachunek źródłowy i datę przelewu">
+    W polu **Z jakiego rachunku wykonać przelew** wskaż konto firmy. Domyślną datą wykonania jest termin płatności faktury. Aby ustawić inny dzień, zaznacz **Własna data wykonania przelewu** i wybierz **Datę płatności** (szczególnie gdy termin faktury już minął).
+  </Step>
+  <Step title="Ustaw opcje KSeF, MPP i format pliku">
+    Zdecyduj, czy włączyć **Użyj numeru KSeF, jeśli jest dostępny (cały eksport)**, sprawdź **Mechanizm podzielonej płatności** oraz właściwe **Kodowanie pliku ELIXIR** (dla przelewów krajowych PLN). Dla przelewów zagranicznych wybierz także **Koszty przelewu** (domyślnie **SHA**).
+  </Step>
+  <Step title="Utwórz i pobierz plik dla banku">
+    Kliknij **Utwórz płatność do kontrahenta** (dla bieżącego odbiorcy) albo **Utwórz wszystkie płatności** (dla całej zaznaczonej paczki). Zapisz pobrany plik i zaimportuj go w swoim banku.
+  </Step>
+</Steps>
+
+<Check>
+Zobaczysz komunikat `Pomyślnie utworzono płatność.` albo `Pomyślnie utworzono ... płatności.`, a dokumenty przeniosą się do zakładki **Wygenerowane** ze statusem **Wyeksportowana**.
+</Check>
+
+## ELIXIR a ISO 20022 XML (UTF-8)
+
+<Tabs>
+  <Tab title="ELIXIR (krajowe przelewy w PLN)">
+    W polu **Kodowanie pliku ELIXIR** dobierz kodowanie wymagane przez Twój bank:
+    - **UTF-8 (standardowe kodowanie bankowe)**: np. mBank, BNP, ING i PKO Biznes.
+    - **ISO-8859-2 (np. Santander, VW Bank PLI)**.
+    - **CP852 (PLI w Alior Business i BusinessPro)**.
+
+    Ustawienie zapisuje się osobno dla wybranego rachunku źródłowego i obowiązuje dla wszystkich przelewów ELIXIR z tego konta.
+  </Tab>
+  <Tab title="ISO 20022 XML (zagraniczne i walutowe)">
+    Płatności zagraniczne i walutowe (**ISO 20022**) są zawsze generowane w formacie **XML UTF-8**, niezależnie od kodowania ustawionego dla ELIXIR. W oknie przelewu możesz wybrać sposób pokrycia **Kosztów przelewu** (domyślnie dzielone **SHA**).
+  </Tab>
+</Tabs>
+
+## Mechanizm podzielonej płatności (MPP) przy płatności częściowej
+
+Altera ostrzega przed pominięciem MPP, gdy co najmniej jedna faktura w przelewie przekracza 15 000 zł brutto (obowiązek dotyczy pozycji z załącznika nr 15, art. 108a ust. 1a ustawy o VAT).
+
+Gdy zaznaczysz **Mechanizm podzielonej płatności** dla częściowo rozliczonej faktury:
+
+1. Sprawdź pole **VAT w tym przelewie**. Altera proponuje kwotę wyliczoną proporcjonalnie (`Wyliczono proporcjonalnie`) i pokazuje podział `Na rachunek VAT ... · Na rachunek rozliczeniowy ...`.
+2. Jeśli wcześniejsza wpłata obejmowała inną część podatku VAT, wpisz właściwą kwotę w dopuszczalnym zakresie (`Wpisz kwotę od 0,00 zł do ...`). W dowolnym momencie wrócisz do wyliczenia proporcjonalnego przyciskiem **Przywróć ...**.
+3. Jeśli cały VAT tej faktury został już wcześniej opłacony, wpisz `0,00 zł` i zaznacz **Potwierdzam, że VAT tej faktury został opłacony**. Pozostała kwota trafi wtedy do zwykłego przelewu.
+
+## Opcja „Użyj numeru KSeF, jeśli jest dostępny (cały eksport)”
+
+Zaznaczenie opcji **Użyj numeru KSeF, jeśli jest dostępny (cały eksport)** działa dla całej paczki przelewów. Dla faktur, które mają numer KSeF, Altera umieści go w danych przelewu (od 1 stycznia 2027 r. numer KSeF lub identyfikator zbiorczy będzie wymagany przy objętych obowiązkiem płatnościach za faktury, w tym w MPP). Po imporcie pliku w banku zweryfikuj tytuły przelewów przed podpisaniem paczki.
+
+## Zakładka Wygenerowane i akcja Utwórz ponownie
+
+W **Płatności → Wygenerowane** znajdziesz dokumenty, dla których wygenerowano plik (status **Wyeksportowana**):
+
+- **Pobierz**: pobiera plik faktury źródłowej (nie paczkę bankową; akcja nie działa dla płatności dodanych ręcznie).
+- **Utwórz ponownie**: ponownie otwiera okno **Zapłać**, aby wygenerować nowy plik przelewu (na przykład z innym kodowaniem ELIXIR lub nową datą).
+- **Oznacz jako opłaconą** / **Oznacz jako nieopłaconą**: ręczna zmiana statusu zapłaty, gdy nie korzystasz z [Rozrachunków](/rozrachunki/przeglad).
+
+<Warning>
+Status **Wyeksportowana** nie oznacza, że pieniądze opuściły konto. Z drugiej strony, zanim klikniesz **Utwórz ponownie**, upewnij się w bankowości elektronicznej, że poprzedni plik nie został już zaimportowany ani wysłany, aby nie zlecić podwójnego przelewu.
+</Warning>
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Brak rachunku bankowego w ustawieniach firmy z którego ma zostać wykonany przelew">
+    Dodaj rachunek firmowy w **Ustawienia → Firma → Rachunki bankowe** (możesz kliknąć przycisk **Dodaj rachunek** w komunikacie, jeśli masz uprawnienie **Ustawienia firmy**) i wróć do **Płatności**.
+  </Accordion>
+  <Accordion title="Polskie znaki w pliku ELIXIR nie wczytują się poprawnie w banku">
+    Zmień **Kodowanie pliku ELIXIR** (UTF-8, ISO-8859-2 albo CP852) na wymagane przez Twój bank i wygeneruj plik jeszcze raz przez **Utwórz ponownie** po sprawdzeniu, że poprzedni plik został odrzucony w banku.
+  </Accordion>
+  <Accordion title="Tej płatności brakuje danych, których nie można uzupełnić w tym oknie.">
+    Otwórz fakturę w **Kosztach** lub kartotekę dostawcy w **Kontrahentach**, uzupełnij brakujące dane (np. poprawny rachunek lub adres) i wróć do **Do płatności**.
+  </Accordion>
+  <Accordion title="Akcja niedostępna dla płatności dodanych ręcznie.">
+    Dla płatności zaimportowanych lub dodanych ręcznie nie ma pliku faktury do pobrania przyciskiem **Pobierz** ani akcji **Cofnij akceptację**. Możesz je natomiast usunąć, jeśli masz uprawnienie **Dodawanie płatności**.
+  </Accordion>
+  <Accordion title="Nie mogę wygenerować pliku płatności w pakiecie Solo">
+    Generowanie plików ELIXIR i ISO 20022 wymaga pakietu Team lub Business. W pakiecie Solo skorzystaj z [kodów QR płatności](/platnosci/kody-qr) w module **Koszty**.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Instrukcja ze zrzutami: przygotowanie przelewu za koszt](/faq/modules/payments)
+- [Jak zapłacić pojedynczą fakturę kodem QR?](/platnosci/kody-qr)
+- [Jak rozliczyć transakcje bankowe z fakturami?](/rozrachunki/przeglad)
+- [Jak ustawić automatyzację i obsługiwać wyjątki w Rozrachunkach?](/rozrachunki/automatyzacja-i-wyjatki)

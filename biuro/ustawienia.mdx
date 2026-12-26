@@ -1,0 +1,130 @@
+---
+title: "Jak ustawić harmonogramy, usługi i cenniki biura?"
+description: "Przygotuj szablony zadań cyklicznych, katalog usług i szablony cenników, a potem zastosuj je wielu firmom."
+---
+
+<Info>
+**Dla kogo:** osoby ustalające sposób pracy i rozliczeń biura rachunkowego.<br />
+**Uprawnienie:** właściciel lub administrator biura.<br />
+**Pakiet:** moduł nie zależy od pakietu firmy: Solo, Team lub Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon, zmiany dla wielu firm najwygodniej na komputerze · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** w **Ustawienia biura** tworzysz wzory, a potem przypisujesz je firmom. Firma dostaje własną kopię, więc późniejsza zmiana szablonu nie zmienia jej zadań ani cen.
+
+## Co znajdziesz w Ustawieniach biura?
+
+| Zakładka | Do czego służy |
+| --- | --- |
+| **Szablony harmonogramów** | Zadania cykliczne, na przykład miesięczne zamknięcie księgowe |
+| **Katalog usług** | Lista usług biura, sposób naliczania i ceny domyślne |
+| **Szablony cenników** | Zestawy usług i stawek do zastosowania w wielu firmach |
+
+Dane biura i ustawienia konta są w ogólnych ustawieniach, a nie w tym module.
+
+## Przygotuj i przypisz harmonogram
+
+<Steps>
+  <Step title="Utwórz szablon">
+    W zakładce **Szablony harmonogramów** wybierz **Nowy szablon** i podaj nazwę.
+  </Step>
+  <Step title="Dodaj zadania">
+    Szablon może mieć od 1 do 20 zadań. Dla każdego ustaw częstotliwość, termin i **Rola przy firmie**. Wybierasz rolę, a nie konkretną osobę.
+  </Step>
+  <Step title="Oznacz zadania obowiązkowe">
+    Zaznacz **Wymagane do zamknięcia okresu**, jeśli bez zadania nie można zakończyć miesiąca. Potem wybierz **Zapisz szablon**.
+  </Step>
+  <Step title="Przypisz firmom">
+    Przy szablonie wybierz **Przypisz firmom**, wskaż **Pierwszy okres** i zaznacz do 50 firm.
+  </Step>
+  <Step title="Sprawdź i potwierdź">
+    Wybierz **Sprawdź przypisanie**. Uzupełnij brakujących opiekunów, a potem potwierdź przyciskiem **Przypisz firmom**.
+  </Step>
+</Steps>
+
+<Check>
+Okno **Wynik przypisania** pokazuje liczbę firm i dodanych zadań. Harmonogram firmy znajdziesz w jej szczegółach, w zakładce **Harmonogram**.
+</Check>
+
+<Warning>
+Archiwizacja szablonu nie zatrzymuje zadań, które firmy już mają. Zmień lub zakończ je w harmonogramie danej firmy.
+</Warning>
+
+## Przygotuj katalog usług
+
+<Steps>
+  <Step title="Dodaj usługę">
+    W zakładce **Katalog usług** wybierz **Nowa usługa** i podaj nazwę.
+  </Step>
+  <Step title="Wybierz sposób naliczania">
+    Dopasuj go do umowy z firmą, korzystając z tabeli poniżej.
+  </Step>
+  <Step title="Ustaw cenę">
+    Podaj **Domyślna cena netto** i zapisz usługę.
+  </Step>
+</Steps>
+
+| Sposób naliczania | Jak działa |
+| --- | --- |
+| **Abonament miesięczny** | Stała kwota netto co miesiąc |
+| **Za godzinę** | Stawka za godzinę czasu dodatkowo płatnego. Taką usługę powiążesz z [czasem pracy](/biuro/czas-pracy) firmy. |
+| **Za jednostkę** | Ilość razy cena, na przykład za dokument lub pracownika |
+| **Wycena ręczna** | Kwotę wpisujesz przy rozliczeniu |
+
+Zmiana ceny domyślnej nie zmienia zapisanych szablonów ani warunków firm. Nieużywaną usługę wyłączysz przez **Wyłącz usługę**. Zapisane cenniki i historia pozostaną bez zmian.
+
+## Zastosuj cennik wielu firmom
+
+<Steps>
+  <Step title="Utwórz szablon cennika">
+    W zakładce **Szablony cenników** wybierz **Nowy szablon**, dodaj usługi z katalogu i ustaw stawki. Zapisz przez **Zapisz szablon**.
+  </Step>
+  <Step title="Wybierz firmy">
+    Przy szablonie wybierz **Zastosuj firmom** i zaznacz firmy.
+  </Step>
+  <Step title="Ustal warunki">
+    Wskaż **Od miesiąca** i podaj **Powód zmiany**. Wybierz **Sprawdź zmiany**.
+  </Step>
+  <Step title="Przejrzyj podgląd">
+    Przy firmach z oznaczeniem **Wymaga decyzji** porównaj zmiany. Rozwiąż problem albo wybierz **Wyklucz**.
+  </Step>
+  <Step title="Zapisz">
+    Użyj przycisku **Ustaw cennik** z liczbą firm. Zapis trwa na serwerze, więc możesz zamknąć aplikację.
+  </Step>
+</Steps>
+
+<Check>
+Wynik sprawdzisz w **Historia zastosowań**. Zapisane firmy mają oznaczenie **Potwierdzono zapis**.
+</Check>
+
+<Warning>
+Sprawdź miesiąc rozpoczęcia przed zapisem. Istniejące rozliczenia i ich lokalne korekty się nie zmienią, a późniejsze wersje cennika firmy pozostaną w mocy.
+</Warning>
+
+Cennik jednej firmy zmienisz bez szablonu, w panelu **Cennik firmy** w module [Fakturowanie](/biuro/fakturowanie).
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Nie widzę Ustawień biura">
+    Moduł mają tylko właściciel i administrator biura.
+  </Accordion>
+  <Accordion title="Przy firmie widzę Brak opiekuna">
+    Szablon wskazuje rolę, której nikt w tej firmie nie pełni. Wybierz **Przypisz opiekunów** i ponów sprawdzenie.
+  </Accordion>
+  <Accordion title="Zmiana szablonu nie zmieniła zadań lub cen firmy">
+    To zamierzone działanie, bo firma ma własną kopię. Zmień jej harmonogram lub cennik osobno albo zastosuj nową wersję szablonu cennika.
+  </Accordion>
+  <Accordion title="Szablon zmienił się od rozpoczęcia.">
+    Ktoś zapisał nową wersję. Wybierz **Wczytaj aktualny szablon** i sprawdź podgląd ponownie. Wybór firm pozostanie.
+  </Accordion>
+  <Accordion title="Usługa z tym kodem już istnieje, także wśród wyłączonych usług.">
+    Ustaw **Dostępność** na **Wszystkie** i poszukaj istniejącej usługi albo podaj inny kod.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Przygotuj kwoty do fakturowania](/biuro/fakturowanie)
+- [Przypisz opiekunów firm](/biuro/zespol)
+- [Sprawdź zadania zespołu](/biuro/nadzor)

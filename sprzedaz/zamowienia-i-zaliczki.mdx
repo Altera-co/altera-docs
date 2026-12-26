@@ -1,0 +1,98 @@
+---
+title: "Jak prowadzić zamówienia, pro formy, zaliczki i faktury końcowe?"
+description: "Wybierz właściwy dokument sprzedaży, powiąż zamówienie z zaliczkami i rozlicz całość na fakturze końcowej."
+---
+
+<Info>
+**Dla kogo:** osoby wystawiające oferty cenowe, zamówienia, zaliczki i rozliczenia końcowe w firmie.<br />
+**Uprawnienie:** **Sprzedaż** oraz **Wystawianie faktury**. Do podglądu dokumentów innych osób potrzebne jest uprawnienie **Podgląd faktur dodanych przez innych użytkowników**.<br />
+**Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** w Altera faktura zaliczkowa zawsze jest powiązana z **Zamówieniem**. Jedno zamówienie może mieć jedną lub kilka zaliczek, a całą transakcję zamykasz **fakturą końcową** albo zwykłą fakturą sprzedaży, jeśli zaliczek nie było.
+
+## Który dokument wybrać?
+
+| Dokument | Gdzie go znajdziesz | Wysyłka do KSeF | Kiedy go użyć |
+| --- | --- | --- | --- |
+| **Pro forma** | **Sprzedaż → Faktury** | nie | Gdy chcesz przekazać kupującemu propozycję zapłaty bez skutków podatkowych i bez wiązania z łańcuchem zaliczek. |
+| **Zamówienie** | **Sprzedaż → Zamówienia** | nie | Gdy dokumentujesz zakres i wartość sprzedaży, do której wystawisz zaliczki lub później fakturę sprzedaży. |
+| **Zaliczkowa** | **Sprzedaż → Faktury** | tak | Gdy dokumentujesz częściową albo pełną zaliczkę do konkretnego zamówienia. |
+| **Zal. końcowa** | **Sprzedaż → Faktury** | tak | Gdy rozliczasz zamówienie po wystawieniu co najmniej jednej faktury zaliczkowej. |
+
+Szczegółowe zrzuty ekranu dla pojedynczych dokumentów znajdziesz w osobnych instrukcjach: [faktura pro forma](/faq/howto/proforma), [pierwsza zaliczka z zamówienia](/faq/howto/advance-invoice), [kilka zaliczek do jednego zamówienia](/faq/howto/multiple-advances) oraz [faktura końcowa](/faq/howto/final-invoice).
+
+## Jak przejść od zamówienia do rozliczenia końcowego?
+
+<Steps>
+  <Step title="Utwórz zamówienie">
+    W **Sprzedaż** rozwiń strzałkę obok **Nowa faktura** i wybierz **Zamówienie** (lub utwórz je od razu w sekcji **Zamówienie** podczas wystawiania zaliczki w pełnym edytorze). Zapisz je przyciskiem **Stwórz zamówienie**. Dokument pojawi się w zakładce **Zamówienia**.
+  </Step>
+  <Step title="Wystaw jedną lub kilka zaliczek">
+    W **Sprzedaż → Zamówienia** zaznacz zamówienie i wybierz **Nowa zaliczka** (szybki formularz z kwotą lub procentem) albo **Nowa zaliczka w pełnym edytorze**. Przy kolejnych zaliczkach wracasz do tego samego zamówienia: Altera pokazuje **Poprzednie zaliczki** oraz pole **Pozostało z zamówienia**.
+  </Step>
+  <Step title="Wystaw dokument zamykający">
+    Jeśli do zamówienia wystawiono zaliczki, użyj **Wystaw fakturę końcową** (z poziomu zamówienia albo z menu **Więcej akcji** na fakturze zaliczkowej). Jeśli zamówienie nie ma żadnych zaliczek, wybierz przy zamówieniu **Wystaw fakturę sprzedaży**.
+  </Step>
+  <Step title="Sprawdź powiązania, płatność i KSeF">
+    W szczegółach dokumentu końcowego sprawdź sekcję **Faktury powiązane**, **Podsumowanie** (wartość zaliczek, wartość końcową i kwotę do zapłaty), osobny status płatności oraz kolumnę **KSeF: Status**.
+  </Step>
+</Steps>
+
+<Check>
+W zakładce **Zamówienia** kolumny **Zafakturowano** i **Pozostało** pokazują bieżący postęp rozliczenia. Gdy zaliczki pokryją już całą wartość zamówienia, na pasku akcji pojawi się bezpośrednio przycisk **Wystaw fakturę końcową**.
+</Check>
+
+<Warning>
+Wystawienie zamówienia, pro formy, zaliczki albo faktury końcowej nie oznacza, że pieniądze wpłynęły na rachunek. Pole **Faktura już opłacona** zaznaczaj wyłącznie po faktycznym potwierdzeniu wpłaty.
+</Warning>
+
+## Kiedy użyć szybkiego formularza zaliczki, a kiedy pełnego edytora?
+
+<Tabs>
+  <Tab title="Nowa zaliczka (szybki formularz)">
+    Użyj, gdy stawki VAT, nabywca i pozycje pochodzą wprost z zamówienia, a zmieniasz głównie **Kwotę zaliczki**, datę, numerację lub metodę płatności. W każdej chwili możesz przejść do szerszego widoku przyciskiem **Przejdź do pełnego edytora**.
+  </Tab>
+  <Tab title="Nowa zaliczka w pełnym edytorze">
+    Użyj, gdy potrzebujesz dodatkowych pól niedostępnych w szybkim oknie, na przykład **Podstawy prawnej zwolnienia** z VAT, uwag, projektu lub załączników, albo gdy chcesz dopiero utworzyć zamówienie wewnątrz formularza zaliczki.
+  </Tab>
+</Tabs>
+
+## Zasady powiązań, o których warto pamiętać
+
+- **KSeF przed fakturą końcową:** gdy w firmie działa KSeF, sprawdź, czy zaliczki zostały przyjęte, zanim wystawisz fakturę końcową. Faktury **Zamówienie** i **Pro forma** nie trafiają do KSeF.
+- **Status WYSŁANA:** aby utworzyć dokument powiązany bezpośrednio z pro formy lub zaliczki, dokument pierwotny musi mieć status **WYSŁANA**. Jeśli nie był wysłany, Altera wyświetli komunikat `Przed powiązaniem musisz wysłać fakturę pierwotną`.
+- **Jedno zamówienie na fakturze końcowej:** na jednej fakturze końcowej połączysz tylko zaliczki wystawione do tego samego zamówienia.
+- **Korekta zaliczki:** jeśli musisz skorygować samą fakturę zaliczkową, otwórz ją i wybierz **Wystaw fakturę korygującą** w menu akcji. Ta opcja jest dostępna tylko wtedy, gdy zaliczka ma status **WYSŁANA** i nie ma jeszcze powiązanej faktury końcowej.
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="To zamówienie jest już rozliczone.">
+    Wartość wystawionych zaliczek lub faktury końcowej pokryła już kwotę zamówienia. Otwórz powiązane dokumenty, aby sprawdzić wystawione faktury.
+  </Accordion>
+  <Accordion title="Zamówienie ma wystawione zaliczki. Wystaw fakturę końcową.">
+    Użyłeś akcji **Wystaw fakturę sprzedaży** na zamówieniu z zaliczkami. Zamiast zwykłej faktury wybierz **Wystaw fakturę końcową**, aby prawidłowo odliczyć wcześniejsze zaliczki.
+  </Accordion>
+  <Accordion title="Zamówienie nie ma wystawionych zaliczek. Wystaw fakturę sprzedaży.">
+    Fakturę końcową wystawia się wyłącznie po co najmniej jednej zaliczce. Dla zamówienia bez zaliczek użyj **Wystaw fakturę sprzedaży**.
+  </Accordion>
+  <Accordion title="Kwota zaliczki przekracza pozostałą kwotę do rozliczenia.">
+    Wpisana kwota zaliczki jest większa niż wartość widoczna w polu **Pozostało z zamówienia**. Zmniejsz kwotę zaliczki albo sprawdź wcześniejsze zaliczki na zamówieniu.
+  </Accordion>
+  <Accordion title="Fakturę końcową można wystawić wyłącznie dla zaliczek z jednego zamówienia.">
+    Na liście **Faktury** zaznaczono zaliczki należące do różnych zamówień. Zaznacz dokumenty z jednego zamówienia albo uruchom **Wystaw fakturę końcową** bezpośrednio z zakładki **Zamówienia**.
+  </Accordion>
+  <Accordion title="Zamówienie ma już fakturę sprzedaży lub końcową. Otwórz powiązane dokumenty.">
+    Zamówienie zostało już zamknięte innym dokumentem. Sprawdź powiązane faktury, zanim wystawisz kolejny dokument.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Jak wystawić fakturę zaliczkową z zamówienia?](/faq/howto/advance-invoice)
+- [Jak wystawić kilka zaliczek do jednego zamówienia?](/faq/howto/multiple-advances)
+- [Jak wystawić fakturę końcową po zaliczce?](/faq/howto/final-invoice)
+- [Jak wystawić fakturę pro forma?](/faq/howto/proforma)
+- [Kiedy edytować szkic, kiedy wystawić korektę, a kiedy usunąć fakturę?](/sprzedaz/korekty-i-anulowanie)

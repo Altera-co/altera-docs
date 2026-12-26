@@ -1,0 +1,83 @@
+---
+title: "Co zrobić, gdy eksport jest pusty lub brakuje pliku?"
+description: "Sprawdź zakres dat, zakładkę, zaznaczenie i uprawnienia. Wybierz format dla sprzedaży lub kosztów i znajdź gotowy plik."
+---
+
+<Info>
+**Dla kogo:** osoby przekazujące dokumenty księgowości lub pobierające pliki.<br />
+**Uprawnienie:** **Sprzedaż** lub **Koszty** i **Generowanie raportów** w odpowiednim module. Do pobierania z modułu **Pliki** potrzebujesz dostępu do modułu i kategorii dokumentu.<br />
+**Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** najpierw znajdź na liście jeden dokument, którego brakuje. Sprawdź aktywną zakładkę, daty i zaznaczenie. Przy zaznaczonych wierszach Altera eksportuje wskazane dokumenty. Przy pustym zaznaczeniu korzysta z filtrów listy.
+
+## Sprawdź zakres na jednym dokumencie
+
+<Steps>
+  <Step title="Wybierz firmę i zakładkę">
+    Otwórz **Sprzedaż → Faktury** albo **Koszty → Faktury**. W sprzedaży sprawdź, czy dokument nie pozostał w zakładce **Szkice**. W kosztach sprawdź też **Do weryfikacji** i **Odrzucone**.
+  </Step>
+  <Step title="Porównaj daty">
+    Otwórz **Filtry**. Sprawdź, której daty dotyczy okres. Faktura wystawiona 31 marca i dodana 2 kwietnia trafi do różnych miesięcy zależnie od tego, czy wybierzesz datę wystawienia, czy dodania. Sprawdź też wyszukiwaną frazę, status i kontrahenta.
+  </Step>
+  <Step title="Sprawdź zaznaczenie">
+    Zaznacz znalezioną fakturę i otwórz eksport. Komunikat „Zostaną wyeksportowane zaznaczone dokumenty.” oznacza, że do pliku trafi tylko wybór. Jeśli potrzebujesz całego okresu, wróć do listy, usuń zaznaczenie i wyszukiwaną frazę, ustaw właściwy okres i wybierz **Eksportuj**.
+  </Step>
+  <Step title="Potwierdź zakres i format">
+    Sprawdź aktywne filtry w oknie eksportu lub liczbę zaznaczonych pozycji na liście. W polu **Format eksportu** wybierz format uzgodniony z odbiorcą. Wybierz **Eksportuj plik**.
+  </Step>
+</Steps>
+
+## Wybierz właściwy rodzaj pliku
+
+<Tabs>
+  <Tab title="Sprzedaż">
+    W **Sprzedaż → Faktury** wybierz **PDF** do odczytu lub **Excel** do analizy tabeli. Do wymiany danych masz też **JPK_FA(4)** i **KSeF FA(3)**. Dostępne są formaty **Symfonia FK**, **Symfonia FK v2**, **Comarch Optima**, **enova365**, **WAPRO XML**, **Fakt XML** i **InsERT EDI++**.
+
+    Jeśli chcesz pobrać więcej niż 50 wystawionych faktur, użyj **Eksportuj wybrane** i wybierz **PDF**.
+  </Tab>
+  <Tab title="Koszty">
+    W **Koszty → Faktury** możesz wybrać **PDF**, **Excel**, **KSeF FA(3)** i te same formaty programów księgowych co w sprzedaży. Dodatkowo dostępny jest **Import specjalny FI**. Format **JPK_FA(4)** znajdziesz tylko w sprzedaży.
+  </Tab>
+  <Tab title="Pliki">
+    W **Pliki → Dokumenty** zaznacz potrzebne pozycje i wybierz **Pobierz**. Otrzymasz oryginalny plik lub archiwum ZIP z kilkoma dokumentami. Jeśli księgowość oczekuje tabeli danych z faktur, rozpocznij eksport w sprzedaży lub kosztach.
+  </Tab>
+</Tabs>
+
+## Gdzie jest duży eksport?
+
+Po zleceniu eksportu w firmie zobaczysz komunikat „Rozpoczęto przygotowanie eksportu. Plik otworzy się automatycznie, gdy będzie gotowy.” Pozostaw Altera otwartą i sprawdź pobieranie w przeglądarce. Przy dużej liczbie dokumentów przygotowanie pliku może potrwać.
+
+Jeśli zlecenie ma osobne powiadomienie, otwórz **Powiadomienia** i wybierz **Wszystkie** w zakładce z filtrem. Odszukaj komunikat o gotowym eksporcie i otwórz plik. Eksport uruchomiony z listy firmy może otworzyć się bez osobnego wpisu w powiadomieniach.
+
+<Check>
+Otwórz plik. Porównaj okres, liczbę pozycji i numer szukanej faktury z listą w Altera. Jeśli plik ma trafić do programu księgowego, sprawdź też, ile dokumentów ten program przyjął.
+</Check>
+
+<Warning>
+Po usunięciu filtrów w eksporcie mogą znaleźć się dokumenty spoza uzgodnionego okresu. Przed przekazaniem pliku sprawdź ponownie firmę, zakres i odbiorcę.
+</Warning>
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Brak dokumentów zgodnych z wybranymi filtrami eksportu.">
+    Sprawdź, czy widzisz dokument w bieżącej zakładce. Usuń po jednym warunku i sprawdź, po którym faktura wraca na listę. Spróbuj wyeksportować tylko ten dokument.
+  </Accordion>
+  <Accordion title="Inna osoba ma więcej faktur w tym samym okresie">
+    Porównaj aktywne filtry i zakładkę. Sprawdź uprawnienie **Podgląd faktur dodanych przez innych użytkowników** w odpowiednim module. Samo **Generowanie raportów** nie rozszerza zakresu widocznych faktur.
+  </Accordion>
+  <Accordion title="Nie widzę przycisku eksportu">
+    W sprzedaży wybierz **Faktury**. Zakładki **Reguły cykliczne** i **Zamówienia** nie mają tej akcji. Na telefonie sprawdź menu **Więcej**. Jeśli lista zawiera dokumenty, sprawdź uprawnienie **Generowanie raportów**.
+  </Accordion>
+  <Accordion title="Nie udało się przygotować eksportu. Spróbuj ponownie.">
+    Sprawdź pobrane pliki. Jeśli brakuje wyniku, ponów próbę dla krótszego okresu. Gdy problem wraca, podaj wsparciu firmę, godzinę próby, moduł, okres, format i komunikat błędu.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Wyeksportuj faktury sprzedaży](/faq/howto/invoice-export)
+- [Pobierz dokumenty z Plików](/faq/howto/doc-export)
+- [Sprawdź powiadomienia](/faq/howto/notifications)

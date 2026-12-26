@@ -1,0 +1,78 @@
+---
+title: "Jak zalogować się i włączyć weryfikację dwuetapową?"
+description: "Wybierz metodę logowania, skonfiguruj kod jednorazowy i sprawdź, na których urządzeniach Twoje konto jest aktywne."
+---
+
+<Info>
+**Dla kogo:** każda osoba z kontem w Altera.<br />
+**Uprawnienie:** nie jest wymagane.<br />
+**Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** do logowania hasłem możesz dodać drugi krok (MFA). Wybierz kod z e-maila albo z aplikacji autoryzującej. Jeśli firma wymaga Microsoft Entra ID, zaloguj się kontem służbowym.
+
+## Zaloguj się na swoje konto
+
+<Tabs>
+  <Tab title="Adres e-mail i hasło">
+    <Steps>
+      <Step title="Otwórz Altera">
+        Uruchom aplikację lub wejdź na [app.altera.co/login](https://app.altera.co/login). Wpisz **Adres e-mail** i hasło. Wybierz **Zaloguj**.
+      </Step>
+      <Step title="Potwierdź logowanie">
+        Jeśli widzisz **Wprowadź kod autoryzacyjny**, sprawdź, skąd pobrać kod. Wpisz go z wiadomości e-mail lub z aplikacji autoryzującej.
+      </Step>
+    </Steps>
+
+    Jeśli nie pamiętasz hasła, wybierz **Przypomnij hasło**, podaj adres konta i wybierz **Resetuj hasło**. Otwórz link z wiadomości, wpisz nowe hasło i wybierz **Ustaw nowe hasło**.
+  </Tab>
+  <Tab title="Konto firmowe lub logowanie zewnętrzne">
+    Wybierz przycisk dostawcy, którego używasz do logowania w Altera (Google, Apple lub Microsoft). Przy logowaniu firmowym przez Microsoft Entra ID (SSO) wybierz **Zaloguj przez Microsoft** i wskaż konto służbowe. Dokończ weryfikację w Microsoft. Po wygaśnięciu sesji użyj tego samego przycisku.
+  </Tab>
+</Tabs>
+
+## Dodaj drugi krok do logowania hasłem
+
+<Steps>
+  <Step title="Wybierz metodę">
+    Otwórz **Ustawienia → Bezpieczeństwo → Weryfikacja dwuetapowa**. Wybierz **E-mail**, aby otrzymywać kod na adres konta. Jeśli wolisz generować kody na telefonie, wybierz **Aplikacja** i przejdź do następnego kroku.
+  </Step>
+  <Step title="Połącz aplikację autoryzującą">
+    Zeskanuj w niej kod QR wyświetlony w Altera. Jeśli konfigurujesz wszystko na jednym telefonie, możesz skopiować klucz widoczny pod kodem QR i wkleić go w aplikacji autoryzującej. Wróć do Altera i wpisz wygenerowany sześciocyfrowy kod.
+  </Step>
+  <Step title="Sprawdź logowanie">
+    Pozostaw ustawienia otwarte. W prywatnym oknie przeglądarki zaloguj się adresem i hasłem. Wprowadź nowy kod z wybranego źródła.
+  </Step>
+</Steps>
+
+<Check>
+Po wpisaniu kodu widzisz swoją firmę. Wróć do pierwszego okna i sprawdź, czy w ustawieniach nadal jest wybrana właściwa metoda.
+</Check>
+
+<Warning>
+Altera 3.3 nie wyświetla zestawu kodów odzyskiwania. Klucz spod kodu QR służy do konfiguracji aplikacji. Nie przekazuj go nikomu. Przy zmianie telefonu wybierz **Skonfiguruj ponownie** i sprawdź nowy kod przed usunięciem starej konfiguracji.
+</Warning>
+
+## Zabezpiecz telefon i sprawdź sesje
+
+W aplikacji zainstalowanej ze sklepu otwórz **Ustawienia → Bezpieczeństwo → Logowanie biometryczne**. Wybierz **Włącz logowanie biometryczne** i potwierdź tożsamość na telefonie. W przeglądarce ta funkcja jest niedostępna.
+
+W **Ustawienia → Bezpieczeństwo → Zalogowane urządzenia** znajdź oznaczenie **To urządzenie**. Porównaj ostatnią aktywność pozostałych urządzeń. Jeśli nie rozpoznajesz sesji, wybierz **Wyloguj ze wszystkich urządzeń** i potwierdź. Wylogujesz się także tutaj.
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Czy po zmianie hasła mogę pominąć kod?">
+    Zmiana hasła nie zastępuje drugiego kroku. Jeśli utracisz dostęp do telefonu lub skrzynki, skorzystaj z odnośnika [wsparcie@altera.co](mailto:wsparcie@altera.co) na ekranie wprowadzania kodu. Nie wysyłaj hasła ani kodów.
+  </Accordion>
+  <Accordion title="Firma wymaga logowania przez Microsoft">
+    Sprawdź, czy wybrano konto właściwej organizacji. Jeśli konto wymaga powiązania z Altera, skontaktuj się z administratorem IT firmy.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Rozwiąż problem z hasłem lub kodem](/pomoc/logowanie)
+- [Zainstaluj Altera na telefonie](/start/instalacja-na-telefonie)
+- [Przełącz firmę lub konto](/start/przelaczanie-firm-i-kont)
