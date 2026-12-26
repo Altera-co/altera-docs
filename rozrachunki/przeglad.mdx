@@ -3,6 +3,8 @@ title: "Jak rozliczyć transakcje z banku z fakturami?"
 description: "Połącz bank, sprawdź propozycje dopasowań i potwierdź rozliczenie, aby zaktualizować status płatności."
 ---
 
+import { DocVideo } from "/snippets/doc-video.mdx";
+
 <Info>
 **Dla kogo:** osoby rozliczające wpływy i wydatki firmy.<br />
 **Uprawnienie:** **Rozrachunki** i **Zarządzanie rozliczeniami**. Dodatkowo **Masowe potwierdzanie** oraz **Zarządzanie automatyzacją**, jeśli z nich korzystasz.<br />
@@ -11,6 +13,18 @@ description: "Połącz bank, sprawdź propozycje dopasowań i potwierdź rozlicz
 </Info>
 
 **W skrócie:** Altera porównuje transakcje z banku z fakturami i pokazuje propozycje. Status **Automatyczne** to nadal propozycja. Faktura zmieni status płatności dopiero po potwierdzeniu.
+
+<DocVideo
+  src="https://media.docs.altera.co/videos/v3/reconciliation/vid-07-v1.mp4"
+  poster="https://media.docs.altera.co/videos/v3/reconciliation/vid-07-v1-poster.webp"
+  captions="https://media.docs.altera.co/videos/v3/reconciliation/vid-07-v1-pl.vtt"
+  title="Rozrachunki: Pewność, potwierdzenie propozycji i Nie wymaga faktury"
+  caption="Moduł Rozrachunki: kolumna Pewność, filtr Automatyczne, podgląd potwierdzenia i Nie wymaga faktury (25 s)."
+/>
+
+<Frame caption="Rozrachunki: kolumna Pewność (1) i akcja Potwierdź automatyczne (2).">
+  <img src="/images/v3/payments/reconciliation-desktop.webp" alt="Moduł Rozrachunki z kolumną Pewność i przyciskiem Potwierdź automatyczne" />
+</Frame>
 
 ## Co zawiera Twój pakiet?
 
@@ -26,6 +40,10 @@ description: "Połącz bank, sprawdź propozycje dopasowań i potwierdź rozlicz
 <Steps>
   <Step title="Sprawdź połączenie z bankiem">
     Otwórz **Rozrachunki**. Karta **Synchronizacja bankowa** pokazuje status, datę ostatniej synchronizacji i liczbę transakcji **Do rozliczenia**. Jeśli bank nie jest połączony, przejdź do [rachunków i Open Banking](/faq/howto/openBanking).
+
+    <Frame caption="Ustawienia rachunków bankowych (1) i przycisk Dodaj nowy rachunek (2).">
+      <img src="/images/v3/payments/bank-accounts-desktop.webp" alt="Lista rachunków bankowych i integracja bankowa w ustawieniach firmy" />
+    </Frame>
   </Step>
   <Step title="Wybierz transakcję">
     Zacznij od statusu **Automatyczne**. Użyj wyszukiwania i filtrów, aby zawęzić listę do rachunku, dat lub kwoty.

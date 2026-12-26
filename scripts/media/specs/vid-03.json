@@ -1,0 +1,65 @@
+{
+  "id": "vid-03",
+  "version": "v1",
+  "title": "Konfiguracja połączenia KSeF i pobierania dokumentów w Altera",
+  "persona": "owner",
+  "theme": "company",
+  "layout": "desktop",
+  "route": "/c/:companyUsername/settings",
+  "startWaitMs": 2000,
+  "note": "Splice blurred MF Aplikacja Podatnika KSeF portal segment between steps 2 and 3",
+  "beats": [
+    {
+      "title": "Otwórz Ustawienia firmy i wyszukaj integrację KSeF",
+      "action": "hold",
+      "target": "Ustawienia",
+      "holdMs": 1800
+    },
+    {
+      "title": "Przejdź do ekranu Ustawienia integracji KSeF",
+      "action": "route",
+      "route": "/c/:companyUsername/settings/integrations/ksef",
+      "holdMs": 1600
+    },
+    {
+      "title": "Sprawdź aktywne wysyłanie faktur do KSeF po nadaniu uprawnień",
+      "action": "hold",
+      "target": "Wysyłanie faktur do KSeF",
+      "zoom": 1.18,
+      "holdMs": 2000
+    },
+    {
+      "title": "Skonfiguruj Pobieranie dokumentów z KSeF",
+      "action": "hold",
+      "target": "Pobieranie dokumentów z KSeF",
+      "zoom": 1.22,
+      "holdMs": 2000
+    },
+    {
+      "title": "Uruchom ręczne sprawdzenie przyciskiem Pobierz teraz",
+      "action": "hold",
+      "target": "Pobierz teraz",
+      "zoom": 1.26,
+      "holdMs": 1800
+    },
+    {
+      "title": "Sprawdź fakturę sprzedaży z nadanym Numerem KSeF",
+      "action": "route",
+      "route": "/c/:companyUsername/sales?previewInvoice=990002",
+      "holdMs": 1900
+    },
+    {
+      "title": "Otwórz moduł Koszty, aby pobierać faktury zakupowe",
+      "action": "route",
+      "route": "/c/:companyUsername/expenses",
+      "holdMs": 1600
+    },
+    {
+      "title": "Uruchamiaj ręczne pobieranie przyciskiem Pobierz z KSeF",
+      "action": "hold",
+      "target": "Pobierz z KSeF",
+      "zoom": 1.22,
+      "holdMs": 1900
+    }
+  ]
+}

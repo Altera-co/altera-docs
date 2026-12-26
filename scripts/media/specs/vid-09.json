@@ -1,0 +1,69 @@
+{
+  "id": "vid-09",
+  "version": "v1",
+  "title": "Wiadomości 3.3: filtry, wątek, skróty J/K i zakładka Dokumenty",
+  "persona": "owner",
+  "theme": "company",
+  "layout": "desktop",
+  "route": "/c/:companyUsername/messages",
+  "startWaitMs": 2000,
+  "beats": [
+    {
+      "title": "Otwórz moduł Wiadomości z widokami Moje i Dokumenty",
+      "action": "hold",
+      "target": "Moje",
+      "exact": true,
+      "zoom": 1.15,
+      "holdMs": 1800
+    },
+    {
+      "title": "Zawęź listę szybkim filtrem Nieodczytane",
+      "action": "click-text",
+      "target": "Nieodczytane",
+      "exact": true,
+      "holdMs": 1600
+    },
+    {
+      "title": "Wyłącz filtr Nieodczytane, aby wrócić do wszystkich wątków",
+      "action": "click-text",
+      "target": "Nieodczytane",
+      "exact": true,
+      "holdMs": 1500
+    },
+    {
+      "title": "Otwórz wątek Nowy termin płatności",
+      "action": "click-text",
+      "target": "Nowy termin płatności",
+      "holdMs": 1600
+    },
+    {
+      "title": "Przeczytaj odpowiedź księgowej przy powiązanej fakturze",
+      "action": "hold",
+      "target": "Natalia Kozłowska",
+      "zoom": 1.15,
+      "holdMs": 1800
+    },
+    {
+      "title": "Przejdź do kolejnego wątku skrótem J",
+      "action": "key",
+      "key": "j",
+      "hud": "J",
+      "holdMs": 1600
+    },
+    {
+      "title": "Wróć do poprzedniego wątku skrótem K",
+      "action": "key",
+      "key": "k",
+      "hud": "K",
+      "holdMs": 1600
+    },
+    {
+      "title": "Przełącz na zakładkę Dokumenty, aby przeglądać wątki przy fakturach",
+      "action": "click-text",
+      "target": "Dokumenty",
+      "exact": true,
+      "zoom": 1.15,
+      "holdMs": 1900
+    }
+  ]
+}

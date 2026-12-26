@@ -192,7 +192,7 @@ try {
       if (!hit) throw new Error(`Beat ${i + 1} target not found: ${beat.target}`);
       targetRect = hit.rect;
       await clickWithRipple(page, hit.rect[0] + hit.rect[2] / 2, hit.rect[1] + hit.rect[3] / 2, lookup);
-      await settle(page, beat.holdMs || 1400, 12000);
+      await settle(page, beat.holdMs || 1400, 2000);
     } else if (beat.action === 'type') {
       await page.keyboard.type(beat.text || '', { delay: beat.delayMs || 35 });
       await page.waitForTimeout(beat.holdMs || 900);
@@ -205,7 +205,7 @@ try {
       await page.mouse.wheel(0, dy);
       await page.waitForTimeout(beat.holdMs || 1200);
     } else if (beat.action === 'route') {
-      await navigateRoute(page, beat.route, beat.holdMs || 1600);
+      await navigateRoute(page, beat.route, beat.holdMs || 1600, { settleQuietMs: 400, settleTimeoutMs: 1500 });
       await injectOverlay(page);
     } else {
       throw new Error(`Unknown video beat action: ${beat.action}`);

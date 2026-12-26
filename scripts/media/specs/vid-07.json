@@ -1,0 +1,85 @@
+{
+  "id": "vid-07",
+  "version": "v1",
+  "title": "Rozrachunki: Pewność, potwierdzenie propozycji i Nie wymaga faktury",
+  "persona": "owner",
+  "theme": "company",
+  "layout": "desktop",
+  "route": "/c/:companyUsername/reconciliation",
+  "startWaitMs": 2800,
+  "beats": [
+    {
+      "title": "Otwórz moduł Rozrachunki i sprawdź kolumnę Pewność",
+      "action": "hold",
+      "target": "Pewność",
+      "zoom": 1.18,
+      "holdMs": 2600
+    },
+    {
+      "title": "Odfiltruj automatyczne dopasowania bankowe",
+      "action": "click-text",
+      "target": "Automatyczne",
+      "holdMs": 2000
+    },
+    {
+      "title": "Przejrzyj proponowane połączenia wpłat z fakturami",
+      "action": "hold",
+      "target": "Restauracja Pod Jesionem",
+      "zoom": 1.15,
+      "holdMs": 2400
+    },
+    {
+      "title": "Kliknij Potwierdź automatyczne, aby otworzyć podgląd zatwierdzenia",
+      "action": "click-text",
+      "target": "Potwierdź automatyczne",
+      "zoom": 1.18,
+      "holdMs": 2200
+    },
+    {
+      "title": "Sprawdź listę dopasowań gotowych do masowego potwierdzenia",
+      "action": "hold",
+      "target": "Potwierdź",
+      "zoom": 1.15,
+      "holdMs": 1800
+    },
+    {
+      "title": "Zamknij okno podglądu potwierdzania",
+      "action": "key",
+      "key": "Escape",
+      "hud": "Esc",
+      "holdMs": 1400
+    },
+    {
+      "title": "Przełącz filtr na transakcje Bez propozycji",
+      "action": "click-text",
+      "target": "Bez propozycji",
+      "holdMs": 2000
+    },
+    {
+      "title": "Otwórz przelew podatkowy do Urzędu skarbowego",
+      "action": "click-text",
+      "target": "Urząd skarbowy",
+      "holdMs": 1500
+    },
+    {
+      "title": "Sprawdź opcję oznaczenia transakcji jako Nie wymaga faktury",
+      "action": "hold",
+      "target": "Potwierdź: nie wymaga faktury",
+      "zoom": 1.18,
+      "holdMs": 1900
+    },
+    {
+      "title": "Zamknij szczegóły transakcji klawiszem Esc",
+      "action": "key",
+      "key": "Escape",
+      "hud": "Esc",
+      "holdMs": 1400
+    },
+    {
+      "title": "Wróć do widoku Wszystkie transakcje w Rozrachunkach",
+      "action": "click-text",
+      "target": "Wszystkie",
+      "holdMs": 2400
+    }
+  ]
+}

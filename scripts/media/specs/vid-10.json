@@ -1,0 +1,82 @@
+{
+  "id": "vid-10",
+  "version": "v1",
+  "title": "Biuro: Moja praca, Firmy, Mój czas, Nadzór i Komunikacja",
+  "persona": "accountant",
+  "theme": "office",
+  "prefs": {
+    "office_first_entry_v1_8": true
+  },
+  "layout": "desktop",
+  "route": "/work",
+  "startWaitMs": 2000,
+  "beats": [
+    {
+      "title": "Rozpocznij dzień w module Moja praca",
+      "action": "hold",
+      "target": "Dodaj zadanie",
+      "zoom": 1.15,
+      "holdMs": 1800
+    },
+    {
+      "title": "Sprawdź szybkie akcje nagłówka: Dodaj wykonaną pracę i Wpisz podatki",
+      "action": "hold",
+      "target": "Dodaj wykonaną pracę",
+      "zoom": 1.18,
+      "holdMs": 1800
+    },
+    {
+      "title": "Przejdź do widoku Firmy, aby ocenić postęp miesiąca",
+      "action": "route",
+      "route": "/work/companies",
+      "holdMs": 1800
+    },
+    {
+      "title": "Przełącz tabelę Firmy na zakładkę Kwoty",
+      "action": "click-text",
+      "target": "Kwoty",
+      "exact": true,
+      "holdMs": 1800
+    },
+    {
+      "title": "Otwórz zakładkę Kartoteka z danymi obsługiwanych firm",
+      "action": "click-text",
+      "target": "Kartoteka",
+      "exact": true,
+      "holdMs": 1800
+    },
+    {
+      "title": "Sprawdź ewidencję godzin w widoku Mój czas",
+      "action": "route",
+      "route": "/work/history",
+      "holdMs": 1600
+    },
+    {
+      "title": "Przejrzyj podsumowanie czasu pracy",
+      "action": "hold",
+      "target": "Mój czas",
+      "zoom": 1.16,
+      "holdMs": 1800
+    },
+    {
+      "title": "Sprawdź sprawy wymagające decyzji w Nadzór Do kontroli",
+      "action": "route",
+      "route": "/organization/control",
+      "holdMs": 1800
+    },
+    {
+      "title": "Otwórz moduł Komunikacja ze sprawami od firm",
+      "action": "route",
+      "route": "/office/communication",
+      "holdMs": 1800
+    },
+    {
+      "title": "Przełącz widok na Skrzynki biura lub Moje wątki",
+      "action": "hold",
+      "target": "Skrzynki",
+      "exact": true,
+      "zoom": 1.15,
+      "holdMs": 1800
+    }
+  ]
+}

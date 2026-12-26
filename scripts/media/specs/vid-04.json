@@ -1,0 +1,62 @@
+{
+  "id": "vid-04",
+  "version": "v1",
+  "title": "Koszty: Pobierz z KSeF oraz szczegóły OCR i VAT faktury",
+  "persona": "owner",
+  "theme": "company",
+  "layout": "desktop",
+  "route": "/c/:companyUsername/expenses",
+  "startWaitMs": 2000,
+  "beats": [
+    {
+      "title": "Otwórz moduł Koszty i zakładkę Do weryfikacji",
+      "action": "hold",
+      "target": "Do weryfikacji",
+      "exact": true,
+      "zoom": 1.15,
+      "holdMs": 1900
+    },
+    {
+      "title": "Uruchom ręczną synchronizację przyciskiem Pobierz z KSeF",
+      "action": "click-text",
+      "target": "Pobierz z KSeF",
+      "zoom": 1.22,
+      "holdMs": 1800
+    },
+    {
+      "title": "Przełącz na zakładkę Faktury z pełną listą kosztów",
+      "action": "click-text",
+      "target": "Faktury",
+      "exact": true,
+      "holdMs": 1800
+    },
+    {
+      "title": "Otwórz najnowszą fakturę z KSeF od Glinka Polska",
+      "action": "route",
+      "route": "/c/:companyUsername/expenses?selectedInvoice=995001",
+      "holdMs": 1900
+    },
+    {
+      "title": "Sprawdź rozpoznane dane dostawcy, kwoty i termin płatności",
+      "action": "hold",
+      "target": "Sprzedawca",
+      "zoom": 1.15,
+      "holdMs": 2000
+    },
+    {
+      "title": "Otwórz zakładkę e-Obieg i sprawdź bieżący etap akceptacji",
+      "action": "click-text",
+      "target": "e-Obieg",
+      "exact": true,
+      "zoom": 1.16,
+      "holdMs": 2000
+    },
+    {
+      "title": "Sprawdź historię decyzji i akcje akceptacji w e-Obiegu",
+      "action": "hold",
+      "target": "Zaakceptuj koszt",
+      "zoom": 1.18,
+      "holdMs": 2000
+    }
+  ]
+}

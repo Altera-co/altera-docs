@@ -1,0 +1,91 @@
+{
+  "id": "vid-05",
+  "version": "v1",
+  "status": "deferred-missing-demo-mock",
+  "note": "Deferred: GET /cost/workflow/v2/configuration has no fixture in altera-app/assets/mock/altera_api/",
+  "title": "Konfigurator e-Obiegu 3.1 oraz oś czasu faktury 995001",
+  "persona": "owner",
+  "theme": "company",
+  "layout": "desktop",
+  "route": "/c/:companyUsername/settings/expenses/workflow",
+  "startWaitMs": 2200,
+  "beats": [
+    {
+      "title": "Otwórz ustawienia e-Obiegu i sprawdź sekcję Proces",
+      "action": "hold",
+      "target": "Proces",
+      "exact": true,
+      "zoom": 1.15,
+      "holdMs": 2600
+    },
+    {
+      "title": "Przejdź do sekcji Kategorie i osoby",
+      "action": "click-text",
+      "target": "Kategorie i osoby",
+      "exact": true,
+      "holdMs": 2000
+    },
+    {
+      "title": "Przypisz osoby odpowiedzialne do kategorii kosztów",
+      "action": "hold",
+      "target": "Kategorie i osoby",
+      "exact": true,
+      "holdMs": 2200
+    },
+    {
+      "title": "Otwórz sekcję Limity i ścieżki autoryzacji płatności",
+      "action": "click-text",
+      "target": "Limity i ścieżki",
+      "exact": true,
+      "holdMs": 2000
+    },
+    {
+      "title": "Przejdź do zakładki Zasady e-Obiegu",
+      "action": "click-text",
+      "target": "Zasady",
+      "exact": true,
+      "zoom": 1.15,
+      "holdMs": 2000
+    },
+    {
+      "title": "Uruchom symulator przyciskiem Sprawdź przykładową fakturę",
+      "action": "click-text",
+      "target": "Sprawdź przykładową fakturę",
+      "zoom": 1.18,
+      "holdMs": 2200
+    },
+    {
+      "title": "Przetestuj przebieg akceptacji bez publikowania zmian",
+      "action": "hold",
+      "holdMs": 2200
+    },
+    {
+      "title": "Zamknij okno symulacji klawiszem Esc",
+      "action": "key",
+      "key": "Escape",
+      "hud": "Esc",
+      "holdMs": 1400
+    },
+    {
+      "title": "Otwórz fakturę kosztową 995001 w module Koszty",
+      "action": "route",
+      "route": "/c/:companyUsername/expenses?selectedInvoice=995001",
+      "holdMs": 2200
+    },
+    {
+      "title": "Przejdź na zakładkę e-Obieg na panelu dokumentu",
+      "action": "click-text",
+      "target": "e-Obieg",
+      "exact": true,
+      "zoom": 1.15,
+      "holdMs": 2200
+    },
+    {
+      "title": "Przewiń oś czasu decyzji i komentarzy w e-Obiegu",
+      "action": "scroll",
+      "direction": "down",
+      "amount": 320,
+      "holdMs": 2400
+    }
+  ]
+}

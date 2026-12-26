@@ -3,7 +3,17 @@ title: "Jak wysłać fakturę i sprawdzić jej status w KSeF?"
 description: "Wybierz wysyłkę od razu lub pod koniec dnia, sprawdź numer KSeF i dowiedz się, kiedy można poprawić fakturę."
 ---
 
+import { DocVideo } from "/snippets/doc-video.mdx";
+
 ## Wybierz moment wysyłki
+
+<DocVideo
+  src="https://media.docs.altera.co/videos/v3/sales/vid-02-v1.mp4"
+  poster="https://media.docs.altera.co/videos/v3/sales/vid-02-v1-poster.webp"
+  captions="https://media.docs.altera.co/videos/v3/sales/vid-02-v1-pl.vtt"
+  title="Pierwsza faktura sprzedaży, KSeF oraz PDF w innym języku"
+  caption="Sprzedaż i KSeF: nowa faktura, wysyłka, numer KSeF i PDF w innym języku (29 s)."
+/>
 
 W **Ustawienia → Integracje → KSeF** sprawdź **Wysyłanie faktur do KSeF**. Pro forma, zamówienie i nota obciążeniowa nie trafiają do KSeF. Gdy wyłączysz **Wysyłanie faktur dla osób prywatnych**, nowe faktury B2C wystawisz bez wysyłki. Zmiana nie przerywa już rozpoczętych wysyłek ani obsługi powiązanych korekt.
 
@@ -13,21 +23,43 @@ W formularzu sprzedaży wybierz czynność odpowiednią dla dokumentu.
 - **Wyślij do KSeF**, jeśli chcesz wystawić fakturę i od razu przekazać ją do KSeF.
 - **Wystaw fakturę**, jeśli chcesz ją wystawić bez natychmiastowej wysyłki. Sprawdź w szczegółach, czy dokument trafił do kolejki offline24.
 
-<img alt="Akcje wystawiania faktury" src="/images/ksef/actions.png"></img>
-
 Jeżeli przy fakturze widzisz **Oczekuje na wysłanie** i komunikat o offline24, Altera planuje wysyłkę pod koniec dnia. Możesz ją przyspieszyć przyciskiem **Wyślij do KSeF teraz**. Niedostępność KSeF może opóźnić przekazanie dokumentu.
 
-<img alt="Faktura oczekuje na wysyłkę" src="/images/ksef/pending.png"></img>
+<Frame caption="Faktura oczekująca na wysyłkę w trybie offline24: przycisk Wyślij do KSeF teraz (1) i zakładka Historia (2).">
+  <img src="/images/v3/ksef/invoice-unsent-990001-desktop.webp" alt="Szczegóły faktury oczekującej na wysyłkę do KSeF w trybie offline24" />
+</Frame>
 
 Dopiero po przyjęciu faktury sprawdź **Numer KSeF**. Dane Urzędowego Poświadczenia Odbioru (UPO) mogą pojawić się później. Na liście możesz włączyć kolumnę **KSeF: UPO ID**.
 
-<img alt="Faktura odebrana przez KSeF" src="/images/ksef/accepted.png"></img>
+<Tabs>
+  <Tab title="Komputer">
+    <Frame caption="Faktura przyjęta w KSeF: zakładka FA(3) (1), Pobierz (2) i Historia (3).">
+      <img src="/images/v3/sales/preview-990002-desktop.webp" alt="Podgląd faktury przyjętej w KSeF na komputerze" />
+    </Frame>
+  </Tab>
+  <Tab title="Telefon">
+    <Frame caption="Podgląd faktury przyjętej w KSeF na telefonie.">
+      <img src="/images/v3/sales/preview-990002-mobile.webp" alt="Podgląd faktury przyjętej w KSeF na telefonie" />
+    </Frame>
+  </Tab>
+</Tabs>
 
 ## Odczytaj status konkretnej faktury
 
 Otwórz **Sprzedaż → Faktury**, [wyszukaj numer dokumentu](/faq/howto/search-filters) i odczytaj kolumnę **KSeF: Status**. Jeśli jej nie widzisz, [dostosuj kolumny](/faq/howto/table-columns).
 
-<img src="/images/instructions-20260928/ksef-status-list.jpg" alt="Lista faktur z osobnymi statusami dokumentu, płatności i KSeF" />
+<Tabs>
+  <Tab title="Komputer">
+    <Frame caption="Lista sprzedaży: zakładka Faktury (1), Nowa faktura (2) i kolumna KSeF: Status (3).">
+      <img src="/images/v3/sales/list-desktop.webp" alt="Lista faktur sprzedaży z osobnymi statusami dokumentu, płatności i KSeF" />
+    </Frame>
+  </Tab>
+  <Tab title="Telefon">
+    <Frame caption="Lista sprzedaży na telefonie.">
+      <img src="/images/v3/sales/list-mobile.webp" alt="Lista faktur sprzedaży na telefonie" />
+    </Frame>
+  </Tab>
+</Tabs>
 
 | Status | Co zrobić |
 | --- | --- |
@@ -37,17 +69,13 @@ Otwórz **Sprzedaż → Faktury**, [wyszukaj numer dokumentu](/faq/howto/search-
 | **Błąd** (`ERROR`) | Przeczytaj komunikat. Przy błędzie technicznym skorzystaj z **Ponów wysyłkę do KSeF**, gdy akcja jest dostępna. Przy błędzie danych najpierw sprawdź wskazane pole. |
 | **Odrzucona** (`REJECTED`) | KSeF nie przyjął faktury. Sprawdź przyczynę, popraw dane, jeśli edycja jest dostępna, i ponów wysyłkę. |
 
-Przyjęcie faktury i zapłata to osobne zdarzenia. W tym przykładzie faktura ma numer KSeF, ale nadal oczekuje na [wpłatę](/faq/intro/partial-payment).
-
-<img src="/images/instructions-20260928/ksef-accepted-details.jpg" alt="Szczegóły faktury z informacją Zaakceptowana, numerem KSeF i osobnym statusem NIEOPŁACONA" />
+Przyjęcie faktury i zapłata to osobne zdarzenia. Faktura może mieć już numer KSeF i jednocześnie oczekiwać na [wpłatę](/faq/intro/partial-payment).
 
 ## Kiedy potwierdzenie transakcji blokuje edycję?
 
 Jeśli dokument czeka na numer KSeF, możesz przekazać kupującemu **potwierdzenie transakcji**, gdy aplikacja udostępnia tę opcję. Potwierdzenie kieruje do KSeF i nie zastępuje faktury ani UPO.
 
 Przed pobraniem lub wysłaniem potwierdzenia sprawdź dane. W trybie offline24 Altera utrwala źródłowy XML potrzebny do kodów QR. Od tego momentu treść pozostaje tylko do odczytu, nawet jeśli dokument nadal czeka na wysyłkę lub został odrzucony.
-
-<img src="/images/instructions-20260928/ksef-waiting-details.jpg" alt="Faktura oczekująca na wysłanie z wyjaśnieniem trybu offline24 i przyciskiem Wyślij do KSeF teraz" />
 
 ## Jak wyjaśnić błąd danych?
 

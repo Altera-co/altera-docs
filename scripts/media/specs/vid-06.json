@@ -1,0 +1,80 @@
+{
+  "id": "vid-06",
+  "version": "v1",
+  "title": "Płatności: lista Do płatności, zaznaczenie i paczka przelewów",
+  "persona": "owner",
+  "theme": "company",
+  "layout": "desktop",
+  "route": "/c/:companyUsername/payments",
+  "startWaitMs": 2000,
+  "prefs": {
+    "payments_sort_ascending": true
+  },
+  "beats": [
+    {
+      "title": "Otwórz moduł Płatności na zakładce Do płatności",
+      "action": "hold",
+      "target": "Do płatności",
+      "exact": true,
+      "zoom": 1.15,
+      "holdMs": 2200
+    },
+    {
+      "title": "Zaznacz pierwszą płatność do paczki przelewów",
+      "action": "click-text",
+      "target": "Zaznacz",
+      "nth": 0,
+      "holdMs": 1800
+    },
+    {
+      "title": "Zaznacz drugą płatność na liście",
+      "action": "click-text",
+      "target": "Zaznacz",
+      "nth": 1,
+      "holdMs": 1800
+    },
+    {
+      "title": "Sprawdź sumę zaznaczonych płatności na dolnym pasku",
+      "action": "hold",
+      "target": "Utwórz płatność do kontrahenta",
+      "zoom": 1.18,
+      "holdMs": 1600
+    },
+    {
+      "title": "Otwórz generator paczki przyciskiem Utwórz płatność do kontrahenta",
+      "action": "click-text",
+      "target": "Utwórz płatność do kontrahenta",
+      "zoom": 1.18,
+      "holdMs": 1500
+    },
+    {
+      "title": "Zweryfikuj rachunek źródłowy i datę wykonania przelewów",
+      "action": "hold",
+      "target": "Mechanizm podzielonej płatności",
+      "zoom": 1.15,
+      "holdMs": 1600
+    },
+    {
+      "title": "Zamknij okno podglądu paczki klawiszem Esc",
+      "action": "key",
+      "key": "Escape",
+      "hud": "Esc",
+      "holdMs": 1600
+    },
+    {
+      "title": "Przełącz na zakładkę Wygenerowane, aby pobrać gotowe paczki",
+      "action": "click-text",
+      "target": "Wygenerowane",
+      "exact": true,
+      "holdMs": 1100
+    },
+    {
+      "title": "Sprawdź historię wygenerowanych plików przelewów",
+      "action": "hold",
+      "target": "Wygenerowane",
+      "exact": true,
+      "zoom": 1.16,
+      "holdMs": 1600
+    }
+  ]
+}

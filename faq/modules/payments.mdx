@@ -3,6 +3,8 @@ title: "Jak przygotować przelew za koszt?"
 description: "Sprawdź saldo, użyj kodu QR albo przygotuj plik ELIXIR lub ISO 20022 i zweryfikuj kwotę VAT przy płatności częściowej."
 ---
 
+import { DocVideo } from "/snippets/doc-video.mdx";
+
 W **Kosztach** sprawdź firmę, odbiorcę, numer rachunku, termin i pozostałą kwotę. Kod QR uzupełnia dane jednego przelewu w aplikacji bankowej. W **Płatnościach** przygotujesz plik do importu w banku. W obu przypadkach przestrzegaj zasad akceptacji wydatków w firmie.
 
 <img src="/images/instructions-20260921/cost-payments-costs-start.png" alt="Wspólny punkt wejścia: lista Koszty, dokumenty i checkboxy wierszy" />
@@ -39,6 +41,14 @@ Samo wyświetlenie lub zeskanowanie kodu nie wykonuje przelewu. Użyj **Oznacz j
 
 ## Plik do banku w module Płatności
 
+<DocVideo
+  src="https://media.docs.altera.co/videos/v3/payments/vid-06-v1.mp4"
+  poster="https://media.docs.altera.co/videos/v3/payments/vid-06-v1-poster.webp"
+  captions="https://media.docs.altera.co/videos/v3/payments/vid-06-v1-pl.vtt"
+  title="Płatności: lista Do płatności, zaznaczenie i paczka przelewów"
+  caption="Moduł Płatności: zaznaczenie faktur, podgląd paczki przelewów i zakładka Wygenerowane (17 s)."
+/>
+
 Pliki płatnicze są standardowo dostępne w pakietach **Team** i **Business**. Potrzebujesz dostępu do modułu i [rachunku źródłowego firmy](/faq/howto/openBanking).
 
 ### 1. Sprawdź akceptację kosztu
@@ -55,7 +65,18 @@ Sprawdź wynik akceptacji. Jeśli dokument wymaga jeszcze innych zgód, otwórz 
 
 Otwórz **Płatności → Do płatności** i odszukaj fakturę.
 
-<img src="/images/instructions-20260921/acceptance-in-payments.png" alt="Ta sama faktura FZ/09/2026/014 na 2952 zł widoczna w Płatności, Do płatności" />
+<Tabs>
+  <Tab title="Komputer">
+    <Frame caption="Moduł Płatności: Do płatności (1), Wygenerowane (2) i Filtry (3).">
+      <img src="/images/v3/payments/list-desktop.webp" alt="Lista faktur w module Płatności na komputerze" />
+    </Frame>
+  </Tab>
+  <Tab title="Telefon">
+    <Frame caption="Moduł Płatności na telefonie: Do płatności (1) i Wygenerowane (2).">
+      <img src="/images/v3/payments/list-mobile.webp" alt="Lista faktur w module Płatności na telefonie" />
+    </Frame>
+  </Tab>
+</Tabs>
 
 Zaznacz dokumenty i wybierz **Utwórz płatność do kontrahenta**.
 
