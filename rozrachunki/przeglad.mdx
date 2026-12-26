@@ -1,0 +1,133 @@
+---
+title: "Jak rozliczyć transakcje z banku z fakturami?"
+description: "Połącz bank, sprawdź propozycje dopasowań i potwierdź rozliczenie, aby zaktualizować status płatności."
+---
+
+<Info>
+**Dla kogo:** osoby rozliczające wpływy i wydatki firmy.<br />
+**Uprawnienie:** **Rozrachunki** i **Zarządzanie rozliczeniami**. Dodatkowo **Masowe potwierdzanie** oraz **Zarządzanie automatyzacją**, jeśli z nich korzystasz.<br />
+**Pakiet:** Team i Business. W pakiecie Solo dostępne są połączenie z bankiem i eksport wyciągów, bez modułu Rozrachunki ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon, większą liczbę transakcji najwygodniej rozliczać na komputerze · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** Altera porównuje transakcje z banku z fakturami i pokazuje propozycje. Status **Automatyczne** to nadal propozycja. Faktura zmieni status płatności dopiero po potwierdzeniu.
+
+## Co zawiera Twój pakiet?
+
+| Możliwość | Solo | Team | Business |
+| --- | --- | --- | --- |
+| Połączenie z bankiem | tak | tak | tak |
+| Eksport wyciągów | tak | tak | tak |
+| Propozycje dopasowań i ręczne potwierdzanie | nie | tak | tak |
+| Automatyczne rozliczanie bardzo pewnych propozycji | nie | nie | tak |
+
+## Rozlicz transakcję
+
+<Steps>
+  <Step title="Sprawdź połączenie z bankiem">
+    Otwórz **Rozrachunki**. Karta **Synchronizacja bankowa** pokazuje status, datę ostatniej synchronizacji i liczbę transakcji **Do rozliczenia**. Jeśli bank nie jest połączony, przejdź do [rachunków i Open Banking](/faq/howto/openBanking).
+  </Step>
+  <Step title="Wybierz transakcję">
+    Zacznij od statusu **Automatyczne**. Użyj wyszukiwania i filtrów, aby zawęzić listę do rachunku, dat lub kwoty.
+  </Step>
+  <Step title="Porównaj ją z dokumentem">
+    Otwórz szczegóły. Sprawdź kontrahenta, numer faktury, kwotę, walutę i datę.
+  </Step>
+  <Step title="Potwierdź albo popraw">
+    Jeśli wszystko się zgadza, wybierz **Potwierdź**. Jeśli nie, użyj **Edytuj dopasowanie** i wskaż właściwy dokument.
+  </Step>
+</Steps>
+
+<Check>
+Zobaczysz komunikat `Potwierdzono rozliczenie.` Transakcja ma status **Rozliczone**, a stan zapłaty dokumentu zostaje przeliczony.
+</Check>
+
+<Warning>
+Potwierdzenie zmienia status płatności faktury. Sama zgodność kwoty nie wystarczy, zwłaszcza przy abonamentach i kilku fakturach od jednego dostawcy. Sprawdź numer dokumentu i datę.
+</Warning>
+
+## Co zrobić przy każdym statusie?
+
+| Status | Co zrobić |
+| --- | --- |
+| **Automatyczne** | Sprawdź propozycję i wybierz **Potwierdź**. Do tego momentu faktura nie jest rozliczona. |
+| **Wymaga sprawdzenia** | Otwórz szczegóły i popraw lub zapisz dopasowanie. |
+| **Bez propozycji** | Wybierz **Dopasuj** i znajdź dokument. Jeśli go brakuje, najpierw dodaj fakturę. |
+| **Częściowe** | Sprawdź, czego dotyczy pozostała kwota przelewu. |
+| **Podzielone** | Przelew obejmuje kilka dokumentów. Sprawdź kwotę przy każdym z nich. |
+| **Nie wymaga faktury** | Status dla podatków, ZUS, przelewów własnych i podobnych operacji. |
+| **Rozliczone** | Nic nie musisz robić. Błąd odwrócisz przez **Cofnij rozliczenie**. |
+
+## Rozliczaj wiele transakcji
+
+- **Szybkie rozrachunki** pokazują jedną transakcję naraz. **Połącz i następna** zapisuje rozliczenie i przechodzi dalej, a **Pomiń** niczego nie zmienia.
+- **Potwierdź automatyczne** obejmuje propozycje ze statusem **Automatyczne**. Przed zapisem zobaczysz podsumowanie. Ta akcja wymaga uprawnienia **Masowe potwierdzanie**.
+
+## Rozlicz wydatek bez faktury
+
+Dla transakcji wychodzącej, na przykład opłaty bankowej, wybierz **Utwórz inny koszt**. Kwota, waluta i data pochodzą z banku. Uzupełnij kategorię oraz powód i zapisz przyciskiem **Utwórz i rozlicz**. Nie powstanie wtedy faktura kosztowa.
+
+Nie używaj tej opcji, jeśli tylko czekasz na fakturę od dostawcy. Po jej otrzymaniu koszt mógłby pojawić się dwa razy.
+
+## Automatyczne rozliczanie w pakiecie Business
+
+Osoba z uprawnieniem **Zarządzanie automatyzacją** otwiera **Automatyzacja** i sprawdza przełącznik **Włącz automatyczne rozliczanie**. Może on być włączony od początku.
+
+Automatyzacja potwierdza tylko bardzo pewne propozycje. Pozostałe czekają na decyzję. Jeśli wolisz sprawdzać każdą transakcję, wyłącz przełącznik i wybierz **Zapisz ustawienia**.
+
+## Cofnij błędne rozliczenie
+
+<Steps>
+  <Step title="Otwórz rozliczoną transakcję">
+    Znajdź ją po kontrahencie, kwocie lub dacie.
+  </Step>
+  <Step title="Wybierz Cofnij rozliczenie">
+    Podaj powód. Pozostanie on w historii operacji.
+  </Step>
+  <Step title="Sprawdź dokument">
+    Dopasowanie zostanie usunięte, a status płatności faktury przeliczony.
+  </Step>
+</Steps>
+
+<Check>
+Zobaczysz komunikat `Cofnięto rozliczenie.` Cofnięcie zmienia dane tylko w Altera. Nie zwraca pieniędzy w banku.
+</Check>
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Rozrachunki niedostępne w Twoim pakiecie">
+    Moduł działa w pakietach Team i Business. Wybierz **Zobacz pakiety** albo przekaż informację osobie zarządzającej subskrypcją.
+  </Accordion>
+  <Accordion title="Połącz rachunek bankowy, aby korzystać z Rozrachunków.">
+    Wybierz **Otwórz Ustawienia** i połącz rachunek. Samo wpisanie numeru rachunku nie pobiera transakcji.
+  </Accordion>
+  <Accordion title="Autoryzacja dostępu do danych bankowych wygasła.">
+    Odnów zgodę w ustawieniach rachunków bankowych, a potem odśwież Rozrachunki.
+  </Accordion>
+  <Accordion title="Potwierdzać można tylko transakcje ze statusem Automatyczne">
+    Otwórz szczegóły transakcji i użyj **Edytuj dopasowanie**. Przy statusie **Bez propozycji** wybierz **Dopasuj**.
+  </Accordion>
+  <Accordion title="Propozycja rozliczenia zmieniła się w międzyczasie. Odśwież dane i spróbuj ponownie.">
+    Ktoś zmienił transakcję lub dokument. Odśwież widok i sprawdź nową propozycję przed potwierdzeniem.
+  </Accordion>
+  <Accordion title="Suma dopasowań przekracza kwotę transakcji.">
+    Zmniejsz kwotę przy jednym z dokumentów albo usuń niepotrzebne dopasowanie.
+  </Accordion>
+  <Accordion title="Ręczny status płatności">
+    Faktura została wcześniej oznaczona ręcznie. Sprawdź, czy to ta sama wpłata, i dopiero wtedy wybierz **Użyj danych bankowych**.
+  </Accordion>
+  <Accordion title="Nie masz uprawnienia do zarządzania rozliczeniami.">
+    Możesz przeglądać transakcje, ale nie zmieniać rozliczeń. Poproś o uprawnienie **Zarządzanie rozliczeniami**.
+  </Accordion>
+  <Accordion title="Połączenie z bankiem wymaga pozwolenia biura na pokrycie kosztów. Skontaktuj się z właścicielem lub administratorem biura.">
+    Pakiet firmy opłaca biuro rachunkowe. Poproś je o zgodę na połączenie z bankiem.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Sprawdź rachunki i Open Banking](/faq/howto/openBanking)
+- [Zapisz wpłatę ręcznie](/faq/intro/partial-payment)
+- [Poznaj wszystkie statusy](/pomoc/slownik-statusow)
+- [Przygotuj płatność](/faq/modules/payments)

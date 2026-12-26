@@ -1,0 +1,121 @@
+---
+title: "Co zrobić, gdy KSeF zwraca błąd?"
+description: "Rozpoznaj, czy faktura czeka, została odrzucona czy nie została wysłana, i wykonaj właściwy krok."
+---
+
+<Info>
+**Dla kogo:** osoby wystawiające faktury i zarządzające połączeniem z KSeF.<br />
+**Uprawnienie:** wysyłka faktur: **Sprzedaż** i **Wystawianie faktury**. Połączenie: **Ustawienia firmy** i **Zarządzanie integracjami**.<br />
+**Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** otwórz fakturę i sprawdź status KSeF. Odrzuconą fakturę popraw i wyślij ponownie, przy błędzie technicznym odczekaj, a faktury w statusie **PRZETWARZANA** nie wysyłaj drugi raz.
+
+## Jak wyjaśnić błąd wysyłki?
+
+<Tabs>
+  <Tab title="Komputer">
+    <Steps>
+      <Step title="Znajdź fakturę z problemem">
+        Na **Pulpicie** sprawdź sekcję **Do zrobienia** albo otwórz **Sprzedaż** i odszukaj fakturę po numerze. Status KSeF pokazuje kolumna **KSeF: Status**. Jeśli jej nie widzisz, włącz ją przez [Dostosuj kolumny](/faq/howto/table-columns).
+      </Step>
+      <Step title="Przeczytaj szczegóły błędu">
+        Na Pulpicie wybierz **Pokaż szczegóły błędu**. Okno **Szczegóły błędu KSeF** pokazuje powód, kod i liczbę prób wysyłki. Status i komunikat zobaczysz też w szczegółach faktury.
+      </Step>
+      <Step title="Wykonaj krok zgodny ze statusem">
+        Skorzystaj z tabeli poniżej. Gdy dane wymagają zmiany, popraw fakturę i zapisz ją.
+      </Step>
+      <Step title="Ponów wysyłkę">
+        Wybierz **Ponów wysyłkę do KSeF** albo **Wyślij do KSeF teraz**.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Telefon">
+    <Steps>
+      <Step title="Znajdź fakturę z problemem">
+        Na **Pulpicie** przewiń do sekcji **Do zrobienia** albo otwórz moduł **Sprzedaż** i wyszukaj numer faktury.
+      </Step>
+      <Step title="Otwórz szczegóły">
+        Dotknij faktury i przeczytaj status KSeF razem z komunikatem.
+      </Step>
+      <Step title="Popraw dane i ponów wysyłkę">
+        Wykonaj krok z tabeli poniżej, a następnie wybierz **Ponów wysyłkę do KSeF** albo **Wyślij do KSeF teraz**.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+<Check>
+Faktura jest w KSeF, gdy ma status **ZAAKCEPTOWANA**, komunikat `Faktura została przyjęta.` i numer KSeF w szczegółach.
+</Check>
+
+## Co zrobić przy każdym statusie?
+
+| Status | Komunikat | Następny krok |
+| --- | --- | --- |
+| **OCZEKUJE NA WYSŁANIE** | `Faktura wystawiona w trybie offline24. Zostanie wysłana automatycznie na koniec dnia.` | Nic nie musisz robić. Jeśli nie chcesz czekać, wybierz **Wyślij do KSeF teraz**. |
+| **PRZETWARZANA** | `Faktura czeka na potwierdzenie przyjęcia.` | Poczekaj. Altera sama sprawdzi wynik. |
+| **ODRZUCONA** | `Faktura nie przeszła walidacji. Popraw dane i ponów wysyłkę.` | Popraw wskazane dane (jeśli edycja jest dostępna; dla faktur z zamrożonym XML offline24 sprawdź dalszy krok w [Faktury sprzedaży w KSeF](/ksef/invoices)) i wyślij fakturę ponownie. |
+| **BŁĄD** | `Błąd techniczny podczas wysyłki. Spróbuj ponownie.` | Altera ponawia wysyłkę w tle po błędzie technicznym. Jeśli status się nie zmienia, wyślij fakturę ręcznie. Gdy szczegóły wskazują brak danych, najpierw je uzupełnij. |
+| **ZAAKCEPTOWANA** | `Faktura została przyjęta.` | Błąd w treści popraw [fakturą korygującą](/faq/howto/correction). |
+
+<Warning>
+Nie wystawiaj nowej faktury w miejsce tej, która czeka lub jest przetwarzana. Jeśli KSeF przyjmie obie, ta sama sprzedaż będzie wykazana dwa razy i konieczna będzie korekta.
+</Warning>
+
+## Gdy problem dotyczy połączenia lub pobierania kosztów
+
+<Steps>
+  <Step title="Otwórz ustawienia KSeF">
+    Przejdź do **Ustawienia → Integracje → KSeF**.
+  </Step>
+  <Step title="Sprawdź status połączenia">
+    Prawidłowy status to **Połączono z KSeF**. Status **Brak aktywnej autoryzacji** oznacza, że trzeba [połączyć firmę z KSeF](/ksef/connect).
+  </Step>
+  <Step title="Sprawdź synchronizację">
+    W sekcji **Synchronizacja faktur z KSeF** status **Aktualna** oznacza brak zaległości. Przy **Wymaga uwagi** przeczytaj powód i użyj widocznego przycisku, na przykład **Odśwież autoryzację**, **Spróbuj ponownie** lub **Zgłoś problem**.
+  </Step>
+  <Step title="Pobierz dokumenty">
+    W module **Koszty** wybierz **Pobierz z KSeF**. Na telefonie ta akcja jest w menu **Więcej**. Po uruchomieniu kolejne ręczne pobranie jest dostępne po przerwie, której koniec pokazuje aplikacja.
+  </Step>
+</Steps>
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="KSeF odrzucił fakturę">
+    Otwórz szczegóły i przeczytaj powód. Sprawdź wskazane dane, na przykład NIP nabywcy, stawkę VAT lub podstawę zwolnienia. Zapisz zmiany i wybierz **Ponów wysyłkę do KSeF**.
+  </Accordion>
+  <Accordion title="Nie można wysłać faktury do KSeF">
+    Faktura nie została wysłana, bo brakuje danych wymaganych przez KSeF. Uzupełnij pole wskazane w komunikacie i ponów wysyłkę.
+  </Accordion>
+  <Accordion title="KSeF zgłosił możliwy duplikat faktury">
+    Nie ponawiaj wysyłki. Sprawdź, czy faktura o tym samym numerze nie ma już numeru KSeF, także gdy wystawiono ją w innym programie. Jeśli nie potrafisz tego ustalić, przekaż numer faktury wsparciu.
+  </Accordion>
+  <Accordion title="Wysyłka faktur do KSeF jest wyłączona.">
+    Wybierz **Przejdź do ustawień** i włącz **Wysyłanie faktur do KSeF**. Jeśli przełącznik jest niedostępny, najpierw sprawdź połączenie.
+  </Accordion>
+  <Accordion title="Wysyłka faktur dla osób prywatnych do KSeF jest wyłączona. Fakturę możesz wystawić bez wysyłki.">
+    To ustawienie firmy. Wystaw fakturę bez wysyłki albo włącz **Wysyłanie faktur dla osób prywatnych** w ustawieniach KSeF.
+  </Accordion>
+  <Accordion title="Nie potwierdziliśmy jeszcze aktywnych uprawnień dla Altera. Sprawdź w KSeF, czy uprawnienia zostały nadane, i spróbuj ponownie.">
+    Zaloguj się do KSeF i porównaj nadane uprawnienia z [instrukcją uprawnień](/ksef/permissions). Potem wróć do ustawień i wybierz **Sprawdź status integracji**.
+  </Accordion>
+  <Accordion title="KSeF nie przyjął tego pliku. Sprawdź podpis i wgraj plik ponownie.">
+    Pobierz plik jeszcze raz, podpisz go Profilem Zaufanym lub certyfikatem kwalifikowanym i wgraj bez otwierania oraz zapisywania w innym programie.
+  </Accordion>
+  <Accordion title="Nie można pobierać dokumentów, ponieważ uprawnienia KSeF wymagają odświeżenia.">
+    Wybierz **Odśwież autoryzację**. Musi to zrobić osoba, która może nadawać uprawnienia firmy w KSeF.
+  </Accordion>
+  <Accordion title="Koszt pobrany z KSeF ma status BŁĄD">
+    Dane w pliku od sprzedawcy są niespójne. Otwórz koszt, porównaj go z dokumentem, popraw wskazane pola i zapisz. Dopiero wtedy przekaż go do akceptacji.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Połącz firmę z KSeF](/ksef/connect)
+- [Sprawdź wysyłkę i numer KSeF faktury](/ksef/invoices)
+- [Odbierz koszty z KSeF](/ksef/costs)
+- [Poznaj wszystkie statusy](/pomoc/slownik-statusow)

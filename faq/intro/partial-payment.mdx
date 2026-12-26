@@ -1,100 +1,72 @@
 ---
-title: "Jak zapisać pełną lub częściową wpłatę za fakturę?"
-description: "Wybierz zapis pełnej zapłaty albo dodaj otrzymaną kwotę ze szczegółów faktury lub z listy sprzedaży."
+title: "Jak zapisać wpłatę lub kompensatę i sprawdzić saldo faktury?"
+description: "Rozlicz część lub całość faktury sprzedaży i sprawdź, kiedy możesz cofnąć wpis."
 ---
 
-Po potwierdzeniu wpływu pieniędzy zapisz rozliczenie faktury w **Sprzedaż**. Jeśli klient zapłacił całość od razu, użyj **Oznacz jako opłaconą**. Jeśli wpłacił tylko część, użyj **Dodaj wpłatę** i wpisz otrzymaną kwotę. Obie akcje są dostępne niezależnie od formy płatności wskazanej na fakturze.
+W **Sprzedaż → Faktury** otwórz dokument i sprawdź sekcję **Rozliczenia i płatności**. Upewnij się, że przelew nie jest już zapisany w tabeli **Wpłaty i kompensaty**.
 
-Zapis płatności w Altera nie przyjmuje gotówki ani nie wykonuje przelewu bankowego. Przy przelewie sprawdź wpływ na rachunek, zanim zmienisz status faktury.
+## Ustal kwotę pozostałą do zapłaty
 
-## Zanim zaczniesz
+**Do zapłaty wg faktury** uwzględnia obciążenia i odliczenia. **Pozostało do zapłaty** uwzględnia też dotychczasowe rozliczenia. Przykładowo przy 1 230 zł brutto, obciążeniu 50 zł i odliczeniu 80 zł do zapłaty jest 1 200 zł. Po wpłacie 500 zł pozostaje 700 zł.
 
-Potrzebujesz dostępu do faktury sprzedaży i potwierdzenia otrzymanej wpłaty. Sprawdź firmę, numer faktury, nabywcę i dotychczasowe wpłaty.
+## Dodaj wpis ze szczegółów faktury
 
-W przykładzie częściowej zapłaty faktura ma **1230 zł brutto**. Najpierw zapisujemy **500 zł** ze szczegółów dokumentu, a potem kolejne **100 zł** z paska na liście. Po pierwszym zapisie pozostaje **730 zł**, a po drugim **630 zł**. Osobny przykład pełnej zapłaty dotyczy faktury na **100 zł**.
-
-**Dla jednej wpłaty wybierz tylko jeden z dwóch sposobów poniżej.** W przykładzie wykonujemy obie ścieżki na tej samej fakturze, ale każdą dla innej, faktycznie otrzymanej kwoty. Nie powtarzaj zapisu tej samej wpłaty.
-
-## Częściowa wpłata: ze szczegółów faktury
-
-### 1. Otwórz właściwy dokument
-
-Wejdź do **Sprzedaż** i kliknij wiersz faktury. Sprawdź numer, nabywcę, kwotę i status płatności. W przykładzie zaczynamy od statusu **NIEOPŁACONA**.
-
-### 2. Otwórz menu i wybierz Dodaj wpłatę
-
-W szczegółach kliknij **Więcej akcji**, czyli przycisk z trzema pionowymi kropkami na dole, obok przycisku pobierania.
-
-W otwartym menu, w sekcji **Płatności**, kliknij **Dodaj wpłatę**.
+W menu **Więcej akcji** wybierz **Dodaj wpłatę**. Możesz też skorzystać z **Dodaj wpłatę lub kompensatę** w tabeli rozliczeń, jeśli ta akcja jest dostępna.
 
 <img src="/images/instructions-20260921/payment-detail-actions-qa577.png" alt="Otwarte menu Więcej akcji w szczegółach faktury z poleceniem Dodaj wpłatę" />
 
-### 3. Wpisz otrzymaną kwotę i zapisz
+1. Wybierz **Wpłata**, jeśli klient przekazał pieniądze, lub **Kompensata**, jeśli rozliczacie wzajemne należności bez przelewu.
+2. W polu **Kwota** wpisz rozliczaną część. Przy pełnym rozliczeniu wybierz **Cała pozostała kwota** i porównaj podaną sumę z potwierdzeniem.
+3. W polu **Data rozliczenia** wskaż dzień rozliczenia. Przy wpłacie wybierz też rzeczywistą metodę w polu **Metoda płatności**. Przy kompensacie to pole jest ukryte.
+4. W polu **Dokument lub opis** możesz wpisać np. numer faktury rozliczanej po drugiej stronie kompensaty. Sprawdź dane i zatwierdź wpis.
 
-Sprawdź **Kwotę do zapłaty**. Wpisz **500** i kliknij zielony przycisk **+** po prawej stronie pola. Wpisujesz wysokość tej wpłaty, a nie pełną wartość faktury ani kwotę, która ma pozostać.
+<Accordion title="Podgląd historyczny formularza w szczegółach">
+  W starszej wersji wpisywano wyłącznie kwotę. W obecnym formularzu sprawdź również datę i rodzaj rozliczenia.
 
-<img src="/images/instructions-20260921/payment-detail-entry-qa577.png" alt="Formularz w szczegółach: kwota do zapłaty 1230 zł, wpisana wpłata 500 i zielony przycisk plus" />
+  <img src="/images/instructions-20260921/payment-detail-entry-qa577.png" alt="Formularz w szczegółach: kwota do zapłaty 1230 zł, wpisana wpłata 500 i zielony przycisk plus" />
+</Accordion>
 
-Przejdź do kontroli wyniku opisanej poniżej.
+## Zacznij z listy sprzedaży
 
-## Częściowa wpłata: z paska wyboru na liście
-
-### 1. Zaznacz jedną fakturę
-
-Wejdź do **Sprzedaż**. Odszukaj dokument i zaznacz **checkbox po lewej stronie jego wiersza**. Nie używaj pola zaznaczającego wszystkie faktury w nagłówku tabeli. W naszym przykładzie po pierwszej wpłacie faktura jest już **CZĘŚCIOWO OPŁACONA**.
+Zaznacz jedną fakturę na liście.
 
 <img src="/images/instructions-20260921/payment-list-start-qa577.png" alt="Niezaznaczony checkbox po lewej stronie faktury 2/9/2026" />
 
-Na dole pojawi się pasek wyboru. Sprawdź komunikat **Zaznaczonych elementów: 1** i wartość zaznaczonej faktury.
-
-### 2. Wybierz akcję z paska
-
-Na dolnym pasku kliknij **Więcej**, a następnie **Dodaj wpłatę** w sekcji **Płatności**.
+Na pasku wyboru otwórz **Więcej → Dodaj wpłatę**. Uzupełnij ten sam formularz i potwierdź wpis. Jeśli wpłata została już zapisana w szczegółach, nie dodawaj jej drugi raz.
 
 <img src="/images/instructions-20260921/payment-list-actions-qa577.png" alt="Zaznaczona faktura, pasek wyboru i menu Więcej z akcją Dodaj wpłatę" />
 
-### 3. Wpisz otrzymaną kwotę i zapisz
+<Accordion title="Podgląd historyczny formularza z listy">
+  <img src="/images/instructions-20260921/payment-list-entry-qa577.png" alt="Formularz nad paskiem wyboru: pozostało 730 zł, nowa wpłata 100 zł i zielony przycisk plus" />
+</Accordion>
 
-Sprawdź **Kwotę do zapłaty**. Po pierwszej wpłacie wynosi ona **730 zł**. Wpisz kwotę nowej wpłaty, tutaj **100**, i kliknij zielony **+**. To ten sam rodzaj zapisu co w szczegółach faktury.
+## Sprawdź wynik dwóch wpłat
 
-<img src="/images/instructions-20260921/payment-list-entry-qa577.png" alt="Formularz nad paskiem wyboru: pozostało 730 zł, nowa wpłata 100 zł i zielony przycisk plus" />
-
-## Sprawdź wynik częściowej wpłaty
-
-Zaczekaj na zamknięcie formularza. Otwórz ponownie szczegóły tej samej faktury i sprawdź:
-
-- status **CZĘŚCIOWO OPŁACONA**;
-- **Dokonane wpłaty: 500,00 zł**;
-- **Pozostało: 730,00 zł**.
+Na ilustracjach faktura nie ma dodatkowych obciążeń ani odliczeń. Z 1 230 zł po pierwszej wpłacie 500 zł pozostaje 730 zł.
 
 <img src="/images/instructions-20260921/payment-detail-result-qa577.png" alt="Wynik pierwszej wpłaty: faktura częściowo opłacona, dokonane wpłaty 500 zł, pozostało 730 zł" />
 
-Po drugiej wpłacie z listy suma wpłat wynosi **600 zł**, a do zapłaty pozostaje **630 zł**. Jeśli klient później zapłaci tę resztę, ponownie wybierz **Dodaj wpłatę** i wpisz właśnie **630 zł**. Gdy suma zapisanych wpłat osiągnie wartość faktury, Altera oznaczy ją jako **OPŁACONA**. Nie wpisuj ponownie całej wartości faktury.
+Po kolejnej wpłacie 100 zł suma wpłat wynosi 600 zł, a do zapłaty pozostaje 630 zł.
 
 <img src="/images/instructions-20260921/payment-list-final-detail-qa577.png" alt="Wynik dwóch wpłat na fakturze: dokonane wpłaty 600 zł i pozostało 630 zł" />
 
 ## Pełna zapłata od razu
 
-Otwórz fakturę w **Sprzedaż** i sprawdź numer, nabywcę, kwotę, formę płatności oraz status **NIEOPŁACONA**. Na zrzutach pokazujemy fakturę gotówkową na **100 zł**. Tak samo możesz odnotować pełną zapłatę przelewem, ale dopiero po potwierdzeniu wpływu.
+Jeśli klient uregulował całą należność od razu i nie ma wcześniejszych wpisów, sprawdź kwotę na fakturze.
 
 <img src="/images/instructions-20260921/cash-payment-before.jpg" alt="Szczegóły faktury na 100 zł przed zapisaniem pełnej zapłaty" />
 
-Na dole szczegółów kliknij **Więcej akcji** (trzy kropki). W sekcji **Płatności** wybierz **Oznacz jako opłaconą**.
+Gdy dostępna jest akcja **Oznacz jako opłaconą**, możesz jej użyć po potwierdzeniu pełnej zapłaty.
 
 <img src="/images/instructions-20260921/cash-payment-menu.jpg" alt="Menu Więcej akcji z poleceniem Oznacz jako opłaconą w sekcji Płatności" />
 
-Poczekaj na potwierdzenie, a następnie sprawdź status **OPŁACONA** i **Datę płatności**. Otwórz fakturę ponownie, by upewnić się, że status został zapisany. W przykładzie data płatności odpowiada dacie wykonania akcji.
+Sprawdź status **Opłacona**, datę i pozostałe saldo.
 
 <img src="/images/instructions-20260921/cash-payment-result.jpg" alt="Status Opłacona i data płatności na szczegółach faktury" />
 
-Status **WYSTAWIONA** opisuje dokument, a **OPŁACONA** jego rozliczenie. To dwie różne informacje.
+## Jak cofnąć błędne rozliczenie?
 
-## Gdy wynik jest inny
-
-Jeśli kwota pozostała do zapłaty nie zgadza się, sprawdź sumę dotychczasowych wpłat. Przy niepewnym wyniku zapisu najpierw ponownie otwórz dokument, zanim dodasz kolejną wpłatę lub ponowisz oznaczenie pełnej zapłaty.
-
-Nie wybieraj **Oznacz jako opłaconą**, gdy otrzymałeś tylko część należności. Ta instrukcja nie obejmuje cofania błędnego zapisu.
-
-## Co dalej
-
-Po kolejnej wpłacie ponownie sprawdź dokument i jego rozliczenie. Do porównania przychodów i kosztów użyj [modułu Finanse](/faq/modules/finance).
+- Przy ręcznej wpłacie lub kompensacie odszukaj właściwy wiersz w tabeli **Wpłaty i kompensaty**, wybierz **Usuń wpis** i potwierdź kwotę. Po usunięciu sprawdź saldo.
+- Jeśli użyto **Oznacz jako opłaconą**, sprawdź dostępność akcji **Oznacz jako nieopłaconą**. Przy ręcznych wpisach trzeba usunąć je pojedynczo.
+- Przy wpisie **Z banku** wybierz **Zobacz w Rozrachunkach**. [Cofnij rozliczenie](/rozrachunki/przeglad) przy właściwej transakcji. Odpięcie dopasowania nie cofa przelewu w banku.
+- Wpłaty z oznaczeniem **Ujęta w KSeF** nie można usunąć. Wpłat częściowych ujętych w fakturze KSeF nie można też cofnąć zbiorczo.

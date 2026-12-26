@@ -1,30 +1,42 @@
 ---
-title: "Jak wybrać poziom e-Obiegu kosztów?"
-description: "Sprawdź etapy opisu i akceptacji kosztu oraz znajdź ustawienie obiegu dokumentów w firmie."
+title: "Jak skonfigurować e-Obieg kosztów?"
+description: "Wybierz etapy, przypisz osoby, ustaw limity i sprawdź wpływ zmian na faktury przed publikacją."
 ---
 
-Poziom e-Obiegu określa, jakie czynności muszą wykonać uprawnione osoby, zanim koszt trafi do płatności. Wybierz go według podziału obowiązków w firmie. Samo zakończenie obiegu nie oznacza wykonania przelewu.
+Otwórz **Ustawienia → Koszty → e-Obieg dokumentów** w firmie, której dotyczy zmiana. Konfiguracja wymaga uprawnień **Ustawienia firmy** oraz **Zarządzanie kategoriami kosztów** i jest dostępna w pakietach **Team** i **Business**. Dodatkowe **Zasady** wymagają pakietu **Business**.
 
-## 1. Otwórz ustawienie
+## Ustal, kto odpowiada za fakturę
 
-Sprawdź nazwę firmy w prawym górnym rogu. Kliknij **Ustawienia → Koszty → e-Obieg dokumentów**. Pole **Obieg dokumentów w firmie** pokazuje aktualnie wybrany poziom. Na zrzucie dla firmy demonstracyjnej jest to **Podstawowy (Akceptacja płatności)**.
+1. W zakładce **Proces** wybierz potrzebne etapy. Jeśli jedna osoba decyduje o płatności, wystarczy akceptacja płatności. Jeśli pracownik ma wcześniej opisać wydatek, dodaj opis faktury. Przy osobnej kontroli zasadności wydatku uwzględnij też akceptację kosztu.
+2. W **Kategorie i osoby** przypisz osoby do etapów dla aktywnych kategorii pierwszego poziomu. Jeśli kogoś brakuje, sprawdź [uprawnienia użytkownika](/start/uzytkownicy-i-uprawnienia).
+3. W **Limity i ścieżki** określ, kto może zaakceptować płatność i do jakiej kwoty. Limit dotyczy kwoty brutto w PLN. **Brak uprawnienia kwotowego** uniemożliwia akceptację, a **Bez ograniczeń kwotowych** pozwala zaakceptować dowolną kwotę. Przy opcji **Do wskazanej kwoty** wpisz limit i sprawdź, do kogo trafi większa faktura.
+4. W pakiecie Business otwórz **Zasady**, jeśli wybrane faktury mają wymagać dodatkowego sprawdzenia lub akceptacji. Przykładowo możesz zlecić sprawdzenie faktury od nowego kontrahenta.
 
-<img src="/images/instructions-20260921/workflow-settings-start.jpg" alt="Ustawienia Koszty i pole Obieg dokumentów w firmie z aktualnym poziomem" />
+**Zapisz szkic** pozwala wrócić do ustawień później. Do czasu publikacji faktury nadal przechodzą przez dotychczasowe etapy.
 
-## 2. Porównaj dostępne etapy
+## Sprawdź ścieżkę przed publikacją
 
-Otwórz pole **Obieg dokumentów w firmie**. Lista zawiera:
+Kliknij **Sprawdź przykładową fakturę**. W oknie **Test na przykładowej fakturze** wpisz kwotę brutto, wybierz walutę i kategorię, a następnie kliknij **Sprawdź**. Dla korekty wpisz zmianę kwoty brutto. Porównaj etapy, osoby odpowiedzialne i pasujące zasady z podziałem obowiązków w firmie.
 
-- **Podstawowy:** Akceptacja płatności.
-- **2-poziomowy:** Opis faktury → Akceptacja płatności.
-- **3-poziomowy:** Opis faktury → Akceptacja kosztu → Akceptacja płatności.
+Jeśli limit wynosi 5 000 zł, przetestuj fakturę na 5 000 zł, a następnie na 5 001 zł. Przy drugiej kwocie sprawdź, czy na ścieżce jest osoba z wystarczającym limitem. Test nie zmienia rzeczywistych faktur.
 
-<img src="/images/instructions-20260921/workflow-levels.jpg" alt="Otwarta lista trzech poziomów e-Obiegu i ich etapów" />
+## Sprawdź wpływ na otwarte faktury i opublikuj
 
-Wybierz poziom odpowiadający rzeczywistemu procesowi firmy. Przy zmianie działającego obiegu ustal wcześniej, kto wykona każdy etap i jak będzie obsługiwać dokumenty już w toku. Dostępność osób do przypisania zależy od ich uprawnień.
+1. Popraw błędy wskazane w konfiguratorze i przejrzyj ostrzeżenia.
+2. Wybierz **Opublikuj zmiany…**. Altera przygotuje podgląd wpływu na faktury w obiegu. Na tym etapie konfiguracja nadal jest szkicem.
+3. W oknie **Publikacja zmian e-Obiegu** sprawdź automatyczne przejścia, blokady i faktury bez osoby odpowiedzialnej. Zakończone etapy pozostaną bez zmian. Jeśli wracasz do przygotowanego podglądu, wybierz **Pokaż szczegóły**. Jeśli w trakcie przygotowania podglądu faktura się zmieniła, odśwież konfigurację i sprawdź wpływ ponownie.
+4. Potwierdź przyciskiem **Opublikuj zmiany**. Po zakończeniu publikacji otwórz fakturę w **Kosztach** i sprawdź bieżące zadanie w zakładce **e-Obieg**.
 
-## 3. Sprawdź przebieg na koszcie
+Akceptacja płatności w obiegu nie wykonuje przelewu. Zobacz, [jak przygotować płatność](/faq/modules/payments).
 
-Po ustawieniu poziomu przejdź do **Kosztów** i sprawdź, jaki etap pokazuje dokument. [Instrukcja opisu i akceptacji kosztu](/faq/howto/cost-to-settlement) prowadzi przez konkretny przykład trzech czynności. Jeśli Twoja firma używa krótszego obiegu, liczba widocznych etapów będzie mniejsza.
+## Przejście ze starszego obiegu
 
-Akceptacja płatności pozwala przygotować przelew. Wykonanie przelewu w banku i oznaczenie dokumentu jako opłaconego sprawdź osobno w [instrukcji płatności](/faq/modules/payments).
+Jeśli firma korzystała z obiegu 3-poziomowego, porównaj w zakładce **Proces** kolejność etapów z dotychczasową ścieżką **Opis faktury → Akceptacja kosztu → Akceptacja płatności**. Sprawdź też przypisania i limity. Dopiero pierwsza potwierdzona publikacja przenosi firmę do nowego obiegu, również gdy nie dodajesz własnych zasad.
+
+<Accordion title="Podgląd historyczny ustawień i listy trzech poziomów">
+  Poniższe ekrany pokazują poprzedni wybór poziomu. W obecnym konfiguratorze zacznij od zakładki **Proces**.
+
+  <img src="/images/instructions-20260921/workflow-settings-start.jpg" alt="Ustawienia Koszty i pole Obieg dokumentów w firmie z aktualnym poziomem" />
+
+  <img src="/images/instructions-20260921/workflow-levels.jpg" alt="Otwarta lista trzech poziomów e-Obiegu i ich etapów" />
+</Accordion>

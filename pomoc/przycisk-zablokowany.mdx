@@ -1,0 +1,121 @@
+---
+title: "Dlaczego nie mogę wykonać tej akcji?"
+description: "Odczytaj powód blokady z komunikatu i wykonaj krok, który odblokuje akcję na dokumencie."
+---
+
+<Info>
+**Dla kogo:** osoby pracujące na fakturach, kosztach, płatnościach i transakcjach.<br />
+**Uprawnienie:** zależy od akcji. Nazwę potrzebnego uprawnienia podajemy przy komunikacie.<br />
+**Pakiet:** Solo, Team i Business. Pojedyncze akcje mogą zależeć od pakietu ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** naciśnij zablokowany przycisk. Altera nie wykona akcji, tylko pokaże powód i, jeśli to możliwe, przycisk z następnym krokiem.
+
+## Jak odblokować akcję?
+
+<Steps>
+  <Step title="Naciśnij akcję i przeczytaj powód">
+    Zablokowany przycisk może wyglądać tak samo jak dostępny. Po naciśnięciu zobaczysz czerwony komunikat. Dane dokumentu się nie zmienią.
+  </Step>
+  <Step title="Skorzystaj z przycisku w komunikacie">
+    W zależności od powodu zobaczysz na przykład **Wybierz kategorię**, **Uzupełnij**, **Dodaj rachunek**, **Odśwież**, **Przejdź do ustawień** albo **Zobacz w Rozrachunkach**.
+  </Step>
+  <Step title="Przy kilku dokumentach odznacz niepasujące">
+    Jeśli blokada dotyczy tylko części zaznaczenia, wybierz **Odznacz 2 niepasujące** (liczba zależy od zaznaczenia). Przy przekroczonym limicie pojawi się przycisk w rodzaju **Zostaw 50 pierwszych**. Zmienia się wtedy tylko zaznaczenie.
+  </Step>
+  <Step title="Ponów akcję">
+    Odznaczenie dokumentów nie uruchamia akcji. Sprawdź, co zostało zaznaczone, i naciśnij przycisk jeszcze raz.
+  </Step>
+</Steps>
+
+<Check>
+Akcja jest odblokowana, gdy po naciśnięciu nie pojawia się powód blokady, a Altera wykonuje operację lub otwiera jej okno.
+</Check>
+
+## Gdzie są akcje, których nie widać na pasku?
+
+W menu **Więcej** niedostępne akcje są zwinięte na końcu, pod wierszem w rodzaju **+3 niedostępne**. Rozwiń go, aby zobaczyć nazwy akcji i powód pod każdą z nich.
+
+Jeśli akcji nie ma nawet tam, przyczyną jest zwykle brak uprawnienia albo inna zakładka. Przejdź do instrukcji [Dlaczego nie widzę modułu lub akcji?](/pomoc/brak-modulu-lub-akcji)
+
+## Komunikaty przy zaznaczaniu
+
+| Komunikat | Co zrobić |
+| --- | --- |
+| `Akcja działa tylko dla jednego elementu` | Zostaw zaznaczony jeden dokument. |
+| `Akcja działa dla najwyżej 50 elementów naraz` | Podziel pracę na części. Limit w komunikacie zależy od akcji: przy usuwaniu faktur sprzedaży to 10. |
+| `Akcja wymaga zaznaczenia co najmniej jednego elementu` | Zaznacz dokument na liście. |
+| `Akcja działa dla co najmniej 2 elementów` | Zaznacz kolejny dokument, na przykład przed wybraniem **Złącz dokumenty**. |
+
+## Koszty i e-Obieg
+
+| Komunikat | Co zrobić |
+| --- | --- |
+| `Nie możesz zaakceptować faktury w której nie ustawiono kategorii kosztu.` | Wybierz kategorię w szczegółach kosztu albo akcją **Wybierz kategorię**. |
+| `Nie możesz zaakceptować faktury w której brakuje numeru faktury.` | Otwórz koszt i uzupełnij pole. Podobny komunikat dotyczy nazwy sprzedawcy, daty wystawienia, daty sprzedaży i terminu płatności. |
+| `Nie możesz zaakceptować faktury z niepoprawnym numerem rachunku. Popraw numer albo zostaw pole puste.` | Porównaj numer rachunku z fakturą i popraw go. |
+| `Nie posiadasz uprawnień do akceptacji faktury w tym statusie.` | Ten etap wykonuje inna osoba. Potrzebne jest uprawnienie **Akceptowanie kosztu (weryfikacja)** lub **Akceptowanie kosztu do płatności**, zależnie od etapu. |
+| `Wybrane faktury mają różne statusy e-Obiegu` | Zaznacz koszty na tym samym etapie albo odznacz niepasujące. |
+| `Wybrano faktury z zakończonym e-Obiegiem` | Te koszty nie wymagają kolejnej akceptacji. Odznacz je. |
+| `Nie można wykonywać akcji e-Obiegu dla faktur z błędem.` | Otwórz koszt, popraw dane i zapisz. Potem wróć do akceptacji. |
+| `Możesz usunąć tylko koszty z błędem.` | Poprawny koszt [odrzuć z podaniem powodu](/faq/howto/reject-cost), zamiast go usuwać. |
+| `Ta czynność jest teraz niedostępna. Odśwież obieg i spróbuj ponownie.` | Stan obiegu się zmienił. Odśwież dokument i sprawdź bieżący etap. |
+
+## Płatności i kod QR
+
+| Komunikat | Co zrobić |
+| --- | --- |
+| `Akcja dostępna dla kosztów z polskim nr rachunku bankowego.` | Kod QR działa tylko dla polskiego rachunku. Przelew zagraniczny wykonaj w banku. |
+| `Akcja dostępna dla waluty PLN.` | Zapłać w walucie faktury poza kodem QR. |
+| `Akcja dostępna dla nieopłaconych kosztów.` | Koszt jest już opłacony. Sprawdź jego historię, zanim zapłacisz ponownie. |
+| `Ta faktura nie ma dodatniej kwoty pozostałej do zapłaty.` | Sprawdź wpłaty, kompensaty i korekty w rozliczeniu faktury. |
+| `Ta faktura ma wpłatę z przelewu bankowego. Odepnij dopasowanie w Rozrachunkach.` | Wybierz **Zobacz w Rozrachunkach** i cofnij rozliczenie transakcji, jeśli było błędne. |
+| `Faktura ma ręczne wpłaty lub kompensaty. Usuń wybrane wpisy w tabeli rozliczeń.` | Otwórz fakturę i usuń konkretny błędny wpis. |
+| `Brak rachunku bankowego w ustawieniach firmy z którego ma zostać wykonany przelew` | Wybierz **Dodaj rachunek** i uzupełnij rachunek firmy. |
+| `Akcja niedostępna dla płatności dodanych ręcznie.` | Odznacz płatności ręczne i ponów akcję. |
+
+## Sprzedaż i KSeF
+
+| Komunikat | Co zrobić |
+| --- | --- |
+| `Nie można edytować po przyjęciu w KSeF.` | Wystaw [fakturę korygującą](/faq/howto/correction). |
+| `Nie można edytować podczas wysyłki do KSeF.` | Poczekaj na wynik wysyłki, a potem sprawdź status. |
+| `Nie można usunąć faktury po przyjęciu w KSeF.` | Dokument zostaje w KSeF. Błąd popraw korektą. |
+| `Faktura została już wysłana do KSeF` | Nie wysyłaj jej ponownie. Otwórz szczegóły i sprawdź status KSeF. |
+| `Notę obciążeniową można wystawić tylko dla przeterminowanej faktury.` | Poczekaj, aż minie termin płatności, albo sprawdź, czy jest poprawny. |
+| `Faktura musi zostać najpierw wysłana` | Wyślij fakturę do odbiorcy, a potem użyj przypomnienia o płatności. |
+| `Wybrano szkic faktury` | Dokończ i wystaw fakturę. |
+| `Faktura jest już opłacona` | Kolejna wpłata nie jest potrzebna. |
+| `PDF w innym języku będzie dostępny, gdy KSeF przyjmie fakturę.` | Poczekaj na status **ZAAKCEPTOWANA**. |
+| `PDF w innym języku nie jest dostępny dla faktury wystawionej w trybie offline KSeF.` | Pobierz standardowy PDF. |
+| `Duplikat PDF nie jest dostępny dla faktur KSeF.` | Udostępnij zwykły PDF albo numer KSeF faktury. |
+| `Fakturę końcową można wystawić wyłącznie dla zaliczek z jednego zamówienia.` | Zaznacz tylko zaliczki z tego samego zamówienia. |
+
+<Warning>
+Nie omijaj blokady przez wystawienie drugiej faktury albo ponowne dodanie kosztu. Możesz w ten sposób dwukrotnie wykazać sprzedaż lub zapłacić dwa razy za to samo.
+</Warning>
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Nie posiadasz uprawnień do akceptacji faktury w tym statusie.">
+    Sprawdź etap e-Obiegu na dokumencie i przekaż go osobie odpowiedzialnej. Jeśli to Ty masz akceptować koszty, poproś osobę zarządzającą użytkownikami o właściwe uprawnienie w module **Koszty**.
+  </Accordion>
+  <Accordion title="Ta faktura ma wpłatę z przelewu bankowego. Odepnij dopasowanie w Rozrachunkach.">
+    Status płatności wynika z transakcji w banku. Zmień go przez cofnięcie rozliczenia w [Rozrachunkach](/rozrachunki/przeglad), a nie w Kosztach lub Sprzedaży.
+  </Accordion>
+  <Accordion title="Nie masz dostępu do tej firmy.">
+    Komunikat pojawia się przy pracy w Biurze. Użyj akcji **Uzyskaj dostęp**, jeśli jest widoczna, albo zwróć się do administratora biura.
+  </Accordion>
+  <Accordion title="Odznaczenie dokumentów nic nie zmieniło">
+    Zostało zmienione tylko zaznaczenie. Naciśnij akcję ponownie. Jeśli zobaczysz inny komunikat, pozostałe dokumenty mają jeszcze jedną przeszkodę.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Dlaczego nie widzę modułu lub akcji?](/pomoc/brak-modulu-lub-akcji)
+- [Co oznaczają statusy?](/pomoc/slownik-statusow)
+- [Jak wyjaśnić błąd KSeF?](/pomoc/bledy-ksef)
+- [Od dodania kosztu do potwierdzenia zapłaty](/faq/howto/cost-to-settlement)

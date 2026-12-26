@@ -1,43 +1,35 @@
 ---
-title: "KSeF – najczęstsze pytania"
-description: "Odpowiedzi na pytania o autoryzację KSeF, ZAW-FA, statusy faktur, potwierdzenie transakcji i automatyczne pobieranie kosztów do Altera."
+title: "Najczęstsze pytania o KSeF"
+description: "Sprawdź, co zrobić przy braku uprawnień, oczekującej wysyłce lub brakującej fakturze kosztowej."
 ---
 
-## Autoryzacja i połączenie
+## Czy każda spółka musi złożyć ZAW-FA?
 
-**Kto musi wykonać autoryzację?**  
-Autoryzację musi wykonać osoba z uprawnieniami do nadawania dalszych dostępów. W praktyce: właściciel w JDG lub osoba wskazana w ZAW‑FA.
+Spółka, która może uwierzytelnić się kwalifikowaną pieczęcią elektroniczną z NIP-em spółki, może nadać dostęp w KSeF elektronicznie. Jeśli nie ma takiej możliwości i potrzebuje pierwszej osoby uprawnionej, służy do tego **ZAW-FA(3)**. [Sprawdź, jak połączyć firmę](/ksef/connect).
 
-**Nie mam uprawnień – co mam zrobić?**  
-W spółkach najpierw trzeba wskazać pierwszą osobę uprawnioną przez ZAW‑FA. Dopiero ta osoba może nadać kolejne uprawnienia w KSeF.
+## Dlaczego po nadaniu uprawnień nadal nie ma połączenia?
 
-**Czy muszę używać tokenu albo certyfikatu KSeF?**  
-Nie. Możesz połączyć integrację **podpisując dokument XML** albo **nadając uprawnienia ręcznie w aplikacji podatnika KSeF** ([szczegóły](/ksef/connect)). Po autoryzacji Altera działa na własnych certyfikatach i nie potrzebuje Twojego tokenu ani danych do logowania.
+Sprawdź NIP firmy w Altera i w KSeF. Przy ręcznej konfiguracji upewnij się, że Altera ma [uprawnienia do wystawiania i przeglądania faktur](/ksef/permissions). W Altera wybierz **Ustawienia → Integracje → KSeF** i wybierz **Sprawdź status integracji**.
 
-**Co się stanie, jeśli cofnę uprawnienia w KSeF?**  
-Altera przestanie wysyłać faktury do KSeF i pobierać koszty. Możesz ponowić autoryzację w dowolnym momencie.
+## Czy muszę ponownie wysłać fakturę?
 
----
+Najpierw otwórz szczegóły w **Sprzedaż → Faktury**.
 
-## Faktury sprzedaży i koszty
+- **Oczekuje na wysłanie**. Jeśli komunikat wskazuje offline24 i wysyłkę pod koniec dnia, możesz poczekać albo wybrać **Wyślij do KSeF teraz**.
+- **Przetwarzana**. Poczekaj na wynik. Nie wystawiaj drugiej faktury dla tej samej sprzedaży.
+- **Błąd**. Odczytaj komunikat. Przy problemie technicznym użyj **Ponów wysyłkę do KSeF**, jeśli przycisk jest dostępny.
+- **Odrzucona**. Sprawdź powód odrzucenia przed ponowieniem. Jeśli XML offline24 został już utrwalony, treść pozostaje zablokowana.
+- **Zaakceptowana**. Faktura ma numer KSeF. Nie trzeba wysyłać jej ponownie.
 
-**Czym jest potwierdzenie transakcji?**  
-To dokument informacyjny dla kontrahenta, gdy faktura jest już wystawiona, ale nie ma jeszcze numeru KSeF (oczekuje na wysyłkę lub przetworzenie). Potwierdza zamiar wystawienia faktury o danej treści i kieruje odbiorcę do KSeF, ale nie jest fakturą i nie służy do rozliczeń.
+Zobacz [szczegóły wysyłki i potwierdzenia transakcji](/ksef/invoices) lub [pomoc dotyczącą błędów KSeF](/pomoc/bledy-ksef).
 
-**Faktura ma status „oczekuje” – co to znaczy?**  
-To oznacza, że została wystawiona, ale nie została jeszcze wysłana do KSeF. Możesz wysłać ją od razu albo poczekać na wysyłkę zbiorczą.
+## Dlaczego nie widzę faktury od dostawcy?
 
-**Czy Altera pobiera faktury kosztowe automatycznie?**  
-Tak. Po autoryzacji Altera regularnie pobiera dokumenty z KSeF (w ramach nadanych uprawnień) i dodaje je do modułu Koszty.
+1. Sprawdź, czy dostawca ma już numer KSeF faktury i czy wskazał właściwy NIP nabywcy.
+2. W ustawieniach KSeF sprawdź **Pobieranie dokumentów z KSeF** i zakres **Podmiot 2, firma jako nabywca**. Jeśli firma występuje jako podmiot trzeci, sprawdź zakres **Podmiot 3**.
+3. W module **Koszty** wybierz **Pobierz z KSeF** (na telefonie ta akcja znajduje się w menu **Więcej**), jeśli akcja jest dostępna. Potrzebujesz dostępu do ustawień firmy i uprawnienia do zarządzania integracjami. Ręczne pobieranie obejmuje aktywne zakresy. Poczekaj na zakończenie pobierania i [wyczyść filtry listy](/faq/howto/search-filters).
+4. Jeśli dokumentu wciąż brakuje, otwórz sekcję **Synchronizacja faktur z KSeF** w ustawieniach i odczytaj datę przy **Dokumenty sprawdzone do** dla wybranego zakresu.
 
-**Dlaczego wprowadziliście listę zaufanych kontrahentów?**  
-Lista zaufanych ułatwia weryfikację dostawców i rachunków. Możesz zatwierdzić pojedynczy dokument albo dodać sprawdzonego dostawcę do zaufanych. Nie zastępuje to sprawdzenia rzeczywistego zakupu ani akceptacji wydatku. [Zobacz obie opcje](/ksef/costs).
+## Co zrobić, gdy synchronizacja wymaga uwagi?
 
-### Nie widzę faktury kosztowej w Altera. Co sprawdzić?
-
-1. Upewnij się, że wybrana jest firma, której dotyczy zakup.
-2. Otwórz **Koszty** i sprawdź aktywne filtry. Ograniczenie dat, kontrahenta lub statusu może ukrywać poszukiwany dokument. Skorzystaj z [instrukcji wyszukiwania i filtrów](/faq/howto/search-filters).
-3. Wyszukaj numer faktury dostawcy. Jeśli znajdziesz dokument, porównaj jego dane z zakupem zgodnie z [instrukcją faktur kosztowych z KSeF](/ksef/costs).
-4. Jeśli nadal go nie ma, osoba z dostępem do ustawień powinna sprawdzić połączenie firmy według [instrukcji integracji KSeF](/ksef/connect).
-
-Do wyjaśnienia braku przygotuj nazwę firmy, numer faktury dostawcy i numer KSeF, jeśli go masz. Brak dokumentu na przefiltrowanej liście nie dowodzi, że nie został pobrany. Nie dodawaj ponownie tego samego dokumentu wyłącznie na podstawie takiego wyniku.
+Przy problemie z uprawnieniami wybierz **Odśwież autoryzację** lub poproś o to osobę zarządzającą dostępem do KSeF. Jeśli komunikat dotyczy pakietu, wybierz **Sprawdź subskrypcję**. Przy zaplanowanym automatycznym wznowieniu sprawdź termin kolejnej próby. Jeśli aplikacja proponuje **Zgłoś problem**, użyj tej akcji, aby przekazać dane diagnostyczne.

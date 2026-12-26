@@ -1,41 +1,44 @@
 ---
-title: "Jak eksportować faktury sprzedaży?"
-description: "Wybierz faktury filtrem lub zaznaczeniem, sprawdź zakres i format, a potem zweryfikuj przygotowany plik."
+title: "Jak wyeksportować faktury sprzedaży?"
+description: "Wybierz dokumenty lub filtry, przygotuj plik dla księgowości i sprawdź wynik eksportu."
 ---
 
-Eksport przydaje się, gdy chcesz przekazać zestaw dokumentów lub przeanalizować sprzedaż poza Altera. Zacznij od ustalenia zakresu: możesz użyć filtrów albo zaznaczyć konkretne faktury.
+Ta instrukcja dotyczy **sprzedaży**. Jeśli potrzebujesz jedynie kopii faktur, możesz skorzystać z **Pobierz**. W **Sprzedaży** pobierzesz jednocześnie do **50 zaznaczonych faktur**. Kilka dokumentów trafi do jednego pliku ZIP. Przy większym zaznaczeniu wybierz **Eksportuj wybrane**.
 
 ## Eksport według filtrów
 
-1. Otwórz **Sprzedaż → Faktury**. Sprawdź firmę w prawym górnym rogu.
-2. Ustaw zakres dat lub kliknij **Wszystkie filtry**, aby zawęzić listę. Sprawdź także aktywne filtry przed eksportem.
-3. Kliknij **Eksportuj**. Okno pokazuje, że dane zostaną wyeksportowane zgodnie z filtrami listy, i wyświetla aktywne filtry. Jeśli zakres jest nieprawidłowy, zamknij okno i popraw filtry albo użyj **Wyczyść filtry** w oknie eksportu.
+1. Otwórz **Sprzedaż → Faktury** we właściwej firmie.
+2. Ustaw okres i kliknij **Filtry**, aby [zawęzić listę](/faq/howto/search-filters). Sprawdź warunki nad tabelą.
+3. Na komputerze kliknij **Eksportuj** po prawej stronie paska zakładek tabeli. W oknie eksportu sprawdź aktywne filtry. Jeśli zakres jest nieprawidłowy, wróć do listy i popraw warunki.
 
 <img src="/images/instructions-20260921/sales-export-dialog-qa577.png" alt="Okno Eksportuj Sprzedaż z aktywnymi filtrami i przyciskiem Eksportuj plik" />
 
-## Eksport wybranych faktur
+## Eksport konkretnych faktur
 
-1. Na liście **Sprzedaż → Faktury** zaznacz pole przy każdej potrzebnej fakturze. Licznik na pasku pokazuje liczbę i wartość zaznaczonych dokumentów.
-2. Kliknij **Eksportuj wybrane**. Okno potwierdzi: **Zostaną wyeksportowane zaznaczone dokumenty**.
+Zaznacz pola przy potrzebnych fakturach. Sprawdź liczbę dokumentów na pasku wyboru i kliknij **Eksportuj wybrane**.
 
 <img src="/images/instructions-20260921/sales-export-two-selected-light.jpg" alt="Lista sprzedaży z dwiema zaznaczonymi fakturami, licznikiem i przyciskiem Eksportuj wybrane" />
 
+Upewnij się, że w oknie eksportu widzisz komunikat **Zostaną wyeksportowane zaznaczone dokumenty.**
+
 <img src="/images/instructions-20260921/sales-export-two-dialog-light.jpg" alt="Okno eksportu potwierdzające zakres zaznaczonych dokumentów" />
 
-## Wybór formatu i przygotowanie pliku
+## Wybierz format dla odbiorcy
 
-W obu ścieżkach otwórz **Format eksportu**. Dostępne opcje obejmują **PDF**, **Excel**, **JPK_FA(4)** oraz formaty dla programów księgowych, między innymi **Symfonia FK**, **Comarch Optima**, **enova365**, **WAPRO XML** i **InsERT EDI++**. Na liście jest również **KSeF FA(3)**. Wybierz format wymagany przez odbiorcę, ponieważ samo pojawienie się opcji w Altera nie potwierdza poprawnego importu po jego stronie.
+Otwórz **Format eksportu**. Do przeglądania dokumentów wybierz **PDF**, a do analizy tabeli **Excel**. Jeśli odbiorca wymaga struktury XML, sprawdź, czy potrzebuje **JPK_FA(4)**, **KSeF FA(3)** czy formatu konkretnego programu.
+
+Wśród formatów księgowych znajdziesz m.in. **Symfonia FK**, **Comarch Optima**, **enova365**, **WAPRO XML**, **InsERT EDI++** i **Fakt XML**. Przy **Fakt XML** sprawdź ustawienie **KPiR dla całej paczki sprzedaży**. Jeśli dokumenty wymagają różnej klasyfikacji, przygotuj osobne paczki.
 
 <img src="/images/instructions-20260921/sales-export-formats-qa577.png" alt="Otwarta lista dostępnych formatów eksportu sprzedaży" />
 
-Kliknij **Eksportuj plik**. Przygotowanie większego zestawu może chwilę potrwać. Komunikat o rozpoczęciu eksportu oznacza przyjęcie zlecenia, a nie gotowy plik.
+Kliknij **Eksportuj plik**. Po przygotowaniu plik powinien otworzyć się automatycznie. Jeśli w eksporcie brakuje dokumentów spełniających warunki, wróć do listy i sprawdź zakres dat oraz pozostałe filtry.
 
-## Odbierz plik i sprawdź zawartość
+## Odbierz plik lub sprawdź przyczynę błędu
 
-Jeśli plik nie otworzy się automatycznie, kliknij **dzwoneczek Powiadomienia** u góry aplikacji. Przy eksporcie kilku faktur sprawdź powiadomienie o gotowym eksporcie i użyj dostępnej w nim akcji pobrania. Gdy szukasz wcześniejszego powiadomienia, wyłącz **Pokazuj tylko niezrobione**.
+Jeśli pobieranie nie rozpocznie się automatycznie, otwórz [Powiadomienia](/faq/howto/notifications), wybierz **Wszystkie** i odszukaj komunikat o gotowym eksporcie. Pobierz plik i porównaj format, okres, liczbę dokumentów i kilka numerów faktur z wybranym zakresem. Sprawdź też wynik importu w programie księgowym.
 
-Po pobraniu sprawdź format, liczbę dokumentów, zakres dat i wybrane faktury. Dla PDF sprawdź także zawartość pobranego archiwum, jeśli eksport ma taką postać. Dopiero odczyt pliku potwierdza wynik eksportu. Jeśli przekazujesz plik do programu księgowego, sprawdź osobno wynik importu w tym programie.
+Jeśli eksport do **enova365** wskazuje dokument wymagający potwierdzenia metody płatności, odszukaj go po numerze, zweryfikuj metodę i potwierdź ją zgodnie z dokumentem. Ponów eksport tego samego zestawu. Jeśli nadal się nie udaje, w zgłoszeniu podaj firmę, godzinę, zakres, format i treść komunikatu.
 
-Gdy widzisz tylko informację o rozpoczęciu przygotowania, poczekaj na jego zakończenie. Jeśli gotowy plik nadal się nie pojawia, zgłoś problem z nazwą firmy, godziną eksportu, formatem i wybranym zakresem dokumentów.
+## Gdzie rozpocząć eksport kosztów?
 
-Jeśli potrzebujesz pojedynczej faktury, otwórz jej szczegóły i użyj przycisku **Pobierz** zamiast eksportu zbiorczego.
+Otwórz **Koszty → Faktury**. Na komputerze kliknij **Eksportuj** po prawej stronie paska zakładek tabeli. Sprawdź filtry oraz formaty dostępne dla kosztów przed utworzeniem pliku.

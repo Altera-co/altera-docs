@@ -1,0 +1,104 @@
+---
+title: "Jak sprawdzić postęp i kwoty obsługiwanych firm?"
+description: "Użyj widoków Postęp, Kwoty i Kartoteka oraz znacznika KSeF, aby znaleźć firmę wymagającą działania."
+---
+
+<Info>
+**Dla kogo:** osoby obsługujące firmy w biurze rachunkowym.<br />
+**Uprawnienie:** aktywne członkostwo w biurze i dostęp do firmy. Dodawanie firm: właściciel lub administrator biura.<br />
+**Pakiet:** moduł nie zależy od pakietu firmy. KSeF działa w pakietach Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon, porównywanie wielu firm najwygodniej na komputerze · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** wybierz miesiąc w module **Firmy**, sprawdź **Postęp** i **Następny krok**, a potem otwórz firmę, która wymaga działania. Mały znacznik **KSeF** przy NIP pokazuje stan połączenia.
+
+## Znajdź firmę, która wymaga działania
+
+<Steps>
+  <Step title="Otwórz Firmy i wybierz miesiąc">
+    W Biurze wybierz **Firmy**, a potem okres, który rozliczasz.
+  </Step>
+  <Step title="Zawęź listę">
+    Użyj filtra **Przypisane do mnie** albo wyszukaj firmę po nazwie lub NIP.
+  </Step>
+  <Step title="Sprawdź Postęp">
+    Pasek w kolumnie **Zadania obowiązkowe** pokazuje wykonane zadania. Zadania, które nie dotyczą firmy w danym okresie, nie są liczone. Kolumna **Następny krok** podaje, co zrobić.
+  </Step>
+  <Step title="Otwórz szczegóły">
+    Kliknij wiersz. Okno **Szczegóły firmy** pokazuje pracę w okresie i kartotekę bez wychodzenia z Biura.
+  </Step>
+  <Step title="Przejdź do dokumentów">
+    Wybierz **Otwórz firmę**, gdy chcesz pracować w jej Sprzedaży, Kosztach lub Plikach.
+  </Step>
+</Steps>
+
+<Check>
+Miesiąc nie wymaga działania, gdy zadania obowiązkowe są wykonane, a wiersz firmy nie pokazuje problemu ani kolejnego kroku.
+</Check>
+
+## Który widok wybrać?
+
+| Widok | Na jakie pytanie odpowiada |
+| --- | --- |
+| **Postęp** | Co zostało do zrobienia w tym miesiącu i kto prowadzi firmę? |
+| **Kwoty** | Jakie są przychody, koszty, wynik i podatki do zapłaty? |
+| **Kartoteka** | Jakie są dane firmy, opiekunowie i warunki współpracy? |
+| **Koszty firm** | Które koszty z wielu firm wymagają uwagi? Widok dla właściciela i administratora. |
+
+Przejście między **Postęp** i **Kwoty** zachowuje miesiąc, wyszukiwanie i wybraną firmę.
+
+W widoku **Kwoty** zero to rzeczywista wartość. Brak danych, brak dostępu i błąd źródła są oznaczone osobno. Nie traktuj ich jak zera.
+
+<Warning>
+Kwoty w tym widoku służą do przeglądu. Przed przekazaniem podatków do zapłaty sprawdź ich źródło i aktualność w szczegółach firmy.
+</Warning>
+
+## Co oznacza znacznik KSeF przy NIP?
+
+| Kolor | Znaczenie | Co zrobić |
+| --- | --- | --- |
+| Zielony | Połączenie z KSeF działa. | Nic. |
+| Pomarańczowy | Firma nie jest połączona albo pobieranie czeka na wznowienie. | Sprawdź podpowiedź. Jeśli brakuje połączenia, uzgodnij z firmą [autoryzację](/ksef/connect). |
+| Czerwony | Pobieranie wymaga działania albo wysyłka faktury się nie udała. | Kliknij znacznik i usuń wskazany problem. |
+| Brak znacznika | Stan KSeF jest nieznany. | Odśwież listę lub sprawdź ustawienia firmy. |
+
+Po najechaniu kursorem zobaczysz nazwę problemu. Kliknięcie otwiera ustawienia KSeF firmy albo listę problemów z dokumentami.
+
+## Co znajdziesz w szczegółach firmy?
+
+- **Zadania wymagane**: lista zadań okresu. Zadanie innej osoby możesz zakończyć przez **Przejmij i zakończ**, a niepotrzebne oznaczyć jako **Nie dotyczy tego okresu**, jeśli masz do tego prawo.
+- **Dokumenty i zmiany**: dokumenty okresu oraz zakładka **Porównanie zmian**, która pokazuje, co dodano, zmieniono lub usunięto z zestawu po potwierdzeniu albo wysyłce.
+- **Harmonogram**: zadania cykliczne firmy.
+- **Kartoteka**: dane, obsługa, warunki współpracy i **Historia zmian**.
+
+Jeśli okres prowadzi inna osoba, możesz go przejąć akcją **Przejmij**. Przejęcie zostaje zapisane w historii.
+
+## Dodaj firmę
+
+Właściciel i administrator biura mają przycisk **Dodaj firmę**. Podaj NIP i dane administratora firmy, a potem wybierz pakiet i wyślij zaproszenie. Firma pojawi się w obsłudze po przyjęciu zaproszenia przez właściciela jej konta.
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Brak firm w tym miesiącu">
+    Sprawdź miesiąc i filtr **Przypisane do mnie**. Jeśli lista nadal jest pusta, poproś właściciela biura o przypisanie do firmy.
+  </Accordion>
+  <Accordion title="Nie znaleziono firm">
+    Wyczyść wyszukiwanie i filtry. Spróbuj wyszukać firmę po NIP.
+  </Accordion>
+  <Accordion title="Nie masz dostępu do tej firmy.">
+    Wybierz **Uzyskaj dostęp** i zdecyduj, czy potrzebujesz go **Na dziś**, czy na stałe.
+  </Accordion>
+  <Accordion title="Nie masz uprawnień do dokumentów tej firmy. Ten widok wymaga aktywnego dostępu księgowego do firmy.">
+    Samo członkostwo w biurze nie wystarczy. Poproś administratora biura o rolę z dostępem do dokumentów firmy.
+  </Accordion>
+  <Accordion title="Znacznik KSeF jest czerwony">
+    Kliknij go i sprawdź, czy problem dotyczy pobierania, czy wysyłki. Dalsze kroki opisuje instrukcja [błędów KSeF](/pomoc/bledy-ksef).
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Zaplanuj dzień w Moja praca](/biuro/moja-praca)
+- [Wyjaśnij błąd KSeF](/pomoc/bledy-ksef)
+- [Przełączaj się między Biurem a firmą](/start/przelaczanie-firm-i-kont)
