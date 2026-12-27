@@ -3,13 +3,30 @@ title: "Jak sprawdzić przychody i koszty w module Finanse?"
 description: "Porównaj kwoty za miesiąc i rok, sprawdź kategorie kosztów i wybierz projekt."
 ---
 
+import { DocVideo } from "/snippets/doc-video.mdx";
+
 Wybierz firmę i otwórz **Finanse** z menu aplikacji. Jeśli nie widzisz modułu, [sprawdź dostęp](/pomoc/brak-modulu-lub-akcji).
 
-<Accordion title="Podgląd historyczny poprzedniego Pulpitu">
-  Ilustracja pokazuje starszy układ skrótów. Obecnie do zestawień przejdziesz przez **Finanse** w menu firmy.
+<DocVideo
+  src="https://media.docs.altera.co/videos/v3/finances/vid-12-v1.mp4"
+  poster="https://media.docs.altera.co/videos/v3/finances/vid-12-v1-poster.webp"
+  captions="https://media.docs.altera.co/videos/v3/finances/vid-12-v1-pl.vtt"
+  title="Finanse: podsumowanie miesiąca, filtr Projekt i Księgowość"
+  caption="Moduł Finanse: karty podatkowe, filtr Projekt oraz przełączanie między zakładkami Finanse i Księgowość (12 s)."
+/>
 
-  <img src="/images/instructions-20260921/dashboard-start.png" alt="Pulpit: w sekcji Szybkie akcje przycisk Raporty finansowe otwiera moduł Finanse" />
-</Accordion>
+<Tabs>
+  <Tab title="Komputer">
+    <Frame caption="Podsumowanie miesiąca w module Finanse na komputerze: wynik, karty podatkowe i filtr Projekt.">
+      <img src="/images/v3/finances/home-desktop.webp" alt="Moduł Finanse w Altera na komputerze z wynikiem miesiąca i kartami podatkowymi" />
+    </Frame>
+  </Tab>
+  <Tab title="Telefon">
+    <Frame caption="Podsumowanie miesiąca w module Finanse na telefonie.">
+      <img src="/images/v3/finances/home-mobile.webp" alt="Moduł Finanse w Altera na telefonie" />
+    </Frame>
+  </Tab>
+</Tabs>
 
 ## Którą zakładkę wybrać?
 
@@ -23,34 +40,24 @@ Widoczność poszczególnych zakładek zależy od uprawnień użytkownika i usł
 
 W sekcji **Podsumowanie miesiąca** otwórz kalendarz i wybierz miesiąc oraz rok. Porównaj przychody i koszty za ten sam okres.
 
-<img src="/images/instructions-20260921/finance-month-picker.png" alt="Otwarty wybór miesiąca przy Podsumowaniu miesiąca: rok 2026 i przycisk Wrzesień" />
-
 W tabeli **Koszty** porównaj kategorie. Jeśli jedna z kwot jest wyższa niż zwykle, odszukaj dokumenty z tej kategorii i sprawdź kwoty oraz przypisania.
 
-<img src="/images/instructions-20260921/finance-costs.png" alt="Kategorie kosztów w raporcie miesięcznym z sumą 22 060 zł" />
+<Frame caption="Sekcje przychodów i kosztów według kategorii w module Finanse.">
+  <img src="/images/v3/finances/costs-desktop.webp" alt="Wykres kategorii przychodów i sekcja kosztów w module Finanse" />
+</Frame>
 
 ## Wybierz projekt
 
 W polu **Projekt** zmień **Wszystkie** na nazwę projektu. W przykładzie wybieramy **Rebranding Forma**.
 
-<img src="/images/instructions-20260921/finance-project-menu.png" alt="Otwarty filtr Projekt przy podsumowaniu miesięcznym: Wszystkie oraz Rebranding Forma" />
-
 Sprawdź nazwę projektu przy podsumowaniu. Faktury bez przypisanego projektu mogą być uwzględnione w kwocie całej firmy i pominięte po wybraniu konkretnego projektu. Zobacz, [jak sprawdzić wynik projektu](/faq/howto/project-result).
-
-<img src="/images/instructions-20260921/finance-project.png" alt="Filtr projektu w podsumowaniu miesiąca" />
 
 ## Porównaj miesiące w podsumowaniu rocznym
 
 Przewiń do sekcji **Podsumowanie roczne** i ustaw **Rok**.
 
-<img src="/images/instructions-20260921/finance-year-picker.png" alt="Otwarta lista Rok w podsumowaniu rocznym z wybranym rokiem 2026" />
-
 Wybierz **Projekt** ponownie. Filtry przy podsumowaniu miesiąca i roku działają niezależnie.
 
-<img src="/images/instructions-20260921/finance-year-project-menu.png" alt="Otwarta lista Projekt w podsumowaniu rocznym, niezależna od filtra miesiąca" />
-
 Porównaj miesiące i sprawdź, czy w każdym okresie są już wszystkie dokumenty. Przy porównywaniu zestawień upewnij się, że w obu korzystasz z kwot netto lub w obu z brutto.
-
-<img src="/images/instructions-20260921/finance-year.png" alt="Podsumowanie roczne z osobnym filtrem projektu ustawionym na Wszystkie" />
 
 Różnica między przychodami a kosztami nie mówi, ile pieniędzy wpłynęło na rachunek. Faktyczne wpłaty sprawdzisz w [Rozrachunkach](/rozrachunki/przeglad) i w szczegółach faktur.

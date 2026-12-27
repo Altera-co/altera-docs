@@ -1,0 +1,44 @@
+{
+  "id": "vid-17",
+  "version": "v1",
+  "title": "Biuro: Komunikacja, notatka wewnętrzna i Skrzynki",
+  "persona": "accountant",
+  "theme": "office",
+  "layout": "desktop",
+  "prefs": {
+    "office_first_entry_v1_8": true
+  },
+  "route": "/office/communication",
+  "startWaitMs": 2800,
+  "beats": [
+    {
+      "title": "Przejrzyj kolejki rozmów w Komunikacji biura",
+      "action": "hold",
+      "target": "Wszystkie",
+      "exact": true,
+      "zoom": 1.12,
+      "holdMs": 2200
+    },
+    {
+      "title": "Otwórz rozmowę Korekta deklaracji VAT-7",
+      "action": "click-text",
+      "target": "Korekta deklaracji VAT-7",
+      "holdMs": 2000
+    },
+    {
+      "title": "Przełącz kompozytor na tryb Notatka wewnętrzna",
+      "action": "click-text",
+      "target": "Notatka",
+      "exact": true,
+      "zoom": 1.18,
+      "holdMs": 2400
+    },
+    {
+      "title": "Wróć do zakładki Skrzynki, aby sprawdzić adresy biura",
+      "action": "click-text",
+      "target": "Skrzynki",
+      "exact": true,
+      "holdMs": 2600
+    }
+  ]
+}

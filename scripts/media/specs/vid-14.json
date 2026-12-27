@@ -1,0 +1,50 @@
+{
+  "id": "vid-14",
+  "version": "v1",
+  "title": "Sprzedaż: szczegóły faktury, pozycje, projekt i Komentarze",
+  "persona": "owner",
+  "theme": "company",
+  "layout": "desktop",
+  "route": "/c/:companyUsername/sales?previewInvoice=990002",
+  "startWaitMs": 2800,
+  "beats": [
+    {
+      "title": "Rozwiń szczegóły pozycji na fakturze sprzedaży",
+      "action": "click-text",
+      "target": "Pokaż szczegóły pozycji",
+      "zoom": 1.14,
+      "holdMs": 2200
+    },
+    {
+      "title": "Otwórz listę Projekt, aby przypisać dokument",
+      "action": "click-text",
+      "target": "Projekt",
+      "exact": true,
+      "zoom": 1.15,
+      "holdMs": 2000
+    },
+    {
+      "title": "Zamknij listę projektów klawiszem Esc",
+      "action": "key",
+      "key": "Escape",
+      "hud": "Esc",
+      "holdMs": 1400
+    },
+    {
+      "title": "Otwórz zakładkę Komentarze przy fakturze",
+      "action": "click-text",
+      "target": "Komentarze",
+      "exact": true,
+      "zoom": 1.15,
+      "holdMs": 2400
+    },
+    {
+      "title": "Wróć do zakładki Podgląd faktury",
+      "action": "click-text",
+      "target": "Podgląd",
+      "exact": true,
+      "zoom": 1.12,
+      "holdMs": 2000
+    }
+  ]
+}

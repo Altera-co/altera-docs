@@ -1,0 +1,57 @@
+{
+  "id": "vid-13",
+  "version": "v1",
+  "title": "Sprzedaż: Filtry, Dostosuj kolumny i Eksportuj",
+  "persona": "owner",
+  "theme": "company",
+  "layout": "desktop",
+  "route": "/c/:companyUsername/sales",
+  "startWaitMs": 2600,
+  "beats": [
+    {
+      "title": "Otwórz panel Filtry na liście faktur sprzedaży",
+      "action": "click-text",
+      "target": "Filtry",
+      "exact": true,
+      "zoom": 1.15,
+      "holdMs": 2200
+    },
+    {
+      "title": "Zamknij panel filtrów klawiszem Esc",
+      "action": "key",
+      "key": "Escape",
+      "hud": "Esc",
+      "holdMs": 1400
+    },
+    {
+      "title": "Otwórz konfigurację Dostosuj kolumny",
+      "action": "click-text",
+      "target": "Dostosuj kolumny",
+      "exact": true,
+      "zoom": 1.15,
+      "holdMs": 2200
+    },
+    {
+      "title": "Zamknij wybór kolumn klawiszem Esc",
+      "action": "key",
+      "key": "Escape",
+      "hud": "Esc",
+      "holdMs": 1400
+    },
+    {
+      "title": "Otwórz okno Eksportuj, aby zobaczyć dostępne formaty",
+      "action": "click-text",
+      "target": "Eksportuj",
+      "exact": true,
+      "zoom": 1.15,
+      "holdMs": 2600
+    },
+    {
+      "title": "Zamknij okno eksportu klawiszem Esc",
+      "action": "key",
+      "key": "Escape",
+      "hud": "Esc",
+      "holdMs": 1400
+    }
+  ]
+}

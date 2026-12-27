@@ -3,21 +3,29 @@ title: "Jak sprawdzić wynik projektu?"
 description: "Wybierz okres i projekt, porównaj przychody z kosztami i znajdź dokumenty bez przypisania."
 ---
 
+import { DocVideo } from "/snippets/doc-video.mdx";
+
 ## 1. Wybierz miesiąc w Finansach
 
 Sprawdź aktywną firmę i otwórz **Finanse** z menu. W sekcji **Podsumowanie miesiąca** wybierz miesiąc i rok. Zacznij od ustawienia **Wszystkie** w polu **Projekt** i zapisz kwoty dla całej firmy.
 
-<img src="/images/instructions-20260921/finance-month-picker.png" alt="Wybór miesiąca raportu przed analizą projektu" />
+<DocVideo
+  src="https://media.docs.altera.co/videos/v3/finances/vid-12-v1.mp4"
+  poster="https://media.docs.altera.co/videos/v3/finances/vid-12-v1-poster.webp"
+  captions="https://media.docs.altera.co/videos/v3/finances/vid-12-v1-pl.vtt"
+  title="Finanse: podsumowanie miesiąca, filtr Projekt i Księgowość"
+  caption="Wybór okresu i filtra Projekt w module Finanse (12 s)."
+/>
+
+<Frame caption="Podsumowanie miesiąca i filtr Projekt w module Finanse.">
+  <img src="/images/v3/finances/home-desktop.webp" alt="Podsumowanie miesiąca z polem Projekt w module Finanse" />
+</Frame>
 
 ## 2. Wybierz projekt i porównaj kwoty
 
 W polu **Projekt** wybierz nazwę zlecenia. W przykładzie sprawdzamy **Rebranding Forma** za wrzesień 2026 r.
 
-<img src="/images/instructions-20260921/finance-project-menu.png" alt="Rozwinięty filtr projektu: wybór Rebranding Forma" />
-
 Sprawdź okres i nazwę projektu przy podsumowaniu. Od przychodów odejmij koszty. W tym przykładzie **25 000 zł − 22 060 zł = 2 940 zł**.
-
-<img src="/images/instructions-20260921/project-result-current.png" alt="Raport miesięczny projektu Rebranding Forma po zastosowaniu filtra" />
 
 ## 3. Sprawdź, czego brakuje w zestawieniu
 
@@ -29,12 +37,12 @@ Porównaj koszty projektu z kwotą przy ustawieniu **Wszystkie**. We wrześniu k
 
 W tabeli **Koszty** sprawdź też podział według kategorii. Dla tego projektu projektowanie kosztowało 16 400 zł, produkcja 2 570 zł, badania i analizy 2 400 zł, a narzędzia 690 zł.
 
-<img src="/images/instructions-20260921/finance-costs.png" alt="Struktura kosztów przykładowego projektu według kategorii" />
+<Frame caption="Struktura przychodów i kosztów według kategorii w module Finanse.">
+  <img src="/images/v3/finances/costs-desktop.webp" alt="Podział przychodów i kosztów według kategorii w module Finanse" />
+</Frame>
 
 ## 4. Sprawdź projekt obejmujący kilka miesięcy
 
 Przejdź do sekcji **Podsumowanie roczne**. Ustaw **Rok** i ponownie wybierz **Projekt**. Podsumowanie roczne ma własny filtr.
-
-<img src="/images/instructions-20260921/finance-year-project-menu.png" alt="Osobny wybór projektu w podsumowaniu rocznym" />
 
 Wynik obejmuje dane ujęte w zestawieniu. Aby sprawdzić, czy klient już zapłacił i czy firma uregulowała koszty, sprawdź osobno [wpłaty](/faq/intro/partial-payment) i [płatności za koszty](/faq/modules/payments).

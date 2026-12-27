@@ -1,0 +1,51 @@
+{
+  "id": "vid-16",
+  "version": "v1",
+  "title": "Integracja księgowa: Mapowanie v2, słowniki i prognoza",
+  "persona": "owner",
+  "theme": "company",
+  "layout": "desktop",
+  "route": "/c/:companyUsername/settings/integrations/accounting",
+  "startWaitMs": 2800,
+  "beats": [
+    {
+      "title": "Sprawdź status połączenia enova365 w Integracji księgowej",
+      "action": "hold",
+      "target": "Odłącz połączenie",
+      "zoom": 1.12,
+      "holdMs": 2200
+    },
+    {
+      "title": "Przejrzyj mapowanie dokumentów w zakładce Zakupy",
+      "action": "click-text",
+      "target": "Zakupy",
+      "exact": true,
+      "zoom": 1.14,
+      "holdMs": 2200
+    },
+    {
+      "title": "Sprawdź definicje dokumentów w zakładce Sprzedaż",
+      "action": "click-text",
+      "target": "Sprzedaż",
+      "exact": true,
+      "zoom": 1.14,
+      "holdMs": 2200
+    },
+    {
+      "title": "Przejrzyj Słowniki z programu księgowego",
+      "action": "click-text",
+      "target": "Słowniki",
+      "exact": true,
+      "zoom": 1.14,
+      "holdMs": 2200
+    },
+    {
+      "title": "Otwórz zakładkę Prognoza przed publikacją zmian",
+      "action": "click-text",
+      "target": "Prognoza",
+      "exact": true,
+      "zoom": 1.14,
+      "holdMs": 2600
+    }
+  ]
+}

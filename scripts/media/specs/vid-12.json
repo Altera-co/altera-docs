@@ -1,0 +1,49 @@
+{
+  "id": "vid-12",
+  "version": "v1",
+  "title": "Finanse: podsumowanie miesiąca, Koszty i Przychody",
+  "persona": "owner",
+  "theme": "company",
+  "layout": "desktop",
+  "route": "/c/:companyUsername/finances/home",
+  "startWaitMs": 2600,
+  "beats": [
+    {
+      "title": "Sprawdź wynik miesiąca oraz karty podatkowe w Finansach",
+      "action": "hold",
+      "target": "Projekt",
+      "zoom": 1.14,
+      "holdMs": 2200
+    },
+    {
+      "title": "Otwórz filtr Projekt, aby zawęzić podsumowanie",
+      "action": "click-text",
+      "target": "Wszystkie",
+      "zoom": 1.16,
+      "holdMs": 2000
+    },
+    {
+      "title": "Zamknij listę projektów klawiszem Esc",
+      "action": "key",
+      "key": "Escape",
+      "hud": "Esc",
+      "holdMs": 1400
+    },
+    {
+      "title": "Przełącz widok na zakładkę Księgowość",
+      "action": "click-text",
+      "target": "Księgowość",
+      "exact": true,
+      "zoom": 1.14,
+      "holdMs": 2400
+    },
+    {
+      "title": "Wróć do zakładki Finanse",
+      "action": "click-text",
+      "target": "Finanse",
+      "exact": true,
+      "zoom": 1.12,
+      "holdMs": 2200
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "persona": "owner",
+  "theme": "company",
+  "shots": [
+    {
+      "id": "finances/home-desktop",
+      "route": "/c/:companyUsername/finances/home",
+      "viewport": "desktop",
+      "waitMs": 2200,
+      "annotations": [],
+      "dimOutside": false
+    },
+    {
+      "id": "finances/home-mobile",
+      "route": "/c/:companyUsername/finances/home",
+      "viewport": "mobile",
+      "waitMs": 2200,
+      "annotations": [],
+      "dimOutside": false
+    },
+    {
+      "id": "finances/costs-desktop",
+      "route": "/c/:companyUsername/finances/home",
+      "viewport": "desktop",
+      "waitMs": 2000,
+      "steps": [
+        { "action": "scroll", "x": 720, "y": 540, "dx": 0, "dy": 550, "waitMs": 800 }
+      ],
+      "annotations": [],
+      "dimOutside": false
+    },
+    {
+      "id": "finances/projects-desktop",
+      "route": "/c/:companyUsername/settings/finances/projects",
+      "viewport": "desktop",
+      "waitMs": 1800,
+      "annotations": [],
+      "dimOutside": false
+    },
+    {
+      "id": "files/list-desktop",
+      "route": "/c/:companyUsername/files",
+      "viewport": "desktop",
+      "waitMs": 2000,
+      "annotations": [],
+      "dimOutside": false
+    },
+    {
+      "id": "files/trash-desktop",
+      "route": "/c/:companyUsername/files",
+      "viewport": "desktop",
+      "steps": [
+        { "action": "click-text", "target": "Kosz", "exact": true, "waitMs": 1200 }
+      ],
+      "annotations": [],
+      "dimOutside": false
+    },
+    {
+      "id": "sales/drafts-desktop",
+      "route": "/c/:companyUsername/sales",
+      "viewport": "desktop",
+      "steps": [
+        { "action": "click-text", "target": "Szkice", "waitMs": 1200 }
+      ],
+      "annotations": [
+        { "find": "Szkice", "badge": 1, "pad": 6 },
+        { "find": "Nowa faktura", "badge": 2, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "sales/filters-desktop",
+      "route": "/c/:companyUsername/sales",
+      "viewport": "desktop",
+      "steps": [
+        { "action": "click-text", "target": "Filtry", "exact": true, "waitMs": 1000 }
+      ],
+      "annotations": [],
+      "dimOutside": false
+    },
+    {
+      "id": "sales/columns-desktop",
+      "route": "/c/:companyUsername/sales",
+      "viewport": "desktop",
+      "steps": [
+        { "action": "click-text", "target": "Dostosuj kolumny", "exact": true, "waitMs": 1000 }
+      ],
+      "annotations": [],
+      "dimOutside": false
+    },
+    {
+      "id": "sales/export-desktop",
+      "route": "/c/:companyUsername/sales",
+      "viewport": "desktop",
+      "steps": [
+        { "action": "click-text", "target": "Eksportuj", "exact": true, "waitMs": 1000 }
+      ],
+      "annotations": [],
+      "dimOutside": false
+    },
+    {
+      "id": "expenses/export-desktop",
+      "route": "/c/:companyUsername/expenses",
+      "viewport": "desktop",
+      "steps": [
+        { "action": "click-text", "target": "Eksportuj", "exact": true, "waitMs": 1000 }
+      ],
+      "annotations": [],
+      "dimOutside": false
+    },
+    {
+      "id": "expenses/cost-centers-desktop",
+      "route": "/c/:companyUsername/settings/expenses/costCenters",
+      "viewport": "desktop",
+      "waitMs": 1800,
+      "annotations": [],
+      "dimOutside": false
+    },
+    {
+      "id": "settings/company-info-desktop",
+      "route": "/c/:companyUsername/settings/company/company-info",
+      "viewport": "desktop",
+      "waitMs": 1800,
+      "annotations": [],
+      "dimOutside": false
+    },
+    {
+      "id": "settings/invoice-settings-desktop",
+      "route": "/c/:companyUsername/settings/sales/invoices",
+      "viewport": "desktop",
+      "waitMs": 1800,
+      "annotations": [],
+      "dimOutside": false
+    },
+    {
+      "id": "settings/sales-email-desktop",
+      "route": "/c/:companyUsername/settings/sales/email",
+      "viewport": "desktop",
+      "waitMs": 1800,
+      "annotations": [],
+      "dimOutside": false
+    },
+    {
+      "id": "settings/notifications-desktop",
+      "route": "/settings/general/notifications",
+      "viewport": "desktop",
+      "waitMs": 1800,
+      "annotations": [],
+      "dimOutside": false
+    },
+    {
+      "id": "settings/mfa-desktop",
+      "route": "/settings/general/mfa",
+      "viewport": "desktop",
+      "waitMs": 1800,
+      "annotations": [],
+      "dimOutside": false
+    },
+    {
+      "id": "settings/audit-log-desktop",
+      "route": "/c/:companyUsername/settings/company/audit-log",
+      "viewport": "desktop",
+      "waitMs": 2000,
+      "annotations": [],
+      "dimOutside": false
+    },
+    {
+      "id": "settings/email-import-desktop",
+      "route": "/c/:companyUsername/settings/integrations/mail-document-import",
+      "viewport": "desktop",
+      "waitMs": 1800,
+      "annotations": [],
+      "dimOutside": false
+    },
+    {
+      "id": "settings/openapi-desktop",
+      "route": "/c/:companyUsername/settings/integrations/open_api",
+      "viewport": "desktop",
+      "waitMs": 1800,
+      "annotations": [],
+      "dimOutside": false
+    },
+    {
+      "id": "settings/eai-accounting-desktop",
+      "route": "/c/:companyUsername/settings/integrations/accounting",
+      "viewport": "desktop",
+      "waitMs": 2200,
+      "annotations": [],
+      "dimOutside": false
+    },
+    {
+      "id": "settings/subscription-desktop",
+      "route": "/c/:companyUsername/settings/subscriptions/app",
+      "viewport": "desktop",
+      "waitMs": 1800,
+      "annotations": [],
+      "dimOutside": false
+    }
+  ]
+}

@@ -3,9 +3,19 @@ title: "Jak wyeksportować faktury sprzedaży?"
 description: "Wybierz dokumenty lub filtry, przygotuj plik dla księgowości i sprawdź wynik eksportu."
 ---
 
+import { DocVideo } from "/snippets/doc-video.mdx";
+
 <Tip>
 Jeśli przygotowujesz dokumenty zakupowe, przejdź do [eksportu kosztów](/koszty/eksport). Jeśli potrzebujesz pliku JPK_FA(4), sprawdź [instrukcję JPK_FA(4)](/ustawienia/jpk-fa).
 </Tip>
+
+<DocVideo
+  src="https://media.docs.altera.co/videos/v3/sales/vid-13-v1.mp4"
+  poster="https://media.docs.altera.co/videos/v3/sales/vid-13-v1-poster.webp"
+  captions="https://media.docs.altera.co/videos/v3/sales/vid-13-v1-pl.vtt"
+  title="Sprzedaż: Filtry, Dostosuj kolumny i Eksportuj"
+  caption="Lista sprzedaży: ustawienie filtrów, kolumn oraz okno Eksportuj Sprzedaż (14 s)."
+/>
 
 Ta instrukcja dotyczy **sprzedaży**. Jeśli potrzebujesz jedynie kopii faktur, możesz skorzystać z **Pobierz**. W **Sprzedaży** pobierzesz jednocześnie do **50 zaznaczonych faktur**. Kilka dokumentów trafi do jednego pliku ZIP. Przy większym zaznaczeniu wybierz **Eksportuj wybrane**.
 
@@ -15,25 +25,21 @@ Ta instrukcja dotyczy **sprzedaży**. Jeśli potrzebujesz jedynie kopii faktur, 
 2. Ustaw okres i kliknij **Filtry**, aby [zawęzić listę](/faq/howto/search-filters). Sprawdź warunki nad tabelą.
 3. Na komputerze kliknij **Eksportuj** po prawej stronie paska zakładek tabeli. W oknie eksportu sprawdź aktywne filtry. Jeśli zakres jest nieprawidłowy, wróć do listy i popraw warunki.
 
-<img src="/images/instructions-20260921/sales-export-dialog-qa577.png" alt="Okno Eksportuj Sprzedaż z aktywnymi filtrami i przyciskiem Eksportuj plik" />
+<Frame caption="Panel Eksportuj Sprzedaż z aktywnymi filtrami i wyborem formatu eksportu.">
+  <img src="/images/v3/sales/export-desktop.webp" alt="Okno Eksportuj Sprzedaż z aktywnymi filtrami i wyborem formatu" />
+</Frame>
 
 ## Eksport konkretnych faktur
 
 Zaznacz pola przy potrzebnych fakturach. Sprawdź liczbę dokumentów na pasku wyboru i kliknij **Eksportuj wybrane**.
 
-<img src="/images/instructions-20260921/sales-export-two-selected-light.jpg" alt="Lista sprzedaży z dwiema zaznaczonymi fakturami, licznikiem i przyciskiem Eksportuj wybrane" />
-
 Upewnij się, że w oknie eksportu widzisz komunikat **Zostaną wyeksportowane zaznaczone dokumenty.**
-
-<img src="/images/instructions-20260921/sales-export-two-dialog-light.jpg" alt="Okno eksportu potwierdzające zakres zaznaczonych dokumentów" />
 
 ## Wybierz format dla odbiorcy
 
 Otwórz **Format eksportu**. Do przeglądania dokumentów wybierz **PDF**, a do analizy tabeli **Excel**. Jeśli odbiorca wymaga struktury XML, sprawdź, czy potrzebuje **JPK_FA(4)**, **KSeF FA(3)** czy formatu konkretnego programu.
 
 Wśród formatów księgowych znajdziesz m.in. **Symfonia FK**, **Comarch Optima**, **enova365**, **WAPRO XML**, **InsERT EDI++** i **Fakt XML**. Przy **Fakt XML** sprawdź ustawienie **KPiR dla całej paczki sprzedaży**. Jeśli dokumenty wymagają różnej klasyfikacji, przygotuj osobne paczki.
-
-<img src="/images/instructions-20260921/sales-export-formats-qa577.png" alt="Otwarta lista dostępnych formatów eksportu sprzedaży" />
 
 Kliknij **Eksportuj plik**. Po przygotowaniu plik powinien otworzyć się automatycznie. Jeśli w eksporcie brakuje dokumentów spełniających warunki, wróć do listy i sprawdź zakres dat oraz pozostałe filtry.
 

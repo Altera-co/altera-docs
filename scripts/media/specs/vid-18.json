@@ -1,0 +1,53 @@
+{
+  "id": "vid-18",
+  "version": "v1",
+  "title": "Biuro: Firmy, widok Kwoty i Fakturowanie usług",
+  "persona": "accountant",
+  "theme": "office",
+  "layout": "desktop",
+  "prefs": {
+    "office_first_entry_v1_8": true
+  },
+  "route": "/work/companies",
+  "startWaitMs": 2800,
+  "beats": [
+    {
+      "title": "Sprawdź listę Postęp wszystkich firm w Biurze",
+      "action": "hold",
+      "target": "Postęp",
+      "exact": true,
+      "zoom": 1.12,
+      "holdMs": 2200
+    },
+    {
+      "title": "Przełącz na widok Kwoty",
+      "action": "click-text",
+      "target": "Kwoty",
+      "exact": true,
+      "zoom": 1.14,
+      "holdMs": 2400
+    },
+    {
+      "title": "Przejdź do modułu Fakturowanie w Biurze",
+      "action": "click-text",
+      "target": "Fakturowanie",
+      "exact": true,
+      "holdMs": 2400
+    },
+    {
+      "title": "Przełącz na widok Usługi do rozliczenia",
+      "action": "click-text",
+      "target": "Usługi do rozliczenia",
+      "exact": true,
+      "zoom": 1.15,
+      "holdMs": 2600
+    },
+    {
+      "title": "Sprawdź zakładkę Kwoty do fakturowania",
+      "action": "click-text",
+      "target": "Kwoty do fakturowania",
+      "exact": true,
+      "holdMs": 2400
+    }
+  ]
+}
