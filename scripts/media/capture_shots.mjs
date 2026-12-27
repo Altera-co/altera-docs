@@ -205,7 +205,7 @@ try {
         await page.waitForTimeout(800);
       }
       const forceReload = Boolean(shot.reload) || prevNeedsReload;
-      await navigateRoute(page, shot.route, shot.waitMs ?? 600, { reload: forceReload, settleQuietMs: 400 });
+      await navigateRoute(page, shot.route, shot.waitMs ?? 1000, { reload: forceReload, settleQuietMs: 400 });
       for (const step of shot.steps || []) {
         await runAction(page, step);
       }
@@ -249,21 +249,29 @@ try {
       const targetWidth = shot.outputWidth || (isMobile ? 520 : 1440);
       const quality = shot.quality || 88;
       pendingEncodes.push(
-        encodeWebp(pngPath, webpPath, targetWidth, quality).then(() => {
-          const sizeKb = fs.statSync(webpPath).size / 1024;
-          if (sizeKb > 250) {
-            throw new Error(`Shot ${shot.id}.webp is ${sizeKb.toFixed(1)} KB (exceeds 250 KB hard cap).`);
-          }
-          report.push({
-            id: shot.id,
-            file: webpPath,
-            viewport: vp,
-            sizeKb: Number(sizeKb.toFixed(1)),
-            annotations: boxes.length,
-            ...(missed.length ? { missed } : {}),
-          });
-          console.log(`captured ${shot.id}.webp (${sizeKb.toFixed(1)} KB, ${boxes.length} annotation(s)${missed.length ? `, missed: ${missed.join(', ')}` : ''})`);
-        }),
+        encodeWebp(pngPath, webpPath, targetWidth, quality).then(
+          () => {
+            const sizeKb = fs.statSync(webpPath).size / 1024;
+            if (sizeKb > 250) {
+              return {
+                ok: false,
+                shot,
+                error: new Error(`Shot ${shot.id}.webp is ${sizeKb.toFixed(1)} KB (exceeds 250 KB hard cap).`),
+              };
+            }
+            report.push({
+              id: shot.id,
+              file: webpPath,
+              viewport: vp,
+              sizeKb: Number(sizeKb.toFixed(1)),
+              annotations: boxes.length,
+              ...(missed.length ? { missed } : {}),
+            });
+            console.log(`captured ${shot.id}.webp (${sizeKb.toFixed(1)} KB, ${boxes.length} annotation(s)${missed.length ? `, missed: ${missed.join(', ')}` : ''})`);
+            return { ok: true, shot };
+          },
+          (error) => ({ ok: false, shot, error }),
+        ),
       );
       prevNeedsReload = hasSteps;
     } catch (err) {
@@ -274,15 +282,20 @@ try {
       console.error(`FAILED ${shot.id}: ${err.message}`);
     }
   }
-  const encodeResults = await Promise.allSettled(pendingEncodes);
+  const encodeResults = await Promise.all(pendingEncodes);
+  pendingEncodes.length = 0;
   for (const res of encodeResults) {
-    if (res.status === 'rejected') {
-      if (!continueOnError) throw res.reason;
-      failures.push({ id: 'encode', route: '', error: res.reason?.message ?? String(res.reason) });
-      console.error(`FAILED encode: ${res.reason?.message ?? res.reason}`);
+    if (!res.ok) {
+      const msg = res.error?.message ?? String(res.error);
+      if (!continueOnError) throw res.error;
+      failures.push({ id: res.shot.id, route: res.shot.route, error: msg });
+      console.error(`FAILED ${res.shot.id}: ${msg}`);
     }
   }
 } finally {
+  if (pendingEncodes.length > 0) {
+    await Promise.all(pendingEncodes);
+  }
   await browser.close();
   fs.rmSync(tmpDir, { recursive: true, force: true });
 }

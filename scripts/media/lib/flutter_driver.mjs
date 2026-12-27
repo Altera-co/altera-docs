@@ -293,7 +293,7 @@ export async function navigateRoute(page, route, waitMs = 600, { reload = false,
       ).catch(() => {});
     }
     if (waitMs > 0) {
-      await page.waitForTimeout(Math.min(waitMs, 600));
+      await page.waitForTimeout(waitMs);
     }
   }
   await enableSemantics(page);
