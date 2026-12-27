@@ -1,0 +1,92 @@
+{
+  "id": "vid-02",
+  "version": "v1",
+  "title": "Pierwsza faktura sprzedaży, KSeF oraz PDF w innym języku",
+  "persona": "owner",
+  "theme": "company",
+  "layout": "desktop",
+  "route": "/c/:companyUsername/sales",
+  "startWaitMs": 2000,
+  "beats": [
+    {
+      "title": "Otwórz moduł Sprzedaż i listę faktur",
+      "action": "hold",
+      "target": "Nowa faktura",
+      "zoom": 1.15,
+      "holdMs": 2200
+    },
+    {
+      "title": "Przejdź do formularza nowej faktury",
+      "action": "route",
+      "route": "/c/:companyUsername/edit-invoice",
+      "holdMs": 1800
+    },
+    {
+      "title": "Uzupełnij dane podstawowe i dane nabywcy",
+      "action": "hold",
+      "target": "Dane nabywcy",
+      "zoom": 1.15,
+      "holdMs": 2200
+    },
+    {
+      "title": "Przewiń do sekcji Pozycje faktury i podsumowania",
+      "action": "scroll",
+      "direction": "down",
+      "amount": 380,
+      "holdMs": 1800
+    },
+    {
+      "title": "Sprawdź fakturę gotową do wysyłki do KSeF",
+      "action": "route",
+      "route": "/c/:companyUsername/sales?previewInvoice=990001",
+      "holdMs": 2000
+    },
+    {
+      "title": "Wyślij zatwierdzony dokument przyciskiem Wyślij do KSeF",
+      "action": "hold",
+      "target": "Wyślij do KSeF",
+      "zoom": 1.22,
+      "holdMs": 2200
+    },
+    {
+      "title": "Otwórz fakturę przyjętą w KSeF",
+      "action": "route",
+      "route": "/c/:companyUsername/sales?previewInvoice=990002",
+      "holdMs": 2000
+    },
+    {
+      "title": "Zweryfikuj nadany Numer KSeF i zakładkę FA(3) na podglądzie faktury",
+      "action": "hold",
+      "target": "FA(3)",
+      "zoom": 1.2,
+      "holdMs": 2200
+    },
+    {
+      "title": "Otwórz zakładkę Historia dokumentu",
+      "action": "click-text",
+      "target": "Historia",
+      "exact": true,
+      "holdMs": 1800
+    },
+    {
+      "title": "Rozwiń menu Więcej akcji na górnym pasku",
+      "action": "click-text",
+      "target": "Więcej akcji",
+      "zoom": 1.18,
+      "holdMs": 1400
+    },
+    {
+      "title": "Wybierz Pobierz w innym języku… z listy akcji",
+      "action": "click-text",
+      "target": "Pobierz w innym języku…",
+      "holdMs": 2000
+    },
+    {
+      "title": "Wybierz język wydruku PDF na podstawie XML z KSeF",
+      "action": "hold",
+      "target": "Pobierz PDF w innym języku",
+      "zoom": 1.15,
+      "holdMs": 2200
+    }
+  ]
+}

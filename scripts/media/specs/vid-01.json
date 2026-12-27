@@ -1,0 +1,99 @@
+{
+  "id": "vid-01",
+  "version": "v1",
+  "title": "Pulpit, dostosowanie widoku, przełącznik firm, Zadania i Powiadomienia",
+  "persona": "owner",
+  "theme": "company",
+  "layout": "desktop",
+  "route": "/c/:companyUsername/dashboard",
+  "startWaitMs": 2000,
+  "beats": [
+    {
+      "title": "Otwórz Pulpit i sprawdź sekcję Do zrobienia",
+      "action": "hold",
+      "target": "Do zrobienia",
+      "zoom": 1.15,
+      "holdMs": 2400
+    },
+    {
+      "title": "Przewiń Pulpit do Kalendarza i kluczowych wyników",
+      "action": "scroll",
+      "direction": "down",
+      "amount": 360,
+      "holdMs": 1800
+    },
+    {
+      "title": "Wróć na górę Pulpitu",
+      "action": "scroll",
+      "direction": "up",
+      "amount": 360,
+      "holdMs": 1500
+    },
+    {
+      "title": "Kliknij Dostosuj pulpit, aby zmienić układ sekcji",
+      "action": "click-text",
+      "target": "Dostosuj pulpit",
+      "zoom": 1.18,
+      "holdMs": 1800
+    },
+    {
+      "title": "Przejrzyj opcje widoczności i kolejności sekcji",
+      "action": "hold",
+      "target": "Gotowe",
+      "holdMs": 2000
+    },
+    {
+      "title": "Zapisz układ Pulpitu przyciskiem Gotowe",
+      "action": "click-text",
+      "target": "Gotowe",
+      "exact": true,
+      "holdMs": 1500
+    },
+    {
+      "title": "Otwórz przełącznik firm w prawym górnym rogu",
+      "action": "click-text",
+      "target": "Manufaktura Lipowa",
+      "holdMs": 1400
+    },
+    {
+      "title": "Przełączaj się między firmami lub dodaj nową firmę",
+      "action": "hold",
+      "target": "Dodaj nową firmę",
+      "zoom": 1.15,
+      "holdMs": 2200
+    },
+    {
+      "title": "Zamknij menu firm klawiszem Esc",
+      "action": "key",
+      "key": "Escape",
+      "hud": "Esc",
+      "holdMs": 1000
+    },
+    {
+      "title": "Przejdź do modułu Zadania",
+      "action": "route",
+      "route": "/c/:companyUsername/tasks",
+      "holdMs": 1800
+    },
+    {
+      "title": "Sprawdź dzisiejsze zadania i terminy firmy",
+      "action": "hold",
+      "target": "Mój dzień",
+      "zoom": 1.15,
+      "holdMs": 2200
+    },
+    {
+      "title": "Otwórz Powiadomienia i zakładkę Zgłoszenia",
+      "action": "route",
+      "route": "/notifications?tab=tickets",
+      "holdMs": 1200
+    },
+    {
+      "title": "Śledź bieżące powiadomienia i zgłoszenia wsparcia",
+      "action": "hold",
+      "target": "Zgłoszenia",
+      "zoom": 1.16,
+      "holdMs": 1600
+    }
+  ]
+}

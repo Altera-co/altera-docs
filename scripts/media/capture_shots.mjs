@@ -157,7 +157,13 @@ async function runAction(page, step) {
 
 const outRoot = path.resolve(args.out);
 const tmpDir = fs.mkdtempSync('/tmp/altera-doc-shots-');
-const firstVp = spec.shots[0]?.viewport === 'mobile' ? { width: 390, height: 844 } : { width: 1440, height: 900 };
+// Group desktop shots before mobile shots to minimize Flutter Web viewport resizes.
+const orderedShots = [
+  ...spec.shots.filter((s) => s.viewport !== 'mobile'),
+  ...spec.shots.filter((s) => s.viewport === 'mobile'),
+];
+const firstVp = orderedShots[0]?.viewport === 'mobile' ? { width: 390, height: 844 } : { width: 1440, height: 900 };
+let currentVpKey = `${firstVp.width}x${firstVp.height}`;
 
 const { browser, page, metrics } = await createAlteraSession({
   url: args.url,
@@ -169,59 +175,94 @@ const { browser, page, metrics } = await createAlteraSession({
 });
 
 const report = [];
+const failures = [];
+const continueOnError = Boolean(args['continue-on-error']);
+const saveUnannotatedOnMiss = Boolean(args['save-unannotated-on-miss']);
 try {
-  for (const shot of spec.shots) {
-    const isMobile = shot.viewport === 'mobile';
-    const vp = isMobile ? { width: 390, height: 844 } : { width: 1440, height: 900 };
-    await page.setViewportSize(vp);
-    await navigateRoute(page, shot.route, shot.waitMs || 1800);
-    for (const step of shot.steps || []) {
-      await runAction(page, step);
-    }
-    await park(page);
-    await settle(page, 600, 10000);
-
-    const annotDefs = shot.annotations || [];
-    if (annotDefs.length > 3) {
-      throw new Error(`Shot ${shot.id} has ${annotDefs.length} annotations (max 3 allowed).`);
-    }
-    const boxes = [];
-    for (const a of annotDefs) {
-      const hit = await findSemantics(page, a.find, { exact: a.exact, nth: a.nth || 0 });
-      if (!hit) {
-        throw new Error(`Annotation target not found for shot ${shot.id}: ${a.find}`);
+  for (const shot of orderedShots) {
+    console.log(`-> ${shot.id} (${shot.viewport || 'desktop'}) ${shot.route}`);
+    try {
+      const isMobile = shot.viewport === 'mobile';
+      const vp = isMobile ? { width: 390, height: 844 } : { width: 1440, height: 900 };
+      const vpKey = `${vp.width}x${vp.height}`;
+      if (vpKey !== currentVpKey) {
+        await page.setViewportSize(vp);
+        currentVpKey = vpKey;
+        await page.waitForTimeout(800);
       }
-      const pad = a.pad ?? 6;
-      boxes.push({
-        x: Math.max(2, hit.rect[0] - pad),
-        y: Math.max(2, hit.rect[1] - pad),
-        w: Math.min(vp.width - 4, hit.rect[2] + pad * 2),
-        h: Math.min(vp.height - 4, hit.rect[3] + pad * 2),
-        badge: a.badge ?? null,
+      await navigateRoute(page, shot.route, shot.waitMs || 1800, { reload: true });
+      for (const step of shot.steps || []) {
+        await runAction(page, step);
+      }
+      await park(page);
+      await settle(page, 600, 10000);
+
+      const annotDefs = shot.annotations || [];
+      if (annotDefs.length > 3) {
+        throw new Error(`Shot ${shot.id} has ${annotDefs.length} annotations (max 3 allowed).`);
+      }
+      const boxes = [];
+      const missed = [];
+      for (const a of annotDefs) {
+        const hit = await findSemantics(page, a.find, { exact: a.exact, nth: a.nth || 0 });
+        if (!hit) {
+          missed.push(a.find);
+          continue;
+        }
+        const pad = a.pad ?? 6;
+        boxes.push({
+          x: Math.max(2, hit.rect[0] - pad),
+          y: Math.max(2, hit.rect[1] - pad),
+          w: Math.min(vp.width - 4, hit.rect[2] + pad * 2),
+          h: Math.min(vp.height - 4, hit.rect[3] + pad * 2),
+          badge: a.badge ?? null,
+        });
+      }
+      if (missed.length && !saveUnannotatedOnMiss) {
+        throw new Error(`Annotation target(s) not found for shot ${shot.id}: ${missed.join(', ')}`);
+      }
+
+      await injectAnnotations(page, boxes, Boolean(shot.dimOutside) && boxes.length > 0);
+      await page.waitForTimeout(120);
+      const pngPath = path.join(tmpDir, `${shot.id.replaceAll('/', '_')}.png`);
+      const webpPath = path.join(outRoot, `${shot.id}.webp`);
+      await page.screenshot({ path: pngPath, fullPage: false, timeout: 20000 });
+      await clearAnnotations(page);
+
+      const targetWidth = shot.outputWidth || (isMobile ? 520 : 1440);
+      encodeWebp(pngPath, webpPath, targetWidth, shot.quality || 88);
+      const sizeKb = fs.statSync(webpPath).size / 1024;
+      if (sizeKb > 250) {
+        throw new Error(`Shot ${shot.id}.webp is ${sizeKb.toFixed(1)} KB (exceeds 250 KB hard cap).`);
+      }
+      report.push({
+        id: shot.id,
+        file: webpPath,
+        viewport: vp,
+        sizeKb: Number(sizeKb.toFixed(1)),
+        annotations: boxes.length,
+        ...(missed.length ? { missed } : {}),
       });
+      console.log(`captured ${shot.id}.webp (${sizeKb.toFixed(1)} KB, ${boxes.length} annotation(s)${missed.length ? `, missed: ${missed.join(', ')}` : ''})`);
+    } catch (err) {
+      await clearAnnotations(page).catch(() => {});
+      if (!continueOnError) throw err;
+      failures.push({ id: shot.id, route: shot.route, error: err.message });
+      console.error(`FAILED ${shot.id}: ${err.message}`);
     }
-
-    await injectAnnotations(page, boxes, Boolean(shot.dimOutside));
-    await page.waitForTimeout(120);
-    const pngPath = path.join(tmpDir, `${shot.id.replaceAll('/', '_')}.png`);
-    const webpPath = path.join(outRoot, `${shot.id}.webp`);
-    await page.screenshot({ path: pngPath, fullPage: false });
-    await clearAnnotations(page);
-
-    const targetWidth = shot.outputWidth || (isMobile ? 520 : 1440);
-    encodeWebp(pngPath, webpPath, targetWidth, shot.quality || 88);
-    const sizeKb = fs.statSync(webpPath).size / 1024;
-    if (sizeKb > 250) {
-      throw new Error(`Shot ${shot.id}.webp is ${sizeKb.toFixed(1)} KB (exceeds 250 KB hard cap).`);
-    }
-    report.push({ id: shot.id, file: webpPath, viewport: vp, sizeKb: Number(sizeKb.toFixed(1)), annotations: boxes.length });
-    console.log(`captured ${shot.id}.webp (${sizeKb.toFixed(1)} KB, ${boxes.length} annotation(s))`);
   }
 } finally {
   await browser.close();
   fs.rmSync(tmpDir, { recursive: true, force: true });
 }
 
-const summary = { ok: metrics.severe_count === 0 && metrics.page_error_count === 0 && metrics.missing_mock_count === 0, metrics, report };
+const summary = {
+  ok: failures.length === 0 && metrics.severe_count === 0 && metrics.page_error_count === 0 && metrics.missing_mock_count === 0,
+  metrics,
+  captured: report.length,
+  failed: failures.length,
+  failures,
+  report,
+};
 console.log(JSON.stringify(summary, null, 2));
 if (!summary.ok) process.exit(1);

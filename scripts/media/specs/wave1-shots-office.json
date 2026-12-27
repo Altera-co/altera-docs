@@ -1,0 +1,157 @@
+{
+  "persona": "accountant",
+  "theme": "office",
+  "prefs": {
+    "office_first_entry_v1_8": true
+  },
+  "shots": [
+    {
+      "id": "office/work-now-desktop",
+      "route": "/work",
+      "viewport": "desktop",
+      "annotations": [
+        { "find": "Dodaj zadanie", "badge": 1, "pad": 6 },
+        { "find": "Wpisz podatki", "badge": 2, "pad": 6 },
+        { "find": "Dodaj wykonaną pracę", "badge": 3, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "office/work-now-mobile",
+      "route": "/work",
+      "viewport": "mobile",
+      "annotations": [
+        { "find": "Moja praca", "badge": 1, "pad": 4 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "office/work-history-desktop",
+      "route": "/work/history",
+      "viewport": "desktop",
+      "annotations": [
+        { "find": "Mój czas", "badge": 1, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "office/companies-progress-desktop",
+      "route": "/work/companies",
+      "viewport": "desktop",
+      "annotations": [
+        { "find": "Postęp", "exact": true, "badge": 1, "pad": 6 },
+        { "find": "Kwoty", "exact": true, "badge": 2, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "office/companies-amounts-desktop",
+      "route": "/work/companies",
+      "viewport": "desktop",
+      "steps": [
+        { "action": "click-text", "target": "Kwoty", "exact": true, "waitMs": 1200 }
+      ],
+      "annotations": [
+        { "find": "Kwoty", "exact": true, "badge": 1, "pad": 6 },
+        { "find": "Postęp", "exact": true, "badge": 2, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "office/organization-companies-desktop",
+      "route": "/organization/companies",
+      "viewport": "desktop",
+      "annotations": [
+        { "find": "Kartoteka", "exact": true, "badge": 1, "pad": 6 },
+        { "find": "Filtry", "exact": true, "badge": 2, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "office/control-desktop",
+      "route": "/organization/control",
+      "viewport": "desktop",
+      "waitMs": 2400,
+      "annotations": [
+        { "find": "Do kontroli", "badge": 1, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "office/task-overview-desktop",
+      "route": "/organization/task-overview",
+      "viewport": "desktop",
+      "annotations": [
+        { "find": "Zadania zespołu", "badge": 1, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "office/users-desktop",
+      "route": "/organization/users",
+      "viewport": "desktop",
+      "annotations": [
+        { "find": "Zespół", "exact": true, "badge": 1, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "office/time-desktop",
+      "route": "/organization/time",
+      "viewport": "desktop",
+      "annotations": [
+        { "find": "Czas zespołu", "badge": 1, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "office/settlements-desktop",
+      "route": "/organization/settlements",
+      "viewport": "desktop",
+      "annotations": [
+        { "find": "Kwoty do fakturowania", "exact": true, "badge": 1, "pad": 6 },
+        { "find": "Usługi do rozliczenia", "exact": true, "badge": 2, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "office/communication-desktop",
+      "route": "/office/communication",
+      "viewport": "desktop",
+      "annotations": [
+        { "find": "Moje", "badge": 1, "pad": 6 },
+        { "find": "Skrzynki", "exact": true, "badge": 2, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "office/communication-mobile",
+      "route": "/office/communication",
+      "viewport": "mobile",
+      "annotations": [
+        { "find": "Moje", "badge": 1, "pad": 4 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "office/mailboxes-desktop",
+      "route": "/office/communication/mailboxes",
+      "viewport": "desktop",
+      "annotations": [
+        { "find": "Dodaj skrzynkę", "badge": 1, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "office/settings-desktop",
+      "route": "/office/settings",
+      "viewport": "desktop",
+      "annotations": [
+        { "find": "Szablony harmonogramów", "exact": true, "badge": 1, "pad": 6 },
+        { "find": "Katalog usług", "exact": true, "badge": 2, "pad": 6 },
+        { "find": "Szablony cenników", "exact": true, "badge": 3, "pad": 6 }
+      ],
+      "dimOutside": false
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "vid-11",
+  "version": "v1",
+  "title": "Altera na telefonie: Pulpit, Sprzedaż, Koszty i Wiadomości",
+  "persona": "owner",
+  "theme": "company",
+  "layout": "mobile",
+  "route": "/c/:companyUsername/dashboard",
+  "startWaitMs": 2000,
+  "beats": [
+    {
+      "title": "Sprawdź Pulpit i listę Do zrobienia na telefonie",
+      "action": "hold",
+      "target": "Do zrobienia",
+      "holdMs": 2800
+    },
+    {
+      "title": "Przewiń Pulpit do Kalendarza i wyników",
+      "action": "scroll",
+      "direction": "down",
+      "amount": 340,
+      "holdMs": 2600
+    },
+    {
+      "title": "Otwórz moduł Sprzedaż",
+      "action": "route",
+      "route": "/c/:companyUsername/sales",
+      "holdMs": 2400
+    },
+    {
+      "title": "Sprawdź fakturę 990002 i Numer KSeF",
+      "action": "route",
+      "route": "/c/:companyUsername/sales?previewInvoice=990002",
+      "holdMs": 2800
+    },
+    {
+      "title": "Przejdź do listy faktur kosztowych",
+      "action": "route",
+      "route": "/c/:companyUsername/expenses",
+      "holdMs": 2400
+    },
+    {
+      "title": "Otwórz koszt 995001 i sprawdź e-Obieg",
+      "action": "route",
+      "route": "/c/:companyUsername/expenses?selectedInvoice=995001",
+      "holdMs": 2800
+    },
+    {
+      "title": "Przejdź do modułu Wiadomości",
+      "action": "route",
+      "route": "/c/:companyUsername/messages",
+      "holdMs": 2400
+    },
+    {
+      "title": "Otwórz wątek Nowy termin płatności",
+      "action": "click-text",
+      "target": "Nowy termin płatności",
+      "holdMs": 2800
+    }
+  ]
+}

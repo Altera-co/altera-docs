@@ -1,0 +1,346 @@
+{
+  "persona": "owner",
+  "theme": "company",
+  "shots": [
+    {
+      "id": "start/dashboard-desktop",
+      "route": "/c/:companyUsername/dashboard",
+      "viewport": "desktop",
+      "annotations": [
+        { "find": "8 do zrobienia", "badge": 1, "pad": 6 },
+        { "find": "5 terminów", "badge": 2, "pad": 6 },
+        { "find": "Dostosuj pulpit", "badge": 3, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "start/dashboard-mobile",
+      "route": "/c/:companyUsername/dashboard",
+      "viewport": "mobile",
+      "annotations": [
+        { "find": "Do zrobienia", "badge": 1, "pad": 4 },
+        { "find": "Nowa faktura", "badge": 2, "pad": 4 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "start/switch-company-desktop",
+      "route": "/c/:companyUsername/dashboard",
+      "viewport": "desktop",
+      "steps": [
+        { "action": "click-text", "target": "Manufaktura Lipowa", "waitMs": 900 }
+      ],
+      "annotations": [
+        { "find": "Dodaj nową firmę", "badge": 1, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "start/switch-company-mobile",
+      "route": "/c/:companyUsername/switch-company",
+      "viewport": "mobile",
+      "annotations": [
+        { "find": "Dodaj nową firmę", "badge": 1, "pad": 4 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "start/settings-desktop",
+      "route": "/c/:companyUsername/settings",
+      "viewport": "desktop",
+      "annotations": [
+        { "find": "Osobiste informacje", "badge": 1, "pad": 6 },
+        { "find": "Bezpieczeństwo", "badge": 2, "pad": 6 },
+        { "find": "Firma", "exact": true, "badge": 3, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "start/settings-mobile",
+      "route": "/c/:companyUsername/settings",
+      "viewport": "mobile",
+      "annotations": [
+        { "find": "Szukaj", "badge": 1, "pad": 4 },
+        { "find": "Dane firmy", "badge": 2, "pad": 4 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "sales/list-desktop",
+      "route": "/c/:companyUsername/sales",
+      "viewport": "desktop",
+      "annotations": [
+        { "find": "Faktury", "exact": true, "badge": 1, "pad": 6 },
+        { "find": "Nowa faktura", "badge": 2, "pad": 6 },
+        { "find": "KSeF: Status", "badge": 3, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "sales/list-mobile",
+      "route": "/c/:companyUsername/sales",
+      "viewport": "mobile",
+      "annotations": [
+        { "find": "Faktury", "exact": true, "badge": 1, "pad": 4 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "sales/preview-990002-desktop",
+      "route": "/c/:companyUsername/sales?previewInvoice=990002",
+      "viewport": "desktop",
+      "waitMs": 2400,
+      "annotations": [
+        { "find": "FA(3)", "badge": 1, "pad": 6 },
+        { "find": "Pobierz", "exact": true, "badge": 2, "pad": 6 },
+        { "find": "Historia", "exact": true, "badge": 3, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "sales/preview-990002-mobile",
+      "route": "/c/:companyUsername/sales?previewInvoice=990002",
+      "viewport": "mobile",
+      "waitMs": 2400,
+      "annotations": [],
+      "dimOutside": false
+    },
+    {
+      "id": "sales/edit-invoice-desktop",
+      "route": "/c/:companyUsername/edit-invoice",
+      "viewport": "desktop",
+      "annotations": [
+        { "find": "Dane nabywcy", "badge": 1, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "sales/recurring-desktop",
+      "route": "/c/:companyUsername/sales",
+      "viewport": "desktop",
+      "steps": [
+        { "action": "click-text", "target": "Reguły cykliczne", "exact": true, "waitMs": 1000 }
+      ],
+      "annotations": [
+        { "find": "Reguły cykliczne", "exact": true, "badge": 1, "pad": 6 },
+        { "find": "Filtry", "exact": true, "badge": 2, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "ksef/settings-desktop",
+      "route": "/c/:companyUsername/settings/integrations/ksef",
+      "viewport": "desktop",
+      "annotations": [
+        { "find": "Wysyłanie faktur do KSeF", "badge": 1, "pad": 6 },
+        { "find": "Pobieranie dokumentów z KSeF", "badge": 2, "pad": 6 },
+        { "find": "Pobierz teraz", "badge": 3, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "ksef/invoice-unsent-990001-desktop",
+      "route": "/c/:companyUsername/sales?previewInvoice=990001",
+      "viewport": "desktop",
+      "waitMs": 2400,
+      "annotations": [
+        { "find": "Wyślij do KSeF", "badge": 1, "pad": 6 },
+        { "find": "Historia", "exact": true, "badge": 2, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "expenses/list-desktop",
+      "route": "/c/:companyUsername/expenses",
+      "viewport": "desktop",
+      "annotations": [
+        { "find": "Do weryfikacji", "exact": true, "badge": 1, "pad": 6 },
+        { "find": "Pobierz z KSeF", "badge": 2, "pad": 6 },
+        { "find": "Filtry", "exact": true, "badge": 3, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "expenses/list-mobile",
+      "route": "/c/:companyUsername/expenses",
+      "viewport": "mobile",
+      "annotations": [
+        { "find": "Do weryfikacji", "exact": true, "badge": 1, "pad": 4 },
+        { "find": "Więcej", "exact": true, "badge": 2, "pad": 4 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "expenses/detail-995001-desktop",
+      "route": "/c/:companyUsername/expenses?selectedInvoice=995001",
+      "viewport": "desktop",
+      "waitMs": 2400,
+      "annotations": [
+        { "find": "e-Obieg", "exact": true, "badge": 1, "pad": 6 },
+        { "find": "Historia", "exact": true, "badge": 2, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "expenses/detail-995001-mobile",
+      "route": "/c/:companyUsername/expenses?selectedInvoice=995001",
+      "viewport": "mobile",
+      "waitMs": 2400,
+      "annotations": [],
+      "dimOutside": false
+    },
+    {
+      "id": "expenses/detail-995001-eobieg-desktop",
+      "route": "/c/:companyUsername/expenses?selectedInvoice=995001",
+      "viewport": "desktop",
+      "waitMs": 2400,
+      "steps": [
+        { "action": "click-text", "target": "e-Obieg", "exact": true, "waitMs": 1200 }
+      ],
+      "annotations": [
+        { "find": "e-Obieg", "exact": true, "badge": 1, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "payments/list-desktop",
+      "route": "/c/:companyUsername/payments",
+      "viewport": "desktop",
+      "annotations": [
+        { "find": "Do płatności", "exact": true, "badge": 1, "pad": 6 },
+        { "find": "Wygenerowane", "exact": true, "badge": 2, "pad": 6 },
+        { "find": "Filtry", "exact": true, "badge": 3, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "payments/list-mobile",
+      "route": "/c/:companyUsername/payments",
+      "viewport": "mobile",
+      "annotations": [
+        { "find": "Do płatności", "exact": true, "badge": 1, "pad": 4 },
+        { "find": "Wygenerowane", "exact": true, "badge": 2, "pad": 4 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "payments/reconciliation-desktop",
+      "route": "/c/:companyUsername/reconciliation",
+      "viewport": "desktop",
+      "waitMs": 2800,
+      "annotations": [
+        { "find": "Pewność", "badge": 1, "pad": 6 },
+        { "find": "Potwierdź automatyczne", "badge": 2, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "payments/bank-accounts-desktop",
+      "route": "/c/:companyUsername/settings/company/bank-accounts",
+      "viewport": "desktop",
+      "annotations": [
+        { "find": "Rachunki bankowe", "badge": 1, "pad": 6 },
+        { "find": "Dodaj nowy rachunek", "badge": 2, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "tasks/today-desktop",
+      "route": "/c/:companyUsername/tasks",
+      "viewport": "desktop",
+      "annotations": [
+        { "find": "Mój dzień", "exact": true, "badge": 1, "pad": 6 },
+        { "find": "Kalendarz", "exact": true, "badge": 2, "pad": 6 },
+        { "find": "Nowe zadanie", "exact": true, "badge": 3, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "tasks/today-mobile",
+      "route": "/c/:companyUsername/tasks",
+      "viewport": "mobile",
+      "annotations": [
+        { "find": "Mój dzień", "exact": true, "badge": 1, "pad": 4 },
+        { "find": "Nowe zadanie", "exact": true, "badge": 2, "pad": 4 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "tasks/calendar-desktop",
+      "route": "/c/:companyUsername/tasks",
+      "viewport": "desktop",
+      "steps": [
+        { "action": "click-text", "target": "Kalendarz", "exact": true, "waitMs": 1000 }
+      ],
+      "annotations": [
+        { "find": "Kalendarz", "exact": true, "badge": 1, "pad": 6 },
+        { "find": "Nowe zadanie", "exact": true, "badge": 2, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "messages/inbox-desktop",
+      "route": "/c/:companyUsername/messages",
+      "viewport": "desktop",
+      "steps": [
+        { "action": "click-text", "target": "Nowy termin płatności", "waitMs": 1200 }
+      ],
+      "annotations": [
+        { "find": "Moje", "exact": true, "badge": 1, "pad": 6 },
+        { "find": "Nieodczytane", "exact": true, "badge": 2, "pad": 6 },
+        { "find": "Nowy wątek", "badge": 3, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "messages/inbox-mobile",
+      "route": "/c/:companyUsername/messages",
+      "viewport": "mobile",
+      "annotations": [
+        { "find": "Moje", "exact": true, "badge": 1, "pad": 4 },
+        { "find": "Dokumenty", "exact": true, "badge": 2, "pad": 4 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "messages/notifications-mobile",
+      "route": "/notifications",
+      "viewport": "mobile",
+      "annotations": [
+        { "find": "Powiadomienia", "badge": 1, "pad": 4 },
+        { "find": "Do zrobienia", "badge": 2, "pad": 4 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "messages/notifications-tickets-desktop",
+      "route": "/notifications?tab=tickets",
+      "viewport": "desktop",
+      "annotations": [
+        { "find": "Zgłoszenia", "badge": 1, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "settings/users-desktop",
+      "route": "/c/:companyUsername/settings/company/users",
+      "viewport": "desktop",
+      "annotations": [
+        { "find": "Użytkownicy", "badge": 1, "pad": 6 },
+        { "find": "Dodaj nowego użytkownika", "badge": 2, "pad": 6 }
+      ],
+      "dimOutside": false
+    },
+    {
+      "id": "settings/contractors-desktop",
+      "route": "/c/:companyUsername/contractors",
+      "viewport": "desktop",
+      "annotations": [
+        { "find": "Kontrahenci", "badge": 1, "pad": 6 },
+        { "find": "Dodaj kontrahenta", "badge": 2, "pad": 6 },
+        { "find": "Filtry", "exact": true, "badge": 3, "pad": 6 }
+      ],
+      "dimOutside": false
+    }
+  ]
+}

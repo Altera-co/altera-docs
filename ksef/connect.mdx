@@ -3,7 +3,17 @@ title: "Jak połączyć firmę z KSeF?"
 description: "Sprawdź, kto może nadać uprawnienia, wybierz podpis XML albo ręczną konfigurację i potwierdź połączenie w Altera."
 ---
 
+import { DocVideo } from "/snippets/doc-video.mdx";
+
 Przygotuj NIP firmy i sprawdź, kto może w jej imieniu nadawać uprawnienia w KSeF. Sam dostęp do ustawień firmy w Altera nie wystarczy.
+
+<DocVideo
+  src="https://media.docs.altera.co/videos/v3/ksef/vid-03-v1.mp4"
+  poster="https://media.docs.altera.co/videos/v3/ksef/vid-03-v1-poster.webp"
+  captions="https://media.docs.altera.co/videos/v3/ksef/vid-03-v1-pl.vtt"
+  title="Konfiguracja połączenia KSeF i pobierania dokumentów w Altera"
+  caption="Konfiguracja KSeF w Altera: wysyłanie faktur, pobieranie dokumentów i ręczna synchronizacja (18 s). Etap w portalu MF pokazujemy poniżej na zrzutach ekranu."
+/>
 
 ## 1. Ustal, kto może działać w KSeF
 
@@ -17,9 +27,9 @@ W e-Urzędzie Skarbowym (e-US) wybierz **Dokumenty → Złóż dokument** i wysz
 
 Sprawdź aktywną firmę. Otwórz **Ustawienia → Integracje → KSeF**, wybierz **Skonfiguruj połączenie** i zapoznaj się z regulaminem modułu. Do połączenia potrzebna jest jego akceptacja. Wybierz jedną z dwóch metod.
 
-<img alt="Gdzie konfigurować" src="/images/ksef/ksef-config-1.png"></img>
-
-<img alt="Konfiguracja" src="/images/ksef/ksef-config-2.png"></img>
+<Frame caption="Ustawienia integracji KSeF: wysyłanie faktur (1), automatyczne pobieranie (2) i Pobierz teraz (3).">
+  <img src="/images/v3/ksef/settings-desktop.webp" alt="Ekran ustawień integracji KSeF w Altera" />
+</Frame>
 
 ### Podpis jednorazowy
 
@@ -52,7 +62,5 @@ W **Uprawnienia → Zarządzaj uprawnieniami** sprawdź obie pozycje dla Altera.
 ## 3. Sprawdź połączenie i wybierz zakres
 
 Poczekaj na status **Połączono z KSeF**. Jeśli uprawnienia nadal nie są widoczne, porównaj NIP wybranej firmy w obu systemach i [sprawdź uprawnienia](/ksef/permissions).
-
-<img alt="Pomyślnie zatwierdzono" src="/images/ksef/ksef-config-3.png"></img>
 
 Ustaw osobno **Wysyłanie faktur do KSeF** i **Pobieranie dokumentów z KSeF**. Wysyłka obejmuje kwalifikujące się faktury sprzedaży zgodnie z ustawieniem dla osób prywatnych. Przy odbiorze wybierz [zakresy pobierania](/ksef/overview) i sprawdź stan synchronizacji.

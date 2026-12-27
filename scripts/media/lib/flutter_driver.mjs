@@ -96,6 +96,7 @@ export async function createAlteraSession({
     locale: 'pl-PL',
     timezoneId: 'Europe/Warsaw',
     colorScheme: 'light',
+    reducedMotion: 'reduce',
     ...(recordVideoDir
       ? {
           recordVideo: {
@@ -260,15 +261,33 @@ export function resolveCompanyRoute(page, route) {
   return route.replaceAll(':companyUsername', company);
 }
 
-export async function navigateRoute(page, route, waitMs = 1800) {
+export async function navigateRoute(page, route, waitMs = 1800, { reload = false, settleQuietMs = 900, settleTimeoutMs = 15000 } = {}) {
+  const prevUrl = page.url();
+  const prevHasModal =
+    prevUrl.includes('edit-invoice') ||
+    prevUrl.includes('previewInvoice=') ||
+    prevUrl.includes('selectedInvoice=') ||
+    prevUrl.includes('/sales/invoice/') ||
+    prevUrl.includes('/expenses/expense/') ||
+    prevUrl.includes('switch-company');
   const resolved = resolveCompanyRoute(page, route);
-  await page.evaluate((targetPath) => {
-    window.history.pushState({}, '', targetPath);
-    window.dispatchEvent(new PopStateEvent('popstate', { state: {} }));
-  }, resolved);
-  await page.waitForTimeout(waitMs);
+  if (reload || prevHasModal) {
+    // Full reload guarantees stacked Flutter modal/drawer routes do not leak across shots.
+    const nextUrl = new URL(resolved, prevUrl).toString();
+    await page.goto(nextUrl, { waitUntil: 'load', timeout: 60000 });
+    await page.waitForSelector('flutter-view, flt-glass-pane', { timeout: 60000 });
+    await page.waitForTimeout(waitMs);
+  } else {
+    await page.keyboard.press('Escape').catch(() => {});
+    await page.waitForTimeout(120);
+    await page.evaluate((targetPath) => {
+      window.history.pushState({}, '', targetPath);
+      window.dispatchEvent(new PopStateEvent('popstate', { state: {} }));
+    }, resolved);
+    await page.waitForTimeout(waitMs);
+  }
   await enableSemantics(page);
-  await settle(page, 900, 15000);
+  await settle(page, settleQuietMs, settleTimeoutMs);
 }
 
 export function parseArgs(argv = process.argv.slice(2)) {

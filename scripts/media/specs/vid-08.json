@@ -1,0 +1,83 @@
+{
+  "id": "vid-08",
+  "version": "v1",
+  "title": "Zadania: widok Mój dzień, Nowe zadanie oraz Kalendarz",
+  "persona": "owner",
+  "theme": "company",
+  "layout": "desktop",
+  "route": "/c/:companyUsername/tasks",
+  "startWaitMs": 2000,
+  "beats": [
+    {
+      "title": "Otwórz moduł Zadania w widoku Mój dzień",
+      "action": "hold",
+      "target": "Mój dzień",
+      "zoom": 1.15,
+      "holdMs": 2600
+    },
+    {
+      "title": "Otwórz szczegóły zadania od księgowego",
+      "action": "click-text",
+      "target": "Opisz 4 przelewy z wyciągu bankowego",
+      "holdMs": 2200
+    },
+    {
+      "title": "Sprawdź termin, osobę odpowiedzialną i akcje zadania",
+      "action": "hold",
+      "target": "Opisz 4 przelewy z wyciągu bankowego",
+      "zoom": 1.15,
+      "holdMs": 2400
+    },
+    {
+      "title": "Zamknij panel szczegółów klawiszem Esc",
+      "action": "key",
+      "key": "Escape",
+      "hud": "Esc",
+      "holdMs": 1500
+    },
+    {
+      "title": "Kliknij Nowe zadanie na górnym pasku",
+      "action": "click-text",
+      "target": "Nowe zadanie",
+      "zoom": 1.2,
+      "holdMs": 1800
+    },
+    {
+      "title": "Wpisz tytuł, termin i wybierz osobę odpowiedzialną w formularzu",
+      "action": "hold",
+      "target": "Utwórz zadanie",
+      "exact": true,
+      "zoom": 1.14,
+      "holdMs": 1700
+    },
+    {
+      "title": "Zamknij formularz nowego zadania przyciskiem Anuluj",
+      "action": "click-text",
+      "target": "Anuluj",
+      "exact": true,
+      "holdMs": 1400
+    },
+    {
+      "title": "Przełącz na widok Wszystkie, aby zobaczyć tabelę zadań",
+      "action": "click-text",
+      "target": "Wszystkie",
+      "holdMs": 2000
+    },
+    {
+      "title": "Przejdź do widoku Kalendarz z terminami firmy",
+      "action": "click-text",
+      "target": "Kalendarz",
+      "exact": true,
+      "zoom": 1.15,
+      "holdMs": 1700
+    },
+    {
+      "title": "Planuj pracę w siatce miesiąca i agendzie dnia",
+      "action": "hold",
+      "target": "Kalendarz",
+      "exact": true,
+      "zoom": 1.18,
+      "holdMs": 1700
+    }
+  ]
+}
