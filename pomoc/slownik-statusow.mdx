@@ -1,0 +1,167 @@
+---
+title: "Co oznaczają statusy w Altera?"
+description: "Sprawdź znaczenie statusów dokumentów, płatności, e-Obiegu, KSeF, Rozrachunków, zadań i użytkowników."
+---
+
+<Info>
+**Dla kogo:** osoby pracujące na dokumentach, płatnościach i zadaniach.<br />
+**Uprawnienie:** dostęp do modułu, w którym widzisz status.<br />
+**Pakiet:** Solo, Team i Business. Statusy Rozrachunków dotyczą pakietów Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** jedna faktura może mieć kilka niezależnych statusów. Status dokumentu, płatności, e-Obiegu i KSeF odpowiadają na różne pytania, więc odczytuj każdy osobno.
+
+## Od czego zacząć?
+
+<Steps>
+  <Step title="Ustal, o co pytasz">
+    Zapłata, akceptacja, wysyłka do KSeF i powiązanie z bankiem to cztery różne sprawy.
+  </Step>
+  <Step title="Znajdź właściwą grupę statusów">
+    Przejdź do odpowiedniej tabeli poniżej. Te same słowa mogą występować w różnych grupach: **ODRZUCONA** przy koszcie to decyzja w firmie, a **ODRZUCONA** przy KSeF to wynik walidacji.
+  </Step>
+  <Step title="Wykonaj następny krok">
+    Jeśli status wymaga działania, otwórz dokument i przeczytaj komunikat w szczegółach.
+  </Step>
+</Steps>
+
+<Check>
+Faktura jest załatwiona dopiero wtedy, gdy każdy potrzebny status ma właściwą wartość. Przykład: **Zakończony** e-Obieg i **OPŁACONA** przy koszcie.
+</Check>
+
+## Status faktury sprzedaży
+
+| Status | Znaczenie |
+| --- | --- |
+| **SZKIC** | Faktura nie została jeszcze wystawiona. |
+| **WYSTAWIONA** | Faktura ma numer. Nie oznacza to wysłania do odbiorcy ani do KSeF. |
+| **WYSŁANA** | Faktura została wysłana do odbiorcy. Status KSeF sprawdź osobno. |
+
+## Status kosztu
+
+| Status | Znaczenie |
+| --- | --- |
+| **WERYFIKACJA PLIKU**, **PRZESYŁANIE** | Altera przyjmuje i sprawdza plik. |
+| **ZAIMPORTOWANY**, **PRZETWARZANY** | Dokument jest w Altera, trwa odczyt danych. |
+| **W TRAKCIE WERYFIKACJI** | Dane czekają na sprawdzenie. |
+| **ZWERYFIKOWANY** | Dane zostały sprawdzone. |
+| **BŁĄD** | Dokument wymaga poprawienia danych lub decyzji. |
+| **ODRZUCONA** | Koszt został odrzucony w firmie. [Możesz go odzyskać](/faq/howto/reject-cost). |
+
+## Status płatności
+
+| Status | Znaczenie |
+| --- | --- |
+| **NIEOPŁACONA** | Faktura nie jest w pełni zapłacona. |
+| **PO TERMINIE** | Faktura nie jest zapłacona, a termin płatności minął. |
+| **OPŁACONA** | Zapłata została zapisana ręcznie albo wynika z potwierdzonego rozliczenia bankowego. |
+
+## e-Obieg kosztu
+
+| Etap | Na co czeka koszt |
+| --- | --- |
+| **Opis faktury** | Na uzupełnienie kategorii i innych danych opisu. |
+| **Akceptacja kosztu** | Na potwierdzenie, że wydatek jest zasadny. |
+| **Akceptacja płatności** | Na zgodę na zapłatę. |
+| **Zakończony** | Na nic więcej w obiegu. Koszt nadal może być nieopłacony. |
+
+## Status KSeF
+
+| Status | Znaczenie i następny krok |
+| --- | --- |
+| **OCZEKUJE NA WYSŁANIE** | Faktura jest wystawiona, ale nie trafiła jeszcze do KSeF. Altera wyśle ją automatycznie na koniec dnia. |
+| **PRZETWARZANA** | Faktura została wysłana i czeka na potwierdzenie. Nie wysyłaj jej ponownie. |
+| **ZAAKCEPTOWANA** | KSeF przyjął fakturę. Zmiany wprowadzisz tylko korektą. |
+| **ODRZUCONA** | Faktura nie przeszła walidacji. Popraw dane (jeśli edycja jest dostępna; dla faktur z zamrożonym XML offline24 sprawdź [Faktury sprzedaży w KSeF](/ksef/invoices)) i ponów wysyłkę. |
+| **BŁĄD** | Wysyłka się nie udała. Otwórz fakturę i przeczytaj szczegóły. |
+
+Kroki dla każdego błędu opisuje instrukcja [Jak wyjaśnić błąd KSeF?](/pomoc/bledy-ksef)
+
+## Weryfikacja kontrahenta
+
+| Status | Znaczenie |
+| --- | --- |
+| **Do weryfikacji** | Kontrahent lub jego rachunek wymaga decyzji. |
+| **Jednorazowo zatwierdzono** | Decyzja dotyczy tylko tego dokumentu. |
+| **Zaufany kontrahent** | Dostawca jest na liście zaufanych w firmie. |
+
+## Moduł Płatności
+
+| Status | Znaczenie |
+| --- | --- |
+| **Dane kompletne** | Można przygotować płatność. |
+| **Brak wymaganych danych** | Uzupełnij dane, na przykład rachunek odbiorcy. |
+| **Oczekująca** | Płatność czeka na akceptację. |
+| **Zaakceptowana** | Płatność można pobrać do pliku. |
+| **Ręczna** | Płatność została dodana ręcznie. |
+| **Wyeksportowana** | Plik dla banku został pobrany. Przelew mógł jeszcze nie zostać wykonany. |
+| **Opłacona** | Zapłata została zapisana. |
+
+<Warning>
+**Wyeksportowana** nie oznacza wykonanego przelewu. Zanim oznaczysz koszt jako opłacony, sprawdź w banku, czy pieniądze rzeczywiście wyszły z rachunku.
+</Warning>
+
+## Rozrachunki
+
+Status **Automatyczne** jest nadal propozycją. Dopóki jej nie potwierdzisz, transakcja nie jest rozliczona, a faktura nie zmienia statusu na opłaconą. Wyjątek: w pakiecie Business działające automatyczne rozliczanie może samo potwierdzić bardzo pewne propozycje. Taka transakcja ma wtedy status **Rozliczone**.
+
+| Status | Znaczenie i następny krok |
+| --- | --- |
+| **Automatyczne** | Altera znalazła pasujący dokument. Sprawdź go i wybierz **Potwierdź**. |
+| **Wymaga sprawdzenia** | Propozycja jest niepewna. Otwórz szczegóły i porównaj dane. |
+| **Częściowe** | Rozliczona jest tylko część kwoty przelewu. |
+| **Podzielone** | Przelew obejmuje więcej niż jeden dokument. |
+| **Bez propozycji** | Nie ma pasującego dokumentu. Dopasuj go ręcznie albo dodaj brakującą fakturę. |
+| **Nie wymaga faktury** | To na przykład podatek, ZUS lub przelew własny. |
+| **Rozliczone** | Dopasowanie jest potwierdzone, a stan zapłaty dokumentu przeliczony. |
+
+## Połączenie z bankiem
+
+| Status | Znaczenie |
+| --- | --- |
+| **Aktywny** | Połączenie działa. |
+| **Synchronizacja…** | Trwa pobieranie transakcji. |
+| **Oczekuje na weryfikację** | Bank lub dostawca potwierdza autoryzację. |
+| **Autoryzacja wygasła** | Odnów zgodę w ustawieniach rachunków bankowych. |
+| **Błąd synchronizacji** | Ostatnie pobranie się nie udało. |
+| **Brak połączenia z bankiem** | Żaden rachunek nie jest połączony. |
+| **Wstrzymany**, **Nieaktywny** | Transakcje nie są pobierane. |
+
+## Zadania
+
+| Status | Znaczenie |
+| --- | --- |
+| **Otwarte** | Zadanie czeka na wykonanie. |
+| **W toku** | Praca została rozpoczęta. |
+| **Zablokowane** | Zadanie czeka na firmę, biuro lub system. |
+| **Wykonane** | Zadanie jest zakończone. |
+| **Anulowane** | Zadanie jest nieaktualne. Historia zostaje. |
+
+## Użytkownicy firmy
+
+| Status | Znaczenie |
+| --- | --- |
+| **OCZEKUJĄCE** | Zaproszenie zostało wysłane, ale nie jest jeszcze przyjęte. |
+| **AKTYWNY** | Osoba ma dostęp do firmy. |
+| **NIEAKTYWNY** | Dostęp jest wyłączony, dane osoby pozostają na liście. |
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="e-Obieg jest zakończony, a koszt ma status NIEOPŁACONA">
+    To prawidłowy stan. Koszt ma już wszystkie zgody, ale zapłata nie została zapisana. [Przygotuj płatność](/faq/modules/payments) albo potwierdź transakcję w Rozrachunkach.
+  </Accordion>
+  <Accordion title="Propozycja dopasowania czeka na potwierdzenie.">
+    Otwórz transakcję, porównaj ją z dokumentem i wybierz **Potwierdź**. Bez tego status płatności się nie zmieni.
+  </Accordion>
+  <Accordion title="Faktura ma status WYSŁANA, ale nie ma numeru KSeF">
+    **WYSŁANA** dotyczy odbiorcy. Sprawdź oddzielny status KSeF na liście lub w szczegółach faktury. Kolumnę włączysz przez [Dostosuj kolumny](/faq/howto/table-columns).
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Dlaczego nie mogę wykonać tej akcji?](/pomoc/przycisk-zablokowany)
+- [Jak wyjaśnić błąd KSeF?](/pomoc/bledy-ksef)
+- [Jak działają Rozrachunki?](/rozrachunki/przeglad)

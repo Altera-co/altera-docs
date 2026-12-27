@@ -1,0 +1,117 @@
+---
+title: "Jak zaprosić użytkownika i ustawić uprawnienia?"
+description: "Dodaj osobę do firmy, wybierz jej uprawnienia, wyłącz dostęp i pobierz raport uprawnień."
+---
+
+<Info>
+**Dla kogo:** osoby zarządzające dostępem w firmie.<br />
+**Uprawnienie:** **Ustawienia firmy** i **Zarządzanie użytkownikami**.<br />
+**Pakiet:** Solo, Team i Business. Liczba użytkowników jest nieograniczona w każdym pakiecie ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** zaproś osobę adresem e-mail i zaznacz tylko te uprawnienia, których potrzebuje. Dostęp dotyczy jednej firmy i możesz go zmienić w każdej chwili.
+
+## Zaproś osobę
+
+<Steps>
+  <Step title="Otwórz listę użytkowników">
+    Przejdź do **Ustawienia → Firma → Użytkownicy**.
+  </Step>
+  <Step title="Wybierz rodzaj zaproszenia">
+    **Dodaj nowego użytkownika** służy do zaproszenia członka zespołu. **Dodaj księgowego** nadaje stały zestaw uprawnień księgowych.
+  </Step>
+  <Step title="Uzupełnij dane">
+    Wpisz imię, nazwisko i adres e-mail. Stanowisko i numer telefonu pomagają rozpoznać osobę na liście.
+  </Step>
+  <Step title="Zaznacz uprawnienia">
+    Nowy użytkownik ma na początku zaznaczone **Sprzedaż** i **Wiadomości**. Dopasuj zestaw do obowiązków. **Zaznacz wszystkie** daje pełny dostęp, także do zarządzania użytkownikami.
+  </Step>
+  <Step title="Wyślij zaproszenie">
+    Sprawdź adres i wybierz **Zaproś**.
+  </Step>
+</Steps>
+
+<Check>
+Zobaczysz komunikat `Wysłano zaproszenie do firmy.` albo `Wysłano zaproszenie do księgowego.` Osoba pojawi się na liście ze statusem **OCZEKUJĄCE**, a po przyjęciu zaproszenia **AKTYWNY**.
+</Check>
+
+<Warning>
+Uprawnienia **Akceptowanie kosztu do płatności** i **Generowanie płatności** mają wpływ na pieniądze firmy. Rozważ przydzielenie ich dwóm różnym osobom.
+</Warning>
+
+## Co obejmują uprawnienia?
+
+Główne uprawnienie otwiera moduł. Uprawnienia szczegółowe pozwalają wykonywać w nim konkretne czynności.
+
+| Moduł | Uprawnienia szczegółowe |
+| --- | --- |
+| **Sprzedaż** | **Podgląd faktur dodanych przez innych użytkowników**, **Wystawianie faktury**, **Generowanie raportów** |
+| **Koszty** | **Podgląd faktur dodanych przez innych użytkowników**, **Edycja danych dokumentów**, **Dodawanie plików do przetworzenia**, **Akceptowanie kosztu (weryfikacja)**, **Akceptowanie kosztu do płatności**, **Generowanie raportów**, **Dostęp do faktur poufnych** |
+| **Płatności** | **Generowanie płatności**, **Dodawanie płatności** |
+| **Rozrachunki** | **Zarządzanie rozliczeniami**, **Masowe potwierdzanie**, **Zarządzanie automatyzacją** |
+| **Pliki** | dostęp do kategorii, na przykład „Księgowość”, „Kadry”, „Płace” i „Moje dokumenty”, oraz **Dodawanie plików**, **Usuwanie plików**, **Edycja plików** |
+| **Kontrahenci** | bez uprawnień szczegółowych |
+| **Finanse** | **Zarządzanie finansami** |
+| **Wiadomości** | **Podgląd wszystkich wątków w firmie** |
+| **Ustawienia firmy** | **Zarządzanie użytkownikami**, **Zarządzanie projektami**, **Zarządzanie kategoriami kosztów**, **Zarządzanie integracjami** |
+
+Lista może się nieco różnić w firmach obsługiwanych przez biuro rachunkowe. Na przykład **Potwierdzanie dostarczenia dokumentów** jest widoczne tylko w części z nich. Widoczne w edytorze pola **Podgląd sald rachunków** i **Aktualizacja sald rachunków** nie wpływają na bieżącą wersję modułu **Finanse**.
+
+## Przykładowe zestawy
+
+Altera nie ma gotowych ról dla członków zespołu. Uprawnienia zaznaczasz osobno. Poniższe zestawy są propozycją, którą dopasujesz do swojej firmy.
+
+| Obowiązki | Proponowane uprawnienia |
+| --- | --- |
+| Dodawanie własnych kosztów | **Koszty**, **Dodawanie plików do przetworzenia** |
+| Fakturowanie | **Sprzedaż**, **Wystawianie faktury**, **Kontrahenci** |
+| Akceptowanie wydatków | **Koszty**, **Podgląd faktur dodanych przez innych użytkowników**, **Akceptowanie kosztu (weryfikacja)** |
+| Przygotowanie przelewów | **Koszty**, **Płatności**, **Generowanie płatności** |
+| Rozliczanie transakcji | **Rozrachunki**, **Zarządzanie rozliczeniami** |
+
+## Zmień lub wyłącz dostęp
+
+<Steps>
+  <Step title="Wybierz osobę">
+    Kliknij ją na liście w sekcji **Zespół**. Uprawnień w sekcji **Księgowy** nie zmienisz, bo ustala je system.
+  </Step>
+  <Step title="Zmień uprawnienia">
+    Zaznacz lub odznacz pozycje. Zmiany zapisują się automatycznie po krótkiej chwili.
+  </Step>
+  <Step title="Wyłącz dostęp, gdy osoba kończy współpracę">
+    Wybierz **Dezaktywuj**, aby zablokować dostęp i zostawić osobę na liście. **Aktywuj** przywraca dostęp, a **Usuń** usuwa osobę z firmy.
+  </Step>
+</Steps>
+
+<Check>
+Po zmianie uprawnień zobaczysz komunikat `Zapisano zmiany.` Po dezaktywacji osoba ma status **NIEAKTYWNY**.
+</Check>
+
+## Pobierz raport uprawnień
+
+Na liście użytkowników wybierz **Eksportuj raport uprawnień**. Altera zapisze plik CSV `Raport uprawnień użytkowników.csv`. Przyda się przy przeglądzie dostępów i zmianach w zespole.
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Zaproszenie nie jest wysłane. Odrzuć je albo wróć do niego.">
+    Okno zamyka się przed wysłaniem zaproszenia. Wróć do formularza i wybierz **Zaproś** albo odrzuć wpisane dane.
+  </Accordion>
+  <Accordion title="Nie widzę przycisku Dodaj nowego użytkownika">
+    Potrzebujesz uprawnienia **Zarządzanie użytkownikami**. Poproś o nie osobę, która już zarządza dostępem.
+  </Accordion>
+  <Accordion title="Nie mogę zmienić własnych uprawnień">
+    To zabezpieczenie. Zmianę musi wprowadzić inna osoba z uprawnieniem **Zarządzanie użytkownikami**.
+  </Accordion>
+  <Accordion title="Osoba ma uprawnienie Rozrachunki, ale moduł jest niedostępny">
+    Rozrachunki wymagają pakietu Team lub Business. Uprawnienie nie zmienia pakietu firmy.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Sprawdź, które uprawnienie otwiera moduł](/pomoc/brak-modulu-lub-akcji)
+- [Ustaw etapy akceptacji kosztów](/faq/howto/eobieg)
+- [Przekaż pracownikowi instrukcję na start](/start/pierwsze-15-minut-pracownik)
+- [Przekaż księgowości instrukcję na start](/start/pierwsze-15-minut-ksiegowy)

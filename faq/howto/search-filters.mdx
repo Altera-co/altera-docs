@@ -1,77 +1,64 @@
 ---
-title: "Jak znaleźć fakturę i korzystać z filtrów?"
-description: "Wyszukaj dokument w Sprzedaży lub Kosztach, zawęź listę i usuń filtry, gdy nie widzisz oczekiwanego wyniku."
+title: "Jak znaleźć fakturę i zapisać filtry?"
+description: "Wyszukaj numer dokumentu, zawęź listę według płatności lub podstawy zwolnienia z VAT i zapisz widok."
 ---
 
-Wybierz właściwą firmę, otwórz **Sprzedaż** albo **Koszty** i sprawdź zakładkę nad tabelą. Poniższe przykłady wykonujemy w **Fakturach**. Dokument kosztowy czekający na sprawdzenie może być w **Do weryfikacji**, a niezapisana jako wystawiona faktura sprzedaży w **Szkicach**.
+Sprawdź firmę i zakładkę nad tabelą. Koszt, którego dane czekają na sprawdzenie, może być w **Do weryfikacji**, a niewystawiona faktura sprzedaży w **Szkicach**.
 
-## 1. Wpisz numer i wybierz sposób wyszukiwania
+## 1. Wyszukaj numer faktury
 
-Kliknij **Wyszukaj** nad listą i wpisz numer faktury. Następnie wybierz podpowiedź **Wyszukaj: [wpisany numer]**. Samo wpisanie tekstu nie kończy ustawiania filtra.
+W **Sprzedaży**, **Kosztach** i **Płatnościach** wpisz co najmniej **2 znaki**. Po jednym znaku pojawia się podpowiedź, ale filtr jeszcze nie działa. W **Wiadomościach** wyszukiwanie wymaga co najmniej **4 znaków**.
 
-W Kosztach pokazujemy numer **DEMO/OCR/2026/002**. Podpowiedzi pozwalają też wybrać inne kryterium, np. sprzedawcę. Zwracaj uwagę na nazwę wybieranej opcji.
+W **Koszty → Faktury** wpisz numer w polu **Wyszukaj** i wybierz podpowiedź wyszukiwania. W przykładzie szukamy **DEMO/OCR/2026/002**.
 
 <img src="/images/instructions-20260921/filter-cost-search-action.png" alt="Koszty: wpisany numer faktury i rozwinięta lista sposobów wyszukiwania" />
 
-Po zastosowaniu pod polem pojawi się etykieta **Wyszukaj: DEMO/OCR/2026/002**, a lista pokaże pasujący dokument. Porównaj numer i sprzedawcę. Kliknięcie wiersza otwiera szczegóły; checkbox zaznacza dokument do akcji na liście.
+Sprawdź etykietę pod polem oraz numer i sprzedawcę na liście. Kliknij wiersz, aby otworzyć szczegóły.
 
 <img src="/images/instructions-20260921/filter-cost-result.png" alt="Koszty: aktywny filtr numeru, jeden pasujący dokument i przycisk Wyczyść filtry" />
 
-### Ten sam krok w Sprzedaży
-
-W przykładzie wpisujemy **2/9/2026** i wybieramy **Wyszukaj: 2/9/2026**. Taki numer przypomina datę, dlatego aplikacja proponuje również filtry dat. Jeśli szukasz numeru faktury, wybierz opcję wyszukiwania, a nie **Data wystawienia od** czy **Data wystawienia do**.
+W **Sprzedaż → Faktury** numer **2/9/2026** przypomina datę. Wybierz podpowiedź **Wyszukaj: 2/9/2026**, jeśli szukasz numeru dokumentu.
 
 <img src="/images/instructions-20260921/filter-sales-search-action-qa577.png" alt="Sprzedaż: podpowiedź Wyszukaj obok alternatywnych filtrów dat" />
 
-Sprawdź etykietę zastosowanego warunku i wynik na liście. Wyszukiwanie fragmentu numeru może zwrócić kilka typów dokumentów, np. **2/9/2026**, **PRO 2/9/2026** i **ZAL 2/9/2026**. Porównaj pełny numer, typ i nabywcę przed otwarciem wiersza.
+Ten sam fragment może wystąpić w numerze faktury, pro formy i zaliczki. Przed otwarciem sprawdź pełny numer, typ i nabywcę.
 
 <img src="/images/instructions-20260921/filter-sales-result-qa577.png" alt="Sprzedaż: trzy wyniki wyszukiwania numeru 2/9/2026 w różnych typach dokumentów" />
 
-## 2. Zawęź listę według statusu płatności
+## 2. Zawęź listę
 
-Przed rozpoczęciem tego przykładu kliknij **Wyczyść filtry**, aby usunąć wyszukiwanie numeru.
+Po zastosowaniu warunków napis **Filtry** zmienia się na **Filtry · N**, gdzie N to liczba aktywnych filtrów. Przy dwóch warunkach zobaczysz **Filtry · 2**.
 
-W Kosztach wybierz **Wszystkie filtry**, rozwiń pole **Płatność** i wybierz **Po terminie**.
+Aby wyświetlić zaległe koszty, usuń wcześniejsze wyszukiwanie przyciskiem **Wyczyść filtry**. Kliknij **Filtry**. W oknie **Wszystkie filtry** rozwiń pole **Płatność**.
 
 <img src="/images/instructions-20260921/filter-cost-options.png" alt="Panel Wszystkie filtry z rozwiniętym wyborem statusu płatności" />
 
-Sprawdź wybraną wartość i kliknij **Zastosuj** na dole panelu.
+Wybierz **Po terminie** i kliknij **Zastosuj**.
 
 <img src="/images/instructions-20260921/filter-cost-apply.png" alt="Ustawiony filtr Płatność: Po terminie oraz przycisk Zastosuj" />
 
-Nad listą zobaczysz etykietę **Płatność: Po terminie**. W naszym przykładzie pozostały dwa koszty z przekroczonym terminem. Wynik zależy od dokumentów firmy i dnia, w którym sprawdzasz listę.
+Sprawdź aktywny warunek nad tabelą i daty dokumentów. W **Kosztach** odróżnij datę dodania pliku od daty wystawienia faktury.
 
 <img src="/images/instructions-20260921/filter-cost-overdue.png" alt="Koszty po terminie z widocznym aktywnym filtrem" />
 
-### Szybki filtr w Sprzedaży
-
-Po wyczyszczeniu wcześniejszych warunków kliknij **Po terminie** bezpośrednio nad tabelą. Pojawi się etykieta filtra, a przycisk zostanie wyróżniony. W pokazanej firmie QA nie ma obecnie takich faktur, więc lista jest pusta. Gdy faktura częściowo opłacona przekroczy termin, filtr może pokazać pozostałą należność.
+W **Sprzedaży** możesz też skorzystać ze skrótu **Po terminie** nad tabelą.
 
 <img src="/images/instructions-20260921/filter-sales-overdue-qa577.png" alt="Sprzedaż: aktywny przycisk Po terminie, etykieta filtra i pusta lista" />
 
-<Note>
-Zwracaj uwagę na rodzaj daty: nad listą Sprzedaży znajdują się pola **Data wystawienia**, a nad listą Kosztów **Data dodania**. Są to różne kryteria. Nie traktuj daty dodania pliku jako daty wystawienia dokumentu.
-</Note>
+### Jak sprawdzić sprzedaż zwolnioną z VAT?
 
-## 3. Sprawdź, dlaczego lista jest pusta
+W **Sprzedaży** kliknij **Filtry** i znajdź pole **Podstawa prawna zwolnienia z VAT**. Wybierz zwolnienie podmiotowe lub przedmiotowe, ustaw okres i kliknij **Zastosuj**. Lista oraz podsumowanie kwot obejmą faktury spełniające oba warunki.
 
-Warunki mogą działać jednocześnie. W Kosztach pozostaw **Po terminie**, a następnie wyszukaj numer **DEMO/OCR/2026/002** tak jak w pierwszym kroku. W przykładzie faktura ma przyszły termin płatności, więc nie spełnia obu kryteriów i lista jest pusta.
+## 3. Zapisz często używany widok
 
-Zwróć uwagę na dwie etykiety oraz licznik **Wszystkie filtry (2)**. Komunikat **Brak elementów do wyświetlenia** nie oznacza, że dokument został usunięty.
+Ustaw warunki, wybierz **Zapisz widok filtrów**, nadaj nazwę, np. „Koszty po terminie”, i zapisz. Aby ponownie zastosować ten zestaw, wybierz nazwę widoku.
+
+Menu widoku otworzysz strzałką przy aktywnej nazwie, prawym przyciskiem myszy lub przez przytrzymanie palcem. Jeśli chcesz zastąpić zapamiętane warunki bieżącymi, wybierz **Zaktualizuj z aktywnymi filtrami**.
+
+## 4. Sprawdź, dlaczego lista jest pusta
+
+Warunki działają razem. Jeśli szukasz faktury z przyszłym terminem płatności przy aktywnym filtrze **Po terminie**, lista będzie pusta.
 
 <img src="/images/instructions-20260921/filter-cost-empty.png" alt="Pusta lista wynikająca z połączenia numeru faktury i filtra Po terminie; widoczne krzyżyki i Wyczyść filtry" />
 
-## 4. Usuń pojedynczy warunek lub wszystkie filtry
-
-Kliknij **×** na etykiecie **Płatność: Po terminie**, aby usunąć tylko ten warunek. Wyszukiwanie numeru pozostanie aktywne, a faktura z przykładu wróci na listę.
-
-Aby wrócić do listy bez tych ograniczeń, kliknij **Wyczyść filtry**. Sprawdź, czy zniknęły etykiety. Nie wystarczy usunąć tekst z pola wyszukiwania: zastosowany warunek jest widoczny jako osobna etykieta.
-
-Jeśli nadal nie widzisz dokumentu, ponownie sprawdź wybraną firmę i zakładkę, np. **Faktury**, **Do weryfikacji** albo **Szkice**.
-
-## Co dalej?
-
-- [Zapisz pełną lub częściową wpłatę za fakturę](/faq/intro/partial-payment).
-- [Dodaj koszt i sprawdź dane OCR](/faq/intro/add-expense).
-- [Przygotuj płatność za koszt](/faq/modules/payments).
-- [Wróć do Centrum pomocy](/faq/index).
+Kliknij **×** przy etykiecie płatności, aby zostawić wyszukiwanie numeru. **Wyczyść filtry** usuwa wszystkie warunki. Jeśli dokumentu wciąż brakuje, [sprawdź inne możliwe przyczyny](/faq/howto/missing-document).

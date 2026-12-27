@@ -44,10 +44,26 @@
             "group": "Zacznij tutaj",
             "pages": [
               "faq/index",
+              "start/pierwsze-15-minut-wlasciciel",
+              "start/pierwsze-15-minut-pracownik",
               "faq/intro/onboarding",
               "faq/intro/welcome",
               "faq/intro/creating-company",
               "faq/intro/your-dashboard"
+            ]
+          },
+          {
+            "group": "Konto i dostęp",
+            "pages": [
+              "start/przelaczanie-firm-i-kont",
+              "start/uzytkownicy-i-uprawnienia"
+            ]
+          },
+          {
+            "group": "Zadania i powiadomienia",
+            "pages": [
+              "zadania/przeglad",
+              "faq/howto/notifications"
             ]
           },
           {
@@ -72,16 +88,16 @@
               "faq/intro/add-expense",
               "faq/howto/pdf-split",
               "faq/howto/reject-cost",
-              "faq/howto/duplicate-cost",
               "faq/howto/cost-to-settlement",
               "faq/howto/eobieg",
               "faq/howto/email"
             ]
           },
           {
-            "group": "Płatności i bankowość",
+            "group": "Płatności i rozrachunki",
             "pages": [
               "faq/modules/payments",
+              "rozrachunki/przeglad",
               "faq/howto/openBanking"
             ]
           },
@@ -95,25 +111,42 @@
             ]
           },
           {
-            "group": "Pliki i powiadomienia",
+            "group": "Pliki",
             "pages": [
               "faq/modules/files",
               "faq/howto/files-search-restore",
               "faq/howto/files-metadata",
               "faq/howto/files-confirm-read",
-              "faq/howto/doc-export",
-              "faq/howto/notifications"
+              "faq/howto/doc-export"
             ]
           },
           {
             "group": "Listy i ustawienia",
             "pages": [
               "faq/howto/search-filters",
-              "faq/howto/missing-document",
               "faq/howto/table-columns",
               "faq/intro/advanced-settings",
               "faq/howto/invoice-defaults-check",
               "faq/howto/invoice-numbering-check"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Dla biur rachunkowych",
+        "groups": [
+          {
+            "group": "Zacznij tutaj",
+            "pages": [
+              "biuro/przeglad",
+              "start/pierwsze-15-minut-ksiegowy"
+            ]
+          },
+          {
+            "group": "Codzienna praca i firmy",
+            "pages": [
+              "biuro/moja-praca",
+              "biuro/firmy"
             ]
           }
         ]
@@ -130,6 +163,24 @@
               "ksef/invoices",
               "ksef/costs",
               "ksef/faq"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Rozwiązywanie problemów",
+        "groups": [
+          {
+            "group": "Pomoc i diagnostyka",
+            "pages": [
+              "pomoc/index",
+              "pomoc/przycisk-zablokowany",
+              "pomoc/slownik-statusow",
+              "pomoc/bledy-ksef",
+              "pomoc/logowanie",
+              "pomoc/brak-modulu-lub-akcji",
+              "faq/howto/missing-document",
+              "faq/howto/duplicate-cost"
             ]
           }
         ]
@@ -225,6 +276,10 @@
     {
       "source": "/faq/ksef/faq",
       "destination": "/ksef/faq"
+    },
+    {
+      "source": "/biuro",
+      "destination": "/biuro/przeglad"
     },
     {
       "source": "/introduction",

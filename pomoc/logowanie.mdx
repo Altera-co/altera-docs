@@ -1,0 +1,132 @@
+---
+title: "Co zrobić, gdy nie możesz się zalogować?"
+description: "Odzyskaj dostęp do konta: hasło, potwierdzenie adresu, kod autoryzacyjny, Microsoft Entra ID i urządzenia."
+---
+
+<Info>
+**Dla kogo:** każda osoba z kontem w Altera.<br />
+**Uprawnienie:** nie jest wymagane.<br />
+**Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** zaloguj się tą samą metodą, którą założono konto. Jeśli logowanie się nie udaje, znajdź swój komunikat w ostatniej sekcji i wykonaj podany krok.
+
+## Zaloguj się
+
+<Steps>
+  <Step title="Otwórz ekran logowania">
+    Wejdź na [app.altera.co/login](https://app.altera.co/login) albo uruchom aplikację.
+  </Step>
+  <Step title="Wybierz metodę logowania">
+    Wpisz **Adres e-mail** i hasło, a potem wybierz **Zaloguj**. Możesz też użyć przycisku Google, Apple lub Microsoft.
+  </Step>
+  <Step title="Podaj kod, jeśli aplikacja o niego poprosi">
+    Na ekranie **Wprowadź kod autoryzacyjny** wpisz kod z wiadomości e-mail albo z aplikacji autoryzującej. Zależy to od metody ustawionej na koncie.
+  </Step>
+</Steps>
+
+<Check>
+Logowanie się udało, gdy widzisz Pulpit lub inny moduł startowy oraz nazwę swojej firmy.
+</Check>
+
+## Ustaw nowe hasło
+
+<Steps>
+  <Step title="Wybierz Przypomnij hasło">
+    Wpisz adres e-mail konta i wybierz **Resetuj hasło**.
+  </Step>
+  <Step title="Otwórz wiadomość">
+    Altera pokaże komunikat `Jeżeli podane dane są prawidłowe, to na adres e-mail została wysłana wiadomość z odnośnikiem do zmiany hasła.` Sprawdź także folder ze spamem.
+  </Step>
+  <Step title="Wpisz nowe hasło">
+    Hasło musi mieć co najmniej 7 znaków, w tym cyfrę oraz małą i dużą literę. Zatwierdź przyciskiem **Ustaw nowe hasło**.
+  </Step>
+</Steps>
+
+<Check>
+Zobaczysz komunikat `Nowe hasło ustawione pomyślnie.`
+</Check>
+
+## Włącz lub zmień weryfikację dwuetapową
+
+Otwórz **Ustawienia → Bezpieczeństwo → Weryfikacja dwuetapowa** i wybierz metodę:
+
+| Metoda | Jak działa |
+| --- | --- |
+| **Brak** | Do logowania wystarczą adres e-mail i hasło. |
+| **E-mail** | Jednorazowy kod przychodzi na adres konta. |
+| **Aplikacja** | Kod podaje aplikacja autoryzująca, na przykład Google Authenticator lub Microsoft Authenticator. Konfigurację zaczynasz od zeskanowania kodu QR. |
+
+Przy zmianie telefonu użyj opcji **Skonfiguruj ponownie**, zanim usuniesz aplikację autoryzującą ze starego urządzenia.
+
+## Logowanie przez Microsoft w firmie
+
+Jeśli Twoja organizacja wymaga konta Microsoft Entra ID, hasło do Altera nie wystarczy. Altera okresowo sprawdza, czy sesja Microsoft jest nadal ważna. Po jej wygaśnięciu lub cofnięciu trzeba zalogować się ponownie przyciskiem Microsoft. Dostępem do konta zarządza wtedy administrator IT organizacji.
+
+## Biometria i zalogowane urządzenia
+
+<Tabs>
+  <Tab title="Komputer">
+    W **Ustawienia → Bezpieczeństwo → Zalogowane urządzenia** sprawdzisz, gdzie konto jest zalogowane. Bieżące urządzenie ma oznaczenie **To urządzenie**.
+
+    Logowanie biometryczne nie jest dostępne w przeglądarce.
+  </Tab>
+  <Tab title="Telefon">
+    W aplikacji otwórz **Ustawienia → Bezpieczeństwo → Logowanie biometryczne** i wybierz **Włącz logowanie biometryczne**. W tej samej grupie ustawień znajdziesz **Zalogowane urządzenia**.
+  </Tab>
+</Tabs>
+
+<Warning>
+**Wyloguj ze wszystkich urządzeń** kończy sesję wszędzie, także na urządzeniu, z którego korzystasz. Użyj tej opcji po zgubieniu telefonu lub gdy na liście jest nieznane urządzenie. Potem zmień hasło.
+</Warning>
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Wystąpił błąd: nieprawidłowe hasło">
+    Sprawdź układ klawiatury i wielkość liter. Jeśli konto założono przez Google, Apple lub Microsoft, użyj właściwego przycisku. W pozostałych przypadkach wybierz **Przypomnij hasło**.
+  </Accordion>
+  <Accordion title="Z tym adresem email nie jest skojarzone żadne konto Altera.">
+    Sprawdź pisownię adresu. Jeśli masz zaproszenie do firmy, użyj adresu, na który przyszło.
+  </Accordion>
+  <Accordion title="Aby zalogować się do konta Altera, najpierw aktywuj konto. Kliknij link weryfikujący w wiadomości e-mail, którą wysłaliśmy na Twój adres.">
+    Znajdź wiadomość aktywacyjną i otwórz link. Dopiero potem zaloguj się lub zresetuj hasło.
+  </Accordion>
+  <Accordion title="Twój link weryfikujący konto przedawnił się. Przesłaliśmy nową wiadomość na Twój adres e-mail.">
+    Otwórz najnowszą wiadomość i użyj linku, który się w niej znajduje.
+  </Accordion>
+  <Accordion title="Przekroczono limit prób. Spróbuj ponownie później.">
+    Zrób przerwę i nie ponawiaj prób. Jeśli nie pamiętasz hasła, ustaw nowe.
+  </Accordion>
+  <Accordion title="Przekazany kod jest nieprawidłowy.">
+    Użyj najnowszego kodu. Przy metodzie **E-mail** wybierz **Wyślij ponownie**. Przy metodzie **Aplikacja** sprawdź, czy telefon ma automatycznie ustawioną godzinę.
+  </Accordion>
+  <Accordion title="Ten kod został już użyty.">
+    Poczekaj, aż aplikacja autoryzująca pokaże następny kod, albo wyślij nowy kod na e-mail.
+  </Accordion>
+  <Accordion title="Nie mam już dostępu do aplikacji autoryzującej lub skrzynki e-mail">
+    Napisz na [wsparcie@altera.co](mailto:wsparcie@altera.co) z adresu przypisanego do konta. Jeśli skrzynka jest niedostępna, opisz to w zgłoszeniu.
+  </Accordion>
+  <Accordion title="Twoja organizacja wymaga logowania przez Microsoft. Użyj przycisku logowania przez Microsoft.">
+    Nie używaj hasła do Altera ani przycisku Google. Wybierz przycisk Microsoft i zaloguj się kontem służbowym.
+  </Accordion>
+  <Accordion title="Sesja Microsoft wymaga ponownego uwierzytelnienia. Spróbuj zalogować się ponownie.">
+    Sesja wygasła albo została cofnięta. Zaloguj się ponownie przez Microsoft. Jeśli komunikat wraca, skontaktuj się z administratorem IT.
+  </Accordion>
+  <Accordion title="To konto Microsoft nie jest jeszcze powiązane z Altera. Skontaktuj się z administratorem IT swojej organizacji.">
+    Sprawdź, czy wybrano konto służbowe, a nie prywatne. Powiązanie konta uzupełnia administrator.
+  </Accordion>
+  <Accordion title="Dostęp do konta został zawieszony przez administratora organizacji.">
+    Zmiana hasła nie przywróci dostępu. Skontaktuj się z administratorem organizacji.
+  </Accordion>
+  <Accordion title="Usługa logowania Microsoft jest chwilowo niedostępna. Spróbuj ponownie za chwilę.">
+    To chwilowy problem z usługą. Odczekaj kilka minut i spróbuj jeszcze raz.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Załóż konto lub potwierdź adres e-mail](/faq/intro/welcome)
+- [Przełącz firmę albo konto](/start/przelaczanie-firm-i-kont)
+- [Sprawdź, dlaczego nie widzisz modułu](/pomoc/brak-modulu-lub-akcji)

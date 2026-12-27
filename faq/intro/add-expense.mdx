@@ -1,77 +1,59 @@
 ---
 title: "Jak dodać koszt i sprawdzić dane odczytane z faktury?"
-description: "Dodaj plik faktury, porównaj dane OCR z dokumentem i zatwierdź koszt przed dalszą pracą."
+description: "Prześlij dokument, porównaj odczyt OCR z fakturą i sprawdź rachunek dostawcy przed zatwierdzeniem."
 ---
 
-Masz fakturę od dostawcy w PDF? Dodaj ją w **Kosztach**, sprawdź rozpoznane dane i zapisz dokument. Następnie możesz opisać koszt zgodnie z procesem firmy oraz przygotować płatność.
+Sprawdź aktywną firmę i [wyszukaj numer faktury](/faq/howto/search-filters). Jeśli dokument trafił już do Altera z KSeF lub pocztą, otwórz istniejący koszt, aby uniknąć duplikatu.
 
-Przygotuj czytelny plik i wybierz właściwą firmę w prawym górnym rogu. W przykładzie używamy dokumentu demonstracyjnego **DEMO/OCR/2026/002** na **1 230,00 zł brutto**. Dane na zrzutach są fikcyjne.
+## 1. Prześlij fakturę
 
-## 1. Otwórz Koszty i wybierz Nowy koszt
-
-W menu aplikacji kliknij **Koszty**, a następnie **Nowy koszt** na górze ekranu.
+Wybierz **Koszty → Nowy koszt**.
 
 <img src="/images/instructions-20260921/ocr-start.png" alt="Koszty: przycisk Nowy koszt na górze ekranu" />
 
-## 2. Wybierz plik i potwierdź dodanie
-
-W panelu **Nowy koszt** kliknij **Dodaj pliki z dysku** i wybierz fakturę. Możesz też przeciągnąć plik w oznaczone miejsce.
+Kliknij **Dodaj pliki z dysku** lub przeciągnij plik do panelu. Jeśli PDF zawiera kilka faktur, [podziel go na osobne dokumenty](/faq/howto/pdf-split).
 
 <img src="/images/instructions-20260921/ocr-upload-empty.png" alt="Panel Nowy koszt z przyciskiem Dodaj pliki z dysku" />
 
-Jeżeli PDF zawiera kilka różnych faktur, skorzystaj z [instrukcji podziału pliku](/faq/howto/pdf-split).
-
-Sprawdź nazwę wybranego pliku. Następnie kliknij **Dodaj pliki** na dole panelu. Samo wskazanie pliku nie kończy tego kroku.
+Sprawdź nazwę pliku i kliknij **Dodaj pliki**. Poczekaj na odczyt danych.
 
 <img src="/images/instructions-20260921/ocr-upload-selected-002.png" alt="Wybrany PDF oraz aktywny przycisk Dodaj pliki" />
 
-## 3. Poczekaj na odczyt i otwórz dokument
+## 2. Wyjaśnij uwagi do odczytu
 
-Po przesłaniu aplikacja pokazuje potwierdzenie i przetwarza dokument. Poczekaj, aż wiersz pokaże dane faktury zamiast informacji o ładowaniu.
-
-Jeśli dokument wymaga sprawdzenia, przejdź do zakładki **Do weryfikacji**. Znajdź go po numerze i sprzedawcy, a następnie kliknij jego wiersz. Checkbox służy do zaznaczania dokumentów do akcji na liście.
+Jeśli koszt wymaga weryfikacji, otwórz **Do weryfikacji** i kliknij wiersz z numerem faktury i nazwą dostawcy. Na ilustracjach używamy przykładowej faktury **DEMO/OCR/2026/002**.
 
 <img src="/images/instructions-20260921/ocr-recognized-002.png" alt="Zakładka Do weryfikacji z rozpoznaną fakturą DEMO/OCR/2026/002" />
 
-## 4. Porównaj dane z podglądem faktury
-
-Po lewej stronie masz dokument źródłowy, po prawej formularz. Przeczytaj komunikaty nad polami. Jeśli OCR wskazuje niepewny odczyt, sprawdź wskazane dane w dokumencie.
-
-Porównaj **numer faktury, datę wystawienia, datę sprzedaży oraz sprzedawcę i jego NIP**. Sprawdź też, czy nabywcą jest właściwa firma. Jeśli pole edytowalne zawiera błąd odczytu, kliknij je i wpisz wartość z dokumentu.
+W sekcji **Do sprawdzenia** przeczytaj komunikaty. **Pokaż pole** lub **Pokaż sekcję** przeniesie Cię do wskazanego miejsca. Porównaj z oryginałem numer, daty, sprzedawcę, nabywcę i oba NIP-y. Jeśli OCR błędnie odczytał cyfrę, popraw ją zgodnie z dokumentem. Jeśli inny NIP widnieje na samej fakturze, wyjaśnij to z dostawcą lub księgowością.
 
 <img src="/images/instructions-20260921/ocr-verify-top-002.png" alt="Podgląd PDF obok numeru, dat i danych sprzedawcy oraz komunikatu OCR" />
 
-<Note>
-Na zrzucie widoczny jest komunikat dotyczący fikcyjnego NIP-u nabywcy. W swojej firmie wyjaśnij każdą niezgodność przed zatwierdzeniem. Gdy błąd dotyczy danych firmy albo samej faktury, nie zastępuj ich przypadkową wartością tylko po to, aby zapisać dokument.
-</Note>
-
-Przewiń formularz po prawej i sprawdź **formę płatności, termin oraz numer rachunku**. Pole **Faktura jest już opłacona** zaznaczaj wyłącznie po potwierdzeniu rzeczywistej zapłaty.
+Sprawdź formę i termin płatności oraz numer rachunku. Jeśli dostawca zmienił rachunek, potwierdź numer znanym wcześniej kanałem kontaktu. Zaznacz **Faktura jest już opłacona** tylko po potwierdzeniu pełnej zapłaty.
 
 <img src="/images/instructions-20260921/ocr-verify-payment-002.png" alt="Dane nabywcy, termin płatności, rachunek i niezaznaczona opcja Faktura jest już opłacona" />
 
-Sprawdź **walutę, pozycje, stawki VAT i sumy netto, VAT oraz brutto**. W przykładzie są to: **1 000,00 zł netto + 230,00 zł VAT = 1 230,00 zł brutto**. Kategorię i projekt uzupełnij zgodnie z zasadami opisywania kosztów w firmie.
+Porównaj walutę, pozycje i podsumowanie VAT. Przy komunikacie **Uzupełnij stawkę VAT** lub **Sprawdź stawkę VAT** przejdź do wskazanej pozycji i porównaj ją z fakturą. Jeśli sumy się różnią, sprawdź pole **Podstawa ceny** i sekcję **Podsumowanie VAT**. Przy komunikacie **Niezgodne z pozycjami** porównaj kwoty według stawek z oryginałem. W przykładzie 1 000 zł netto plus 230 zł VAT to 1 230 zł brutto.
 
 <img src="/images/instructions-20260921/ocr-verify-amounts-002.png" alt="Pozycja faktury, kwoty netto, VAT i brutto oraz przycisk Zatwierdź" />
 
-## 5. Zatwierdź dane i sprawdź kontrahenta
+W polu **Załączniki** sprawdź i dołącz dodatkowe dokumenty dotyczące tej samej faktury, np. protokół odbioru. Poczekaj na zakończenie przesyłania.
 
-Po sprawdzeniu formularza kliknij **Zatwierdź**. Jeżeli aplikacja wskaże nieprawidłowe lub brakujące dane, popraw je zgodnie z dokumentem i ponownie sprawdź formularz.
+## 3. Zatwierdź dane i sprawdź rachunek
 
-Może pojawić się panel **Weryfikacja kontrahenta** z dwiema opcjami:
+Kliknij **Zatwierdź**. Jeśli pojawi się pytanie o weryfikację kontrahenta, wybierz odpowiednią opcję.
 
-- **Zatwierdź jednorazowo** zapisuje tę fakturę bez dodawania dostawcy do listy zaufanych. Tę opcję wybraliśmy w przykładzie.
-- **Dodaj do zaufanych** dodaje kontrahenta do listy; zgodnie z komunikatem aplikacji przyszłe faktury będą zatwierdzane automatycznie. Wybierz tę opcję tylko zgodnie z procesem firmy.
+- **Zatwierdź jednorazowo** zapisuje tę fakturę bez dodawania dostawcy do zaufanych.
+- **Dodaj do zaufanych** wybierz po sprawdzeniu dostawcy i zasad obowiązujących w firmie. Automatyczna weryfikacja kolejnych faktur zależy od spełnienia warunków, w tym zgodności rachunku, jeśli firma go kontroluje.
+
+Nawet dla zaufanego kontrahenta Altera może poprosić o osobne dodanie nowego rachunku do zaufanych. Zanim go dodasz, sprawdź numer. Zmiana może objąć również oczekujące faktury tego dostawcy.
 
 <img src="/images/instructions-20260921/cost-contractor-once-light.jpg" alt="Weryfikacja kontrahenta: Zatwierdź jednorazowo oraz Dodaj do zaufanych" />
 
-## 6. Sprawdź zapisany koszt
+## 4. Sprawdź wynik
 
-Po zapisie aplikacja może otworzyć kolejny dokument do weryfikacji. Użyj **Wstecz** na górze, aby wrócić do listy, i wybierz zakładkę **Faktury**.
-
-Odszukaj ten sam numer faktury i sprawdź dane. W naszym przykładzie dokument **DEMO/OCR/2026/002** znajduje się już w Fakturach ze statusem **Wystawiona, Nieopłacona**. Zatwierdzenie danych OCR nie oznacza wykonania przelewu.
+Wróć do **Koszty → Faktury** i odszukaj numer dokumentu. Jeśli go tam nie ma, sprawdź **Do weryfikacji**, komunikaty i aktywne filtry.
 
 <img src="/images/instructions-20260921/ocr-result-002.png" alt="Zapisany koszt DEMO/OCR/2026/002 w zakładce Faktury" />
 
-## Co dalej?
-
-Dalszy krok zależy od obiegu dokumentów i podziału obowiązków w firmie. Przejdź do [instrukcji płatności kodem QR albo akceptacji kosztu i pracy w Płatnościach](/faq/modules/payments). Możesz też wrócić do [przeglądu zadań w Kosztach](/faq/modules/expenses).
+Zatwierdzenie odczytu, [akceptacja w e-Obiegu](/faq/howto/cost-to-settlement) i [zapłata](/faq/modules/payments) to osobne czynności. Na zapisanym koszcie sprawdź etap obiegu oraz kwotę pozostałą do zapłaty.

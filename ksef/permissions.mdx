@@ -1,27 +1,21 @@
 ---
-title: "Co tak naprawdę autoryzujesz – i czego nam nie dajesz"
-description: "Wyjaśnienie uprawnień przy połączeniu Altera z KSeF. Nie przekazujesz nam loginu ani hasła – tylko jednorazowo nadajesz określony zakres uprawnień."
+title: "Jakie uprawnienia są potrzebne do integracji z KSeF?"
+description: "Sprawdź, kto może nadać uprawnienia w KSeF i jak wybrać zakres pobierania dokumentów w Altera."
 ---
 
-Wiele osób obawia się, że „połączenie z KSeF” oznacza przekazanie nam swoich danych logowania lub stały dostęp do swojego konta. **Tak nie jest.**
+## Co nadajesz w KSeF?
 
-## Czego nam nie przekazujesz
+Osoba, która może zarządzać uprawnieniami w KSeF w imieniu firmy, nadaje **Altera sp. z o.o.** dwa uprawnienia w systemie Ministerstwa Finansów.
 
-- **Hasła ani loginu do KSeF** – nie mamy i nie potrzebujemy Twoich danych do logowania.
-- **Stałego dostępu do Twojego konta w KSeF** – nie logujemy się w KSeF w Twoim imieniu.
-- **Możliwości wykonywania dowolnych operacji w KSeF** – zakres jest ograniczony do tego, o co Cię prosimy przy autoryzacji.
+- **Wystawianie faktur** pozwala przekazywać faktury sprzedaży do KSeF w imieniu firmy.
+- **Przeglądanie faktur** pozwala odczytywać dokumenty dostępne dla firmy w KSeF. Dotyczy również sprzedaży i dokumentów, w których firma występuje jako podmiot trzeci.
 
-## Co przekazujesz nam jednorazowo (uprawnienia)
+W ręcznej konfiguracji nie musisz zaznaczać prawa do dalszego przekazywania tych uprawnień. Do Altera nie wpisujesz loginu ani hasła do KSeF. Zobacz [obie metody połączenia](/ksef/connect).
 
-Przy połączeniu z KSeF nadajesz nam **tylko dwa rodzaje uprawnień**:
+## Co wybierasz w Altera?
 
-1. **Wysyłanie do KSeF** – faktur sprzedaży wystawionych w Altera (w Twoim imieniu, z użyciem naszych certyfikatów).
-2. **Odczytywanie z KSeF** – faktur kosztowych przypisanych do Twojej firmy, aby zapisać je w module Koszty.
+W **Ustawienia → Integracje → KSeF** osobno włączasz **Wysyłanie faktur do KSeF** oraz **Pobieranie dokumentów z KSeF**. Przy pobieraniu wskazujesz potrzebne zakresy.
 
-Te uprawnienia nadajesz **raz** – podpisując dokument (Profil Zaufany lub certyfikat kwalifikowany) albo **nadając je samodzielnie w aplikacji podatnika KSeF**, zgodnie z instrukcją w [Połączenie Altera z KSeF](/ksef/connect). **Po tej autoryzacji Altera nie korzysta z Twoich danych do logowania do KSeF.** Wszystkie kolejne połączenia z KSeF realizujemy **własnymi certyfikatami**, w granicach tych samych uprawnień.
+Przykładowo, jeśli firma wystawia faktury w innym programie i chce odbierać w Altera tylko koszty, włącz pobieranie i zaznacz wyłącznie **Podmiot 2, firma jako nabywca**. Aby pobierać również sprzedaż, dodaj **Podmiot 1, firma jako sprzedawca**. Dla dokumentów z inną rolą włącz **Podmiot 3, firma jako podmiot trzeci**.
 
-W każdej chwili możesz **cofnąć nam te uprawnienia** w portalu KSeF – wtedy przestaniemy wysyłać i pobierać faktury do momentu ponownej autoryzacji.
-
-<Card title="Dalej" icon="arrow-right">
-  Gdy już wiesz, na czym polega autoryzacja, przejdź do kroków połączenia: **[Połączenie Altera z KSeF](/ksef/connect)**.
-</Card>
+Wyłączenie zakresu zmienia działanie synchronizacji w Altera. Uprawnieniami nadanymi w systemie MF nadal zarządzasz w KSeF. Jeśli dokumentów brakuje, [sprawdź stan synchronizacji](/ksef/overview).

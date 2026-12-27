@@ -1,23 +1,28 @@
 ---
-title: "KSeF w Altera – od czego zacząć"
-description: "Krajowy System e-Faktur z Altera. Zobacz, jak w kilku krokach zintegrować firmę z KSeF i zautomatyzować wystawianie oraz odbiór faktur."
+title: "KSeF w Altera"
+description: "Sprawdź połączenie z KSeF i wybierz, które faktury Altera ma wysyłać i pobierać."
 ---
 
-Krajowy System e‑Faktur (KSeF) to duże wyzwanie dla przedsiębiorców, ale z odpowiednimi narzędziami staje się prostym elementem firmowej codzienności. Altera oferuje pełną, bezpieczną integrację z platformą Ministerstwa Finansów.
+Otwórz **Ustawienia → Integracje → KSeF** i sprawdź, czy widzisz **Połączono z KSeF**. Jeśli widzisz **Brak aktywnej autoryzacji**, [połącz firmę z KSeF](/ksef/connect). Połączenie pozwala korzystać z integracji. Wysyłkę i pobieranie włączasz osobno.
 
-Po jednorazowej konfiguracji Altera zajmie się resztą. **Ty wystawiasz faktury jak zwykle, a my automatycznie wysyłamy je do KSeF i pobieramy Twoje faktury kosztowe.**
+## Które faktury mają trafić do KSeF?
 
-## Jak działa integracja z KSeF w Altera (w skrócie)
+Włącz **Wysyłanie faktur do KSeF**, jeśli chcesz przekazywać kwalifikujące się faktury sprzedaży wystawiane w Altera. Szkice, pro formy, zamówienia i noty obciążeniowe pozostają poza wysyłką.
 
-- **Jednorazowa autoryzacja** – potwierdzasz, że Altera może działać w Twoim imieniu w określonym zakresie (wysyłka faktur sprzedaży, odczyt faktur kosztowych).
-- **Dwie opcje połączenia:** dokument do podpisu (Profil Zaufany lub certyfikat kwalifikowany) albo **ręczne nadanie uprawnień Altera** w aplikacji podatnika KSeF (bez udostępniania nam hasła).
-- **Wysyłka faktur naszym certyfikatem** – po autoryzacji wszystko działa automatycznie, bez ponownego używania Twoich danych.
-- **Pełna kontrola** – w każdej chwili możesz cofnąć nam uprawnienia w KSeF.
+Jeśli chcesz wystawiać nowe faktury dla osób prywatnych (B2C) bez wysyłki, wyłącz **Wysyłanie faktur dla osób prywatnych**. Rozpoczęte wysyłki i korekty powiązane z fakturami w KSeF będą kontynuowane.
 
-## Co znajdziesz w tej sekcji
+[Sprawdź tryb wysyłki, status i numer KSeF faktury](/ksef/invoices).
 
-- **[Co tak naprawdę autoryzujesz](/ksef/permissions)** – wyjaśnienie, że nie przekazujesz nam loginu ani hasła do KSeF, tylko jednorazowo nadajesz określone uprawnienia.
-- **[Połączenie Altera z KSeF](/ksef/connect)** – co przygotować (JDG vs. spółka), ZAW‑FA, pierwsze logowanie do KSeF oraz krok po kroku nadanie uprawnień Altera.
-- **[Faktury sprzedaży i KSeF](/ksef/invoices)** – wystawianie, wysyłka do KSeF (od razu lub na koniec dnia), potwierdzenie transakcji.
-- **[Faktury kosztowe i lista zaufanych kontrahentów](/ksef/costs)** – jak Altera pobiera faktury z KSeF i jak działa weryfikacja kontrahentów.
-- **[Najczęstsze pytania](/ksef/faq)** – odpowiedzi na typowe wątpliwości.
+## Które dokumenty mają trafić do Altera?
+
+Włącz **Pobieranie dokumentów z KSeF**. W sekcji **Zakres pobierania dokumentów** wybierz role, w których firma występuje na fakturach.
+
+| Zakres | Kiedy go włączyć |
+| --- | --- |
+| **Podmiot 1, firma jako sprzedawca** | Chcesz pobierać sprzedaż, np. faktury wystawione w innym programie. |
+| **Podmiot 2, firma jako nabywca** | Chcesz odbierać [faktury kosztowe](/ksef/costs) od dostawców. |
+| **Podmiot 3, firma jako podmiot trzeci** | Chcesz pobierać dokumenty, na których firmę wskazano jako podmiot trzeci. |
+
+## Jak sprawdzić, czy pobieranie działa?
+
+W sekcji **Synchronizacja faktur z KSeF** sprawdź stan każdego włączonego zakresu oraz daty **Ostatnie udane sprawdzenie** i **Dokumenty sprawdzone do**. Przy stanie **Pobieranie historii** starsze dokumenty mogą jeszcze spływać. Przy **Wymaga uwagi** otwórz komunikat i [sprawdź sposób rozwiązania problemu](/pomoc/bledy-ksef).
