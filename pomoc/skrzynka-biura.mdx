@@ -10,7 +10,11 @@ description: "Sprawdź przekierowanie poczty, blokadę Microsoft 5.7.520, rekord
 **Gdzie:** najwygodniej na komputerze · **Sprawdzono w wersji:** 3.3.
 </Info>
 
-**W skrócie:** otwórz **Komunikacja → Skrzynki** i sprawdź kolumny **Odbiór** i **Wysyłka**. Odbiór zależy od przekierowania poczty, a wysyłka od rekordów DNS. To dwa niezależne kroki.
+**W skrócie:** otwórz **Komunikacja → Skrzynki**. Jeśli wiadomości nie przychodzą, sprawdź kolumnę **Odbiór** i przekierowanie poczty. Jeśli nie możesz wysyłać wiadomości, sprawdź kolumnę **Wysyłka** i rekordy DNS. Te ustawienia działają niezależnie.
+
+<Frame caption="Biuro → Komunikacja → Skrzynki: lista wspólnych skrzynek e-mail i status konfiguracji.">
+  <img src="/images/v3/office/mailboxes-desktop.webp" alt="Lista skrzynek e-mail w Komunikacji biura Altera" />
+</Frame>
 
 ## Co pokazuje stan skrzynki?
 
@@ -49,7 +53,7 @@ Szczegóły otworzysz przyciskiem **Pokaż konfigurację**.
 
 Gmail wysyła na adres przekierowania wiadomość z kodem potwierdzającym. Znajdziesz ją w **Komunikacji** jako nową rozmowę. Wpisz kod w Gmailu i dopiero potem włącz przekazywanie.
 
-Dla grupy Google użyj reguły routingu opisanej w konfiguracji skrzynki. Nie dodawaj adresu Altera jako zewnętrznego członka grupy, bo wiadomości mogą dotrzeć ze zmienionym nadawcą.
+Dla grupy Google użyj reguły kierowania poczty (routingu) opisanej w konfiguracji skrzynki. Nie dodawaj adresu Altera jako zewnętrznego członka grupy, bo wiadomości mogą dotrzeć ze zmienionym nadawcą.
 
 ### Microsoft 365 i błąd 5.7.520
 
@@ -75,7 +79,7 @@ Nie zezwalaj na przekazywanie poczty z całej organizacji, jeśli wystarczy jedn
 
 <Steps>
   <Step title="Otwórz rekordy DNS">
-    W konfiguracji skrzynki sprawdź **Typ**, **Host** i **Wartość** każdego rekordu. Służą one do uwierzytelnienia nadawcy, między innymi przez SPF i DKIM.
+    W konfiguracji skrzynki sprawdź **Typ**, **Host** i **Wartość** każdego rekordu. Dzięki tym rekordom serwery pocztowe mogą sprawdzić nadawcę m.in. za pomocą SPF i DKIM.
   </Step>
   <Step title="Przekaż je osobie zarządzającej domeną">
     Do kopiowania użyj **Kopiuj host** i **Kopiuj wartość**. Ręczne przepisywanie często kończy się literówką.

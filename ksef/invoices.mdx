@@ -17,13 +17,13 @@ import { DocVideo } from "/snippets/doc-video.mdx";
 
 W **Ustawienia → Integracje → KSeF** sprawdź **Wysyłanie faktur do KSeF**. Pro forma, zamówienie i nota obciążeniowa nie trafiają do KSeF. Gdy wyłączysz **Wysyłanie faktur dla osób prywatnych**, nowe faktury B2C wystawisz bez wysyłki. Zmiana nie przerywa już rozpoczętych wysyłek ani obsługi powiązanych korekt.
 
-W formularzu sprzedaży wybierz czynność odpowiednią dla dokumentu.
+W formularzu sprzedaży zdecyduj, czy faktura jest gotowa do wysyłki.
 
 - **Zapisz szkic**, jeśli chcesz jeszcze uzupełnić dane. Szkic nie trafia do kolejki.
 - **Wyślij do KSeF**, jeśli chcesz wystawić fakturę i od razu przekazać ją do KSeF.
 - **Wystaw fakturę**, jeśli chcesz ją wystawić bez natychmiastowej wysyłki. Sprawdź w szczegółach, czy dokument trafił do kolejki offline24.
 
-Jeżeli przy fakturze widzisz **Oczekuje na wysłanie** i komunikat o offline24, Altera planuje wysyłkę pod koniec dnia. Możesz ją przyspieszyć przyciskiem **Wyślij do KSeF teraz**. Niedostępność KSeF może opóźnić przekazanie dokumentu.
+Jeżeli przy fakturze widzisz **Oczekuje na wysłanie** i komunikat o offline24, Altera planuje wysyłkę pod koniec dnia. Możesz ją przyspieszyć przyciskiem **Wyślij do KSeF teraz**. Jeśli KSeF jest niedostępny, wysyłka może się opóźnić.
 
 <Frame caption="Faktura oczekująca na wysyłkę w trybie offline24: przycisk Wyślij do KSeF teraz (1) i zakładka Historia (2).">
   <img src="/images/v3/ksef/invoice-unsent-990001-desktop.webp" alt="Szczegóły faktury oczekującej na wysyłkę do KSeF w trybie offline24" />
@@ -66,14 +66,14 @@ Otwórz **Sprzedaż → Faktury**, [wyszukaj numer dokumentu](/faq/howto/search-
 | **Oczekuje na wysłanie** (`PENDING`) | Otwórz szczegóły i sprawdź plan wysyłki. |
 | **Przetwarzana** (`SUBMITTED`) | Trwa wysyłka lub oczekiwanie na wynik. Treść jest zablokowana. Poczekaj na odpowiedź bez ponawiania wysyłki. |
 | **Zaakceptowana** (`ACCEPTED`) | Sprawdź numer KSeF. Treść pozostaje zablokowana. Jeśli trzeba zmienić dane, [wystaw korektę](/faq/howto/correction). |
-| **Błąd** (`ERROR`) | Przeczytaj komunikat. Przy błędzie technicznym skorzystaj z **Ponów wysyłkę do KSeF**, gdy akcja jest dostępna. Przy błędzie danych najpierw sprawdź wskazane pole. |
-| **Odrzucona** (`REJECTED`) | KSeF nie przyjął faktury. Sprawdź przyczynę, popraw dane, jeśli edycja jest dostępna, i ponów wysyłkę. |
+| **Błąd** (`ERROR`) | Przeczytaj komunikat. Przy błędzie technicznym wybierz **Ponów wysyłkę do KSeF**, jeśli widzisz tę opcję. Przy błędzie danych najpierw sprawdź wskazane pole. |
+| **Odrzucona** (`REJECTED`) | KSeF nie przyjął faktury. Sprawdź przyczynę odrzucenia. Jeśli możesz edytować fakturę, popraw dane i ponów wysyłkę. |
 
 Przyjęcie faktury i zapłata to osobne zdarzenia. Faktura może mieć już numer KSeF i jednocześnie oczekiwać na [wpłatę](/faq/intro/partial-payment).
 
 ## Kiedy potwierdzenie transakcji blokuje edycję?
 
-Jeśli dokument czeka na numer KSeF, możesz przekazać kupującemu **potwierdzenie transakcji**, gdy aplikacja udostępnia tę opcję. Potwierdzenie kieruje do KSeF i nie zastępuje faktury ani UPO.
+Gdy faktura czeka na numer KSeF, sprawdź, czy aplikacja pozwala przekazać kupującemu **potwierdzenie transakcji**. Potwierdzenie kieruje do KSeF i nie zastępuje faktury ani UPO.
 
 Przed pobraniem lub wysłaniem potwierdzenia sprawdź dane. W trybie offline24 Altera utrwala źródłowy XML potrzebny do kodów QR. Od tego momentu treść pozostaje tylko do odczytu, nawet jeśli dokument nadal czeka na wysyłkę lub został odrzucony.
 

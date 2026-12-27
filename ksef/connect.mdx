@@ -15,7 +15,7 @@ Przygotuj NIP firmy i sprawdź, kto może w jej imieniu nadawać uprawnienia w K
   caption="Konfiguracja KSeF w Altera: wysyłanie faktur, pobieranie dokumentów i ręczna synchronizacja (18 s). Etap w portalu MF pokazujemy poniżej na zrzutach ekranu."
 />
 
-## 1. Ustal, kto może działać w KSeF
+## Ustal, kto może działać w KSeF
 
 - **Jednoosobowa działalność gospodarcza.** Właściciel ma uprawnienia właścicielskie przypisane do NIP-u. Zwykle może zalogować się bez składania ZAW-FA.
 - **Spółka z kwalifikowaną pieczęcią elektroniczną zawierającą NIP spółki.** Spółka może uwierzytelnić się pieczęcią w KSeF i nadać uprawnienia elektronicznie.
@@ -23,9 +23,9 @@ Przygotuj NIP firmy i sprawdź, kto może w jej imieniu nadawać uprawnienia w K
 
 W e-Urzędzie Skarbowym (e-US) wybierz **Dokumenty → Złóż dokument** i wyszukaj **ZAW-FA**. W imieniu spółki formularz w e-US może złożyć użytkownik konta organizacji lub pełnomocnik ogólny. Sprawdź [instrukcję MF dotyczącą ZAW-FA(3)](https://ksef.podatki.gov.pl/wyjasnienia/formularz-zaw-fa-3-dostepny-w-e-us/). Więcej o pierwszym dostępie znajdziesz w [podręczniku KSeF 2.0, część I](https://ksef.podatki.gov.pl/media/iqfjmrws/podrecznik-ksef-20-czesc-i-rozpoczecie-korzystania-z-ksef-19022026.pdf#page=57).
 
-## 2. Wybierz metodę autoryzacji w Altera
+## Wybierz metodę autoryzacji w Altera
 
-Sprawdź aktywną firmę. Otwórz **Ustawienia → Integracje → KSeF**, wybierz **Skonfiguruj połączenie** i zapoznaj się z regulaminem modułu. Do połączenia potrzebna jest jego akceptacja. Wybierz jedną z dwóch metod.
+Sprawdź, czy masz otwartą właściwą firmę. Przejdź do **Ustawienia → Integracje → KSeF** i wybierz **Skonfiguruj połączenie**. Aby połączyć firmę z KSeF, przeczytaj i zaakceptuj regulamin modułu. Następnie wybierz jedną z dwóch metod.
 
 <Frame caption="Ustawienia integracji KSeF: wysyłanie faktur (1), automatyczne pobieranie (2) i Pobierz teraz (3).">
   <img src="/images/v3/ksef/settings-desktop.webp" alt="Ekran ustawień integracji KSeF w Altera" />
@@ -34,12 +34,12 @@ Sprawdź aktywną firmę. Otwórz **Ustawienia → Integracje → KSeF**, wybier
 ### Podpis jednorazowy
 
 1. Kliknij **Pobierz plik do podpisu**.
-2. Jako osoba z prawem do nadawania uprawnień podpisz pobrany XML [Profilem Zaufanym](https://www.gov.pl/web/gov/podpisz-dokument-elektronicznie-wykorzystaj-podpis-zaufany) lub certyfikatem kwalifikowanym. Wybierz **XAdES, podpis wewnętrzny** z możliwością dodania kolejnych podpisów. Wynikiem ma być nadal plik **.xml**.
+2. Jako osoba z prawem do nadawania uprawnień podpisz pobrany XML [Profilem Zaufanym](https://www.gov.pl/web/gov/podpisz-dokument-elektronicznie-wykorzystaj-podpis-zaufany) lub certyfikatem kwalifikowanym. Wybierz **XAdES, podpis wewnętrzny** z możliwością dodania kolejnych podpisów. Po podpisaniu plik musi nadal mieć rozszerzenie **.xml**.
 3. Wgraj podpisany XML w tym samym oknie przed upływem czasu widocznego na ekranie. Po komunikacie **Plik wygasł. Spróbuj ponownie.** wybierz **Pobierz ponownie**, podpisz nowy plik i wgraj go do Altera.
 
 ### Ręczne nadanie uprawnień
 
-Zaloguj się do [Aplikacji Podatnika KSeF](https://ap.ksef.mf.gov.pl/web/) w kontekście NIP-u właściwej firmy. Wybierz **Uprawnienia → Nadaj uprawnienie**.
+Zaloguj się do [Aplikacji Podatnika KSeF](https://ap.ksef.mf.gov.pl/web/) dla NIP-u właściwej firmy. Wybierz **Uprawnienia → Nadaj uprawnienie**.
 
 <img alt="KSeF: Nadaj uprawnienie – wybór rodzaju uprawnienia" src="/images/ksef/ksef-manual-permission-01.png"></img>
 
@@ -59,8 +59,8 @@ W **Uprawnienia → Zarządzaj uprawnieniami** sprawdź obie pozycje dla Altera.
 
 <img alt="KSeF: Zarządzaj uprawnieniami – aktywne uprawnienia dla Altera" src="/images/ksef/ksef-manual-permission-05.png"></img>
 
-## 3. Sprawdź połączenie i wybierz zakres
+## Sprawdź połączenie i wybierz zakres
 
 Poczekaj na status **Połączono z KSeF**. Jeśli uprawnienia nadal nie są widoczne, porównaj NIP wybranej firmy w obu systemach i [sprawdź uprawnienia](/ksef/permissions).
 
-Ustaw osobno **Wysyłanie faktur do KSeF** i **Pobieranie dokumentów z KSeF**. Wysyłka obejmuje kwalifikujące się faktury sprzedaży zgodnie z ustawieniem dla osób prywatnych. Przy odbiorze wybierz [zakresy pobierania](/ksef/overview) i sprawdź stan synchronizacji.
+Ustaw osobno **Wysyłanie faktur do KSeF** i **Pobieranie dokumentów z KSeF**. Altera wysyła faktury sprzedaży, które spełniają warunki wysyłki. Przy fakturach dla osób prywatnych uwzględnia też wybrane przez Ciebie ustawienie. Przy odbiorze wybierz [zakresy pobierania](/ksef/overview) i sprawdź stan synchronizacji.

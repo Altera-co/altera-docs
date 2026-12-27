@@ -1,6 +1,6 @@
 ---
 title: "Co zrobić, gdy nie możesz się zalogować?"
-description: "Odzyskaj dostęp do konta: hasło, potwierdzenie adresu, kod autoryzacyjny, Microsoft Entra ID i urządzenia."
+description: "Odzyskaj dostęp do konta, gdy brakuje e-maila z potwierdzeniem, kod nie działa lub firma wymaga logowania przez Microsoft Entra ID."
 ---
 
 <Info>
@@ -10,7 +10,11 @@ description: "Odzyskaj dostęp do konta: hasło, potwierdzenie adresu, kod autor
 **Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
 </Info>
 
-**W skrócie:** zaloguj się tą samą metodą, którą założono konto. Jeśli logowanie się nie udaje, znajdź swój komunikat w ostatniej sekcji i wykonaj podany krok.
+**W skrócie:** wybierz tę samą metodę logowania co przy zakładaniu konta. Jeśli nadal nie możesz się zalogować, odszukaj komunikat z ekranu w ostatniej sekcji.
+
+<Frame caption="Ustawienia → Bezpieczeństwo → Weryfikacja dwuetapowa: zarządzanie kodami jednorazowymi i aplikacją uwierzytelniającą.">
+  <img src="/images/v3/settings/mfa-desktop.webp" alt="Ustawienia weryfikacji dwuetapowej w Altera" />
+</Frame>
 
 ## Zaloguj się
 
@@ -37,7 +41,7 @@ Logowanie się udało, gdy widzisz Pulpit lub inny moduł startowy oraz nazwę s
     Wpisz adres e-mail konta i wybierz **Resetuj hasło**.
   </Step>
   <Step title="Otwórz wiadomość">
-    Altera pokaże komunikat `Jeżeli podane dane są prawidłowe, to na adres e-mail została wysłana wiadomość z odnośnikiem do zmiany hasła.` Sprawdź także folder ze spamem.
+    Altera pokaże komunikat „Jeżeli podane dane są prawidłowe, to na adres e-mail została wysłana wiadomość z odnośnikiem do zmiany hasła”. Sprawdź także folder ze spamem.
   </Step>
   <Step title="Wpisz nowe hasło">
     Hasło musi mieć co najmniej 7 znaków, w tym cyfrę oraz małą i dużą literę. Zatwierdź przyciskiem **Ustaw nowe hasło**.
@@ -45,7 +49,7 @@ Logowanie się udało, gdy widzisz Pulpit lub inny moduł startowy oraz nazwę s
 </Steps>
 
 <Check>
-Zobaczysz komunikat `Nowe hasło ustawione pomyślnie.`
+Zobaczysz komunikat „Nowe hasło ustawione pomyślnie”.
 </Check>
 
 ## Włącz lub zmień weryfikację dwuetapową
@@ -62,7 +66,7 @@ Przy zmianie telefonu użyj opcji **Skonfiguruj ponownie**, zanim usuniesz aplik
 
 ## Logowanie przez Microsoft w firmie
 
-Jeśli Twoja organizacja wymaga konta Microsoft Entra ID, hasło do Altera nie wystarczy. Altera okresowo sprawdza, czy sesja Microsoft jest nadal ważna. Po jej wygaśnięciu lub cofnięciu trzeba zalogować się ponownie przyciskiem Microsoft. Dostępem do konta zarządza wtedy administrator IT organizacji.
+Jeśli Twoja organizacja wymaga konta Microsoft Entra ID, hasło do Altera nie wystarczy. Altera okresowo sprawdza, czy sesja Microsoft jest nadal ważna. Gdy sesja wygaśnie lub zostanie cofnięta, zaloguj się ponownie przyciskiem Microsoft. Dostępem do konta zarządza wtedy administrator IT organizacji.
 
 ## Biometria i zalogowane urządzenia
 
@@ -78,7 +82,7 @@ Jeśli Twoja organizacja wymaga konta Microsoft Entra ID, hasło do Altera nie w
 </Tabs>
 
 <Warning>
-**Wyloguj ze wszystkich urządzeń** kończy sesję wszędzie, także na urządzeniu, z którego korzystasz. Użyj tej opcji po zgubieniu telefonu lub gdy na liście jest nieznane urządzenie. Potem zmień hasło.
+Opcja **Wyloguj ze wszystkich urządzeń** obejmuje też urządzenie, z którego teraz korzystasz. Użyj tej opcji po zgubieniu telefonu lub gdy na liście jest nieznane urządzenie. Potem zmień hasło.
 </Warning>
 
 ## Najczęstsze problemy

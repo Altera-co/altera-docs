@@ -1,0 +1,17 @@
+{
+  "persona": "accountant",
+  "theme": "office",
+  "shots": [
+    {
+      "id": "office/add-company-dialog-desktop",
+      "route": "/organization/companies",
+      "viewport": "desktop",
+      "waitMs": 2200,
+      "steps": [
+        { "action": "click-text", "target": "Dodaj firmę", "exact": true, "waitMs": 1200 }
+      ],
+      "annotations": [],
+      "dimOutside": false
+    }
+  ]
+}

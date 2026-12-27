@@ -7,7 +7,7 @@ import { DocVideo } from "/snippets/doc-video.mdx";
 
 <Info>
 **Dla kogo:** osoby przygotowujące przelewy bez faktur kosztowych w Altera, na przykład składki ZUS.<br />
-**Wymagane uprawnienia:** **Płatności** i **Dodawanie płatności**. Do przygotowania pliku dla banku potrzebujesz też uprawnienia **Generowanie płatności**.<br />
+**Uprawnienie:** **Płatności** i **Dodawanie płatności**. Do przygotowania pliku dla banku potrzebujesz też uprawnienia **Generowanie płatności**.<br />
 **Pakiet:** Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
 **Gdzie:** komputer / telefon, **Płatności → Dodaj płatność**. Arkusz najwygodniej wypełnić na komputerze · **Sprawdzono w wersji:** 3.3.
 </Info>
@@ -36,7 +36,7 @@ import { DocVideo } from "/snippets/doc-video.mdx";
     Zachowaj pierwszy wiersz z nazwami kolumn i drugi z opisami pól. W wierszu 3 zastąp wszystkie dane przykładowe własnymi. Wyczyść także przykładowe wartości w polach, których nie używasz. Każdy następny przelew wpisz w osobnym wierszu.
   </Step>
   <Step title="Zapisz plik XLSX">
-    Zachowaj nazwę arkusza **Dane** i układ kolumn. Jednorazowo możesz wczytać **1 plik XLSX do 500 kB** (500 000 bajtów). Jeśli jest większy, podziel listę na kilka plików z tymi samymi dwoma pierwszymi wierszami.
+    Zachowaj nazwę arkusza **Dane** i układ kolumn. Jednorazowo możesz wczytać **1 plik XLSX do 500 kB (500 000 bajtów)**. Jeśli jest większy, podziel listę na kilka plików z tymi samymi dwoma pierwszymi wierszami.
   </Step>
 </Steps>
 
@@ -52,11 +52,11 @@ Pozostawiony przykładowy przelew może zostać zaimportowany jak każda inna p�
 | **Tytuł**, **Nazwa kontrahenta** | Tytuł przelewu i nazwa odbiorcy, po maksymalnie 200 znaków. |
 | **Adres kontrahenta** | Pole opcjonalne, do 200 znaków. |
 | **Konto bankowe** | Poprawny numer rachunku odbiorcy, do 45 znaków. Zachowaj format tekstowy, żeby arkusz nie zaokrąglił numeru ani nie usunął zer z początku. |
-| **Kwota** | Dodatnia liczba z maksymalnie dwoma miejscami po przecinku, do 9 999 999 999 999,99. Bez symbolu waluty. |
+| **Kwota** | Dodatnia liczba z maksymalnie dwoma miejscami po przecinku, bez symbolu waluty. |
 | **Waluta** | Trzyliterowy kod, np. `PLN` lub `EUR`. |
 | **Termin płatności** | Data arkusza w formacie `RRRR-MM-DD`, od 1 stycznia 2024 r. Unikaj dat zapisanych jako tekst. |
 | **Split payment** | Wpisz `TAK` dla podzielonej płatności albo `NIE` dla zwykłego przelewu. |
-| **NIP**, **Numer faktury**, **Kwota VAT** | Wszystkie trzy pola są wymagane przy `TAK`. NIP do 20 znaków, numer faktury do 200 znaków, VAT jako liczba od 0 do 9 999 999 999 999,99 z maksymalnie dwoma miejscami po przecinku. |
+| **NIP**, **Numer faktury**, **Kwota VAT** | Wszystkie trzy pola są wymagane przy `TAK`. NIP do 20 znaków, numer faktury do 200 znaków, VAT jako nieujemna liczba (może być `0`) z maksymalnie dwoma miejscami po przecinku. |
 
 Jeśli pobrany szablon zawiera dodatkowe kolumny, uzupełnij je stosownie do rodzaju przelewu.
 
@@ -71,11 +71,11 @@ Jeśli pobrany szablon zawiera dodatkowe kolumny, uzupełnij je stosownie do rod
 ## Zweryfikuj i dodaj płatności
 
 1. W oknie **Dodaj płatność** kliknij **Wybierz plik** na komputerze lub **Wybierz z urządzenia** na telefonie. Wskaż zapisany plik XLSX.
-2. Zaczekaj na sprawdzenie danych. Jeśli choć jeden wiersz zawiera błąd, popraw plik i wybierz go ponownie. Przy błędach walidacji żaden wiersz nie zostanie dodany.
-3. Po komunikacie `Plik zweryfikowany i gotowy do przesłania!` kliknij **Dodaj płatności**.
+2. Zaczekaj na sprawdzenie danych. Jeśli choć jeden wiersz zawiera błąd, popraw plik i wybierz go ponownie. Przy błędach w danych żaden wiersz nie zostanie dodany.
+3. Po komunikacie „Plik zweryfikowany i gotowy do przesłania!” kliknij **Dodaj płatności**.
 
 <Check>
-Po komunikacie `Pomyślnie przesłano nowe płatności.` otwórz **Płatności → Do płatności**. Sprawdź odbiorców, rachunki, kwoty i terminy. Zaimportowane pozycje są oznaczone jako dodane ręcznie i początkowo nieopłacone.
+Po komunikacie „Pomyślnie przesłano nowe płatności” otwórz **Płatności → Do płatności**. Sprawdź odbiorców, rachunki, kwoty i terminy. Zaimportowane pozycje są oznaczone jako dodane ręcznie i początkowo nieopłacone.
 </Check>
 
 ## Co dalej w Płatnościach i Rozrachunkach?

@@ -18,7 +18,7 @@ Na liście kosztów (kolumna **Weryfikacja kontrahenta**) oraz w szczegółach f
 
 | Status | Co oznacza |
 | --- | --- |
-| **Do weryfikacji** | Sprzedawca nie jest zaufany (`Kontrahent nie jest na liście zaufanych.`) albo numer konta z faktury nie znajduje się na liście zaufanych kont tego dostawcy (`Konto bankowe nie jest na liście zaufanych.`). |
+| **Do weryfikacji** | Sprzedawca nie jest zaufany („Kontrahent nie jest na liście zaufanych”) albo numer konta z faktury nie znajduje się na liście zaufanych kont tego dostawcy („Konto bankowe nie jest na liście zaufanych”). |
 | **Jednorazowo zatwierdzono** | Faktura została zapisana po ręcznym sprawdzeniu bez dodawania dostawcy do zaufanych. Kolejna faktura od tego samego sprzedawcy znów trafi do weryfikacji. |
 | **Zaufany kontrahent** | Dostawca jest na liście zaufanych w firmie. Kontrahenta można dodać także bez zapisanych rachunków; weryfikacja numeru rachunku działa wyłącznie przy metodzie płatności **Przelew** z podanym numerem konta. Sprawdzenie białej listy VAT jest osobną akcją. |
 
@@ -47,27 +47,27 @@ Podczas zapisu kosztu ze statusem **Do weryfikacji** otworzy się okno **Weryfik
     Przy polskim rachunku bankowym kliknij ikonę **Weryfikuj rachunek na białej liście VAT** (na liście lub w szczegółach dokumentu). Zaczekaj na wynik sprawdzenia.
   </Step>
   <Step title="Zapisz koszt i podejmij decyzję">
-    Kliknij **Zapisz** (przycisk **Zatwierdź** pojawia się wyłącznie przy wybranych błędach walidacji dokumentu). W oknie **Weryfikacja kontrahenta** wybierz **Zatwierdź jednorazowo** albo **Dodaj do zaufanych** i dokończ formularz zaufania.
+    Kliknij **Zapisz** (przycisk **Zatwierdź** pojawia się wyłącznie przy wybranych błędach w polach dokumentu). W oknie **Weryfikacja kontrahenta** wybierz **Zatwierdź jednorazowo** albo **Dodaj do zaufanych** i dokończ formularz zaufania.
   </Step>
 </Steps>
 
 <Check>
-Po dodaniu dostawcy zobaczysz komunikat zaczynający się od `Kontrahent ... został dodany do listy zaufanych`. Po sprawdzeniu rachunku pojawi się komunikat `Rachunek jest zgodny z białą listą VAT.` albo ostrzeżenie `Rachunek nie figuruje na białej liście VAT.`.
+Po dodaniu dostawcy zobaczysz komunikat zaczynający się od „Kontrahent ... został dodany do listy zaufanych”. Po sprawdzeniu rachunku pojawi się komunikat „Rachunek jest zgodny z białą listą VAT” albo ostrzeżenie „Rachunek nie figuruje na białej liście VAT”.
 </Check>
 
 ## Sprawdzenie rachunku na białej liście VAT
 
 Przy numerze rachunku na fakturze kosztowej Altera pokazuje aktualny stan weryfikacji w wykazie podatników VAT:
 
-- `Rachunek jest zgodny z białą listą VAT (...)`: rachunek był obecny na białej liście w dniu sprawdzenia.
-- `Rachunek był zgodny z białą listą VAT w dniu ...`: sprawdzenie pochodzi z wcześniejszego dnia; kliknij ikonę ponownie, aby odświeżyć wynik przed przelewem.
-- `Rachunek nie figuruje na białej liście VAT (...)`: numeru nie ma na białej liście dla tego NIP. Przed zapłatą wyjaśnij to z dostawcą.
+- „Rachunek jest zgodny z białą listą VAT (...)”: rachunek był obecny na białej liście w dniu sprawdzenia.
+- „Rachunek był zgodny z białą listą VAT w dniu ...”: sprawdzenie pochodzi z wcześniejszego dnia; kliknij ikonę ponownie, aby odświeżyć wynik przed przelewem.
+- „Rachunek nie figuruje na białej liście VAT (...)”: numeru nie ma na białej liście dla tego NIP. Przed zapłatą wyjaśnij to z dostawcą.
 
 W oknie dodawania lub edycji zaufanego kontrahenta możesz też użyć przycisku **Sprawdź** przy konkretnym rachunku albo **Pobierz z białej listy**, aby automatycznie dopisać wszystkie rachunki widoczne dla tego NIP w rejestrze.
 
 ## Nowy rachunek bankowy zaufanego kontrahenta
 
-Jeśli dostawca jest już na liście zaufanych, ale nowa faktura ma metodę płatności **Przelew** oraz numer rachunku spoza zapisanej listy kont tego dostawcy, Altera oznaczy ją statusem **Do weryfikacji** z informacją `Konto bankowe nie jest na liście zaufanych.`.
+Jeśli dostawca jest już na liście zaufanych, ale nowa faktura ma metodę płatności **Przelew** oraz numer rachunku spoza zapisanej listy kont tego dostawcy, Altera oznaczy ją statusem **Do weryfikacji** z informacją „Konto bankowe nie jest na liście zaufanych”.
 
 <Warning>
 Zmiana numeru rachunku na fakturze stałego dostawcy to jeden z najczęstszych sygnałów próby wyłudzenia przelewu. Zanim dodasz nowe konto do zaufanych, potwierdź zmianę z kontrahentem niezależnym kanałem (na przykład telefonicznie) oraz sprawdź rachunek na białej liście VAT.
@@ -88,14 +88,14 @@ W module **Kontrahenci** otwórz kartotekę dostawcy i przewiń do sekcji zaufan
 <AccordionGroup>
   <Accordion title="Przycisk Dodaj do zaufanych jest nieaktywny">
     Sprawdź komunikat pod przyciskiem:
-    - `Uzupełnij nazwę firmy, numer podatkowy i kraj jego nadania, aby dodać sprzedawcę do zaufanych.` (uzupełnij brakujące dane sprzedawcy; wcześniejsze istnienie kartoteki nie jest wymagane),
-    - `Dla osoby fizycznej dostępne jest zatwierdzenie jednorazowe. Jeśli sprzedawca jest firmą, wybierz typ „Firma”.`.
+    - „Uzupełnij nazwę firmy, numer podatkowy i kraj jego nadania, aby dodać sprzedawcę do zaufanych” (uzupełnij brakujące dane sprzedawcy; wcześniejsze istnienie kartoteki nie jest wymagane),
+    - „Dla osoby fizycznej dostępne jest zatwierdzenie jednorazowe. Jeśli sprzedawca jest firmą, wybierz typ «Firma»”.
   </Accordion>
   <Accordion title="Rachunek nie figuruje na białej liście VAT.">
     Sprawdź, czy numer NIP i numer rachunku zostały odczytane z faktury bez literówek. Jeśli dane są poprawne, skontaktuj się z dostawcą i nie zatwierdzaj płatności do czasu wyjaśnienia (dotyczy to zwłaszcza faktur powyżej progu ustawowego lub od czynnych podatników VAT).
   </Accordion>
   <Accordion title="Dodaję do zaufanych mimo braku danych w GUS lub różnic z kartoteką">
-    W formularzu zaufania możesz świadomie zaznaczyć jedną z opcji potwierdzenia (`Potwierdzam zaufanie mimo różnic danych. Zachowaj dane faktury i dotychczasowe dane kartoteki.` albo `Dodaję do zaufanych mimo braku potwierdzenia w GUS. Ta decyzja zostanie zapisana w historii.`). Decyzja zapisuje się w historii zmian.
+    W formularzu zaufania możesz świadomie zaznaczyć jedną z opcji potwierdzenia („Potwierdzam zaufanie mimo różnic danych. Zachowaj dane faktury i dotychczasowe dane kartoteki” albo „Dodaję do zaufanych mimo braku potwierdzenia w GUS. Ta decyzja zostanie zapisana w historii”). Decyzja zapisuje się w historii zmian.
   </Accordion>
   <Accordion title="Powód musi mieć co najmniej 10 znaków.">
     Przy usuwaniu kontrahenta z listy zaufanych wpisz pełniejszy **Powód usunięcia** (minimum 10 znaków), aby przycisk **Potwierdź usunięcie** stał się aktywny.

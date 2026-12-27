@@ -51,7 +51,7 @@ Samo wyświetlenie lub zeskanowanie kodu nie wykonuje przelewu. Użyj **Oznacz j
 
 Pliki płatnicze są standardowo dostępne w pakietach **Team** i **Business**. Potrzebujesz dostępu do modułu i [rachunku źródłowego firmy](/faq/howto/openBanking).
 
-### 1. Sprawdź akceptację kosztu
+### Sprawdź akceptację kosztu
 
 W **Kosztach** sprawdź etap [e-Obiegu](/faq/howto/eobieg). Jeśli odpowiadasz za akceptację płatności, zaznacz dokument i wybierz **Zaakceptuj do płatności**, gdy ta akcja jest dostępna.
 
@@ -61,7 +61,7 @@ Sprawdź wynik akceptacji. Jeśli dokument wymaga jeszcze innych zgód, otwórz 
 
 <img src="/images/instructions-20260921/acceptance-result.png" alt="Potwierdzenie akceptacji kosztu do płatności" />
 
-### 2. Wybierz dokumenty i rachunek
+### Wybierz dokumenty i rachunek
 
 Otwórz **Płatności → Do płatności** i odszukaj fakturę.
 
@@ -86,7 +86,7 @@ W polu **Z jakiego rachunku wykonać przelew** wskaż konto firmy. Porównaj kwo
 
 <img src="/images/instructions-20260921/acceptance-form.png" alt="Okno Zapłać: dokument, rachunek źródłowy, data, kodowanie i przycisk utworzenia" />
 
-### 3. Sprawdź datę i numer KSeF
+### Sprawdź datę i numer KSeF
 
 Domyślną datą wykonania jest termin płatności faktury. Aby wskazać inny dzień, zaznacz **Własna data wykonania przelewu** i wybierz datę w kalendarzu.
 
@@ -98,20 +98,20 @@ Sprawdź wybraną datę przy każdym przelewie, zwłaszcza gdy termin na fakturz
 
 Opcja **Użyj numeru KSeF, jeśli jest dostępny (cały eksport)** dotyczy całej paczki. Sprawdź, dla których faktur numer jest dostępny, a po imporcie porównaj dane przelewów w banku.
 
-### 4. Sprawdź VAT przy częściowej płatności MPP
+### Sprawdź VAT przy częściowej płatności MPP
 
 Jeśli stosujesz **Mechanizm podzielonej płatności**, przy każdej częściowo rozliczonej fakturze sprawdź pole **VAT w tym przelewie**. Altera proponuje kwotę proporcjonalną. Jeśli wcześniej zapłacona część VAT była inna, wpisz właściwą kwotę w granicach widocznych w formularzu i porównaj podział przelewu.
 
 Jeśli cały VAT tej faktury został już opłacony, wpisz 0 zł i zaznacz **Potwierdzam, że VAT tej faktury został opłacony**. Po potwierdzeniu pozostała kwota trafi do zwykłego przelewu.
 
-### 5. Dopasuj plik do importu w banku
+### Dopasuj plik do importu w banku
 
 - **ELIXIR** dla krajowych przelewów w PLN. W polu **Kodowanie pliku ELIXIR** wybierz kodowanie wymagane przez bank. Altera zapamiętuje je dla rachunku źródłowego i stosuje do wszystkich przelewów ELIXIR z tego rachunku.
 - **ISO 20022 XML (UTF-8)** dla przelewów zagranicznych i walutowych. Plik XML zawsze ma kodowanie UTF-8, niezależnie od ustawienia dla ELIXIR.
 
 <img src="/images/instructions-20260921/acceptance-encoding.png" alt="Rozwinięty wybór kodowania UTF-8, ISO-8859-2 i CP852" />
 
-### 6. Utwórz i sprawdź paczkę
+### Utwórz i sprawdź paczkę
 
 Sprawdź odbiorców, rachunki, sumę i daty. Użyj **Utwórz płatność do kontrahenta** dla jednego odbiorcy albo **Utwórz wszystkie płatności** dla całego zestawu.
 

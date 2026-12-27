@@ -5,14 +5,16 @@ description: "Utwórz regułę z istniejącej faktury albo od zera, zaplanuj pie
 
 Reguła cykliczna służy do wystawiania faktur według harmonogramu. Wybierz jedną z dwóch ścieżek.
 
-- **Z istniejącej faktury**, gdy chcesz powtarzać dokument z tym samym nabywcą, pozycjami i parametrami płatności.
+- **Z istniejącej faktury**, gdy chcesz powtarzać dokument z tym samym nabywcą, pozycjami i warunkami płatności.
 - **Od zera**, gdy dopiero rozpoczynasz cykliczne rozliczenia. Uzupełniasz dane faktury i ustawiasz przyszłą datę pierwszego wystawienia, bez wcześniejszego wystawiania dokumentu źródłowego.
 
-## Opcja 1. Z istniejącej faktury
+## Reguła z istniejącej faktury
 
-W **Sprzedaż → Faktury** otwórz właściwy dokument. Sprawdź nabywcę, pozycje, kwoty i parametry płatności. Formularz reguły informuje, że kolejne faktury będą miały te same parametry co dokument źródłowy. Kliknij **Więcej akcji → Faktura cykliczna**.
+W **Sprzedaż → Faktury** otwórz właściwy dokument. Sprawdź nabywcę, pozycje, kwoty i warunki płatności. Formularz reguły informuje, że kolejne faktury będą miały te same ustawienia co dokument źródłowy. Kliknij **Więcej akcji → Faktura cykliczna**.
 
-<img src="/images/instructions-20260921/recurring-action-light.jpg" alt="Menu faktury z akcją Faktura cykliczna" />
+<Frame caption="Zakładka Reguły cykliczne (1) w module Sprzedaż z przyciskiem Filtry (2). Tutaj trafiają reguły utworzone z faktury i od zera.">
+  <img src="/images/v3/sales/recurring-desktop.webp" alt="Zakładka Reguły cykliczne (1) i przycisk Filtry (2) w module Sprzedaż Altera" />
+</Frame>
 
 ### Ustaw harmonogram
 
@@ -24,7 +26,7 @@ W **Sprzedaż → Faktury** otwórz właściwy dokument. Sprawdź nabywcę, pozy
 
 <img src="/images/instructions-20260921/recurring-form-light.jpg" alt="Formularz miesięcznej reguły: początek 28.10.2026, koniec 29.10.2026, jedno wystąpienie i wyłączona wysyłka do klienta" />
 
-## Opcja 2. Od zera z przyszłym terminem wystawienia
+## Nowa reguła od zera
 
 Otwórz **Sprzedaż → Reguły cykliczne** i kliknij **Nowa reguła cykliczna**. Nie musisz najpierw wystawiać zwykłej faktury.
 
@@ -47,7 +49,7 @@ W sekcji **Reguła cykliczna** wpisz przyszłą datę w **Od kiedy wystawiać**.
 
 ## O której godzinie powstają faktury?
 
-Altera sprawdza harmonogram dwa razy dziennie, o **05:00 i 21:00 UTC**. W Polsce są to **6:00 i 22:00 zimą (CET)** oraz **7:00 i 23:00 latem (CEST)**. Godziny 6:00 i 22:00 w opisie formularza odpowiadają czasowi zimowemu. Samo zapisanie reguły nie wystawia faktury.
+Altera sprawdza harmonogram dwa razy dziennie: w Polsce o **06:00 i 22:00** w czasie zimowym oraz o **07:00 i 23:00** w czasie letnim (odpowiednio 05:00 i 21:00 UTC). Godziny 06:00 i 22:00 w opisie formularza odpowiadają czasowi zimowemu. Samo zapisanie reguły nie wystawia faktury.
 
 Opcja **Wysyłaj fakturę automatycznie do klienta** dotyczy e-maila. Wysyłkę do KSeF sprawdź osobno w **Ustawienia → Integracje → KSeF**.
 
