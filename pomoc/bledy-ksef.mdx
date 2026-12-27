@@ -1,16 +1,24 @@
 ---
 title: "Co zrobić, gdy KSeF zwraca błąd?"
-description: "Rozpoznaj, czy faktura czeka, została odrzucona czy nie została wysłana, i wykonaj właściwy krok."
+description: "Sprawdź status faktury w KSeF i ustal, kiedy poczekać na wynik, kiedy poprawić dane, a kiedy ponowić wysyłkę."
 ---
 
 <Info>
 **Dla kogo:** osoby wystawiające faktury i zarządzające połączeniem z KSeF.<br />
-**Uprawnienie:** wysyłka faktur: **Sprzedaż** i **Wystawianie faktury**. Połączenie: **Ustawienia firmy** i **Zarządzanie integracjami**.<br />
+**Uprawnienie:** do wysyłki faktur potrzebujesz uprawnień **Sprzedaż** i **Wystawianie faktury**. Do połączenia z KSeF potrzebujesz uprawnień **Ustawienia firmy** i **Zarządzanie integracjami**.<br />
 **Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
 **Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
 </Info>
 
-**W skrócie:** otwórz fakturę i sprawdź status KSeF. Odrzuconą fakturę popraw i wyślij ponownie, przy błędzie technicznym odczekaj, a faktury w statusie **PRZETWARZANA** nie wysyłaj drugi raz.
+**W skrócie:** otwórz fakturę i sprawdź status KSeF. Jeśli KSeF odrzucił fakturę, sprawdź przyczynę i możliwość poprawienia danych przed ponowną wysyłką. Przy błędzie technicznym poczekaj. Faktury ze statusem **PRZETWARZANA** nie wysyłaj ponownie.
+
+<Frame caption="Ustawienia → Integracje → KSeF: pierwsze miejsce do sprawdzenia przy błędach autoryzacji lub pobierania.">
+  <img src="/images/v3/ksef/settings-desktop.webp" alt="Ekran ustawień KSeF do diagnozy błędów połączenia" />
+</Frame>
+
+<Frame caption="Podgląd faktury sprzedaży ze statusem KSeF i akcjami po prawej stronie.">
+  <img src="/images/v3/sales/preview-990002-desktop.webp" alt="Podgląd faktury sprzedaży w Altera ze statusem KSeF" />
+</Frame>
 
 ## Jak wyjaśnić błąd wysyłki?
 
@@ -24,10 +32,10 @@ description: "Rozpoznaj, czy faktura czeka, została odrzucona czy nie została 
         Na Pulpicie wybierz **Pokaż szczegóły błędu**. Okno **Szczegóły błędu KSeF** pokazuje powód, kod i liczbę prób wysyłki. Status i komunikat zobaczysz też w szczegółach faktury.
       </Step>
       <Step title="Wykonaj krok zgodny ze statusem">
-        Skorzystaj z tabeli poniżej. Gdy dane wymagają zmiany, popraw fakturę i zapisz ją.
+        Znajdź status w tabeli poniżej. Jeśli dane wymagają zmiany i możesz edytować fakturę, popraw ją i zapisz.
       </Step>
       <Step title="Ponów wysyłkę">
-        Wybierz **Ponów wysyłkę do KSeF** albo **Wyślij do KSeF teraz**.
+        Jeśli status wymaga ponownej wysyłki, wybierz **Ponów wysyłkę do KSeF** albo **Wyślij do KSeF teraz**.
       </Step>
     </Steps>
   </Tab>
@@ -40,25 +48,25 @@ description: "Rozpoznaj, czy faktura czeka, została odrzucona czy nie została 
         Dotknij faktury i przeczytaj status KSeF razem z komunikatem.
       </Step>
       <Step title="Popraw dane i ponów wysyłkę">
-        Wykonaj krok z tabeli poniżej, a następnie wybierz **Ponów wysyłkę do KSeF** albo **Wyślij do KSeF teraz**.
+        Odszukaj status w tabeli poniżej. Jeśli trzeba ponowić wysyłkę, wybierz **Ponów wysyłkę do KSeF** albo **Wyślij do KSeF teraz**.
       </Step>
     </Steps>
   </Tab>
 </Tabs>
 
 <Check>
-Faktura jest w KSeF, gdy ma status **ZAAKCEPTOWANA**, komunikat `Faktura została przyjęta.` i numer KSeF w szczegółach.
+Faktura jest w KSeF, gdy ma status **ZAAKCEPTOWANA**, komunikat „Faktura została przyjęta” i numer KSeF w szczegółach.
 </Check>
 
 ## Co zrobić przy każdym statusie?
 
 | Status | Komunikat | Następny krok |
 | --- | --- | --- |
-| **OCZEKUJE NA WYSŁANIE** | `Faktura wystawiona w trybie offline24. Zostanie wysłana automatycznie na koniec dnia.` | Nic nie musisz robić. Jeśli nie chcesz czekać, wybierz **Wyślij do KSeF teraz**. |
-| **PRZETWARZANA** | `Faktura czeka na potwierdzenie przyjęcia.` | Poczekaj. Altera sama sprawdzi wynik. |
-| **ODRZUCONA** | `Faktura nie przeszła walidacji. Popraw dane i ponów wysyłkę.` | Popraw wskazane dane (jeśli edycja jest dostępna; dla faktur z zamrożonym XML offline24 sprawdź dalszy krok w [Faktury sprzedaży w KSeF](/ksef/invoices)) i wyślij fakturę ponownie. |
-| **BŁĄD** | `Błąd techniczny podczas wysyłki. Spróbuj ponownie.` | Altera ponawia wysyłkę w tle po błędzie technicznym. Jeśli status się nie zmienia, wyślij fakturę ręcznie. Gdy szczegóły wskazują brak danych, najpierw je uzupełnij. |
-| **ZAAKCEPTOWANA** | `Faktura została przyjęta.` | Błąd w treści popraw [fakturą korygującą](/faq/howto/correction). |
+| **OCZEKUJE NA WYSŁANIE** | „Faktura wystawiona w trybie offline24. Zostanie wysłana automatycznie na koniec dnia” | Nic nie musisz robić. Jeśli nie chcesz czekać, wybierz **Wyślij do KSeF teraz**. |
+| **PRZETWARZANA** | „Faktura czeka na potwierdzenie przyjęcia” | Poczekaj. Altera sama sprawdzi wynik. |
+| **ODRZUCONA** | „Faktura nie przeszła walidacji. Popraw dane i ponów wysyłkę” | Jeśli możesz edytować fakturę, popraw wskazane dane i ponów wysyłkę. Jeśli w trybie offline24 nie można już zmienić pliku XML, sprawdź dalsze kroki w poradniku [Faktury sprzedaży w KSeF](/ksef/invoices). |
+| **BŁĄD** | „Błąd techniczny podczas wysyłki. Spróbuj ponownie” | Altera ponawia wysyłkę w tle po błędzie technicznym. Jeśli status się nie zmienia, wyślij fakturę ręcznie. Gdy szczegóły wskazują brak danych, najpierw je uzupełnij. |
+| **ZAAKCEPTOWANA** | „Faktura została przyjęta” | Błąd w treści popraw [fakturą korygującą](/faq/howto/correction). |
 
 <Warning>
 Nie wystawiaj nowej faktury w miejsce tej, która czeka lub jest przetwarzana. Jeśli KSeF przyjmie obie, ta sama sprzedaż będzie wykazana dwa razy i konieczna będzie korekta.
@@ -77,7 +85,7 @@ Nie wystawiaj nowej faktury w miejsce tej, która czeka lub jest przetwarzana. J
     W sekcji **Synchronizacja faktur z KSeF** status **Aktualna** oznacza brak zaległości. Przy **Wymaga uwagi** przeczytaj powód i użyj widocznego przycisku, na przykład **Odśwież autoryzację**, **Spróbuj ponownie** lub **Zgłoś problem**.
   </Step>
   <Step title="Pobierz dokumenty">
-    W module **Koszty** wybierz **Pobierz z KSeF**. Na telefonie ta akcja jest w menu **Więcej**. Po uruchomieniu kolejne ręczne pobranie jest dostępne po przerwie, której koniec pokazuje aplikacja.
+    W module **Koszty** wybierz **Pobierz z KSeF**. Na telefonie ta akcja jest w menu **Więcej**. Po każdym ręcznym pobraniu trzeba odczekać. Aplikacja pokaże, kiedy możesz ponowić pobieranie.
   </Step>
 </Steps>
 

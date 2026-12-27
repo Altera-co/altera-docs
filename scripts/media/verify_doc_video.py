@@ -87,9 +87,15 @@ def main() -> int:
 
     if args.meta and args.meta.is_file():
         meta = json.loads(args.meta.read_text(encoding="utf-8"))
+        if meta.get("log_metrics_collected") is False:
+            errors.append("driver-meta log_metrics_collected=false (missing app log)")
         for key in ("missing_mock_count", "severe_count", "page_error_count"):
-            if meta.get(key, 0) > 0:
-                errors.append(f"driver-meta {key}={meta[key]}")
+            if key in meta:
+                val = meta[key]
+                if val is None:
+                    errors.append(f"driver-meta {key}=null (not collected)")
+                elif val > 0:
+                    errors.append(f"driver-meta {key}={val}")
 
     for asset in (mp4, poster, vtt):
         if not asset.is_file() or asset.stat().st_size == 0:

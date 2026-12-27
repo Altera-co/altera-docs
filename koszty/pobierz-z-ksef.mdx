@@ -1,7 +1,9 @@
 ---
 title: "Jak ręcznie pobrać faktury kosztowe z KSeF?"
-description: "Uruchom ręczne pobieranie z KSeF w module Koszty na komputerze lub telefonie, sprawdź uprawnienia, przerwę między pobraniami i stan KSeF wymaga uwagi."
+description: "Uruchom ręczne pobieranie kosztów z KSeF na komputerze lub telefonie, sprawdź wymagane uprawnienia, przerwę i stan KSeF wymaga uwagi."
 ---
+
+import { DocVideo } from "/snippets/doc-video.mdx";
 
 <Info>
 **Dla kogo:** osoby pilnujące bieżącego odbioru faktur kosztowych z KSeF i obsługujące połączenie KSeF w firmie.<br />
@@ -11,6 +13,18 @@ description: "Uruchom ręczne pobieranie z KSeF w module Koszty na komputerze lu
 </Info>
 
 **W skrócie:** gdy firma ma włączony odbiór faktur z KSeF, nie musisz czekać na automatyczną synchronizację. Przycisk **Pobierz z KSeF** w **Koszty → Faktury** (na telefonie w menu **Więcej**) natychmiast zleca pobranie nowych dokumentów ze wszystkich aktywnych zakresów.
+
+<DocVideo
+  src="https://media.docs.altera.co/videos/v3/expenses/vid-04-v1.mp4"
+  poster="https://media.docs.altera.co/videos/v3/expenses/vid-04-v1-poster.webp"
+  captions="https://media.docs.altera.co/videos/v3/expenses/vid-04-v1-pl.vtt"
+  title="Koszty: Pobierz z KSeF oraz szczegóły OCR i VAT faktury"
+  caption="Ręczne pobranie faktur z KSeF oraz podgląd odczytanych danych na koszcie."
+/>
+
+<Frame caption="Koszty → Faktury: przycisk Pobierz z KSeF uruchamia ręczne pobranie faktur zakupowych.">
+  <img src="/images/v3/expenses/list-desktop.webp" alt="Lista kosztów z akcją Pobierz z KSeF w Altera" />
+</Frame>
 
 ## Kiedy przycisk Pobierz z KSeF jest widoczny?
 
@@ -34,7 +48,7 @@ Jeśli ktoś ma wyłącznie dostęp do **Kosztów** bez uprawnień do integracji
         W prawym górnym pasku nad tabelą (obok przycisku **Eksportuj**) kliknij **Pobierz z KSeF**.
       </Step>
       <Step title="Poczekaj na odświeżenie listy">
-        Przycisk zmieni opis na **Pobieranie z KSeF**, a w rogu zobaczysz komunikat: „Zlecono pobieranie faktur z KSeF. Nowe faktury pojawią się na liście po jego zakończeniu.”
+        Przycisk zmieni opis na **Pobieranie z KSeF**, a w rogu zobaczysz komunikat: „Zlecono pobieranie faktur z KSeF. Nowe faktury pojawią się na liście po jego zakończeniu”.
       </Step>
     </Steps>
   </Tab>
@@ -54,7 +68,7 @@ Jeśli ktoś ma wyłącznie dostęp do **Kosztów** bez uprawnień do integracji
 </Tabs>
 
 <Check>
-Po zakończeniu pobierania zobaczysz komunikat „Zakończono pobieranie faktur z KSeF.”, a nowe dokumenty pojawią się na liście kosztów bez konieczności ręcznego odświeżania strony.
+Po zakończeniu pobierania zobaczysz komunikat „Zakończono pobieranie faktur z KSeF”, a nowe dokumenty pojawią się na liście kosztów bez konieczności ręcznego odświeżania strony.
 </Check>
 
 ## Co oznaczają poszczególne stany przycisku?

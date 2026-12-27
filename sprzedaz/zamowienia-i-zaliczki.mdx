@@ -12,6 +12,10 @@ description: "Wybierz właściwy dokument sprzedaży, powiąż zamówienie z zal
 
 **W skrócie:** w Altera faktura zaliczkowa zawsze jest powiązana z **Zamówieniem**. Jedno zamówienie może mieć jedną lub kilka zaliczek, a całą transakcję zamykasz **fakturą końcową** albo zwykłą fakturą sprzedaży, jeśli zaliczek nie było.
 
+<Frame caption="Edytor dokumentu sprzedaży: wybór typu dokumentu, danych nabywcy i powiązań z zamówieniem.">
+  <img src="/images/v3/sales/edit-invoice-desktop.webp" alt="Formularz wystawiania dokumentu sprzedaży w Altera" />
+</Frame>
+
 ## Który dokument wybrać?
 
 | Dokument | Gdzie go znajdziesz | Wysyłka do KSeF | Kiedy go użyć |
@@ -52,17 +56,17 @@ Wystawienie zamówienia, pro formy, zaliczki albo faktury końcowej nie oznacza,
 
 <Tabs>
   <Tab title="Nowa zaliczka (szybki formularz)">
-    Użyj, gdy stawki VAT, nabywca i pozycje pochodzą wprost z zamówienia, a zmieniasz głównie **Kwotę zaliczki**, datę, numerację lub metodę płatności. W każdej chwili możesz przejść do szerszego widoku przyciskiem **Przejdź do pełnego edytora**.
+    Użyj, gdy stawki VAT, nabywca i pozycje pochodzą wprost z zamówienia. W szybkim oknie zmieniasz głównie **Kwotę zaliczki**, datę, numerację lub metodę płatności. W każdej chwili możesz przejść do szerszego widoku przyciskiem **Przejdź do pełnego edytora**.
   </Tab>
   <Tab title="Nowa zaliczka w pełnym edytorze">
-    Użyj, gdy potrzebujesz dodatkowych pól niedostępnych w szybkim oknie, na przykład **Podstawy prawnej zwolnienia** z VAT, uwag, projektu lub załączników, albo gdy chcesz dopiero utworzyć zamówienie wewnątrz formularza zaliczki.
+    Użyj, gdy potrzebujesz dodatkowych pól niedostępnych w szybkim oknie: **Podstawy prawnej zwolnienia** z VAT, uwag, projektu lub załączników. Ten tryb wybierz też wtedy, gdy chcesz utworzyć zamówienie dopiero wewnątrz formularza zaliczki.
   </Tab>
 </Tabs>
 
-## Zasady powiązań, o których warto pamiętać
+## Zasady powiązań
 
 - **KSeF przed fakturą końcową:** gdy w firmie działa KSeF, sprawdź, czy zaliczki zostały przyjęte, zanim wystawisz fakturę końcową. Faktury **Zamówienie** i **Pro forma** nie trafiają do KSeF.
-- **Status WYSŁANA:** aby utworzyć dokument powiązany bezpośrednio z pro formy lub zaliczki, dokument pierwotny musi mieć status **WYSŁANA**. Jeśli nie był wysłany, Altera wyświetli komunikat `Przed powiązaniem musisz wysłać fakturę pierwotną`.
+- **Status WYSŁANA:** aby utworzyć dokument powiązany bezpośrednio z pro formy lub zaliczki, dokument pierwotny musi mieć status **WYSŁANA**. Jeśli nie był wysłany, Altera wyświetli komunikat „Przed powiązaniem musisz wysłać fakturę pierwotną”.
 - **Jedno zamówienie na fakturze końcowej:** na jednej fakturze końcowej połączysz tylko zaliczki wystawione do tego samego zamówienia.
 - **Korekta zaliczki:** jeśli musisz skorygować samą fakturę zaliczkową, otwórz ją i wybierz **Wystaw fakturę korygującą** w menu akcji. Ta opcja jest dostępna tylko wtedy, gdy zaliczka ma status **WYSŁANA** i nie ma jeszcze powiązanej faktury końcowej.
 

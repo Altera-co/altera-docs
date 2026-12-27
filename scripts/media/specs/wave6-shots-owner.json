@@ -1,0 +1,25 @@
+{
+  "persona": "owner",
+  "theme": "company",
+  "shots": [
+    {
+      "id": "messages/ai-assistant-desktop",
+      "route": "/c/:companyUsername/messages?thread=101",
+      "viewport": "desktop",
+      "waitMs": 2400,
+      "annotations": [],
+      "dimOutside": false
+    },
+    {
+      "id": "start/feedback-dialog-desktop",
+      "route": "/c/:companyUsername/dashboard",
+      "viewport": "desktop",
+      "waitMs": 2200,
+      "steps": [
+        { "action": "key", "key": "F8", "waitMs": 1200 }
+      ],
+      "annotations": [],
+      "dimOutside": false
+    }
+  ]
+}

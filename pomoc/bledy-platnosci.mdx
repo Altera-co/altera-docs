@@ -10,7 +10,15 @@ description: "Sprawdź kodowanie ELIXIR, format ISO 20022, kwotę VAT przy czę�
 **Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
 </Info>
 
-**W skrócie:** jeśli bank odrzucił plik, sprawdź, które przelewy przyjął, a potem porównaj format i kodowanie. Przy nieaktywnym kodzie QR zacznij od jednej faktury, jej waluty, rachunku odbiorcy i kwoty pozostałej do zapłaty.
+**W skrócie:** jeśli bank odrzucił plik, najpierw ustal, które przelewy przyjął. Potem porównaj format i kodowanie pliku z ustawieniami importu w banku. Jeśli kod QR jest niedostępny, wybierz jedną fakturę i sprawdź walutę, rachunek odbiorcy oraz kwotę do zapłaty.
+
+<Frame caption="Płatności → Do płatności: lista zobowiązań i wybór pozycji do paczki przelewów.">
+  <img src="/images/v3/payments/list-desktop.webp" alt="Lista płatności do wysłania w Altera" />
+</Frame>
+
+<Frame caption="Okno Dodaj płatność z szablonem XLSX i miejscem na wczytanie pliku.">
+  <img src="/images/v3/payments/add-manual-desktop.webp" alt="Okno importu płatności ręcznych z pliku XLSX" />
+</Frame>
 
 ## Sprawdź sposób przygotowania przelewu
 
@@ -47,7 +55,7 @@ description: "Sprawdź kodowanie ELIXIR, format ISO 20022, kwotę VAT przy czę�
 
 <Steps>
   <Step title="Porównaj propozycję z historią wpłat">
-    Przy częściowo opłaconej fakturze z dodatnim VAT w PLN wybierz **Mechanizm podzielonej płatności** w formularzu ELIXIR. Pole **VAT w tym przelewie** pokazuje propozycję proporcjonalną. Sprawdź, ile VAT faktycznie zapłacono wcześniej.
+    Przy częściowo opłaconej fakturze z dodatnim VAT w PLN wybierz **Mechanizm podzielonej płatności** w formularzu ELIXIR. W polu **VAT w tym przelewie** zobaczysz kwotę VAT wyliczoną proporcjonalnie do wpłaty. Sprawdź, ile VAT faktycznie zapłacono wcześniej.
   </Step>
   <Step title="Sprawdź górną granicę">
     Wpisz kwotę z dokładnością do grosza. Kwota nie może przekraczać ani VAT na fakturze, ani wartości bieżącego przelewu. Jeśli na fakturze jest 230 zł VAT, a przelew wynosi 100 zł, limit w formularzu to 100 zł. Właściwa kwota zależy od poprzednich wpłat.
@@ -58,11 +66,11 @@ description: "Sprawdź kodowanie ELIXIR, format ISO 20022, kwotę VAT przy czę�
 </Steps>
 
 <Warning>
-Po częściowym przyjęciu paczki przez bank nie importuj ponownie całego pliku. Porównaj przyjęte zlecenia z oryginalną listą. W **Płatności → Wygenerowane** wybierz **Utwórz ponownie** tylko dla odrzuconych pozycji, po sprawdzeniu, że w banku nie ma odpowiadających im zleceń.
+Po częściowym przyjęciu paczki przez bank nie importuj ponownie całego pliku. Porównaj przyjęte zlecenia z oryginalną listą. Upewnij się, że w banku nie ma zleceń odpowiadających odrzuconym pozycjom. Dopiero wtedy w **Płatności → Wygenerowane** wybierz **Utwórz ponownie** tylko dla tych pozycji.
 </Warning>
 
 <Check>
-Przed autoryzacją sprawdź w banku liczbę i sumę przelewów, rachunki, waluty, daty i podział VAT. Po realizacji porównaj operacje z historią rachunku. Samo wygenerowanie pliku lub zeskanowanie kodu nie potwierdza zapłaty.
+Przed autoryzacją sprawdź w banku liczbę i sumę przelewów. Porównaj też rachunki, waluty, daty i podział VAT. Po realizacji porównaj operacje z historią rachunku. Samo wygenerowanie pliku lub zeskanowanie kodu nie potwierdza zapłaty.
 </Check>
 
 ## Najczęstsze problemy

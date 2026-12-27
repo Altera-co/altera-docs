@@ -9,8 +9,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-
-const execFileAsync = promisify(execFile);
 import {
   createAlteraSession,
   findSemantics,
@@ -20,6 +18,7 @@ import {
   settle,
 } from './lib/flutter_driver.mjs';
 
+const execFileAsync = promisify(execFile);
 const args = parseArgs();
 if (!args.url || !args.spec || !args.out) {
   console.error('Usage: capture_shots.mjs --url <http://127.0.0.1:PORT> --spec <shots.json> --out <dir>');
@@ -173,21 +172,34 @@ const orderedShots = [
   ...spec.shots.filter((s) => s.viewport !== 'mobile'),
   ...spec.shots.filter((s) => s.viewport === 'mobile'),
 ];
-const firstVp = orderedShots[0]?.viewport === 'mobile' ? { width: 390, height: 844 } : { width: 1440, height: 900 };
-let currentVpKey = `${firstVp.width}x${firstVp.height}`;
+let currentIsMobile;
+let session;
 
-const { browser, page, metrics } = await createAlteraSession({
-  url: args.url,
-  persona,
-  width: firstVp.width,
-  height: firstVp.height,
-  deviceScaleFactor: 2,
-  extraPrefs: spec.prefs || {},
-});
+const combinedMetrics = {
+  missing_mock_count: 0,
+  severe_count: 0,
+  page_error_count: 0,
+  console_errors: [],
+};
+function mergeMetrics(m) {
+  combinedMetrics.missing_mock_count += m.missing_mock_count;
+  combinedMetrics.severe_count += m.severe_count;
+  combinedMetrics.page_error_count += m.page_error_count;
+  combinedMetrics.console_errors.push(...m.console_errors);
+}
+
+async function closeSession() {
+  if (!session) return;
+  const previous = session;
+  session = undefined;
+  mergeMetrics(previous.metrics);
+  await previous.browser.close();
+}
 
 const report = [];
 const failures = [];
 const pendingEncodes = [];
+let encodeResults;
 const continueOnError = Boolean(args['continue-on-error']);
 const saveUnannotatedOnMiss = Boolean(args['save-unannotated-on-miss']);
 let prevNeedsReload = false;
@@ -198,12 +210,23 @@ try {
     try {
       const isMobile = shot.viewport === 'mobile';
       const vp = isMobile ? { width: 390, height: 844 } : { width: 1440, height: 900 };
-      const vpKey = `${vp.width}x${vp.height}`;
-      if (vpKey !== currentVpKey) {
-        await page.setViewportSize(vp);
-        currentVpKey = vpKey;
-        await page.waitForTimeout(800);
+      if (!session || isMobile !== currentIsMobile) {
+        await closeSession();
+        session = await createAlteraSession({
+          url: args.url,
+          persona,
+          width: vp.width,
+          height: vp.height,
+          deviceScaleFactor: 2,
+          extraPrefs: {
+            ...(spec.prefs || {}),
+            ...(isMobile ? { dev_pointer_device: 'touch' } : {}),
+          },
+        });
+        currentIsMobile = isMobile;
+        prevNeedsReload = false;
       }
+      const { page } = session;
       const forceReload = Boolean(shot.reload) || prevNeedsReload;
       await navigateRoute(page, shot.route, shot.waitMs ?? 1000, { reload: forceReload, settleQuietMs: 400 });
       for (const step of shot.steps || []) {
@@ -241,68 +264,74 @@ try {
 
       await injectAnnotations(page, boxes, Boolean(shot.dimOutside) && boxes.length > 0);
       await page.waitForTimeout(120);
-      const pngPath = path.join(tmpDir, `${shot.id.replaceAll('/', '_')}.png`);
+      const pngPath = path.join(tmpDir, `${pendingEncodes.length}.png`);
       const webpPath = path.join(outRoot, `${shot.id}.webp`);
       await page.screenshot({ path: pngPath, fullPage: false, timeout: 20000 });
       await clearAnnotations(page);
 
       const targetWidth = shot.outputWidth || (isMobile ? 520 : 1440);
       const quality = shot.quality || 88;
+      // Capture the next shot while this one encodes. Attach the rejection
+      // handler now so a fast encoder failure never becomes an unhandled rejection.
       pendingEncodes.push(
-        encodeWebp(pngPath, webpPath, targetWidth, quality).then(
-          () => {
+        encodeWebp(pngPath, webpPath, targetWidth, quality)
+          .then(() => {
             const sizeKb = fs.statSync(webpPath).size / 1024;
             if (sizeKb > 250) {
-              return {
-                ok: false,
-                shot,
-                error: new Error(`Shot ${shot.id}.webp is ${sizeKb.toFixed(1)} KB (exceeds 250 KB hard cap).`),
-              };
+              throw new Error(`Shot ${shot.id}.webp is ${sizeKb.toFixed(1)} KB (exceeds 250 KB hard cap).`);
             }
-            report.push({
-              id: shot.id,
-              file: webpPath,
-              viewport: vp,
-              sizeKb: Number(sizeKb.toFixed(1)),
-              annotations: boxes.length,
-              ...(missed.length ? { missed } : {}),
-            });
-            console.log(`captured ${shot.id}.webp (${sizeKb.toFixed(1)} KB, ${boxes.length} annotation(s)${missed.length ? `, missed: ${missed.join(', ')}` : ''})`);
-            return { ok: true, shot };
-          },
-          (error) => ({ ok: false, shot, error }),
-        ),
+            return {
+              shot,
+              entry: {
+                id: shot.id,
+                file: webpPath,
+                viewport: vp,
+                sizeKb: Number(sizeKb.toFixed(1)),
+                annotations: boxes.length,
+                ...(missed.length ? { missed } : {}),
+              },
+            };
+          })
+          .catch((error) => ({ shot, error })),
       );
       prevNeedsReload = hasSteps;
     } catch (err) {
       prevNeedsReload = true;
-      await clearAnnotations(page).catch(() => {});
+      if (session) await clearAnnotations(session.page).catch(() => {});
       if (!continueOnError) throw err;
       failures.push({ id: shot.id, route: shot.route, error: err.message });
       console.error(`FAILED ${shot.id}: ${err.message}`);
     }
   }
-  const encodeResults = await Promise.all(pendingEncodes);
-  pendingEncodes.length = 0;
-  for (const res of encodeResults) {
-    if (!res.ok) {
-      const msg = res.error?.message ?? String(res.error);
-      if (!continueOnError) throw res.error;
-      failures.push({ id: res.shot.id, route: res.shot.route, error: msg });
-      console.error(`FAILED ${res.shot.id}: ${msg}`);
-    }
-  }
 } finally {
-  if (pendingEncodes.length > 0) {
-    await Promise.all(pendingEncodes);
+  // A later navigation can fail while an encoder is still reading its PNG.
+  try {
+    encodeResults = await Promise.all(pendingEncodes);
+    await closeSession();
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
   }
-  await browser.close();
-  fs.rmSync(tmpDir, { recursive: true, force: true });
+}
+
+// Preserve capture order even when encoders finish out of order.
+for (const { shot, entry, error } of encodeResults) {
+  if (error) {
+    if (!continueOnError) throw error;
+    failures.push({ id: shot.id, route: shot.route, error: error.message });
+    console.error(`FAILED ${shot.id}: ${error.message}`);
+  } else {
+    report.push(entry);
+    console.log(`captured ${shot.id}.webp (${entry.sizeKb} KB, ${entry.annotations} annotation(s))`);
+  }
 }
 
 const summary = {
-  ok: failures.length === 0 && metrics.severe_count === 0 && metrics.page_error_count === 0 && metrics.missing_mock_count === 0,
-  metrics,
+  ok:
+    failures.length === 0 &&
+    combinedMetrics.severe_count === 0 &&
+    combinedMetrics.page_error_count === 0 &&
+    combinedMetrics.missing_mock_count === 0,
+  metrics: combinedMetrics,
   captured: report.length,
   failed: failures.length,
   failures,

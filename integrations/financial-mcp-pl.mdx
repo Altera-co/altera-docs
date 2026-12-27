@@ -11,9 +11,7 @@ Adres połączenia, dostęp do pilota i opcjonalny pakiet otrzymasz od zespołu 
 Ten przewodnik nie oznacza dostępności produkcyjnej ani publikacji w katalogach aplikacji.
 </Info>
 
-Jedno połączenie pozwala zadawać pytania o dane Altera, tworzyć własne raporty
-lub otworzyć interaktywny widok. Widget i dodatkowe skills są opcjonalne.
-Do tabeli lub odpowiedzi liczbowej wystarcza samo MCP.
+Po połączeniu z Altera możesz pytać asystenta o dane firm, tworzyć raporty i otwierać interaktywne widoki. Do przygotowania tabeli lub odpowiedzi liczbowej wystarczy samo MCP. Widżet i dodatkowe instrukcje dla asystenta (skills) są opcjonalne.
 
 ## Przygotuj połączenie
 
@@ -26,9 +24,7 @@ do zarządzania integracjami firmy może włączyć lub wyłączyć MCP dla firm
 Każdy użytkownik zatwierdza następnie własne połączenie i wybiera udostępniane firmy.
 Samo włączenie integracji nie daje dostępu pozostałym osobom.
 
-Nie potrzebujesz klucza Open API ani hasła wklejanego do rozmowy. Logowanie
-odbywa się w przeglądarce, a zgodę zatwierdzasz w Altera. Upewnij się, że jest
-tam zalogowane właściwe konto Altera; może być inne niż konto używane w asystencie AI.
+Nie potrzebujesz klucza Open API. Nie wklejaj hasła do rozmowy. Zaloguj się w przeglądarce i zatwierdź zgodę w Altera. Sprawdź, czy korzystasz z właściwego konta Altera. Może być inne niż konto w aplikacji asystenta AI.
 
 ## Wybierz klienta
 
@@ -41,7 +37,7 @@ Przy konfiguracji z samego adresu otwórz [Plugins](https://chatgpt.com/plugins)
 wybierz dodanie własnego serwera MCP (**Add custom MCP server**), podaj nazwę
 oraz otrzymany adres HTTPS zakończony `/mcp`. Wybierz OAuth i dokończ utworzenie
 oraz połączenie wtyczki. W nowej rozmowie wybierz ją przez `@`.
-Dostęp do własnych integracji może wymagać zgody administratora workspace.
+Dostęp do własnych integracji może wymagać zgody administratora obszaru roboczego.
 
 Nazwy ekranów zależą od wersji klienta. Aktualną ścieżkę opisuje
 [instrukcja OpenAI](https://developers.openai.com/plugins/deploy/connect-chatgpt).
@@ -51,7 +47,7 @@ Nazwy ekranów zależą od wersji klienta. Aktualną ścieżkę opisuje
 W **Customize → Connectors** dodaj własny konektor z adresem otrzymanym od Altera
 lub wybierz połączenie udostępnione przez administratora. Dla OAuth użyj
 opublikowanej tożsamości Claude, jeśli klient oferuje taki wybór. Nie wybieraj
-automatycznej rejestracji klienta: pilot Altera nie obsługuje DCR.
+automatycznej rejestracji klienta. Pilot Altera nie obsługuje DCR.
 Wybierz **Connect**, dokończ zgodę i włącz konektor w rozmowie.
 
 W organizacji dodanie konektora może należeć do właściciela lub uprawnionego
@@ -69,8 +65,7 @@ codex mcp add altera-financial-dev --url 'MCP_URL_OD_ALTERA'
 codex mcp login altera-financial-dev
 ```
 
-Konfiguracja MCP jest współdzielona przez lokalne klienty Codex korzystające
-z tego samego hosta. Szczegóły opisuje [dokumentacja Codex](https://developers.openai.com/codex/mcp).
+Lokalne aplikacje Codex na tym samym hoście korzystają ze wspólnych ustawień MCP. Szczegóły opisuje [dokumentacja Codex](https://developers.openai.com/codex/mcp).
 
 W Claude Code:
 
@@ -83,26 +78,25 @@ Następnie uruchom Claude Code i wybierz `/mcp`, aby się zalogować.
 
 Jeśli po autoryzacji przeglądarka pokazuje komunikat o zakończeniu logowania
 na lokalnym adresie `127.0.0.1` lub `localhost`, wróć do aplikacji lub terminala.
-Automatyczny powrót zależy od klienta. Nie przekazuj innym adresu callback
-z kodem autoryzacyjnym.
+Automatyczny powrót zależy od klienta. Nie przekazuj innym adresu powrotnego z kodem autoryzacyjnym.
 
 ### Inni agenci
 
 Podaj adres `/mcp`, wybierz Streamable HTTP i OAuth. Pilot akceptuje określone
-tożsamości klientów; sama obsługa MCP nie gwarantuje możliwości zalogowania.
+tożsamości klientów. Sama obsługa MCP nie gwarantuje, że uda Ci się zalogować.
 Przed dodaniem innego agenta uzgodnij z Altera obsługę jego klienta OAuth.
 Nie zastępuj tego ręcznie kopiowanym tokenem ani klientem testowym Inspector.
 
 ## Zatwierdź dostęp i sprawdź firmę
 
 1. Rozpocznij połączenie w wybranym kliencie.
-2. Zaloguj właściwe konto na stronie Altera wskazanej w pilocie.
+2. Zaloguj się na właściwe konto na stronie Altera wskazanej w pilocie.
 3. Sprawdź nazwę aplikacji i żądany dostęp tylko do odczytu.
 4. Wyszukaj i zaznacz firmy, które chcesz udostępnić. Możesz wybrać więcej niż jedną.
 5. Jeśli MCP jest wyłączone, osoba z odpowiednim uprawnieniem może je włączyć
    w udostępnionym ekranie. W przeciwnym razie poproś administratora firmy.
 6. Wybierz **Zezwól na odczyt** i wróć do klienta.
-7. Zapytaj: „Jakie firmy mam dostępne w Altera?”. Następnie wskaż firmę i okres raportu.
+7. Zapytaj asystenta, do których firm masz dostęp w Altera. Następnie wskaż firmę i okres raportu.
 
 Wybranie innej aktywnej firmy w aplikacji Altera nie zmienia automatycznie firmy
 w rozmowie. Możesz napisać „Teraz przygotuj to dla firmy B” albo jawnie poprosić
@@ -114,55 +108,63 @@ o porównanie kilku autoryzowanych firm. Każda rozmowa ma własny kontekst.
 | --- | --- |
 | Firmy | Nazwy firm objętych zgodą, do których nadal masz dostęp |
 | Podsumowanie miesięczne | Przychód netto, koszty netto i ich różnica z analityki Altera, w PLN |
-| Faktury sprzedaży | Numer, dostępny typ/status, daty wystawienia i sprzedaży, nazwa nabywcy, netto/VAT/brutto, waluta, termin i oznaczenie płatności |
+| Faktury sprzedaży | Numer, dostępny typ i status dokumentu oraz daty wystawienia i sprzedaży. Także nazwa nabywcy, kwoty netto, VAT i brutto oraz waluta. Sprawdzisz też termin i oznaczenie płatności. |
 | Dokumenty kosztowe | Analogiczne dane dokumentu oraz nazwa sprzedawcy (dokumenty kosztowe ze statusem `ERROR` są wykluczone) |
-| Szczegóły dokumentu | Nagłówek oraz pozycje z nazwami, ilościami, jednostkami i kwotami; do 50 pozycji na stronę (domyślnie pierwsze 50 pozycji, a przy stronicowaniu kolejne strony przez `itemsPage` i `itemsHasMore`) |
-| Raporty dokumentów (sprzedaż i koszty) | Zbiorcze sumy nagłówków z filtrowanych dokumentów dla 1 do 5 wyraźnie wskazanych firm, za okres do 366 dni, z opcjonalnym porównaniem okresów (`compareWith`), grupowaniem (`none`, `month`, `counterpartyName`, `counterpartyTaxId`) i rankingiem top-N (do 50 pozycji przy grupowaniu po NIP/kraju i jawnej walucie) |
+| Szczegóły dokumentu | Nagłówek i pozycje z nazwami, ilościami, jednostkami i kwotami. Domyślnie otrzymasz pierwsze 50 pozycji. Kolejne strony odczytasz za pomocą `itemsPage` i `itemsHasMore` (do 50 pozycji na stronę). |
+| Raporty dokumentów (sprzedaż i koszty) | Sumy z nagłówków dokumentów pasujących do filtrów. Wskaż od 1 do 5 firm i okres do 366 dni. Możesz porównać okresy (`compareWith`) i wybrać sposób grupowania (`none`, `month`, `counterpartyName`, `counterpartyTaxId`). Ranking top-N obejmuje do 50 pozycji i wymaga grupowania według NIP i kraju oraz wskazania waluty. |
 
-Listy i raporty dokumentów filtrują domyślnie według **daty wystawienia** (`issueDate`), a opcjonalnie według **daty sprzedaży** (`saleDate`), za okres nie dłuższy niż **366 dni**. Wspólne filtry obejmują wyszukiwanie (`search`), nazwę kontrahenta (`counterpartyName`), dokładny identyfikator podatkowy (`counterpartyTaxId`: kraj i numer), walutę (`currency`), zakres kwoty brutto (`grossMin` / `grossMax`), statusy oraz typy dokumentów. Dane nie obejmują skanów, plików PDF, rachunków bankowych, transakcji bankowych, danych KSeF ani pełnej księgi. Niektóre pola mogą być nieznane. MCP nie zmienia faktur ani nie wykonuje płatności.
+Na listach i w raportach dokumentów Altera domyślnie filtruje dane według **daty wystawienia** (`issueDate`). Możesz wybrać filtrowanie według **daty sprzedaży** (`saleDate`). W obu przypadkach okres może obejmować najwyżej **366 dni**.
+
+Na listach i w raportach możesz wyszukiwać dokumenty (`search`) lub filtrować je według nazwy kontrahenta (`counterpartyName`) albo dokładnego identyfikatora podatkowego (`counterpartyTaxId`, kraj i numer). Możesz też wskazać walutę (`currency`), zakres kwoty brutto (`grossMin` / `grossMax`), statusy i typy dokumentów.
+
+MCP nie udostępnia skanów, plików PDF, rachunków ani transakcji bankowych. Nie obejmuje też danych KSeF ani pełnej księgi. Niektóre wartości mogą być nieznane. MCP nie zmienia faktur ani nie wykonuje płatności.
 
 ## Poproś o odpowiedź, raport lub widok
 
-Zastąp nazwy przykładowe własnymi firmami:
+W przykładach zastąp nazwy firm A i B nazwami swoich firm.
 
 > Podsumuj wrzesień 2026 dla firmy A. Pokaż trzy kwoty netto i krótkie wyjaśnienie.
 
 > Przygotuj tabelę dokumentów kosztowych firmy A wystawionych we wrześniu 2026.
-> Pokaż numer, datę, sprzedawcę, netto, VAT, brutto i walutę. Uwzględnij wszystkie dostępne strony.
+> Podaj numer i datę dokumentu oraz nazwę sprzedawcy. Pokaż kwoty netto, VAT i brutto oraz walutę. Uwzględnij wszystkie dostępne strony.
 
 > Przygotuj zbiorczy raport sprzedaży firmy A za III kwartał 2026 według daty sprzedaży (`saleDate`), pogrupowany po miesiącach i walutach, oraz porównaj go z II kwartałem 2026.
 
 > Przygotuj zestawienie top 10 dostawców firmy A w PLN według kwoty netto w III kwartale 2026 (grupowanie po identyfikatorze podatkowym) z porównaniem do poprzedniego kwartału.
 
 > Przygotuj XLSX na podstawie tych dokumentów, z podsumowaniem według sprzedawcy
-> i waluty. Dodaj informację o źródle, okresie, podstawie daty i zakresie danych. Bez widgetu.
+> i waluty. Dodaj informację o źródle, okresie, podstawie daty i zakresie danych. Bez widżetu.
 
 > Porównaj miesięczne przychody netto firmy A i firmy B od lipca do września 2026.
 
 > Otwórz interaktywny widok kosztów firmy A za wrzesień 2026.
 
-Plik tworzy Twój klient AI, jeśli ma taką możliwość. W przeciwnym razie może
-zwrócić tabelę lub tekst CSV. To raport z odczytanych danych, a nie uruchomienie
-eksportu w Altera. Wysłanie raportu komuś lub do innej usługi wymaga osobnego polecenia.
+Plik przygotuje aplikacja asystenta AI, jeśli obsługuje tę funkcję. W przeciwnym razie może zwrócić tabelę lub tekst CSV. Asystent korzysta z odczytanych danych i nie uruchamia eksportu w Altera. Wysłanie raportu komuś lub do innej usługi wymaga osobnego polecenia.
 
-Opcjonalny pakiet pilota może zawierać skills ułatwiające raportowanie.
-Ich aktualizacja jest osobna od połączenia MCP i nie rozszerza zgód na dane.
-Własny raport można przygotować również bez skilla.
+Opcjonalny pakiet pilota może zawierać instrukcje (skills), które ułatwiają tworzenie raportów. Aktualizujesz je niezależnie od połączenia MCP. Aktualizacja nie rozszerza zgody na dostęp do danych. Raport przygotujesz też bez tych instrukcji.
 
 ## Jak czytać wyniki
 
-W raporcie sprawdź firmę, podstawę daty (`issueDate` lub `saleDate`) i okres, walutę, podstawę kwot (netto/VAT/brutto), czas pobrania, ostrzeżenia (`warnings`) oraz kompletność odczytu (`hasMore`, `itemsTotal`, `itemsTruncated`, `itemsHasMore`). Dane mogą być ograniczone Twoimi bieżącymi uprawnieniami, polityką firmy oraz regułami widoczności dokumentów własnych i poufnych.
+Sprawdź, której firmy i jakiego okresu dotyczy raport. Ustal, czy asystent użył daty wystawienia (`issueDate`), czy daty sprzedaży (`saleDate`). Porównaj waluty i sprawdź, czy kwoty dotyczą wartości netto, VAT czy brutto.
+
+Zwróć uwagę na czas pobrania i ostrzeżenia (`warnings`). Pola `hasMore`, `itemsTotal`, `itemsTruncated` i `itemsHasMore` pomogą Ci ocenić, czy asystent pobrał wszystkie dane. Zakres raportu mogą ograniczać Twoje bieżące uprawnienia, zasady firmy oraz reguły widoczności dokumentów własnych i poufnych.
 
 <Accordion title="Zakres, stronicowanie, raporty i kompletność odczytu">
-**Stronicowanie list i raportów:** listy dokumentów (domyślnie 20, maksymalnie 50 na stronę) oraz grupy w raportach (domyślnie i maksymalnie 50 na stronę) mają limit **50 pozycji na stronę** i do 1000 stron. Agent powinien pobierać kolejne strony dopóki `hasMore` ma wartość `true`, jeśli raport wymaga pełnego dostępnego zbioru. Przerwany odczyt lub limit klienta oznacza raport częściowy. W raporcie każda zwrócona grupa sumuje wszystkie pasujące nagłówki dokumentów, ale pojedyncza strona nie musi zawierać wszystkich grup.
+**Stronicowanie list i raportów:** na liście dokumentów domyślnie zobaczysz 20 pozycji na stronie, a w raporcie 50 grup. W obu przypadkach limit wynosi **50 pozycji na stronę** i 1000 stron. Jeśli raport ma obejmować wszystkie dostępne dane, agent powinien pobierać kolejne strony, dopóki `hasMore` ma wartość `true`. Przerwany odczyt lub limit klienta oznacza raport częściowy. W raporcie każda zwrócona grupa sumuje wszystkie pasujące nagłówki dokumentów, ale pojedyncza strona nie musi zawierać wszystkich grup.
 
-**Pozycje dokumentu (`itemsPage` / `itemsHasMore`):** szczegóły dokumentu zwracają do **50 pozycji na stronę**. Bez podania parametrów stronicowania odpowiedź zawiera wyłącznie pierwsze 50 pozycji (z polami `itemsTotal` i `itemsTruncated`). Przekazanie `itemsPage` (oraz opcjonalnie `itemsPageSize` od 1 do 50) włącza stronicowanie i zwraca `itemsHasMore` oraz `itemsTotal`. Flaga `itemsTruncated` oznacza, że pojedyncza odpowiedź nie zawiera wszystkich pozycji dokumentu (również na ostatniej stronie). Sumy w nagłówku pozostają niezależne od stronicowania pozycji.
+**Pozycje dokumentu (`itemsPage` / `itemsHasMore`):** szczegóły dokumentu zwracają do **50 pozycji na stronę**. Bez włączenia stronicowania odpowiedź zawiera wyłącznie pierwsze 50 pozycji (z polami `itemsTotal` i `itemsTruncated`). Przekazanie `itemsPage` (oraz opcjonalnie `itemsPageSize` od 1 do 50) włącza stronicowanie i zwraca `itemsHasMore` oraz `itemsTotal`. Flaga `itemsTruncated` oznacza, że pojedyncza odpowiedź nie zawiera wszystkich pozycji dokumentu (również na ostatniej stronie). Sumy w nagłówku pozostają niezależne od stronicowania pozycji.
 
-**Raporty zagregowane i brakujące wartości:** raporty `get_sales_report` i `get_cost_report` sumują zapisane nagłówki dokumentów bez przeliczania walut. Waluta, typ dokumentu i status zawsze pozostają rozdzielone (dotyczy to także korekt, szkiców i faktur pro forma). VAT jest zapisaną różnicą brutto minus netto. Jeśli dokument ma brakującą kwotę netto lub brutto, odpowiadająca suma w grupie pozostaje nieznana (zwracana jest liczba brakujących wartości).
+**Raporty zagregowane i brakujące wartości:** raporty `get_sales_report` i `get_cost_report` sumują zapisane nagłówki dokumentów bez przeliczania walut. Waluta, typ dokumentu i status zawsze pozostają rozdzielone (dotyczy to także korekt, szkiców i faktur pro forma). VAT jest zapisaną różnicą brutto minus netto. Jeśli w dokumencie brakuje kwoty netto lub brutto, odpowiednia suma w grupie pozostaje nieznana. Raport podaje liczbę brakujących wartości.
 
-**Grupowanie po kontrahencie i ranking:** grupowanie `counterpartyName` opiera się wyłącznie na zapisanej nazwie, a nie zweryfikowanej tożsamości prawnej. Grupowanie `counterpartyTaxId` używa zapisanego numeru podatkowego i jawnego dwuliterowego kodu kraju bez walidacji rejestrowej ani normalizacji zapisu; dokumenty bez użytecznego numeru lub kraju trafiają do wspólnej grupy niezidentyfikowanej (`counterparty: null`), która nie opisuje jednego kontrahenta. Przy rankingu top-N (wymaga `counterpartyTaxId` i jawnej waluty) grupy z `rank: null` (niezidentyfikowane, z brakującą kwotą lub obecne tylko w okresie bazowym) pozostają poza top-N, więc wynik może mieć więcej niż N grup i nie należy ich przedstawiać jako sklasyfikowanych kontrahentów. Przy porównaniu okresów procent zmiany ma status `available` wyłącznie przy dodatniej bazie (w przeciwnym razie: `zero_baseline`, `negative_baseline` lub `missing_amount`).
+**Grupowanie po kontrahencie i ranking:** przy grupowaniu według `counterpartyName` liczy się wyłącznie zapisana nazwa. Raport nie potwierdza tożsamości prawnej kontrahenta. Przy grupowaniu według `counterpartyTaxId` liczą się zapisany numer podatkowy i podany dwuliterowy kod kraju. MCP nie sprawdza ich w rejestrach ani nie ujednolica zapisu. Jeśli numeru lub kraju nie da się użyć, dokumenty trafiają do wspólnej grupy (`counterparty: null`). Nie traktuj jej jako jednego kontrahenta.
 
-**Spójność, czas pobrania i porównanie z analityką:** czas pobrania wskazuje moment odczytu danych. Podsumowanie analityczne (w PLN) może aktualizować się z opóźnieniem; czas odpowiedzi nie jest datą ostatniego przeliczenia agregatu. Osobne strony, wywołania i firmy nie tworzą jednego zamrożonego stanu bazy (jedynie przy grupowaniu `counterpartyTaxId` oba porównywane okresy jednej firmy pochodzą z jednego zapytania). Błąd dostępu, zapytania lub audytu odrzuca cały raport i nie zwraca częściowego portfela jako sukcesu. Kwoty w różnych walutach pozostają osobno. Suma dokumentów kosztowych może różnić się od kosztów analitycznych. Oznaczenie płatności pochodzi wyłącznie ze statusu dokumentu w Altera i nie potwierdza przelewu bankowego. Raport dostępnych dokumentów nie potwierdza kompletności księgowości ani wysokości podatku.
+Ranking top-N wymaga `counterpartyTaxId` i wskazania waluty. Grupy oznaczone `rank: null` pozostają poza rankingiem. Dotyczy to grup niezidentyfikowanych, z brakującą kwotą lub obecnych tylko w okresie bazowym. Dlatego raport może zawierać więcej niż N grup. Nie przedstawiaj grup bez pozycji jako sklasyfikowanych kontrahentów.
+
+Przy porównaniu okresów zmiana procentowa ma status `available` tylko wtedy, gdy wartość bazowa jest dodatnia. W pozostałych przypadkach zobaczysz `zero_baseline`, `negative_baseline` lub `missing_amount`.
+
+**Spójność, czas pobrania i porównanie z analityką:** czas pobrania wskazuje moment odczytu danych. Podsumowanie analityczne w PLN może aktualizować się z opóźnieniem. Czas odpowiedzi nie wskazuje, kiedy ostatnio przeliczono podsumowanie. Dane na kolejnych stronach, w osobnych zapytaniach i dla różnych firm mogą odzwierciedlać stan z różnych momentów. Tylko przy grupowaniu według `counterpartyTaxId` oba porównywane okresy jednej firmy pochodzą z jednego zapytania.
+
+Jeśli wystąpi błąd dostępu, zapytania lub audytu, MCP odrzuci cały raport. Nie zwróci wtedy wyniku dla części firm. Kwoty w różnych walutach pozostają osobno. Suma dokumentów kosztowych może różnić się od kosztów analitycznych. Oznaczenie płatności pochodzi wyłącznie ze statusu dokumentu w Altera i nie potwierdza przelewu bankowego. Raport dostępnych dokumentów nie potwierdza kompletności księgowości ani wysokości podatku.
 </Accordion>
 
 ## Zmień dostęp lub odłącz połączenie
@@ -185,11 +187,11 @@ danych z historii klienta ani pobranych raportów.
 - **Zgoda wygasła lub logowanie nie kończy się:** rozpocznij nowe połączenie
   w kliencie. Nie wracaj do starego linku zgody z historii przeglądarki.
 - **Dostęp został odrzucony:** nie traktuj braku wyniku jako zera. Sprawdź dostęp
-  w Altera; ponowne logowanie nie przywraca odebranych uprawnień.
+  w Altera. Ponowne logowanie nie przywraca odebranych uprawnień.
 - **Brakuje nowych instrukcji lub narzędzi:** odśwież metadane połączenia
-  i rozpocznij nową rozmowę. Zainstalowany pakiet ze skills aktualizuje się osobno.
-- **Nie ma widgetu lub pliku:** klient może nie obsługiwać tej funkcji.
-  Odczyt danych i odpowiedź tekstowa nadal są osobną możliwością.
+  i rozpocznij nową rozmowę. Pakiet instrukcji (skills) aktualizuje się osobno.
+- **Nie ma widżetu lub pliku:** klient może nie obsługiwać tej funkcji.
+  Nadal może odczytywać dane i odpowiadać tekstem.
 
 Kontakt: [wsparcie@altera.co](mailto:wsparcie@altera.co).
 Podaj klienta, jego wersję i treść błędu. Nie przesyłaj haseł, tokenów ani pełnych linków OAuth.

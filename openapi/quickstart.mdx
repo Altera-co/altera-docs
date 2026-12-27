@@ -3,15 +3,19 @@ title: "Altera OpenAPI Quickstart: keys, auth, first invoice"
 description: "Generate an API key, authenticate requests, and create your first invoice with the Altera OpenAPI. Step-by-step guide for sales and expense endpoints."
 ---
 
-
-
 ## How to begin
-In order to start using the Altera OpenApi endpoints you need to first configure an openApi key within your company settings in the application. To do so head to Settings, then select Integration section. You will be provided with an option to generate a new key. Once you have the key, you can start using the endpoints.
+
+OpenAPI is included in the **Business** plan. The company needs the `openApi` entitlement. To view the key list or manage keys in the app, you need **Company Settings → Managing integrations** (**Ustawienia firmy → Zarządzanie integracjami**) for that company.
+
+1. Select the company and open **Settings → Integrations → OpenAPI** (**Ustawienia → Integracje → OpenAPI**).
+2. Select **Add New** (**Dodaj nowy**), enter a **Name** (**Opis**), choose an **Expiry date** (**Termin ważności**) and select **Save** (**Zapisz**).
+3. Copy the new key before closing the dialog. You won't be able to view the full key again.
+
 <Frame caption="Settings → Integrations → OpenAPI: view active keys, expiration dates, and generate a new API key.">
   <img src="/images/v3/settings/openapi-desktop.webp" alt="OpenAPI key management screen in Altera settings" />
 </Frame>
 <Note>
-    Each key generated in the application is unique and should be kept secure. If you suspect that the key has been compromised, you can always reject the previous one and generate one that is brand new.
+Each key is unique. Store it securely. If you suspect a key has been compromised, revoke it and generate a new one.
 </Note>
 
 
@@ -49,15 +53,17 @@ Retry reads within a bounded budget. Invoice creation has no idempotency key: if
 ## Try it out
 
 ### Creating a new invoice
-In most cases this will be the basic use-case for an integration - creating a new invoice based on data provided by external CMS system.
 
-Such operations can be achieved by calling a single endpoint: [POST /sales/invoice](/openapi/sales/createupdate-invoice) with `basicInformation > statusId` set to `ISSUED`
+To issue an invoice from your external system, call [POST /sales/invoice](/openapi/sales/createupdate-invoice) with `basicInformation.statusId` set to `ISSUED`.
 
-### Things to keep in mind
-If you wish to use additional features of the Altera system, such as detailed financial dashboards, it is imperative to assign `projectId` to your invoice and `productCategory` to your products in the `invoicePosition` array.
-This way the system will be able to properly aggregate your sales based on above-mentioned factors.
+For a test invoice you intend to remove, use `DRAFT`. Check the company, invoice ID and draft status before calling [POST /sales/delete](/openapi/sales/delete-invoice). This permanently removes an eligible draft.
+
+### Assigning projects and product categories
+
+For reporting by project, send the complete `project` object from [List projects](/openapi/configuration/list-projects) at the top level of the invoice. Include `tagId`, `name`, `enabled` and `color`. For sales by category, set `productCategory` on each relevant item in `invoicePosition`.
+
 <Note>
-    It is possible to manage both product categories assigned to an invoice as well as projects post-creation, using regular Altera interface so if you wish to just start generating invoices fast, there's nothing blocking you from it.
+You can also assign the project and product categories in the Altera app after creating the invoice.
 </Note>
 
 ## So I've issued an invoice. What can I do next?

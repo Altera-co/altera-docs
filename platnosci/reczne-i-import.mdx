@@ -1,0 +1,105 @@
+---
+title: "Jak dodać płatność bez faktury kosztowej lub zaimportować płatności z XLSX?"
+description: "Pobierz szablon, wypełnij arkusz Dane i sprawdź błędy przed importem. Zobacz, gdzie znajdziesz płatności ręczne i jak oznaczyć je jako opłacone."
+---
+
+import { DocVideo } from "/snippets/doc-video.mdx";
+
+<Info>
+**Dla kogo:** osoby przygotowujące przelewy bez faktur kosztowych w Altera, na przykład składki ZUS.<br />
+**Uprawnienie:** **Płatności** i **Dodawanie płatności**. Do przygotowania pliku dla banku potrzebujesz też uprawnienia **Generowanie płatności**.<br />
+**Pakiet:** Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon, **Płatności → Dodaj płatność**. Arkusz najwygodniej wypełnić na komputerze · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** przycisk **Dodaj płatność** otwiera import z pliku XLSX. Dla jednego przelewu wypełnij jeden wiersz, dla kilku dodaj kolejne wiersze w tym samym arkuszu. Płatności ręczne znajdziesz w zakładce **Do płatności**. Import nie tworzy faktury kosztowej ani nie zleca przelewu w banku.
+
+<DocVideo
+  src="https://media.docs.altera.co/videos/v3/payments/vid-22-v1.mp4"
+  poster="https://media.docs.altera.co/videos/v3/payments/vid-22-v1-poster.webp"
+  captions="https://media.docs.altera.co/videos/v3/payments/vid-22-v1-pl.vtt"
+  title="Płatności: Dodaj płatność ręcznie i Wygenerowane"
+  caption="Lista Do płatności, okno importu XLSX Dodaj płatność oraz zakładka Wygenerowane z przygotowanymi paczkami (9 s)."
+/>
+
+<Frame caption="Moduł Płatności → Dodaj płatność: pobranie aktualnego szablonu XLSX i pole do przesłania pliku.">
+  <img src="/images/v3/payments/add-manual-desktop.webp" alt="Okno Dodaj płatność z importem pliku XLSX w Altera" />
+</Frame>
+
+## Przygotuj jedną płatność lub całą listę
+
+<Steps>
+  <Step title="Pobierz szablon">
+    W **Płatności** kliknij **Dodaj płatność**, a następnie **Pobierz aktualny szablon**. W skoroszycie znajdziesz instrukcję w arkuszu **Manual**. Przelewy wpisuj w arkuszu **Dane**.
+  </Step>
+  <Step title="Zastąp przykładowy przelew">
+    Zachowaj pierwszy wiersz z nazwami kolumn i drugi z opisami pól. W wierszu 3 zastąp wszystkie dane przykładowe własnymi. Wyczyść także przykładowe wartości w polach, których nie używasz. Każdy następny przelew wpisz w osobnym wierszu.
+  </Step>
+  <Step title="Zapisz plik XLSX">
+    Zachowaj nazwę arkusza **Dane** i układ kolumn. Jednorazowo możesz wczytać **1 plik XLSX do 500 kB (500 000 bajtów)**. Jeśli jest większy, podziel listę na kilka plików z tymi samymi dwoma pierwszymi wierszami.
+  </Step>
+</Steps>
+
+<Warning>
+Pozostawiony przykładowy przelew może zostać zaimportowany jak każda inna płatność. Przed wczytaniem pliku porównaj liczbę wypełnionych wierszy z liczbą planowanych przelewów.
+</Warning>
+
+## Jak wypełnić kolumny arkusza Dane?
+
+| Kolumna | Co wpisać |
+| --- | --- |
+| **Typ** | Wybierz typ z szablonu, np. `KRAJOWY`, `PODATKOWY`, `ZUS` lub `SEPA`. Rozszerzony szablon zawiera też `KRAJOWY WALUTOWY` i `ZAGRANICZNY`. |
+| **Tytuł**, **Nazwa kontrahenta** | Tytuł przelewu i nazwa odbiorcy, po maksymalnie 200 znaków. |
+| **Adres kontrahenta** | Pole opcjonalne, do 200 znaków. |
+| **Konto bankowe** | Poprawny numer rachunku odbiorcy, do 45 znaków. Zachowaj format tekstowy, żeby arkusz nie zaokrąglił numeru ani nie usunął zer z początku. |
+| **Kwota** | Dodatnia liczba z maksymalnie dwoma miejscami po przecinku, bez symbolu waluty. |
+| **Waluta** | Trzyliterowy kod, np. `PLN` lub `EUR`. |
+| **Termin płatności** | Data arkusza w formacie `RRRR-MM-DD`, od 1 stycznia 2024 r. Unikaj dat zapisanych jako tekst. |
+| **Split payment** | Wpisz `TAK` dla podzielonej płatności albo `NIE` dla zwykłego przelewu. |
+| **NIP**, **Numer faktury**, **Kwota VAT** | Wszystkie trzy pola są wymagane przy `TAK`. NIP do 20 znaków, numer faktury do 200 znaków, VAT jako nieujemna liczba (może być `0`) z maksymalnie dwoma miejscami po przecinku. |
+
+Jeśli pobrany szablon zawiera dodatkowe kolumny, uzupełnij je stosownie do rodzaju przelewu.
+
+| Dodatkowe kolumny | Format |
+| --- | --- |
+| **Kraj odbiorcy**, **Miasto odbiorcy**, **Kod pocztowy odbiorcy** | Dwuliterowy kod kraju, np. `DE`, miasto do 100 znaków i kod pocztowy do 20 znaków. |
+| **Adres odbiorcy 1**, **Adres odbiorcy 2** | Do 140 znaków w każdym polu. |
+| **BIC/SWIFT odbiorcy**, **Koszty przelewu** | BIC z 8 lub 11 liter i cyfr. Dla kosztów przelewu wybierz `SLEV`, `SHA`, `OUR` albo `BEN`. |
+| **Typ identyfikatora podatnika**, **Identyfikator podatnika** | Dla przelewu podatkowego wybierz `NIP`, `REGON`, `PESEL`, `ID_CARD` albo `PASSPORT` i wpisz identyfikator do 14 znaków. |
+| **Okres podatkowy**, **Symbol formularza**, **Identyfikacja zobowiązania** | Kod okresu do 7 znaków, np. `24M08`, symbol do 6 znaków i opcjonalny opis do 35 znaków. |
+
+## Zweryfikuj i dodaj płatności
+
+1. W oknie **Dodaj płatność** kliknij **Wybierz plik** na komputerze lub **Wybierz z urządzenia** na telefonie. Wskaż zapisany plik XLSX.
+2. Zaczekaj na sprawdzenie danych. Jeśli choć jeden wiersz zawiera błąd, popraw plik i wybierz go ponownie. Przy błędach w danych żaden wiersz nie zostanie dodany.
+3. Po komunikacie „Plik zweryfikowany i gotowy do przesłania!” kliknij **Dodaj płatności**.
+
+<Check>
+Po komunikacie „Pomyślnie przesłano nowe płatności” otwórz **Płatności → Do płatności**. Sprawdź odbiorców, rachunki, kwoty i terminy. Zaimportowane pozycje są oznaczone jako dodane ręcznie i początkowo nieopłacone.
+</Check>
+
+## Co dalej w Płatnościach i Rozrachunkach?
+
+W **Do płatności** zaznacz pozycje i wybierz **Utwórz płatność do kontrahenta**. Limit 50 zaznaczonych pozycji dotyczy generowania [paczki przelewów](/platnosci/paczki-przelewow). Import sprawdza rozmiar pliku i poprawność wierszy bez osobnego limitu ich liczby. Po wygenerowaniu pliku znajdziesz pozycje w **Wygenerowane**.
+
+W module **Rozrachunki** transakcje bankowe dopasowujesz do faktur. Płatność ręczna nie jest fakturą, nawet jeśli w arkuszu wpiszesz jej numer. Po sprawdzeniu w banku, że przelew został wykonany, zaznacz płatność w **Płatności → Wygenerowane** i wybierz **Oznacz jako opłaconą**.
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Nie widzę przycisku Dodaj płatność">
+    Sprawdź dostęp do modułu **Płatności** i uprawnienie **Dodawanie płatności**. Samo **Generowanie płatności** pozwala przygotować paczkę, ale nie wystarcza do importu.
+  </Accordion>
+  <Accordion title="Plik nie przechodzi weryfikacji">
+    Pobierz aktualny szablon i sprawdź dwa pierwsze wiersze arkusza **Dane**. Jeśli komunikat wskazuje „Rząd 2”, sprawdź pierwszą płatność w wierszu 3 arkusza. Aplikacja pomija wiersz z opisami pól przy numerowaniu błędów. Sprawdź zwłaszcza format rachunku, datę i pola wymagane przy podzielonej płatności.
+  </Accordion>
+  <Accordion title="Nie mogę pobrać faktury ani cofnąć akceptacji">
+    Płatność ręczna nie ma powiązanego pliku faktury ani etapu akceptacji kosztu. Jeśli omyłkowo dodasz ją drugi raz, sprawdź najpierw, czy nie została już zlecona w banku. Zbędną pozycję możesz zaznaczyć i wybrać **Usuń** z uprawnieniem **Dodawanie płatności**.
+  </Accordion>
+</AccordionGroup>
+
+## Powiązane poradniki
+
+- [Jak wygenerować paczkę przelewów ELIXIR lub ISO 20022?](/platnosci/paczki-przelewow)
+- [Jak pracować w module Płatności?](/faq/modules/payments)
+- [Jak rozliczyć transakcje bankowe z fakturami?](/rozrachunki/przeglad)

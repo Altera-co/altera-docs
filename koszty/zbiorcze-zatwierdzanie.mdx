@@ -1,6 +1,6 @@
 ---
 title: "Jak zbiorczo zatwierdzać koszty w e-Obiegu?"
-description: "Zaznacz do 50 faktur kosztowych na tym samym etapie e-Obiegu, sprawdź podział na gotowe i wymagające uwagi oraz zatwierdź paczkę jednym kliknięciem."
+description: "Zaznacz do 50 kosztów na tym samym etapie e-Obiegu, sprawdź podział na gotowe i wymagające uwagi i zatwierdź paczkę naraz."
 ---
 
 <Info>
@@ -11,6 +11,10 @@ description: "Zaznacz do 50 faktur kosztowych na tym samym etapie e-Obiegu, spra
 </Info>
 
 **W skrócie:** z listy **Koszty → Faktury** możesz jednorazowo zaznaczyć do **50 faktur** znajdujących się na tym samym etapie e-Obiegu. Przed wysłaniem decyzji okno **Zbiorcze zatwierdzanie e-Obiegu** oddziela dokumenty gotowe do zatwierdzenia od tych, które wymagają indywidualnego sprawdzenia w szczegółach.
+
+<Frame caption="Koszty → Faktury: zaznacz dokumenty na tym samym etapie obiegu, aby otworzyć zbiorcze zatwierdzanie.">
+  <img src="/images/v3/expenses/list-desktop.webp" alt="Lista kosztów do zbiorczego zaznaczenia w Altera" />
+</Frame>
 
 ## Wymagania przed zaznaczeniem faktur
 
@@ -42,18 +46,18 @@ Akcja zbiorczego zatwierdzania na pasku zaznaczenia jest aktywna tylko wtedy, gd
 
 | Sekcja w oknie | Co zawiera | Przykłady komunikatów przy wierszu |
 | --- | --- | --- |
-| **Gotowe do zatwierdzenia (N)** | Faktury, które możesz zatwierdzić w tej paczce. | „Przejdzie do etapu: ...”, „Zakończy e-Obieg”, „Zapisze Twój głos. Po nim wymagane jeszcze akceptacje: ...”, „Zapisze Twój głos. Po akceptacji pozostanie dodatkowa weryfikacja.” |
+| **Gotowe do zatwierdzenia (N)** | Faktury, które możesz zatwierdzić w tej paczce. | „Przejdzie do etapu: ...”, „Zakończy e-Obieg”, „Zapisze Twój głos. Po nim wymagane jeszcze akceptacje: ...”, „Zapisze Twój głos. Po akceptacji pozostanie dodatkowa weryfikacja” |
 | **Wymagają indywidualnej obsługi (N)** | Faktury automatycznie pominięte w zbiorczym kroku, które musisz otworzyć osobno. | Brak wymaganych pól, przekroczony limit płatności, wymagana indywidualna weryfikacja z zasady, wymagana ocena historii kontrahenta, zmieniona treść lub załączniki, inny etap, faktura odrzucona lub usunięta. |
 
-Jeśli żadna z wybranych faktur nie nadaje się do zbiorczego kroku, zobaczysz komunikat „Żadna z wybranych faktur nie może zostać zatwierdzona zbiorczo. Otwórz je w szczegółach, aby dokończyć wymagane kroki.” oraz przycisk **Otwórz w szczegółach (N)**.
+Jeśli żadna z wybranych faktur nie nadaje się do zbiorczego kroku, zobaczysz komunikat „Żadna z wybranych faktur nie może zostać zatwierdzona zbiorczo. Otwórz je w szczegółach, aby dokończyć wymagane kroki” oraz przycisk **Otwórz w szczegółach (N)**.
 
 ## Wynik operacji i obsługa pominiętych faktur
 
 Po zakończeniu przetwarzania okno wyświetla podsumowanie liczników (**Zatwierdzone**, **Pozostałe**, **Błędy**) i pozwala od razu przejść do dokumentów wymagających uwagi:
 
-- **Wszystkie gotowe zatwierdzone:** zobaczysz komunikat „Zatwierdzono wszystkie wybrane faktury (N).”.
+- **Wszystkie gotowe zatwierdzone:** zobaczysz komunikat „Zatwierdzono wszystkie wybrane faktury (N)”.
 - **Część dokumentów wymaga indywidualnego przejrzenia:** zobaczysz sekcję **Nie udało się zatwierdzić (N)** (lub listę pominiętych) oraz przycisk **Przejrzyj pozostałe (N)**, który otwiera te faktury po kolei w szczegółach.
-- **Przejściowy konflikt obciążenia:** jeśli część dokumentów zwróciła status chwilowej zajętości („Chwilowo zajęte przez inną operację. Spróbuj ponownie.”), pojawi się przycisk **Ponów (N)** wyłącznie dla tych faktur.
+- **Przejściowy konflikt obciążenia:** jeśli część dokumentów zwróciła status chwilowej zajętości („Chwilowo zajęte przez inną operację. Spróbuj ponownie”), pojawi się przycisk **Ponów (N)** wyłącznie dla tych faktur.
 
 <Check>
 Lista w **Koszty → Faktury** odświeża się automatycznie po zamknięciu okna, a każda zatwierdzona faktura ma zapisaną decyzję z Twoim nazwiskiem i godziną w zakładce **e-Obieg**.
@@ -70,7 +74,7 @@ Zbiorcze zatwierdzanie płatności nie tworzy przelewów w banku. Po przejściu 
     Sprawdź podpowiedź przy przycisku. Najczęstsze przyczyny to zaznaczenie więcej niż 50 faktur, wymieszanie faktur z różnych etapów e-Obiegu albo włączenie do zaznaczenia faktury bez aktywnego obiegu.
   </Accordion>
   <Accordion title="Część faktur trafiła do sekcji Wymagają indywidualnej obsługi">
-    Przeczytaj powód pod nazwą faktury. Dokumenty wymagające oceny kontrahenta („Wymaga oceny historii kontrahenta w szczegółach faktury.”), indywidualnej weryfikacji z reguły lub uzupełnienia brakujących pól trzeba otworzyć ręcznie przyciskiem **Przejrzyj pozostałe**.
+    Przeczytaj powód pod nazwą faktury. Dokumenty wymagające oceny kontrahenta („Wymaga oceny historii kontrahenta w szczegółach faktury”), indywidualnej weryfikacji z reguły lub uzupełnienia brakujących pól trzeba otworzyć ręcznie przyciskiem **Przejrzyj pozostałe**.
   </Accordion>
   <Accordion title="Zatrzymano przed wysłaniem kolejnych paczek">
     Po kliknięciu **Zatrzymaj pozostałe** Altera kończy wyłącznie bieżącą paczkę i nie wysyła kolejnych. Pominięte faktury pozostają na dotychczasowym etapie i możesz je zatwierdzić w kolejnym uruchomieniu.

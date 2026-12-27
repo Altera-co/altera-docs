@@ -10,7 +10,15 @@ description: "Sprawdź zakres dat, zakładkę, zaznaczenie i uprawnienia. Wybier
 **Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
 </Info>
 
-**W skrócie:** najpierw znajdź na liście jeden dokument, którego brakuje. Sprawdź aktywną zakładkę, daty i zaznaczenie. Przy zaznaczonych wierszach Altera eksportuje wskazane dokumenty. Przy pustym zaznaczeniu korzysta z filtrów listy.
+**W skrócie:** odszukaj na liście jedną z brakujących faktur. Sprawdź zakładkę, daty i zaznaczone wiersze. Jeśli zaznaczysz dokumenty, Altera wyeksportuje tylko te pozycje. Gdy nic nie zaznaczysz, o zawartości pliku zdecydują filtry listy.
+
+<Frame caption="Okno Eksportuj w module Sprzedaż: wybór formatu i zakresu przed pobraniem pliku.">
+  <img src="/images/v3/sales/export-desktop.webp" alt="Okno eksportu faktur sprzedaży w Altera" />
+</Frame>
+
+<Frame caption="Okno Eksportuj w module Koszty: formaty księgowe, Excel i paczka PDF.">
+  <img src="/images/v3/expenses/export-desktop.webp" alt="Okno eksportu faktur kosztowych w Altera" />
+</Frame>
 
 ## Sprawdź zakres na jednym dokumencie
 
@@ -22,7 +30,7 @@ description: "Sprawdź zakres dat, zakładkę, zaznaczenie i uprawnienia. Wybier
     Otwórz **Filtry**. Sprawdź, której daty dotyczy okres. Faktura wystawiona 31 marca i dodana 2 kwietnia trafi do różnych miesięcy zależnie od tego, czy wybierzesz datę wystawienia, czy dodania. Sprawdź też wyszukiwaną frazę, status i kontrahenta.
   </Step>
   <Step title="Sprawdź zaznaczenie">
-    Zaznacz znalezioną fakturę i otwórz eksport. Komunikat „Zostaną wyeksportowane zaznaczone dokumenty.” oznacza, że do pliku trafi tylko wybór. Jeśli potrzebujesz całego okresu, wróć do listy, usuń zaznaczenie i wyszukiwaną frazę, ustaw właściwy okres i wybierz **Eksportuj**.
+    Zaznacz znalezioną fakturę i otwórz eksport. Komunikat „Zostaną wyeksportowane zaznaczone dokumenty” oznacza, że do pliku trafią tylko zaznaczone pozycje. Jeśli potrzebujesz całego okresu, wróć do listy i usuń zaznaczenie oraz wyszukiwaną frazę. Ustaw właściwy okres i wybierz **Eksportuj**.
   </Step>
   <Step title="Potwierdź zakres i format">
     Sprawdź aktywne filtry w oknie eksportu lub liczbę zaznaczonych pozycji na liście. W polu **Format eksportu** wybierz format uzgodniony z odbiorcą. Wybierz **Eksportuj plik**.
@@ -33,7 +41,14 @@ description: "Sprawdź zakres dat, zakładkę, zaznaczenie i uprawnienia. Wybier
 
 <Tabs>
   <Tab title="Sprzedaż">
-    W **Sprzedaż → Faktury** wybierz **PDF** do odczytu lub **Excel** do analizy tabeli. Do wymiany danych masz też **JPK_FA(4)** i **KSeF FA(3)**. Dostępne są formaty **Symfonia FK**, **Symfonia FK v2**, **Comarch Optima**, **enova365**, **WAPRO XML**, **Fakt XML** i **InsERT EDI++**.
+    W **Sprzedaż → Faktury** wybierz **PDF** do odczytu lub **Excel** do analizy tabeli. Do wymiany danych masz też **JPK_FA(4)** i **KSeF FA(3)**. Do programu księgowego wybierz format z poniższej listy.
+
+    - **Symfonia FK** lub **Symfonia FK v2**
+    - **Comarch Optima**
+    - **enova365**
+    - **WAPRO XML**
+    - **Fakt XML**
+    - **InsERT EDI++**
 
     Jeśli chcesz pobrać więcej niż 50 wystawionych faktur, użyj **Eksportuj wybrane** i wybierz **PDF**.
   </Tab>
@@ -47,7 +62,7 @@ description: "Sprawdź zakres dat, zakładkę, zaznaczenie i uprawnienia. Wybier
 
 ## Gdzie jest duży eksport?
 
-Po zleceniu eksportu w firmie zobaczysz komunikat „Rozpoczęto przygotowanie eksportu. Plik otworzy się automatycznie, gdy będzie gotowy.” Pozostaw Altera otwartą i sprawdź pobieranie w przeglądarce. Przy dużej liczbie dokumentów przygotowanie pliku może potrwać.
+Po uruchomieniu eksportu w firmie zobaczysz komunikat „Rozpoczęto przygotowanie eksportu. Plik otworzy się automatycznie, gdy będzie gotowy”. Zostaw aplikację otwartą i sprawdź listę pobranych plików w przeglądarce. Przy dużej liczbie dokumentów przygotowanie pliku może potrwać.
 
 Jeśli zlecenie ma osobne powiadomienie, otwórz **Powiadomienia** i wybierz **Wszystkie** w zakładce z filtrem. Odszukaj komunikat o gotowym eksporcie i otwórz plik. Eksport uruchomiony z listy firmy może otworzyć się bez osobnego wpisu w powiadomieniach.
 
@@ -72,7 +87,7 @@ Po usunięciu filtrów w eksporcie mogą znaleźć się dokumenty spoza uzgodnio
     W sprzedaży wybierz **Faktury**. Zakładki **Reguły cykliczne** i **Zamówienia** nie mają tej akcji. Na telefonie sprawdź menu **Więcej**. Jeśli lista zawiera dokumenty, sprawdź uprawnienie **Generowanie raportów**.
   </Accordion>
   <Accordion title="Nie udało się przygotować eksportu. Spróbuj ponownie.">
-    Sprawdź pobrane pliki. Jeśli brakuje wyniku, ponów próbę dla krótszego okresu. Gdy problem wraca, podaj wsparciu firmę, godzinę próby, moduł, okres, format i komunikat błędu.
+    Sprawdź pobrane pliki. Jeśli pliku nie ma, powtórz eksport dla krótszego okresu. Gdy problem wraca, podaj wsparciu nazwę firmy, godzinę próby i moduł. Dołącz wybrany okres, format oraz treść błędu.
   </Accordion>
 </AccordionGroup>
 

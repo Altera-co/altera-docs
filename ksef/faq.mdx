@@ -5,11 +5,11 @@ description: "Sprawdź, co zrobić przy braku uprawnień, oczekującej wysyłce 
 
 ## Czy każda spółka musi złożyć ZAW-FA?
 
-Spółka, która może uwierzytelnić się kwalifikowaną pieczęcią elektroniczną z NIP-em spółki, może nadać dostęp w KSeF elektronicznie. Jeśli nie ma takiej możliwości i potrzebuje pierwszej osoby uprawnionej, służy do tego **ZAW-FA(3)**. [Sprawdź, jak połączyć firmę](/ksef/connect).
+Nie. Spółka może nadać dostęp w KSeF elektronicznie, jeśli do uwierzytelnienia użyje kwalifikowanej pieczęci elektronicznej z NIP-em spółki. Jeśli nie ma takiej możliwości i musi wskazać pierwszą uprawnioną osobę, korzysta z formularza **ZAW-FA(3)**. [Sprawdź, jak połączyć firmę](/ksef/connect).
 
 ## Dlaczego po nadaniu uprawnień nadal nie ma połączenia?
 
-Sprawdź NIP firmy w Altera i w KSeF. Przy ręcznej konfiguracji upewnij się, że Altera ma [uprawnienia do wystawiania i przeglądania faktur](/ksef/permissions). W Altera wybierz **Ustawienia → Integracje → KSeF** i wybierz **Sprawdź status integracji**.
+Sprawdź NIP firmy w Altera i w KSeF. Przy ręcznej konfiguracji upewnij się, że Altera ma [uprawnienia do wystawiania i przeglądania faktur](/ksef/permissions). W Altera przejdź do **Ustawienia → Integracje → KSeF** i wybierz **Sprawdź status integracji**.
 
 ## Czy muszę ponownie wysłać fakturę?
 
@@ -27,9 +27,9 @@ Zobacz [szczegóły wysyłki i potwierdzenia transakcji](/ksef/invoices) lub [po
 
 1. Sprawdź, czy dostawca ma już numer KSeF faktury i czy wskazał właściwy NIP nabywcy.
 2. W ustawieniach KSeF sprawdź **Pobieranie dokumentów z KSeF** i zakres **Podmiot 2, firma jako nabywca**. Jeśli firma występuje jako podmiot trzeci, sprawdź zakres **Podmiot 3**.
-3. W module **Koszty** wybierz **Pobierz z KSeF** (na telefonie ta akcja znajduje się w menu **Więcej**), jeśli akcja jest dostępna. Potrzebujesz dostępu do ustawień firmy i uprawnienia do zarządzania integracjami. Ręczne pobieranie obejmuje aktywne zakresy. Poczekaj na zakończenie pobierania i [wyczyść filtry listy](/faq/howto/search-filters).
+3. W module **Koszty** wybierz **Pobierz z KSeF**, jeśli masz taką możliwość. Na telefonie szukaj tej opcji w menu **Więcej**. Potrzebujesz dostępu do ustawień firmy i uprawnienia do zarządzania integracjami. Ręczne pobieranie obejmuje aktywne zakresy. Poczekaj na zakończenie pobierania i [wyczyść filtry listy](/faq/howto/search-filters).
 4. Jeśli dokumentu wciąż brakuje, otwórz sekcję **Synchronizacja faktur z KSeF** w ustawieniach i odczytaj datę przy **Dokumenty sprawdzone do** dla wybranego zakresu.
 
 ## Co zrobić, gdy synchronizacja wymaga uwagi?
 
-Przy problemie z uprawnieniami wybierz **Odśwież autoryzację** lub poproś o to osobę zarządzającą dostępem do KSeF. Jeśli komunikat dotyczy pakietu, wybierz **Sprawdź subskrypcję**. Przy zaplanowanym automatycznym wznowieniu sprawdź termin kolejnej próby. Jeśli aplikacja proponuje **Zgłoś problem**, użyj tej akcji, aby przekazać dane diagnostyczne.
+Przy problemie z uprawnieniami wybierz **Odśwież autoryzację** lub poproś o to osobę zarządzającą dostępem do KSeF. Jeśli komunikat dotyczy pakietu, wybierz **Sprawdź subskrypcję**. Jeśli Altera ma automatycznie wznowić pobieranie, sprawdź termin kolejnej próby. Gdy zobaczysz **Zgłoś problem**, wybierz tę opcję, aby przekazać dane diagnostyczne.

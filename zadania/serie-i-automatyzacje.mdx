@@ -1,16 +1,16 @@
 ---
 title: "Jak ustawić cykliczne serie zadań w Altera?"
-description: "Utwórz serię zadań w Automatyzacjach i seriach, ustaw harmonogram i osobę odpowiedzialną, wstrzymaj albo zarchiwizuj serię."
+description: "Zaplanuj zadania cykliczne, wyznacz osobę odpowiedzialną i sprawdź, kiedy wstrzymać serię, a kiedy ją zarchiwizować."
 ---
 
 <Info>
 **Dla kogo:** właściciele firm, koordynatorzy i księgowi planujący powtarzalne obowiązki zespołu.<br />
-**Uprawnienie:** dostęp do firmy. Edytować, wstrzymywać i archiwizować serię może jej autor lub inna uprawniona osoba; pozostali widzą **Szczegóły serii** tylko do odczytu.<br />
+**Uprawnienie:** dostęp do firmy. Edytować, wstrzymywać i archiwizować serię może jej autor lub inna uprawniona osoba. Pozostali widzą **Szczegóły serii** tylko do odczytu.<br />
 **Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
 **Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
 </Info>
 
-**W skrócie:** w menu **Automatyzacje i serie** w module **Zadania** konfigurujesz powtarzalne serie, na przykład comiesięczne przekazanie dokumentów, opłacenie ZUS albo rozliczenie VAT. Serię możesz wstrzymać i wznowić, a **Zarchiwizuj serię** trwale kończy generowanie nowych zadań bez anulowania tych już utworzonych.
+**W skrócie:** w menu **Automatyzacje i serie** w module **Zadania** zaplanujesz np. comiesięczne przekazanie dokumentów, opłacenie składek ZUS lub rozliczenie VAT. Serię możesz wstrzymać i wznowić. Opcja **Zarchiwizuj serię** na stałe zatrzymuje tworzenie nowych zadań. Wcześniejsze zadania pozostają na liście.
 
 ## Utwórz nową serię zadań
 
@@ -27,28 +27,28 @@ description: "Utwórz serię zadań w Automatyzacjach i seriach, ustaw harmonogr
     - **Własna reguła**
   </Step>
   <Step title="Uzupełnij tytuł, opis i osobę odpowiedzialną">
-    Wpisz **Tytuł** (możesz użyć znacznika `{miesiąc}`, który automatycznie wstawi okres zadania, na przykład „za sierpień”), opcjonalny **Opis** oraz wybierz pole **Odpowiedzialny** (wymagane).
+    Wpisz **Tytuł**. Znacznik `{miesiąc}` wstawi do niego okres zadania, na przykład „za sierpień”. Możesz dodać **Opis**. W polu **Odpowiedzialny** musisz wskazać osobę.
   </Step>
   <Step title="Ustaw harmonogram i wyprzedzenie">
-    Wybierz **Częstotliwość**, zasadę dla pola **Weekend lub święto**, datę **Rozpoczęcie serii**, opcjonalne **Zakończenie serii**, wyprzedzenie w polu **Utwórz wcześniej** (od 0 do 365 dni kalendarzowych) oraz opcjonalne **Termin po zaplanowaniu**.
+    Wybierz **Częstotliwość** i ustal, co zrobić, gdy zadanie wypada w **Weekend lub święto**. Ustaw datę w polu **Rozpoczęcie serii**. Możesz też wskazać **Zakończenie serii**. W polu **Utwórz wcześniej** wpisz wyprzedzenie od 0 do 365 dni kalendarzowych. Pole **Termin po zaplanowaniu** możesz zostawić puste.
   </Step>
   <Step title="Sprawdź podgląd najbliższych zadań i zapisz">
-    Przejrzyj sekcję **Tak zadziała ta seria** z trzema najbliższymi zadaniami (daty utworzenia, zaplanowania i terminy) i kliknij **Utwórz serię**.
+    W sekcji **Tak zadziała ta seria** sprawdź daty utworzenia, zaplanowania i terminy trzech najbliższych zadań. Kliknij **Utwórz serię**.
   </Step>
 </Steps>
 
 <Check>
-Zobaczysz komunikat `Utworzono serię: ...`. Zadania z serii będą powstawać automatycznie z wyprzedzeniem ustawionym w polu **Utwórz wcześniej** i pojawią się w widokach modułu [Zadania](/zadania/przeglad).
+Zobaczysz komunikat „Utworzono serię: ...”. Altera utworzy zadania z wyprzedzeniem podanym w polu **Utwórz wcześniej**. Znajdziesz je w module [Zadania](/zadania/przeglad).
 </Check>
 
 ## Dostępne opcje harmonogramu
 
 | Pole | Możliwości | Jak działa |
 | --- | --- | --- |
-| **Częstotliwość** | **Codziennie**, **W każdy dzień roboczy**, **Co tydzień** (wybór **Dni tygodnia**), **Co miesiąc, wybrany dzień** (1–31), **Co miesiąc, N-ty dzień roboczy** (1–23), **Co miesiąc, ostatni dzień roboczy** | Przy wyborze 29., 30. lub 31. dnia miesiąca, gdy dany miesiąc jest krótszy, Altera używa jego ostatniego dnia. |
+| **Częstotliwość** | **Codziennie**, **W każdy dzień roboczy**, **Co tydzień** (wybór **Dni tygodnia**), **Co miesiąc, wybrany dzień** (1–31), **Co miesiąc, N-ty dzień roboczy** (1–23), **Co miesiąc, ostatni dzień roboczy** | Jeśli w danym miesiącu nie ma wybranego dnia (29., 30. lub 31.), Altera wybiera ostatni dzień miesiąca. |
 | **Weekend lub święto** | **Następny dzień roboczy**, **Poprzedni dzień roboczy**, **Nie przesuwaj** | Określa przesunięcie daty, jeśli termin z reguły wypadnie w dzień wolny. |
 | **Utwórz wcześniej** | 0–365 dni kalendarzowych | Liczone od ostatecznej daty planowanej. Dzięki temu osoba odpowiedzialna widzi zadanie z wyprzedzeniem. |
-| **Termin po zaplanowaniu** | Liczba dni (0–365) i **Jednostka terminu** lub puste | `0` ustawia termin na dzień planowany; puste pole tworzy zadanie bez terminu. |
+| **Termin po zaplanowaniu** | Liczba dni (0–365) i **Jednostka terminu** lub puste | Wpisz 0, żeby termin wypadł w zaplanowanym dniu. Puste pole oznacza zadanie bez terminu. |
 
 Jeśli poprzednie zadanie z serii nie zostało jeszcze wykonane, Altera i tak utworzy kolejne według harmonogramu. Poprzednie pozostanie na liście jako zaległe, z własnym okresem w tytule.
 
@@ -56,20 +56,20 @@ Jeśli poprzednie zadanie z serii nie zostało jeszcze wykonane, Altera i tak ut
 
 Otwórz **Automatyzacje i serie** w module **Zadania** i wybierz działanie przy wybranej serii:
 
-- **Edytuj serię…**: otwiera formularz **Edytuj serię**. Zmiany dotyczą wyłącznie przyszłych, jeszcze niewygenerowanych zadań; już utworzone zadania pozostają bez zmian. Po zapisaniu zobaczysz komunikat `Zapisano zmiany serii`.
-- **Wstrzymaj serię**: zatrzymuje generowanie nowych zadań i dodaje etykietę **Wstrzymana** (komunikat `Wstrzymano serię`). Istniejące zadania oraz historia zostają bez zmian.
-- **Wznów serię**: przywraca wstrzymaną serię (komunikat `Wznowiono serię`).
+- **Edytuj serię…**: otwiera formularz **Edytuj serię**. Zmiany dotyczą tylko zadań, które Altera dopiero utworzy. Po zapisaniu zobaczysz komunikat „Zapisano zmiany serii”.
+- **Wstrzymaj serię**: zatrzymuje tworzenie nowych zadań i dodaje etykietę **Wstrzymana** (komunikat „Wstrzymano serię”). Istniejące zadania oraz historia zostają bez zmian.
+- **Wznów serię**: przywraca wstrzymaną serię (komunikat „Wznowiono serię”).
 
 ## Zarchiwizuj serię
 
-Gdy obowiązek jest już nieaktualny na stałe, wybierz **Zarchiwizuj serię**.
+Jeśli zespół nie będzie już wykonywać tego obowiązku, wybierz **Zarchiwizuj serię**.
 
 <Steps>
   <Step title="Otwórz potwierdzenie archiwizacji">
     W oknie **Automatyzacje i serie** kliknij **Zarchiwizuj serię** przy właściwej regule.
   </Step>
   <Step title="Sprawdź liczbę otwartych zadań">
-    Okno **Zarchiwizuj serię** pokazuje informację `Niezakończone zadania: ...` oraz regułę harmonogramu.
+    Okno **Zarchiwizuj serię** pokazuje informację „Niezakończone zadania: ...” oraz regułę harmonogramu.
   </Step>
   <Step title="Potwierdź archiwizację">
     Kliknij **Zarchiwizuj serię**.
@@ -81,26 +81,26 @@ Archiwizacja jest trwała i serii nie można później wznowić. Jeśli chcesz z
 </Warning>
 
 <Check>
-Zobaczysz komunikat `Zarchiwizowano serię`. Seria zniknie z aktywnej listy i przestanie tworzyć kolejne zadania.
+Zobaczysz komunikat „Zarchiwizowano serię”. Seria zniknie z aktywnej listy i przestanie tworzyć kolejne zadania.
 </Check>
 
 ## Najczęstsze problemy
 
 <AccordionGroup>
   <Accordion title="Widzę tylko Szczegóły serii bez przycisków edycji i archiwizacji">
-    Komunikat `Możesz przeglądać szczegóły tej serii. Nie masz uprawnień do jej edycji.` oznacza, że nie masz uprawnień do zarządzania tą serią (albo jest to **Zarchiwizowana seria**, której nie można już zmieniać). Poproś autora serii lub osobę zarządzającą procesem w firmie o zmianę.
+    Jeśli widzisz komunikat „Możesz przeglądać szczegóły tej serii. Nie masz uprawnień do jej edycji”, sprawdź, czy to **Zarchiwizowana seria**. Takiej serii nie można już zmienić. Jeśli seria nie jest zarchiwizowana, brakuje Ci uprawnień. O zmianę poproś autora lub osobę odpowiedzialną za ten proces w firmie.
   </Accordion>
   <Accordion title="Data zakończenia nie może być wcześniejsza od rozpoczęcia serii.">
     Ustaw w polu **Zakończenie serii** datę równą lub późniejszą niż **Rozpoczęcie serii**, albo wyczyść pole, aby seria działała bez daty końcowej.
   </Accordion>
   <Accordion title="Po edycji serii stare zadania nadal mają stary tytuł lub osobę odpowiedzialną">
-    Edycja serii wpływa wyłącznie na przyszłe, jeszcze niewygenerowane zadania. Już utworzone wystąpienia popraw osobno w widoku **Wszystkie** modułu **Zadania**.
+    Nowe ustawienia dotyczą tylko zadań, które Altera dopiero utworzy. Istniejące zadania popraw osobno w widoku **Wszystkie** modułu **Zadania**.
   </Accordion>
   <Accordion title="Po archiwizacji serii na liście nadal widać przyszłe zadania">
-    To zamierzone działanie: **Zarchiwizuj serię** zatrzymuje wyłącznie generowanie nowych wystąpień. Otwórz niechciane zadania w module **Zadania** i użyj **Anuluj zadanie**.
+    Opcja **Zarchiwizuj serię** zatrzymuje tylko tworzenie nowych zadań. Otwórz niechciane zadania w module **Zadania** i użyj **Anuluj zadanie**.
   </Accordion>
   <Accordion title="W tym zakresie nie powstaną żadne zadania.">
-    Sprawdź połączenie dat **Rozpoczęcie serii**, **Zakończenie serii** oraz wybranej **Częstotliwości** (na przykład wybrany dzień miesiąca nie mieści się między datą początkową a końcową).
+    Porównaj daty w polach **Rozpoczęcie serii** i **Zakończenie serii** z ustawieniami **Częstotliwości**. Wybrany dzień miesiąca może wypadać poza tym okresem.
   </Accordion>
 </AccordionGroup>
 

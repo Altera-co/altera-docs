@@ -1,13 +1,13 @@
 ---
 title: "Integracja z enova365: eksport plików i połączenie bezpośrednie"
-description: "Jak przekazywać dokumenty z Altera do enova365: eksport plikowy, bezpośrednia integracja EAI, Mapowanie v2 oraz kontrola duplikatów."
+description: "Porównaj eksport pliku z bezpośrednią integracją z enova365. Sprawdź, jak ustawić Mapowanie v2 i gdzie szukać duplikatów."
 ---
 
 import { DocVideo } from "/snippets/doc-video.mdx";
 
 <Info>
 **Dla kogo:** właściciele firm, administratorzy oraz biura rachunkowe przekazujące dokumenty do enova365.<br />
-**Uprawnienie:** dla bezpośredniej integracji **Ustawienia firmy** oraz **Zarządzanie integracjami**; dla eksportu pliku **Generowanie raportów** w module **Sprzedaż** lub **Koszty**.<br />
+**Uprawnienie:** bezpośrednia integracja wymaga uprawnień **Ustawienia firmy** oraz **Zarządzanie integracjami**. Do eksportu pliku potrzebujesz uprawnienia **Generowanie raportów** w module **Sprzedaż** lub **Koszty**.<br />
 **Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
 **Gdzie:** komputer / telefon (edytor mapowania najwygodniej obsługiwać na komputerze) · **Sprawdzono w wersji:** 3.3.
 </Info>
@@ -16,7 +16,7 @@ import { DocVideo } from "/snippets/doc-video.mdx";
 **Chcesz uruchomić bezpośrednią integrację z enova365?** Odezwij się do zespołu Altera na adres [wsparcie@altera.co](mailto:wsparcie@altera.co) albo do swojego opiekuna. Pomożemy skonfigurować połączenie dla firmy lub całego biura rachunkowego.
 </Note>
 
-W Altera możesz przekazywać dokumenty do enova365 na dwa sposoby: przez **eksport pliku** albo przez **bezpośrednią integrację księgową (konektor EAI)**. Ogólne zasady działania obu metod opisuje poradnik [Bezpośrednia integracja księgowa a eksport pliku](/integrations/integracja-ksiegowa).
+Aby przekazać dokumenty z Altera do enova365, wybierz **eksport pliku** albo **bezpośrednią integrację księgową (konektor EAI)**. Ogólne zasady działania obu metod opisuje poradnik [Bezpośrednia integracja księgowa a eksport pliku](/integrations/integracja-ksiegowa).
 
 <DocVideo
   src="https://media.docs.altera.co/videos/v3/integrations/vid-16-v1.mp4"
@@ -40,17 +40,19 @@ W Altera możesz przekazywać dokumenty do enova365 na dwa sposoby: przez **eksp
 ## Jak zacząć?
 
 <Steps>
-  <Step title="Sprawdź, czy masz gotowy eksport czy potrzebujesz konektora">
-    W modułach **Sprzedaż → Faktury** i **Koszty → Faktury** użyj przycisku **Eksportuj** (na telefonie w menu **Więcej**) i wybierz format **enova365**, jeśli pracujesz na plikach. Szczegóły pobierania plików znajdziesz w instrukcjach [eksportu sprzedaży](/faq/howto/invoice-export) oraz [eksportu kosztów](/koszty/eksport).
+  <Step title="Wybierz sposób przekazywania dokumentów">
+    Jeśli korzystasz z plików, otwórz **Sprzedaż → Faktury** lub **Koszty → Faktury**. Kliknij **Eksportuj** i wybierz format **enova365**. Na telefonie przycisk znajdziesz w menu **Więcej**. Szczegóły pobierania plików znajdziesz w instrukcjach [eksportu sprzedaży](/faq/howto/invoice-export) oraz [eksportu kosztów](/koszty/eksport).
   </Step>
   <Step title="Skontaktuj się z Altera w sprawie połączenia bezpośredniego">
     Napisz na [wsparcie@altera.co](mailto:wsparcie@altera.co) z informacją, czy integracja ma dotyczyć jednej firmy, czy wielu firm w biurze rachunkowym. Ustalimy konfigurację i udostępnimy parowanie konektora.
   </Step>
   <Step title="Skonfiguruj mapowanie i sprawdź prognozę">
-    Po połączeniu bazy otwórz **Ustawienia → Integracje → Integracja księgowa**. Na połączeniach obsługujących **Mapowanie v2** ustaw definicje dokumentów, stawki VAT, płatności i (dla KPiR) kolumny KPiR, a przed publikacją uruchom prognozę na ostatnich dokumentach. Pozostałe połączenia korzystają ze standardowego mapowania dokumentów; jeśli na połączeniu włączony jest wyłącznie podgląd mapowania (**Funkcja w odbiorze**), szkic, prognoza i publikacja zapisują się w Altera, ale obecne mapowanie działa bez zmian i wykonanie Mapowania v2 pozostaje wyłączone. Pełny opis znajdziesz w przewodniku [Mapowanie v2 i kontrola duplikatów](/integrations/mapowanie-i-duplikaty).
+    Po połączeniu bazy otwórz **Ustawienia → Integracje → Integracja księgowa**. Jeśli połączenie obsługuje **Mapowanie v2**, ustaw definicje dokumentów, stawki VAT i płatności. Jeśli prowadzisz KPiR, wskaż też jej kolumny. Przed publikacją uruchom prognozę na ostatnich dokumentach. Pozostałe połączenia korzystają ze standardowego mapowania dokumentów.
+
+    Komunikat **Funkcja w odbiorze** oznacza, że masz dostęp tylko do podglądu mapowania. Altera zapisuje szkic, prognozę i publikację, ale nadal stosuje dotychczasowe reguły. Altera nie stosuje jeszcze reguł Mapowania v2 przy imporcie. Szczegóły znajdziesz w przewodniku [Mapowanie v2 i kontrola duplikatów](/integrations/mapowanie-i-duplikaty).
   </Step>
   <Step title="Przekazuj dokumenty i sprawdzaj kontrolę duplikatów">
-    W sekcji **Przekazanie dokumentów** zobaczysz wynik każdego dokumentu. Na połączeniach zapisujących obserwacje dodatku księgowego otwarcie konkretnego wiersza dokumentu wyświetla sekcję **Kontrola duplikatów i etapy**, która wskazuje potwierdzony wcześniejszy import, możliwe duplikaty, konieczność uzgodnienia albo niepełną kontrolę w programie księgowym.
+    W sekcji **Przekazanie dokumentów** sprawdzisz wynik dla każdego dokumentu. Jeśli połączenie zapisuje obserwacje dodatku księgowego, kliknij wiersz dokumentu. W sekcji **Kontrola duplikatów i etapy** zobaczysz, czy dodatek potwierdził wcześniejszy import lub znalazł możliwe duplikaty. Dowiesz się też, czy trzeba uzgodnić wynik albo czy kontrola w programie księgowym była niepełna.
   </Step>
 </Steps>
 

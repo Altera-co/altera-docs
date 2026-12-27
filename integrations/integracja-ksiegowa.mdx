@@ -1,13 +1,13 @@
 ---
 title: "Bezpośrednia integracja księgowa a eksport pliku: jak przekazywać dokumenty?"
-description: "Porównaj bezpośrednią integrację księgową (EAI) z eksportem plików, sprawdź dostępność dla enova365 i innych programów oraz dowiedz się, jak uruchomić połączenie z pomocą Altera."
+description: "Sprawdź, kiedy wybrać eksport pliku, a kiedy bezpośrednią integrację księgową. Zobacz, jak połączyć enova365 z Altera."
 ---
 
 import { DocVideo } from "/snippets/doc-video.mdx";
 
 <Info>
 **Dla kogo:** właściciele firm, administratorzy oraz biura rachunkowe przekazujące faktury sprzedaży i kosztów do programu księgowego.<br />
-**Uprawnienie:** dla ekranu **Integracja księgowa** potrzebujesz **Ustawienia firmy** oraz **Zarządzanie integracjami**. Dla eksportu pliku wystarczą **Generowanie raportów** w module **Sprzedaż** lub **Koszty**.<br />
+**Uprawnienie:** aby otworzyć ekran **Integracja księgowa**, potrzebujesz uprawnień **Ustawienia firmy** oraz **Zarządzanie integracjami**. Do eksportu pliku wystarczy uprawnienie **Generowanie raportów** w module **Sprzedaż** lub **Koszty**.<br />
 **Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
 **Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
 </Info>
@@ -16,7 +16,7 @@ import { DocVideo } from "/snippets/doc-video.mdx";
 **Chcesz uruchomić bezpośrednią integrację księgową?** Skontaktuj się z zespołem Altera pod adresem [wsparcie@altera.co](mailto:wsparcie@altera.co) albo ze swoim opiekunem. Pomożemy uruchomić połączenie i skonfigurować integrację dla pojedynczej firmy lub całego biura rachunkowego.
 </Note>
 
-**W skrócie:** Altera pozwala przekazywać dokumenty do programu księgowego na dwa sposoby: przez **eksport pliku** (z listy Sprzedaży lub Kosztów) albo przez **bezpośrednią integrację księgową (EAI)** w **Ustawienia → Integracje → Integracja księgowa**. W wersji 3.3 bezpośredni import dokumentów na produkcji jest aktywny dla **enova365**; dla pozostałych programów produkcyjnie korzystasz z eksportu pliku.
+**W skrócie:** w wersji 3.3 dokumenty z Altera możesz przekazywać do programu księgowego przez **eksport pliku** z listy sprzedaży lub kosztów. Jeśli korzystasz z **enova365**, masz też do wyboru **bezpośrednią integrację księgową (EAI)** w **Ustawienia → Integracje → Integracja księgowa**. W wersji produkcyjnej do pozostałych programów przekazujesz dokumenty z Altera wyłącznie przez plik.
 
 <DocVideo
   src="https://media.docs.altera.co/videos/v3/integrations/vid-16-v1.mp4"
@@ -35,11 +35,11 @@ import { DocVideo } from "/snippets/doc-video.mdx";
 | Kryterium | Eksport pliku | Bezpośrednia integracja księgowa (EAI) |
 | --- | --- | --- |
 | **Jak działa** | Pobierasz plik ze **Sprzedaż → Faktury** lub **Koszty → Faktury** i wczytujesz go ręcznie w programie księgowym. | Dodatek (konektor) programu księgowego łączy bazę z Altera, synchronizuje słowniki i odbiera dokumenty według opublikowanego mapowania. |
-| **Dostępność w Altera 3.3** | Formaty: **Symfonia FK**, **Symfonia FK v2**, **Comarch Optima**, **enova365**, **WAPRO XML**, **Fakt XML**, **InsERT EDI++**, **Import specjalny FI** (koszty), **KSeF FA(3)**, **JPK_FA(4)** (sprzedaż). | Produkcyjny bezpośredni import dokumentów aktywny dla **enova365**. |
+| **Dostępność w Altera 3.3** | **Symfonia FK**, **Symfonia FK v2**, **Comarch Optima** i **enova365**. Dostępne są też **WAPRO XML**, **Fakt XML**, **InsERT EDI++**, **Import specjalny FI** (koszty) oraz **KSeF FA(3)** i **JPK_FA(4)** (sprzedaż). | W wersji produkcyjnej bezpośredni import działa dla **enova365**. |
 | **Kontrola duplikatów i mapowanie** | Zależy od mechanizmów importu po stronie programu księgowego. | Wbudowane [Mapowanie v2 oraz Kontrola duplikatów i etapy](/integrations/mapowanie-i-duplikaty) w Altera. |
 | **Kiedy wybrać** | Gdy przekazujesz paczki dokumentów okresowo albo korzystasz z programu bez aktywnego połączenia bezpośredniego. | Gdy pracujesz z **enova365** i chcesz na bieżąco przekazywać dokumenty dla jednej lub wielu firm z pełnym podglądem wyników. |
 
-Dla programów takich jak Comarch ERP Optima, InsERT Rewizor nexo, Symfonia FK, WAPRO czy Fakt w wersji 3.3 nie ma samodzielnego włączenia bezpośredniego importu dokumentów na produkcji. Przekazuj do nich dokumenty przez eksport pliku, a jeśli planujesz wdrożenie połączenia bezpośredniego, napisz na [wsparcie@altera.co](mailto:wsparcie@altera.co).
+W wersji produkcyjnej 3.3 nie włączysz samodzielnie bezpośredniego importu dokumentów do programów Comarch ERP Optima, InsERT Rewizor nexo, Symfonia FK, WAPRO ani Fakt. Przekazuj do nich dokumenty przez eksport pliku, a jeśli planujesz wdrożenie połączenia bezpośredniego, napisz na [wsparcie@altera.co](mailto:wsparcie@altera.co).
 
 ## Jak uruchomić bezpośrednią integrację księgową?
 
@@ -59,19 +59,19 @@ Dla programów takich jak Comarch ERP Optima, InsERT Rewizor nexo, Symfonia FK, 
 </Steps>
 
 <Check>
-Gdy połączenie ma status **Połączono**, aktualne słowniki oraz opublikowane i potwierdzone mapowanie, zobaczysz informację „Konfiguracja dopuszcza import. Wynik sprawdzisz przy dokumencie.”. Zakres przekazywanych dokumentów wyznacza data **Dokumenty wystawione od** ustawiona przy parowaniu (domyślnie dzisiejsza).
+Sprawdź, czy połączenie ma status **Połączono**, słowniki są aktualne, a mapowanie jest opublikowane i potwierdzone. Gdy wszystkie te warunki są spełnione, zobaczysz komunikat „Konfiguracja dopuszcza import. Wynik sprawdzisz przy dokumencie”. O tym, które dokumenty trafią do programu, decyduje data w polu **Dokumenty wystawione od**. Ustawiasz ją przy parowaniu. Domyślnie jest to bieżący dzień.
 </Check>
 
-## Odłączenie połączenia
+## Jak odłączyć bazę programu księgowego?
 
-Jeśli musisz rozłączyć bazę programu księgowego z firmą w Altera, w **Ustawienia → Integracje → Integracja księgowa** użyj akcji **Odłącz połączenie**:
+W **Ustawienia → Integracje → Integracja księgowa** znajdziesz opcję **Odłącz połączenie**. Zanim jej użyjesz, sprawdź, co się zmieni.
 
 - Program księgowy natychmiast traci dostęp do firmy, a niewykorzystane zaproszenia parowania zostają unieważnione.
 - Historia dotychczasowych operacji w sekcji **Przekazanie dokumentów** pozostaje dostępna do wglądu.
 - Ponowne połączenie będzie wymagało nowego parowania z dodatkiem.
 
 <Warning>
-Odłączenie połączenia **nie cofa** zapisu dokumentu, który został już wcześniej rozpoczęty w programie księgowym. Jeśli wynik którejś operacji ma status **Wynik wymaga wyjaśnienia**, najpierw zweryfikuj ten dokument bezpośrednio w programie księgowym.
+Odłączenie bazy **nie cofa** rozpoczętego już zapisu dokumentu w programie księgowym. Jeśli wynik którejś operacji ma status **Wynik wymaga wyjaśnienia**, najpierw zweryfikuj ten dokument bezpośrednio w programie księgowym.
 </Warning>
 
 ## Najczęstsze problemy

@@ -1,6 +1,6 @@
 ---
 title: "Co oznaczają statusy w Altera?"
-description: "Sprawdź znaczenie statusów dokumentów, płatności, e-Obiegu, KSeF, Rozrachunków, zadań i użytkowników."
+description: "Sprawdź, co oznacza status dokumentu, płatności lub zadania i jak odczytać statusy w e-Obiegu, KSeF i Rozrachunkach."
 ---
 
 <Info>
@@ -10,7 +10,7 @@ description: "Sprawdź znaczenie statusów dokumentów, płatności, e-Obiegu, K
 **Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
 </Info>
 
-**W skrócie:** jedna faktura może mieć kilka niezależnych statusów. Status dokumentu, płatności, e-Obiegu i KSeF odpowiadają na różne pytania, więc odczytuj każdy osobno.
+**W skrócie:** jedna faktura może mieć kilka niezależnych statusów. Sprawdź osobno status dokumentu, płatności, e-Obiegu i wysyłki do KSeF.
 
 ## Od czego zacząć?
 
@@ -19,7 +19,7 @@ description: "Sprawdź znaczenie statusów dokumentów, płatności, e-Obiegu, K
     Zapłata, akceptacja, wysyłka do KSeF i powiązanie z bankiem to cztery różne sprawy.
   </Step>
   <Step title="Znajdź właściwą grupę statusów">
-    Przejdź do odpowiedniej tabeli poniżej. Te same słowa mogą występować w różnych grupach: **ODRZUCONA** przy koszcie to decyzja w firmie, a **ODRZUCONA** przy KSeF to wynik walidacji.
+    Odszukaj tabelę dla danego procesu. Status **ODRZUCONA** przy koszcie oznacza decyzję w firmie. Ten sam status **ODRZUCONA** w KSeF oznacza, że system odrzucił fakturę po sprawdzeniu danych.
   </Step>
   <Step title="Wykonaj następny krok">
     Jeśli status wymaga działania, otwórz dokument i przeczytaj komunikat w szczegółach.
@@ -73,7 +73,7 @@ Faktura jest załatwiona dopiero wtedy, gdy każdy potrzebny status ma właściw
 | **OCZEKUJE NA WYSŁANIE** | Faktura jest wystawiona, ale nie trafiła jeszcze do KSeF. Altera wyśle ją automatycznie na koniec dnia. |
 | **PRZETWARZANA** | Faktura została wysłana i czeka na potwierdzenie. Nie wysyłaj jej ponownie. |
 | **ZAAKCEPTOWANA** | KSeF przyjął fakturę. Zmiany wprowadzisz tylko korektą. |
-| **ODRZUCONA** | Faktura nie przeszła walidacji. Popraw dane (jeśli edycja jest dostępna; dla faktur z zamrożonym XML offline24 sprawdź [Faktury sprzedaży w KSeF](/ksef/invoices)) i ponów wysyłkę. |
+| **ODRZUCONA** | KSeF odrzucił fakturę po sprawdzeniu danych. Jeśli możesz ją edytować, popraw dane i ponów wysyłkę. Jeśli w trybie offline24 nie można już zmienić pliku XML, sprawdź poradnik [Faktury sprzedaży w KSeF](/ksef/invoices). |
 | **BŁĄD** | Wysyłka się nie udała. Otwórz fakturę i przeczytaj szczegóły. |
 
 Kroki dla każdego błędu opisuje instrukcja [Jak wyjaśnić błąd KSeF?](/pomoc/bledy-ksef)
@@ -104,7 +104,7 @@ Kroki dla każdego błędu opisuje instrukcja [Jak wyjaśnić błąd KSeF?](/pom
 
 ## Rozrachunki
 
-Status **Automatyczne** jest nadal propozycją. Dopóki jej nie potwierdzisz, transakcja nie jest rozliczona, a faktura nie zmienia statusu na opłaconą. Wyjątek: w pakiecie Business działające automatyczne rozliczanie może samo potwierdzić bardzo pewne propozycje. Taka transakcja ma wtedy status **Rozliczone**.
+Status **Automatyczne** jest nadal propozycją. Dopóki jej nie potwierdzisz, transakcja nie jest rozliczona, a faktura nie zmienia statusu na opłaconą. Jeśli w pakiecie Business działa automatyczne rozliczanie, Altera może sama potwierdzić propozycje o bardzo wysokiej pewności dopasowania. Taka transakcja ma wtedy status **Rozliczone**.
 
 | Status | Znaczenie i następny krok |
 | --- | --- |

@@ -10,7 +10,7 @@ description: "Twórz, edytuj, wstrzymuj i kontroluj reguły cykliczne w Sprzeda�
 **Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
 </Info>
 
-**W skrócie:** w zakładce **Sprzedaż → Reguły cykliczne** ustawiasz szablon i harmonogram wystawiania faktur. Altera generuje dokumenty automatycznie dwa razy dziennie (o **05:00** i **21:00 UTC**, czyli **6:00 i 22:00 w czasie zimowym** oraz **7:00 i 23:00 w czasie letnim**), a każdą regułę możesz edytować, dezaktywować lub usunąć bez wpływu na już wystawione faktury.
+**W skrócie:** w zakładce **Sprzedaż → Reguły cykliczne** ustawiasz szablon i harmonogram wystawiania faktur. Altera generuje dokumenty automatycznie dwa razy dziennie: o **06:00** i **22:00** w czasie zimowym oraz o **07:00** i **23:00** w czasie letnim (czyli o **05:00** i **21:00 UTC**). Każdą regułę możesz edytować, dezaktywować lub usunąć bez wpływu na już wystawione faktury.
 
 <Frame caption="Sprzedaż: zakładka Reguły cykliczne (1) i przycisk Filtry (2).">
   <img src="/images/v3/sales/recurring-desktop.webp" alt="Lista reguł cyklicznych w module Sprzedaż" />
@@ -18,13 +18,13 @@ description: "Twórz, edytuj, wstrzymuj i kontroluj reguły cykliczne w Sprzeda�
 
 ## Jak utworzyć regułę cykliczną?
 
-Regułę przygotujesz na dwa sposoby. Szczegółowe zrzuty krok po kroku znajdziesz też w [instrukcji ustawiania faktur cyklicznych](/faq/howto/recurring-invoices).
+Regułę przygotujesz na dwa sposoby. Szczegółowe zrzuty ekranu znajdziesz też w [instrukcji ustawiania faktur cyklicznych](/faq/howto/recurring-invoices).
 
 <Tabs>
   <Tab title="Z istniejącej faktury">
     <Steps>
       <Step title="Otwórz fakturę źródłową">
-        W **Sprzedaż → Faktury** otwórz dokument z docelowym nabywcą, pozycjami i warunkami płatności. Kolejne faktury przejmą te same parametry co faktura źródłowa.
+        W **Sprzedaż → Faktury** otwórz dokument z docelowym nabywcą, pozycjami i warunkami płatności. Kolejne faktury przejmą te same ustawienia co faktura źródłowa.
       </Step>
       <Step title="Uruchom formularz reguły">
         Wybierz **Więcej akcji → Faktura cykliczna**.
@@ -43,7 +43,7 @@ Regułę przygotujesz na dwa sposoby. Szczegółowe zrzuty krok po kroku znajdzi
         Przejdź do **Sprzedaż → Reguły cykliczne** i kliknij **Nowa reguła cykliczna**.
       </Step>
       <Step title="Uzupełnij sekcję Reguła cykliczna">
-        Wpisz datę w polu **Od kiedy wystawiać**, wybierz częstotliwość, sposób zakończenia oraz opcje wysyłki i powiadomień. Przy wyborze **Do wybranej daty** formularz pokaże podgląd `Liczba wystąpień:`.
+        Wpisz datę w polu **Od kiedy wystawiać**, wybierz częstotliwość, sposób zakończenia oraz opcje wysyłki i powiadomień. Przy wyborze **Do wybranej daty** formularz pokaże podgląd **Liczba wystąpień**.
       </Step>
       <Step title="Wypełnij dane faktury">
         Wskaż nabywcę, pozycje ze stawkami VAT, sposób i termin płatności oraz rachunek bankowy firmy przy przelewie.
@@ -56,16 +56,17 @@ Regułę przygotujesz na dwa sposoby. Szczegółowe zrzuty krok po kroku znajdzi
 </Tabs>
 
 <Check>
-Zobaczysz komunikat `Utworzono nową regułę cykliczną.`, a reguła pojawi się na liście **Sprzedaż → Reguły cykliczne** ze statusem **Aktywna: Tak** i wypełnioną kolumną **Następna data wystawienia**.
+Zobaczysz komunikat „Utworzono nową regułę cykliczną”, a reguła pojawi się na liście **Sprzedaż → Reguły cykliczne** ze statusem **Aktywna: Tak** i wypełnioną kolumną **Następna data wystawienia**.
 </Check>
 
 ## Kiedy Altera generuje faktury?
 
-Altera przetwarza reguły cykliczne dwa razy dziennie według czasu UTC: o **05:00** oraz o **21:00 UTC**.
+Altera sprawdza reguły cykliczne dwa razy dziennie (o **05:00** i **21:00 UTC**), czyli w Polsce:
 
-- W czasie zimowym (CET) daje to godziny **6:00** i **22:00**.
-- W czasie letnim (CEST) daje to godziny **7:00** i **23:00** (reguła utworzona latem na przykład o **22:15** może zostać przetworzona jeszcze tego samego dnia).
-- Zapisanie reguły samo w sobie nie wystawia jeszcze żadnej faktury.
+- w czasie zimowym (CET) o **06:00** i **22:00**,
+- w czasie letnim (CEST) o **07:00** i **23:00** (reguła utworzona latem na przykład o **22:15** może zostać przetworzona jeszcze tego samego dnia).
+
+Samo zapisanie reguły nie wystawia jeszcze żadnej faktury.
 
 ## Automatyczna wysyłka do klienta a KSeF
 
@@ -99,7 +100,7 @@ Po terminie z kolumny **Następna data wystawienia** sprawdź zakładkę **Sprze
 </Steps>
 
 <Check>
-Po zapisaniu zmian zobaczysz komunikat `Zapisano regułę cykliczną.`, po wstrzymaniu `Dezaktywowano regułę cykliczną.`, po wznowieniu `Aktywowano regułę cykliczną.`, a po usunięciu `Usunięto regułę cykliczną.`. Żadna z tych akcji nie zmienia faktur już wystawionych wcześniej.
+Po zapisaniu zmian zobaczysz komunikat „Zapisano regułę cykliczną”, po wstrzymaniu „Dezaktywowano regułę cykliczną”, po wznowieniu „Aktywowano regułę cykliczną”, a po usunięciu „Usunięto regułę cykliczną”. Żadna z tych akcji nie zmienia faktur już wystawionych wcześniej.
 </Check>
 
 ## Jak sprawdzać błędy i automatyczne wstrzymanie?
@@ -110,7 +111,7 @@ W zakładce **Reguły cykliczne** otwórz [Dostosuj kolumny](/faq/howto/table-co
 - **Kolejne błędy** i **Data ostatniego błędu** wskazują, czy ostatnie próby wygenerowania się nie powiodły.
 - **Automatycznie wstrzymany** i **Powód zakończenia** informują, czy system sam zatrzymał regułę (na przykład po serii błędów lub po osiągnięciu daty końcowej).
 
-Gdy reguła ma błędy, otwórz **Edytuj**, sprawdź kompletność danych nabywcy, stawek VAT, rachunku bankowego i dat, zapisz zmiany, a następnie w razie potrzeby ponownie ją aktywuj.
+Gdy reguła ma błędy, otwórz **Edytuj** i sprawdź dane nabywcy, stawki VAT, rachunek bankowy oraz daty. Zapisz poprawki, a w razie potrzeby ponownie ją aktywuj.
 
 ## Najczęstsze problemy
 
@@ -119,7 +120,7 @@ Gdy reguła ma błędy, otwórz **Edytuj**, sprawdź kompletność danych nabywc
     Pole **Data końcowa** musi wskazywać co najmniej dzień po dacie z pola **Od kiedy wystawiać**. Zmień jedną z dat albo przełącz opcję na **Do anulowania**.
   </Accordion>
   <Accordion title="Faktura cykliczna nie wygenerowała się od razu po zapisaniu">
-    Reguły uruchamiają się o **05:00** i **21:00 UTC** (**6:00 i 22:00** zimą, **7:00 i 23:00** latem). Sprawdź kolumnę **Następna data wystawienia** oraz czy kolumna **Aktywna** ma wartość **Tak**.
+    Reguły uruchamiają się o **06:00** i **22:00** zimą oraz o **07:00** i **23:00** latem (**05:00** i **21:00 UTC**). Sprawdź kolumnę **Następna data wystawienia** oraz czy kolumna **Aktywna** ma wartość **Tak**.
   </Accordion>
   <Accordion title="Reguła ma w kolumnie Automatycznie wstrzymany wartość Tak">
     Kolejne próby wystawienia kończyły się błędem i system zatrzymał cykl. Włącz kolumny **Kolejne błędy** oraz **Data ostatniego błędu**, popraw dane w edycji reguły i wybierz **Aktywuj**.

@@ -10,7 +10,11 @@ description: "Sprawdź połączenie EasyCheck, zgodę bankową i wyciąg MT940. 
 **Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
 </Info>
 
-**W skrócie:** znajdź konkretny przelew po dacie, kwocie i rachunku. Jeśli go brakuje, sprawdź połączenie z bankiem. Jeśli jest na liście, ale faktura nadal ma saldo do zapłaty, sprawdź dopasowanie i wcześniejsze wpłaty.
+**W skrócie:** wyszukaj przelew po dacie, kwocie i numerze rachunku. Jeśli go brakuje, sprawdź połączenie z bankiem. Gdy widzisz przelew, ale na fakturze nadal jest kwota do zapłaty, sprawdź dopasowanie i wcześniejsze wpłaty.
+
+<Frame caption="Moduł Rozrachunki: stan połączenia z bankiem, liczba kont i lista transakcji do dopasowania.">
+  <img src="/images/v3/payments/reconciliation-desktop.webp" alt="Widok modułu Rozrachunki z kartą stanu połączenia bankowego" />
+</Frame>
 
 ## Znajdź miejsce, w którym pojawił się problem
 
@@ -24,7 +28,7 @@ description: "Sprawdź połączenie EasyCheck, zgodę bankową i wyciąg MT940. 
         Jeśli przy rachunku widzisz **Przedawnione** lub połączenie nie jest aktywne, zaznacz jeden rachunek i wybierz **Połącz**. Przeczytaj warunki EasyCheck. Jeśli je akceptujesz, wybierz **Potwierdzam** i dokończ autoryzację w banku.
       </Step>
       <Step title="Sprawdź wynik synchronizacji">
-        Jeśli masz dostęp do modułu **Rozrachunki**, sprawdź czas ostatniej synchronizacji na karcie **Synchronizacja bankowa**. Przy statusie **Oczekuje na weryfikację** poczekaj na zakończenie weryfikacji. Wybierz **Odśwież**, aby zobaczyć aktualny stan połączenia. W Solo sprawdź status przy rachunku w ustawieniach firmy.
+        Jeśli masz dostęp do modułu **Rozrachunki**, sprawdź czas ostatniej synchronizacji na karcie **Synchronizacja bankowa**. Jeśli widzisz **Oczekuje na weryfikację**, poczekaj na wynik. Wybierz **Odśwież**, aby zobaczyć aktualny stan połączenia. W Solo sprawdź status przy rachunku w ustawieniach firmy.
       </Step>
     </Steps>
   </Tab>
@@ -33,7 +37,7 @@ description: "Sprawdź połączenie EasyCheck, zgodę bankową i wyciąg MT940. 
 
     <Steps>
       <Step title="Sprawdź źródło wyciągu">
-        W sekcji **Rachunki bankowe** zaznacz na próbę jeden rachunek z włączoną synchronizacją. Wybierz **Generuj Wyciąg**. Przy większym wyborze każdy rachunek musi mieć włączoną synchronizację. Jednocześnie możesz zaznaczyć do 10 rachunków.
+        W sekcji **Rachunki bankowe** zaznacz na próbę jeden rachunek z włączoną synchronizacją. Wybierz **Generuj Wyciąg**. Możesz zaznaczyć do 10 rachunków naraz. Każdy z nich musi mieć włączoną synchronizację.
       </Step>
       <Step title="Wygeneruj wyciąg za krótki okres">
         W polu **Format** wybierz **MT940**. Ustaw **Od** i **Do** tak, aby objąć dzień ze znaną transakcją. Wybierz **Generuj**.
@@ -59,7 +63,7 @@ description: "Sprawdź połączenie EasyCheck, zgodę bankową i wyciąg MT940. 
 </Tabs>
 
 <Warning>
-Jeśli pojawi się **Ręczny status płatności**, porównaj ręczny wpis z historią rachunku. **Użyj danych bankowych** przyjmuje kwotę i status wynikające z rozliczenia bankowego. Jeśli wpis dotyczy innej wpłaty, przerwij operację i wyjaśnij różnicę z osobą, która go dodała.
+Gdy zobaczysz **Ręczny status płatności**, porównaj ręczny wpis z historią rachunku. Po wybraniu **Użyj danych bankowych** Altera przyjmie kwotę i status z rozliczenia bankowego. Jeśli wpis dotyczy innej wpłaty, przerwij operację i wyjaśnij różnicę z osobą, która go dodała.
 </Warning>
 
 <Check>

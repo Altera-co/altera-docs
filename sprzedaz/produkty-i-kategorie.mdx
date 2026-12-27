@@ -1,0 +1,86 @@
+---
+title: "Jak dodać produkty i kategorie do faktury sprzedaży?"
+description: "Zapisz towary i usługi w katalogu, uzupełnij GTU i PKWiU/CN oraz przypisz pozycje faktury do kategorii przychodów w module Finanse."
+---
+
+import { DocVideo } from "/snippets/doc-video.mdx";
+
+<Info>
+**Dla kogo:** osoby wystawiające faktury i analizujące sprzedaż według rodzaju towaru lub usługi.<br />
+**Uprawnienie:** **Ustawienia firmy** do zarządzania katalogiem, **Sprzedaż** do wczytania listy kategorii i **Wystawianie faktury** do pracy na pozycjach faktury. Do podsumowania przychodów potrzebujesz dostępu do modułu **Finanse**.<br />
+**Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon, **Ustawienia → Sprzedaż → Produkty** lub **Kategorie produktów** · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** jeśli co miesiąc fakturujesz „Serwis urządzeń”, zapisz tę usługę jako produkt. Przypisz ją do kategorii „Serwis”, żeby w module **Finanse** porównać przychody z serwisu i sprzedaży części. Na jednej fakturze każda pozycja może mieć inną kategorię.
+
+<DocVideo
+  src="https://media.docs.altera.co/videos/v3/sales/vid-20-v1.mp4"
+  poster="https://media.docs.altera.co/videos/v3/sales/vid-20-v1-poster.webp"
+  captions="https://media.docs.altera.co/videos/v3/sales/vid-20-v1-pl.vtt"
+  title="Sprzedaż: Szkice, Reguły cykliczne i katalog produktów"
+  caption="Przejście przez zakładki Szkice i Reguły cykliczne oraz ustawienia Produkty i Kategorie produktów (11 s)."
+/>
+
+<Frame caption="Ustawienia → Sprzedaż → Produkty: lista towarów i usług z kategorią, VAT, jednostką, kodem PKWiU/CN i GTU.">
+  <img src="/images/v3/sales/products-desktop.webp" alt="Katalog produktów w ustawieniach sprzedaży Altera" />
+</Frame>
+
+<Frame caption="Ustawienia → Sprzedaż → Kategorie produktów: tworzenie i edycja kategorii używanych w raportach sprzedaży.">
+  <img src="/images/v3/sales/product-categories-desktop.webp" alt="Lista kategorii produktów w ustawieniach sprzedaży Altera" />
+</Frame>
+
+## Utwórz kategorię i dodaj produkt
+
+<Steps>
+  <Step title="Dodaj kategorię sprzedaży">
+    W **Ustawienia → Sprzedaż → Kategorie produktów** wpisz nazwę w polu **Nowa kategoria** (do 45 znaków). Kliknij **Dodaj nową kategorię**. Aby zmienić nazwę, otwórz menu przy kategorii i wybierz **Edytuj**.
+  </Step>
+  <Step title="Wpisz dane towaru lub usługi">
+    W **Ustawienia → Sprzedaż → Produkty** kliknij **Dodaj nowy produkt**. Wybierz **Towar** albo **Usługa**. Uzupełnij pola **Nazwa**, **Jednostka**, **Cena jednostkowa** i **VAT**. Nazwa może mieć do 250 znaków, a jednostka do 10.
+  </Step>
+  <Step title="Przypisz kategorię i kody">
+    W polu **Kategoria produktu** wybierz zapisaną kategorię. Możesz też wpisać nową nazwę i wybrać opcję dodania kategorii. Jeśli stosujesz oznaczenia, wpisz **PKWiU/CN** (do 10 znaków) i wybierz **GTU** z listy od `01` do `13`. Wybór `-` oznacza brak kodu GTU.
+  </Step>
+  <Step title="Zapisz produkt">
+    Kliknij **Zapisz**. Aby później zmienić dane, na komputerze zaznacz produkt i wybierz **Edytuj**. Na telefonie dotknij produktu. Po poprawieniu pól kliknij **Zapisz**.
+  </Step>
+</Steps>
+
+## Wybierz produkt na fakturze
+
+1. W formularzu faktury sprzedaży przejdź do sekcji **Pozycje faktury**. Użyj wolnego wiersza lub kliknij **Dodaj pozycję**.
+2. W polu **Nazwa** zacznij wpisywać nazwę i wybierz produkt z podpowiedzi. Dopiero wybór z listy wczyta zapisane dane produktu.
+3. Uzupełnij **Ilość**. Sprawdź jednostkę, cenę, VAT, **PKWiU/CN** i **GTU**. W polu **Kat. produktu** możesz zmienić kategorię tej pozycji.
+4. Powtórz czynności dla kolejnych pozycji. Jeśli wpisujesz nowy towar lub usługę i masz uprawnienie **Ustawienia firmy**, możesz użyć przycisku **Zapisz nowy produkt**.
+
+## Sprawdź przychody i popraw przypisanie
+
+W **Sprzedaż → Faktury** użyj filtra **Kategoria produktu**, żeby znaleźć dokumenty z wybraną kategorią. W module **Finanse** wybierz miesiąc i sprawdź przychody według kategorii w sekcji **Podsumowanie miesiąca**. O przypisaniu kwoty decyduje kategoria na pozycji faktury. Kody GTU i PKWiU/CN mają osobne pola.
+
+- Aby poprawić **jedną pozycję**, otwórz wystawioną fakturę, wybierz **Pokaż szczegóły pozycji** i zmień kategorię przy odpowiednim wierszu. Wybór zapisuje się od razu.
+- Aby zmienić **wszystkie pozycje**, w **Sprzedaż → Faktury** zaznacz do 50 faktur, wybierz **Zmień kategorię produktu** i wskaż kategorię.
+
+<Warning>
+Zmiana z listy zastępuje kategorię na każdej pozycji zaznaczonych faktur. Jeśli faktura obejmuje serwis i części, a w raporcie mają pozostać osobno, popraw tylko wybrany wiersz.
+</Warning>
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Widzę ustawienia, ale lista kategorii jest pusta">
+    Sprawdź wybraną firmę i uprawnienie **Sprzedaż**. Samo uprawnienie **Ustawienia firmy** pozwala otworzyć ekran, ale aplikacja wczytuje kategorie dla osób z dostępem do sprzedaży.
+  </Accordion>
+  <Accordion title="Nie mogę wybrać kategorii zapisanej wcześniej">
+    Sprawdź w **Kategorie produktów**, czy nazwa jest przekreślona. Aby ponownie udostępnić zarchiwizowaną kategorię do wyboru, otwórz jej menu i wybierz **Aktywuj**.
+  </Accordion>
+  <Accordion title="Po wpisaniu nazwy nie pojawiła się cena">
+    Wybierz konkretną podpowiedź w polu **Nazwa**. Jeśli kilka produktów ma tę samą nazwę, sprawdź również jednostkę i kategorię przed wystawieniem faktury.
+  </Accordion>
+</AccordionGroup>
+
+## Powiązane poradniki
+
+- [Jak znaleźć fakturę w module Sprzedaż?](/faq/modules/sales)
+- [Jak zapisać i dokończyć szkic faktury?](/sprzedaz/szkice)
+- [Jak sprawdzić przychody i koszty w module Finanse?](/faq/modules/finance)

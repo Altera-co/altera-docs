@@ -1,0 +1,80 @@
+---
+title: "Jak oznaczyć fakturę kosztową jako poufną?"
+description: "Ogranicz dostęp do kosztu, sprawdź, kto zobaczy fakturę i załączniki, i utwórz osobny adres e-mail do importu poufnych dokumentów."
+---
+
+<Info>
+**Dla kogo:** osoby odpowiedzialne za dostęp do kosztów firmy i import dokumentów z poczty.<br />
+**Uprawnienie:** do zmiany poufności potrzebujesz dostępu do faktury w module **Koszty** oraz uprawnień **Edycja danych dokumentów** i **Dostęp do faktur poufnych**. Do utworzenia adresu e-mail potrzebujesz uprawnień **Ustawienia firmy** i **Zarządzanie integracjami**.<br />
+**Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon, **Koszty → Faktury** lub **Ustawienia → Integracje → E-mail** · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** jeśli faktura jest już w **Kosztach**, zaznacz na niej **Faktura poufna** i zapisz zmianę. Jeśli dokument dopiero ma trafić do firmy pocztą elektroniczną, użyj poufnego adresu importu. Wtedy ograniczenie dostępu zadziała od chwili utworzenia kosztu.
+
+<Frame caption="Ustawienia → Integracje → E-mail: w tym miejscu utworzysz dedykowany adres dla faktur poufnych.">
+  <img src="/images/v3/settings/email-import-desktop.webp" alt="Ustawienia importu faktur e-mail z adresem dla dokumentów poufnych" />
+</Frame>
+
+## Oznacz pojedynczą fakturę jako poufną
+
+<Steps>
+  <Step title="Otwórz dokument">
+    W **Koszty → Faktury** znajdź fakturę po numerze i sprzedawcy. Jeśli dokument wymaga jeszcze sprawdzenia, zajrzyj też do zakładki **Do weryfikacji**.
+  </Step>
+  <Step title="Zaznacz pole Faktura poufna">
+    Pole znajdziesz obok pola **Numer faktury**. Przed zapisem upewnij się, że osoby, które mają sprawdzić lub zaakceptować koszt, mają **Dostęp do faktur poufnych**.
+  </Step>
+  <Step title="Zapisz i sprawdź oznaczenie">
+    Kliknij **Zapisz**. Przy niektórych błędach w polach dokumentu zamiast tego przycisku zobaczysz **Zatwierdź**. Sprawdź wskazane dane przed zatwierdzeniem. Otwórz fakturę ponownie i sprawdź, czy pole **Faktura poufna** jest zaznaczone.
+  </Step>
+</Steps>
+
+Aby przywrócić zwykłą widoczność tej faktury, odznacz **Faktura poufna** i zapisz zmianę. Dokument znów zobaczą wszystkie osoby, które mają do niego dostęp na zwykłych zasadach.
+
+## Kto zobaczy poufny koszt?
+
+W **Kosztach** muszą być spełnione jednocześnie dwa warunki.
+
+1. Osoba ma dostęp do konkretnego dokumentu, na przykład jako jego autor, uczestnik obiegu lub użytkownik z uprawnieniem **Podgląd faktur dodanych przez innych użytkowników**.
+2. Ma także uprawnienie **Dostęp do faktur poufnych** w tej firmie.
+
+Te same zasady dotyczą [załączników do kosztu](/koszty/zalaczniki). Samo utworzenie adresu importu lub dodanie faktury nie daje dostępu do poufnego dokumentu. Do odczytu nie trzeba mieć prawa do edycji.
+
+## Utwórz poufny adres importu e-mail
+
+<Steps>
+  <Step title="Włącz poufność przed wygenerowaniem adresu">
+    W **Ustawienia → Integracje → E-mail** zaznacz **Adres do wysyłki faktur poufnych**.
+  </Step>
+  <Step title="Wygeneruj i skopiuj adres">
+    Kliknij **Wygeneruj dedykowany adres** lub **Wygeneruj kolejny adres**, jeśli firma ma już adres importu. Skopiuj adres z listy **Adresy do wysyłki faktur poufnych**.
+  </Step>
+  <Step title="Wyślij fakturę na właściwy adres">
+    Dołącz fakturę do wiadomości i wyślij ją na skopiowany adres. W **Ustawienia → Integracje → E-mail** sprawdź sekcję **Historia dostarczonych dokumentów**, a następnie otwórz utworzony koszt i sprawdź oznaczenie.
+  </Step>
+</Steps>
+
+<Warning>
+Jeśli dokument wysłano na zwykły adres, sprawdź, czy koszt już powstał. Oznacz istniejącą fakturę jako poufną, żeby uniknąć ponownego importu. Zmiana widoczności nie cofnie wcześniejszego pobrania pliku.
+</Warning>
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Nie widzę pola Faktura poufna">
+    Sprawdź, czy pracujesz we właściwej firmie. Bez uprawnienia **Dostęp do faktur poufnych** aplikacja ukrywa to pole.
+  </Accordion>
+  <Accordion title="Widzę oznaczenie, ale nie mogę go zmienić">
+    Sprawdź uprawnienie **Edycja danych dokumentów** i otwórz aktualną wersję faktury. W historii zmian pole jest nieaktywne. Przy zapisie Altera ponownie sprawdza oba uprawnienia.
+  </Accordion>
+  <Accordion title="Osoba akceptująca nie widzi faktury">
+    Sprawdź zarówno dostęp tej osoby do konkretnego kosztu, jak i **Dostęp do faktur poufnych**. Samo przypisanie do etapu e-Obiegu nie wystarcza.
+  </Accordion>
+</AccordionGroup>
+
+## Powiązane poradniki
+
+- [Jak importować faktury kosztowe e-mailem?](/faq/howto/email)
+- [Jak znaleźć brakujący dokument?](/faq/howto/missing-document)
+- [Jak akceptować i komentować koszty?](/koszty/akceptacja-i-komentarze)
