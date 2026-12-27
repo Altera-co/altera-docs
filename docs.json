@@ -1,0 +1,322 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Altera Docs",
+  "colors": {
+    "primary": "#0D9373",
+    "light": "#07C983",
+    "dark": "#0D9373"
+  },
+  "favicon": "/favicon.png",
+  "logo": {
+    "light": "/logo/light.png",
+    "dark": "/logo/dark.png"
+  },
+  "feedback": {
+    "thumbsRating": true
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Wsparcie",
+        "href": "mailto:wsparcie@altera.co"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Otwórz Altera",
+      "href": "https://app.altera.co"
+    }
+  },
+  "footer": {
+    "socials": {
+      "facebook": "https://www.facebook.com/Altera.co",
+      "github": "https://github.com/Altera-co",
+      "linkedin": "https://www.linkedin.com/company/altera-nowy-wymiar-ksiegowosci/"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Dla firm",
+        "groups": [
+          {
+            "group": "Zacznij tutaj",
+            "pages": [
+              "faq/index",
+              "faq/intro/onboarding",
+              "faq/intro/welcome",
+              "faq/intro/creating-company",
+              "faq/intro/your-dashboard"
+            ]
+          },
+          {
+            "group": "Sprzedaż",
+            "pages": [
+              "faq/modules/sales",
+              "faq/intro/first-invoice",
+              "faq/howto/advance-invoice",
+              "faq/howto/multiple-advances",
+              "faq/howto/final-invoice",
+              "faq/howto/proforma",
+              "faq/howto/correction",
+              "faq/howto/recurring-invoices",
+              "faq/intro/partial-payment",
+              "faq/howto/invoice-export"
+            ]
+          },
+          {
+            "group": "Koszty i e-Obieg",
+            "pages": [
+              "faq/modules/expenses",
+              "faq/intro/add-expense",
+              "faq/howto/pdf-split",
+              "faq/howto/reject-cost",
+              "faq/howto/duplicate-cost",
+              "faq/howto/cost-to-settlement",
+              "faq/howto/eobieg",
+              "faq/howto/email"
+            ]
+          },
+          {
+            "group": "Płatności i bankowość",
+            "pages": [
+              "faq/modules/payments",
+              "faq/howto/openBanking"
+            ]
+          },
+          {
+            "group": "Finanse i projekty",
+            "pages": [
+              "faq/modules/finance",
+              "faq/howto/project-result",
+              "faq/howto/projects-create",
+              "faq/howto/cost-category-summary"
+            ]
+          },
+          {
+            "group": "Pliki i powiadomienia",
+            "pages": [
+              "faq/modules/files",
+              "faq/howto/files-search-restore",
+              "faq/howto/files-metadata",
+              "faq/howto/files-confirm-read",
+              "faq/howto/doc-export",
+              "faq/howto/notifications"
+            ]
+          },
+          {
+            "group": "Listy i ustawienia",
+            "pages": [
+              "faq/howto/search-filters",
+              "faq/howto/missing-document",
+              "faq/howto/table-columns",
+              "faq/intro/advanced-settings",
+              "faq/howto/invoice-defaults-check",
+              "faq/howto/invoice-numbering-check"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "KSeF",
+        "groups": [
+          {
+            "group": "KSeF",
+            "pages": [
+              "ksef/overview",
+              "ksef/permissions",
+              "ksef/connect",
+              "ksef/invoices",
+              "ksef/costs",
+              "ksef/faq"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Integracje i API",
+        "groups": [
+          {
+            "group": "Integracje",
+            "pages": [
+              "integrations/symfonia-fk",
+              "integrations/enova",
+              "integrations/swift-settle",
+              {
+                "group": "Pilot MCP (DEV)",
+                "hidden": true,
+                "pages": [
+                  "integrations/financial-mcp-pl",
+                  "integrations/financial-mcp-en"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "OpenAPI",
+            "openapi": "/openapi/openapi.json",
+            "pages": [
+              "openapi/quickstart"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Co nowego",
+        "groups": [
+          {
+            "group": "Historia zmian",
+            "pages": [
+              "changelog/pl",
+              "changelog/en"
+            ]
+          },
+          {
+            "group": "Informacje i archiwum",
+            "pages": [
+              "about-us",
+              "roadmap/pl",
+              "roadmap/en",
+              "news/2026-02-09"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "redirects": [
+    {
+      "source": "/faq/howto/mark-paid",
+      "destination": "/faq/intro/partial-payment"
+    },
+    {
+      "source": "/faq/howto/mark-paid-cash",
+      "destination": "/faq/intro/partial-payment"
+    },
+    {
+      "source": "/faq/howto/ksef",
+      "destination": "/ksef/overview"
+    },
+    {
+      "source": "/faq/ksef",
+      "destination": "/ksef/overview"
+    },
+    {
+      "source": "/faq/ksef/overview",
+      "destination": "/ksef/overview"
+    },
+    {
+      "source": "/faq/ksef/permissions",
+      "destination": "/ksef/permissions"
+    },
+    {
+      "source": "/faq/ksef/connect",
+      "destination": "/ksef/connect"
+    },
+    {
+      "source": "/faq/ksef/invoices",
+      "destination": "/ksef/invoices"
+    },
+    {
+      "source": "/faq/ksef/costs",
+      "destination": "/ksef/costs"
+    },
+    {
+      "source": "/faq/ksef/faq",
+      "destination": "/ksef/faq"
+    },
+    {
+      "source": "/introduction",
+      "destination": "/faq"
+    },
+    {
+      "source": "/faq/intro",
+      "destination": "/faq/intro/onboarding"
+    },
+    {
+      "source": "/ksef",
+      "destination": "/ksef/overview"
+    },
+    {
+      "source": "/openapi",
+      "destination": "/openapi/quickstart"
+    },
+    {
+      "source": "/changelog",
+      "destination": "/changelog/pl"
+    },
+    {
+      "source": "/roadmap",
+      "destination": "/roadmap/pl"
+    },
+    {
+      "source": "/integrations",
+      "destination": "/integrations/symfonia-fk"
+    },
+    {
+      "source": "/faq/eobieg",
+      "destination": "/faq/howto/eobieg"
+    },
+    {
+      "source": "/faq/doc-export",
+      "destination": "/faq/howto/doc-export"
+    },
+    {
+      "source": "/faq/notifications",
+      "destination": "/faq/howto/notifications"
+    },
+    {
+      "source": "/faq/kick-off",
+      "destination": "/faq/intro/onboarding"
+    },
+    {
+      "source": "/faq/module-sales",
+      "destination": "/faq/modules/sales"
+    },
+    {
+      "source": "/faq/module-expenses",
+      "destination": "/faq/modules/expenses"
+    },
+    {
+      "source": "/faq/module-files",
+      "destination": "/faq/modules/files"
+    },
+    {
+      "source": "/faq/module-finance",
+      "destination": "/faq/modules/finance"
+    },
+    {
+      "source": "/faq/module-payments",
+      "destination": "/faq/modules/payments"
+    },
+    {
+      "source": "/api-reference/quickstart",
+      "destination": "/openapi/quickstart"
+    },
+    {
+      "source": "/openapi/sales/invoice",
+      "destination": "/openapi/quickstart"
+    },
+    {
+      "source": "/openapi/sales/delete-a-sales-invoice",
+      "destination": "/openapi/sales/delete-invoice"
+    },
+    {
+      "source": "/openapi/sales/pdfUrl",
+      "destination": "/openapi/sales/generate-pdf-url"
+    },
+    {
+      "source": "/openapi/sales/send",
+      "destination": "/openapi/sales/send-invoice-email-to-contractor"
+    },
+    {
+      "source": "/changelog/changelog",
+      "destination": "/changelog/pl"
+    },
+    {
+      "source": "/roadmap/roadmap",
+      "destination": "/roadmap/pl"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+export const DocVideo = ({
+  src,
+  poster,
+  captions,
+  caption,
+  title = "Krótki film instruktażowy",
+}) => (
+  <Frame caption={caption}>
+    <video
+      controls
+      playsInline
+      preload="none"
+      crossOrigin="anonymous"
+      poster={poster}
+      aria-label={title}
+      className="w-full aspect-video rounded-xl bg-[#EEF3F0]"
+    >
+      <source src={src} type="video/mp4" />
+      {captions && (
+        <track
+          kind="captions"
+          src={captions}
+          srcLang="pl"
+          label="Polski"
+          default
+        />
+      )}
+      Twoja przeglądarka nie obsługuje odtwarzania wideo HTML5.{" "}
+      <a href={src}>Pobierz film MP4</a>.
+    </video>
+  </Frame>
+);
