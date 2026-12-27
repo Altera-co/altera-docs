@@ -160,16 +160,15 @@ export async function createAlteraSession({
 
   await page.waitForSelector('flutter-view, flt-glass-pane', { timeout: 180000 });
   await enableSemantics(page);
-  await settle(page, 1200, 20000);
   // Wait for router to leave splash and resolve active company slug for owner
   const startWait = Date.now();
   while (Date.now() - startWait < 20000) {
     const pathname = new URL(page.url()).pathname;
     if (pathname && pathname !== '/' && pathname !== '/splash') break;
-    await page.waitForTimeout(400);
+    await page.waitForTimeout(150);
   }
   await enableSemantics(page);
-  await settle(page, 1000, 15000);
+  await settle(page, 500, 15000);
 
   return { browser, context, page, metrics, videoCreatedAtMs };
 }
@@ -261,7 +260,7 @@ export function resolveCompanyRoute(page, route) {
   return route.replaceAll(':companyUsername', company);
 }
 
-export async function navigateRoute(page, route, waitMs = 1800, { reload = false, settleQuietMs = 900, settleTimeoutMs = 15000 } = {}) {
+export async function navigateRoute(page, route, waitMs = 600, { reload = false, settleQuietMs = 400, settleTimeoutMs = 15000 } = {}) {
   const prevUrl = page.url();
   const prevHasModal =
     prevUrl.includes('edit-invoice') ||
@@ -278,13 +277,24 @@ export async function navigateRoute(page, route, waitMs = 1800, { reload = false
     await page.waitForSelector('flutter-view, flt-glass-pane', { timeout: 60000 });
     await page.waitForTimeout(waitMs);
   } else {
+    const targetPathname = new URL(resolved, prevUrl).pathname;
+    const prevPathname = new URL(prevUrl).pathname;
     await page.keyboard.press('Escape').catch(() => {});
-    await page.waitForTimeout(120);
+    await page.waitForTimeout(80);
     await page.evaluate((targetPath) => {
       window.history.pushState({}, '', targetPath);
       window.dispatchEvent(new PopStateEvent('popstate', { state: {} }));
     }, resolved);
-    await page.waitForTimeout(waitMs);
+    if (targetPathname !== prevPathname) {
+      await page.waitForFunction(
+        (expected) => window.location.pathname === expected,
+        targetPathname,
+        { timeout: Math.max(waitMs, 3000) },
+      ).catch(() => {});
+    }
+    if (waitMs > 0) {
+      await page.waitForTimeout(Math.min(waitMs, 600));
+    }
   }
   await enableSemantics(page);
   await settle(page, settleQuietMs, settleTimeoutMs);

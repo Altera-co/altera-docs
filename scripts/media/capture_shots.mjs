@@ -7,7 +7,10 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+
+const execFileAsync = promisify(execFile);
 import {
   createAlteraSession,
   findSemantics,
@@ -117,16 +120,21 @@ async function clearAnnotations(page) {
   await page.evaluate(() => document.getElementById('altera-doc-annot')?.remove());
 }
 
-function encodeWebp(pngPath, webpPath, targetWidth, quality = 88) {
+async function encodeWebp(pngPath, webpPath, targetWidth, quality = 88) {
   fs.mkdirSync(path.dirname(webpPath), { recursive: true });
   try {
-    execFileSync(
+    await execFileAsync(
       'cwebp',
-      ['-quiet', '-q', String(quality), '-m', '6', '-resize', String(targetWidth), '0', pngPath, '-o', webpPath],
-      { stdio: 'pipe' },
+      ['-quiet', '-q', String(quality), '-m', '4', '-resize', String(targetWidth), '0', pngPath, '-o', webpPath],
     );
+    if (fs.statSync(webpPath).size > 250 * 1024) {
+      await execFileAsync(
+        'cwebp',
+        ['-quiet', '-q', String(quality), '-m', '6', '-resize', String(targetWidth), '0', pngPath, '-o', webpPath],
+      );
+    }
   } catch {
-    execFileSync(
+    await execFileAsync(
       'python3',
       [
         '-c',
@@ -134,7 +142,6 @@ function encodeWebp(pngPath, webpPath, targetWidth, quality = 88) {
           `w=${targetWidth}; h=round(im.height*w/im.width); ` +
           `im.resize((w,h), Image.Resampling.LANCZOS).save(${JSON.stringify(webpPath)}, 'WEBP', quality=${quality}, method=6)`,
       ],
-      { stdio: 'pipe' },
     );
   }
 }
@@ -180,11 +187,14 @@ const { browser, page, metrics } = await createAlteraSession({
 
 const report = [];
 const failures = [];
+const pendingEncodes = [];
 const continueOnError = Boolean(args['continue-on-error']);
 const saveUnannotatedOnMiss = Boolean(args['save-unannotated-on-miss']);
+let prevNeedsReload = false;
 try {
   for (const shot of orderedShots) {
     console.log(`-> ${shot.id} (${shot.viewport || 'desktop'}) ${shot.route}`);
+    const hasSteps = (shot.steps?.length ?? 0) > 0;
     try {
       const isMobile = shot.viewport === 'mobile';
       const vp = isMobile ? { width: 390, height: 844 } : { width: 1440, height: 900 };
@@ -194,12 +204,15 @@ try {
         currentVpKey = vpKey;
         await page.waitForTimeout(800);
       }
-      await navigateRoute(page, shot.route, shot.waitMs || 1800, { reload: true });
+      const forceReload = Boolean(shot.reload) || prevNeedsReload;
+      await navigateRoute(page, shot.route, shot.waitMs ?? 600, { reload: forceReload, settleQuietMs: 400 });
       for (const step of shot.steps || []) {
         await runAction(page, step);
       }
       await park(page);
-      await settle(page, 600, 10000);
+      if (hasSteps) {
+        await settle(page, 600, 10000);
+      }
 
       const annotDefs = shot.annotations || [];
       if (annotDefs.length > 3) {
@@ -234,25 +247,39 @@ try {
       await clearAnnotations(page);
 
       const targetWidth = shot.outputWidth || (isMobile ? 520 : 1440);
-      encodeWebp(pngPath, webpPath, targetWidth, shot.quality || 88);
-      const sizeKb = fs.statSync(webpPath).size / 1024;
-      if (sizeKb > 250) {
-        throw new Error(`Shot ${shot.id}.webp is ${sizeKb.toFixed(1)} KB (exceeds 250 KB hard cap).`);
-      }
-      report.push({
-        id: shot.id,
-        file: webpPath,
-        viewport: vp,
-        sizeKb: Number(sizeKb.toFixed(1)),
-        annotations: boxes.length,
-        ...(missed.length ? { missed } : {}),
-      });
-      console.log(`captured ${shot.id}.webp (${sizeKb.toFixed(1)} KB, ${boxes.length} annotation(s)${missed.length ? `, missed: ${missed.join(', ')}` : ''})`);
+      const quality = shot.quality || 88;
+      pendingEncodes.push(
+        encodeWebp(pngPath, webpPath, targetWidth, quality).then(() => {
+          const sizeKb = fs.statSync(webpPath).size / 1024;
+          if (sizeKb > 250) {
+            throw new Error(`Shot ${shot.id}.webp is ${sizeKb.toFixed(1)} KB (exceeds 250 KB hard cap).`);
+          }
+          report.push({
+            id: shot.id,
+            file: webpPath,
+            viewport: vp,
+            sizeKb: Number(sizeKb.toFixed(1)),
+            annotations: boxes.length,
+            ...(missed.length ? { missed } : {}),
+          });
+          console.log(`captured ${shot.id}.webp (${sizeKb.toFixed(1)} KB, ${boxes.length} annotation(s)${missed.length ? `, missed: ${missed.join(', ')}` : ''})`);
+        }),
+      );
+      prevNeedsReload = hasSteps;
     } catch (err) {
+      prevNeedsReload = true;
       await clearAnnotations(page).catch(() => {});
       if (!continueOnError) throw err;
       failures.push({ id: shot.id, route: shot.route, error: err.message });
       console.error(`FAILED ${shot.id}: ${err.message}`);
+    }
+  }
+  const encodeResults = await Promise.allSettled(pendingEncodes);
+  for (const res of encodeResults) {
+    if (res.status === 'rejected') {
+      if (!continueOnError) throw res.reason;
+      failures.push({ id: 'encode', route: '', error: res.reason?.message ?? String(res.reason) });
+      console.error(`FAILED encode: ${res.reason?.message ?? res.reason}`);
     }
   }
 } finally {
