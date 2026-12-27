@@ -31,7 +31,7 @@ function parseArgs(argv = process.argv.slice(2)) {
 
 const args = parseArgs();
 if (!args.udid || !args.port || !args.spec || !args.out) {
-  console.error('Usage: record_ios_simulator_video.mjs --udid <UDID> --port <PORT> --spec <scenario.json> --out <dir>');
+  console.error('Usage: record_ios_simulator_video.mjs --udid <UDID> --port <PORT> --spec <scenario.json> --out <dir> [--app-log <path>]');
   process.exit(2);
 }
 
@@ -40,8 +40,7 @@ const baseUrl = `http://127.0.0.1:${args.port}`;
 const ffprobeBin = args.ffprobe || 'ffprobe';
 const spec = JSON.parse(fs.readFileSync(args.spec, 'utf8'));
 const outDir = path.resolve(args.out);
-fs.rmSync(outDir, { recursive: true, force: true });
-fs.mkdirSync(outDir, { recursive: true });
+const OWNED_FILES = ['raw.mp4', 'raw-cfr.mp4', 'driver-meta.json', 'timeline.json'];
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -167,10 +166,22 @@ function startRecording(outputFile) {
       { stdio: ['ignore', 'pipe', 'pipe'] },
     );
     let started = false;
+    let stopRequested = false;
+    let unexpectedExit = null;
     let stderrBuf = '';
+
+    const completion = new Promise((resolveExit) => {
+      child.once('exit', (code, signal) => {
+        if (started && !stopRequested) {
+          unexpectedExit = { code, signal, stderr: stderrBuf.slice(-500) };
+        }
+        resolveExit({ code, signal });
+      });
+    });
 
     const timer = setTimeout(() => {
       if (!started) {
+        stopRequested = true;
         child.kill('SIGINT');
         reject(new Error(`simctl recordVideo did not report "Recording started" within 15s. stderr=${stderrBuf}`));
       }
@@ -182,7 +193,15 @@ function startRecording(outputFile) {
       if (!started && text.includes('Recording started')) {
         started = true;
         clearTimeout(timer);
-        resolve({ child, recordStartMs: Date.now() });
+        resolve({
+          child,
+          recordStartMs: Date.now(),
+          completion,
+          markStopping: () => {
+            stopRequested = true;
+          },
+          getUnexpectedExit: () => unexpectedExit,
+        });
       }
     });
     child.on('error', (err) => {
@@ -198,25 +217,30 @@ function startRecording(outputFile) {
   });
 }
 
-function stopRecording(child) {
-  return new Promise((resolve) => {
-    if (child.exitCode !== null) {
-      resolve();
-      return;
-    }
-    const timer = setTimeout(() => {
-      child.kill('SIGTERM');
-    }, 10000);
-    child.once('exit', () => {
-      clearTimeout(timer);
-      resolve();
-    });
-    child.kill('SIGINT');
-  });
+async function stopRecording(rec) {
+  rec.markStopping();
+  if (rec.child.exitCode !== null || rec.child.signalCode !== null) {
+    await rec.completion;
+    return;
+  }
+  const timer = setTimeout(() => {
+    rec.child.kill('SIGTERM');
+  }, 10000);
+  try {
+    rec.child.kill('SIGINT');
+    await rec.completion;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 // --- Main execution ---
 await waitHealth(30000);
+
+fs.mkdirSync(outDir, { recursive: true });
+for (const owned of OWNED_FILES) {
+  fs.rmSync(path.join(outDir, owned), { force: true });
+}
 
 const initialLoc = (await ctl('GET', '/location')).trim();
 const initialRoute = resolveCompanyRoute(spec.route, initialLoc);
@@ -260,7 +284,8 @@ try {
 } catch (_) {}
 
 const rawMp4Path = path.join(outDir, 'raw.mp4');
-const { child: recorder, recordStartMs } = await startRecording(rawMp4Path);
+const recorder = await startRecording(rawMp4Path);
+const { recordStartMs } = recorder;
 console.log(`Recording started at ${recordStartMs} -> ${rawMp4Path}`);
 
 const timelineBeats = [];
@@ -332,6 +357,13 @@ try {
   await stopRecording(recorder);
 }
 
+const unexpectedExit = recorder.getUnexpectedExit();
+if (unexpectedExit) {
+  throw new Error(
+    `simctl recordVideo terminated unexpectedly during capture (code=${unexpectedExit.code}, signal=${unexpectedExit.signal}): ${unexpectedExit.stderr}`,
+  );
+}
+
 const probedRaw = probeVideo(rawMp4Path);
 console.log(`Finalized VFR raw.mp4: ${probedRaw.width}x${probedRaw.height}, duration=${probedRaw.duration.toFixed(2)}s`);
 
@@ -357,14 +389,38 @@ execFileSync(
 const probed = probeVideo(cfrMp4Path);
 console.log(`Converted CFR raw-cfr.mp4: ${probed.width}x${probed.height}, duration=${probed.duration.toFixed(2)}s`);
 
+let logMetricsCollected = false;
+let missingMockCount = null;
+let severeCount = null;
+let pageErrorCount = null;
+let consoleErrors = [];
+let runOk = false;
+
+if (args['app-log'] && typeof args['app-log'] === 'string' && fs.existsSync(args['app-log'])) {
+  const logLines = fs.readFileSync(args['app-log'], 'utf8').split(/\r?\n/);
+  const mockLines = [];
+  const severeLines = [];
+  for (const line of logLines) {
+    if (line.includes('Failed performing mock request')) mockLines.push(`[mock] ${line.slice(0, 300)}`);
+    if (line.includes('SEVERE:')) severeLines.push(`[SEVERE] ${line.slice(0, 300)}`);
+  }
+  logMetricsCollected = true;
+  missingMockCount = mockLines.length;
+  severeCount = severeLines.length;
+  pageErrorCount = 0;
+  consoleErrors = [...mockLines, ...severeLines].slice(0, 20);
+  runOk = missingMockCount === 0 && severeCount === 0;
+}
+
 const driverMeta = {
-  ok: true,
+  ok: runOk,
   recorder: 'ios-simulator',
   udid,
-  missing_mock_count: 0,
-  severe_count: 0,
-  page_error_count: 0,
-  console_errors: [],
+  log_metrics_collected: logMetricsCollected,
+  missing_mock_count: missingMockCount,
+  severe_count: severeCount,
+  page_error_count: pageErrorCount,
+  console_errors: consoleErrors,
   raw_duration_sec: Number(probed.duration.toFixed(2)),
 };
 fs.writeFileSync(path.join(outDir, 'driver-meta.json'), JSON.stringify(driverMeta, null, 2) + '\n');
