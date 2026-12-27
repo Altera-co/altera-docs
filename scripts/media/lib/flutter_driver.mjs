@@ -69,16 +69,7 @@ export function resolveChromiumLaunchTarget(chromiumType) {
   return { channel: 'chromium' };
 }
 
-export async function createAlteraSession({
-  url,
-  persona = 'owner',
-  width = 1440,
-  height = 900,
-  deviceScaleFactor = 2,
-  extraPrefs = {},
-  recordVideoDir = null,
-  recordVideoSize = null,
-}) {
+export async function createAlteraSession(options) {
   const { chromium } = loadPlaywright();
   const browser = await chromium.launch({
     headless: true,
@@ -90,6 +81,24 @@ export async function createAlteraSession({
     ],
   });
 
+  try {
+    return await initializeSession(browser, options);
+  } catch (error) {
+    await browser.close().catch(() => {});
+    throw error;
+  }
+}
+
+async function initializeSession(browser, {
+  url,
+  persona = 'owner',
+  width = 1440,
+  height = 900,
+  deviceScaleFactor = 2,
+  extraPrefs = {},
+  recordVideoDir = null,
+  recordVideoSize = null,
+}) {
   const contextOptions = {
     viewport: { width, height },
     deviceScaleFactor,
@@ -154,7 +163,6 @@ export async function createAlteraSession({
 
   const response = await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   if (!response || response.status() >= 400 || page.url().startsWith('chrome-error://')) {
-    await browser.close();
     throw new Error(`Failed loading ${url}: status=${response?.status() ?? 'unknown'} url=${page.url()}`);
   }
 
