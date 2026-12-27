@@ -63,6 +63,8 @@
               "start/aplikacja-mobilna",
               "start/instalacja-na-telefonie",
               "start/skanowanie-i-udostepnianie",
+              "start/wyglad-i-nawigacja",
+              "start/usuniecie-konta",
               "start/zgloszenia-i-kontakt"
             ]
           },
@@ -74,6 +76,7 @@
               "zadania/terminy-i-zamkniecie-miesiaca",
               "wiadomosci/przeglad",
               "wiadomosci/komentarze-do-dokumentow",
+              "wiadomosci/asystent-ai",
               "faq/howto/notifications"
             ]
           },
@@ -99,6 +102,7 @@
               "sprzedaz/wysylka-i-przypomnienia",
               "sprzedaz/pdf-w-innym-jezyku",
               "faq/intro/partial-payment",
+              "sprzedaz/produkty-i-kategorie",
               "faq/howto/invoice-export"
             ]
           },
@@ -110,6 +114,8 @@
               "koszty/pobierz-z-ksef",
               "faq/howto/pdf-split",
               "koszty/kategorie-i-projekty",
+              "koszty/zalaczniki",
+              "koszty/faktury-poufne",
               "koszty/weryfikacja-kontrahenta",
               "koszty/akceptacja-i-komentarze",
               "koszty/zbiorcze-zatwierdzanie",
@@ -129,6 +135,7 @@
               "faq/modules/payments",
               "platnosci/kody-qr",
               "platnosci/paczki-przelewow",
+              "platnosci/reczne-i-import",
               "rozrachunki/przeglad",
               "rozrachunki/reczne-dopasowanie",
               "rozrachunki/waluty",
@@ -141,6 +148,7 @@
             "group": "Finanse i projekty",
             "pages": [
               "faq/modules/finance",
+              "finanse/ksiegowosc-i-kadry",
               "faq/howto/project-result",
               "faq/howto/projects-create",
               "faq/howto/cost-category-summary"
@@ -237,6 +245,7 @@
               "pomoc/index",
               "pomoc/przycisk-zablokowany",
               "pomoc/slownik-statusow",
+              "pomoc/slownik-pojec",
               "pomoc/bledy-ksef",
               "pomoc/niezgodny-nabywca",
               "pomoc/ocr-i-pdf",

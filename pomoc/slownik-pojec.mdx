@@ -1,0 +1,95 @@
+---
+title: "Co oznaczają pojęcia używane w Altera?"
+description: "Krótkie objaśnienia pojęć z KSeF, faktur, VAT, kosztów, płatności i bankowości, z odnośnikami do poradników."
+---
+
+<Info>
+**Dla kogo:** każda osoba, która pracuje z fakturami, kosztami lub płatnościami.<br />
+**Wymagane uprawnienia:** nie są wymagane do czytania słownika. Opisane funkcje zależą od uprawnień w firmie.<br />
+**Pakiet:** Solo, Team i Business. Różnice podajemy przy pojęciach ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** znajdź pojęcie w jednej z grup, sprawdź jego znaczenie i otwórz poradnik. Etykiety takie jak **OPŁACONA** czy **ODRZUCONA** opisuje osobny [słownik statusów](/pomoc/slownik-statusow).
+
+<Warning>
+Słownik pomaga w pracy z aplikacją i nie zastępuje porady podatkowej. Sposób rozliczenia konkretnej transakcji potwierdź z księgowym.
+</Warning>
+
+## KSeF
+
+| Pojęcie | Co oznacza | W Altera |
+| --- | --- | --- |
+| **KSeF** | Krajowy System e-Faktur, czyli system Ministerstwa Finansów do wystawiania i odbierania faktur ustrukturyzowanych. | [KSeF w Altera](/ksef/overview) |
+| **Numer KSeF** | Identyfikator nadany fakturze po przyjęciu jej przez system. To inny numer niż numer faktury. | [Faktury sprzedaży w KSeF](/ksef/invoices) |
+| **UPO** | Urzędowe Poświadczenie Odbioru. Potwierdza, że KSeF przyjął dokument. Może pojawić się później niż numer KSeF. | Kolumna **KSeF: UPO ID** na [liście faktur](/ksef/invoices) |
+| **Tryb offline24** | Tryb, w którym wystawiasz fakturę przed przesłaniem jej do KSeF, a przesyłasz później. | Faktura ma status **Oczekuje na wysłanie**. Altera planuje wysyłkę pod koniec dnia, a przyspieszysz ją przez [Wyślij do KSeF teraz](/ksef/invoices). |
+| **ZAW-FA(3)** | Zawiadomienie do urzędu skarbowego, w którym spółka bez kwalifikowanej pieczęci wskazuje pierwszą osobę uprawnioną do KSeF. | Składasz je poza Altera. Zobacz [połączenie z KSeF](/ksef/connect). |
+| **Podmiot3** | Dodatkowy podmiot na fakturze poza sprzedawcą i nabywcą, na przykład odbiorca lub faktor. | [Dodatkowy podmiot na fakturze](/kontrahenci/podmiot3) |
+
+## Dokumenty sprzedaży
+
+| Pojęcie | Co oznacza | W Altera |
+| --- | --- | --- |
+| **Pro forma** | Propozycja lub zapowiedź sprzedaży. Nie jest fakturą VAT i nie trafia do KSeF. | [Pro forma](/faq/howto/proforma) |
+| **Faktura zaliczkowa** | Faktura dokumentująca zapłatę otrzymaną przed dostawą lub wykonaniem usługi. | [Faktura zaliczkowa](/faq/howto/advance-invoice) |
+| **Faktura końcowa** | Faktura rozliczająca całość sprzedaży z uwzględnieniem wcześniejszych zaliczek. | [Faktura końcowa](/faq/howto/final-invoice) |
+| **Nota obciążeniowa** | Dokument obciążający drugą stronę kwotą, która zwykle nie podlega VAT, na przykład karą umowną. Nie trafia do KSeF. | [Nota obciążeniowa](/sprzedaz/nota-obciazeniowa) |
+
+Kolejność od zamówienia do rozliczenia opisuje poradnik [Zamówienia i zaliczki](/sprzedaz/zamowienia-i-zaliczki).
+
+## VAT i oznaczenia na fakturze
+
+| Pojęcie | Co oznacza | W Altera |
+| --- | --- | --- |
+| **MPP** | Mechanizm podzielonej płatności. Kwota netto trafia na rachunek rozliczeniowy, a VAT na rachunek VAT sprzedawcy. Jest obowiązkowy między innymi dla faktur powyżej 15 000 zł brutto z towarami lub usługami z załącznika nr 15 do ustawy o VAT. | **Mechanizm podzielonej płatności** na fakturze i w [paczce przelewów](/platnosci/paczki-przelewow) |
+| **Biała lista VAT** | Wykaz podatników VAT prowadzony przez Szefa KAS. Pozwala sprawdzić status podatnika i zgłoszone rachunki. | [Weryfikacja kontrahenta](/koszty/weryfikacja-kontrahenta) |
+| **GTU** | Oznaczenie grupy towarów lub usług od 01 do 13, używane w ewidencji JPK_V7. Dotyczy tylko wybranych rodzajów sprzedaży. | Pole **GTU** w pozycji faktury |
+| **PKWiU** | Polska Klasyfikacja Wyrobów i Usług. Pomaga między innymi ustalić stawkę VAT dla usług. | Pole **PKWiU/CN** w pozycji faktury |
+| **CN** | Nomenklatura scalona, czyli unijna klasyfikacja towarów. | Pole **PKWiU/CN** w pozycji faktury |
+| **JPK_FA(4)** | Plik XML z danymi faktur sprzedaży, przekazywany na żądanie organu podatkowego. To inny plik niż JPK_V7. | [Eksport JPK_FA](/ustawienia/jpk-fa) z listy faktur w **Sprzedaży** |
+
+## Koszty i księgowość
+
+| Pojęcie | Co oznacza | W Altera |
+| --- | --- | --- |
+| **e-Obieg** | Elektroniczna ścieżka opisu i akceptacji kosztu oraz płatności. | Pakiety Team i Business. Zobacz [e-Obieg kosztów](/faq/howto/eobieg). |
+| **Kategoria kosztu** | Przypisanie wydatku do rodzaju lub obszaru, na przykład marketingu. | [Kategorie i projekty](/koszty/kategorie-i-projekty) |
+| **MPK** | Miejsce powstawania kosztów, czyli dział, oddział lub obszar, który generuje wydatek. Inna nazwa to centrum kosztów. | Odwzorujesz je [kategoriami lub projektami](/koszty/kategorie-i-projekty). |
+| **Dekretacja** | Ogólne pojęcie księgowe: wskazanie, na jakich kontach i w jakim okresie ująć dokument w księgach. Wykonuje ją księgowość. | Akceptacja kosztu w e-Obiegu nie jest dekretacją. Dane do programu księgowego przekazuje [integracja](/integrations/integracja-ksiegowa). |
+
+## Płatności i bank
+
+| Pojęcie | Co oznacza | W Altera |
+| --- | --- | --- |
+| **ELIXIR** | System rozliczeń międzybankowych w złotych oraz popularna nazwa formatu pliku z przelewami krajowymi. | [Paczki przelewów](/platnosci/paczki-przelewow), od pakietu Team |
+| **ISO 20022** | Międzynarodowy standard komunikatów płatniczych w formacie XML. | Plik do przelewów zagranicznych i walutowych w [paczkach przelewów](/platnosci/paczki-przelewow), od pakietu Team |
+| **MT940** | Format elektronicznego wyciągu z rachunku, odczytywany przez wiele programów księgowych. | Tylko eksport przez **Generuj Wyciąg**. Zobacz [wyciągi](/rozrachunki/wyciagi). |
+| **Open Banking** | Udostępnianie danych z rachunku licencjonowanemu dostawcy za zgodą właściciela. | [Rachunki i Open Banking](/faq/howto/openBanking) |
+| **EasyCheck** | Dostawca, przez którego Altera pobiera historię rachunku. Połączenie służy tylko do odczytu i nie pozwala zlecać przelewów. | [Połączenie z bankiem](/integrations/swift-settle) |
+| **Kompensata** | Wzajemne potrącenie należności i zobowiązań. Zmniejsza kwotę do zapłaty bez przelewu. | Sekcja **Wpłaty i kompensaty**. Zobacz [rozliczenia kosztu](/koszty/rozliczenia-i-wplaty) i [rozliczenia na fakturze](/sprzedaz/rozliczenia-na-fakturze). |
+
+## Najczęstsze pytania
+
+<AccordionGroup>
+  <Accordion title="Czym numer KSeF różni się od UPO?">
+    Numer KSeF identyfikuje przyjętą fakturę. UPO jest urzędowym potwierdzeniem jej odbioru. Najpierw sprawdź numer KSeF, bo dane UPO mogą pojawić się później.
+  </Accordion>
+  <Accordion title="Czy pro forma zastępuje fakturę zaliczkową?">
+    Nie. Pro forma informuje o planowanej sprzedaży. Faktura zaliczkowa dokumentuje otrzymaną zapłatę.
+  </Accordion>
+  <Accordion title="Czy plik ELIXIR wykonuje przelew?">
+    Nie. Plik trzeba wczytać do banku i tam zatwierdzić. Altera przygotowuje dane przelewów.
+  </Accordion>
+  <Accordion title="Czym kategoria kosztu różni się od projektu?">
+    Kategoria opisuje rodzaj wydatku, a projekt pokazuje, czego on dotyczy. Jeden koszt może mieć oba przypisania.
+  </Accordion>
+</AccordionGroup>
+
+## Powiązane poradniki
+
+- [Słownik statusów](/pomoc/slownik-statusow)
+- [Najczęstsze pytania o KSeF](/ksef/faq)
+- [Błędy KSeF](/pomoc/bledy-ksef)
+- [Błędy płatności](/pomoc/bledy-platnosci)
+- [Centrum pomocy](/pomoc/index)
