@@ -166,16 +166,33 @@ const orderedShots = [
   ...spec.shots.filter((s) => s.viewport !== 'mobile'),
   ...spec.shots.filter((s) => s.viewport === 'mobile'),
 ];
-const firstVp = orderedShots[0]?.viewport === 'mobile' ? { width: 390, height: 844 } : { width: 1440, height: 900 };
-let currentVpKey = `${firstVp.width}x${firstVp.height}`;
+const firstIsMobile = orderedShots[0]?.viewport === 'mobile';
+const firstVp = firstIsMobile ? { width: 390, height: 844 } : { width: 1440, height: 900 };
+let currentIsMobile = firstIsMobile;
 
-const { browser, page, metrics } = await createAlteraSession({
+const combinedMetrics = {
+  missing_mock_count: 0,
+  severe_count: 0,
+  page_error_count: 0,
+  console_errors: [],
+};
+function mergeMetrics(m) {
+  combinedMetrics.missing_mock_count += m.missing_mock_count;
+  combinedMetrics.severe_count += m.severe_count;
+  combinedMetrics.page_error_count += m.page_error_count;
+  combinedMetrics.console_errors.push(...m.console_errors);
+}
+
+let session = await createAlteraSession({
   url: args.url,
   persona,
   width: firstVp.width,
   height: firstVp.height,
   deviceScaleFactor: 2,
-  extraPrefs: spec.prefs || {},
+  extraPrefs: {
+    ...(spec.prefs || {}),
+    ...(firstIsMobile ? { dev_pointer_device: 'touch' } : {}),
+  },
 });
 
 const report = [];
@@ -188,12 +205,23 @@ try {
     try {
       const isMobile = shot.viewport === 'mobile';
       const vp = isMobile ? { width: 390, height: 844 } : { width: 1440, height: 900 };
-      const vpKey = `${vp.width}x${vp.height}`;
-      if (vpKey !== currentVpKey) {
-        await page.setViewportSize(vp);
-        currentVpKey = vpKey;
-        await page.waitForTimeout(800);
+      if (isMobile !== currentIsMobile) {
+        mergeMetrics(session.metrics);
+        await session.browser.close();
+        session = await createAlteraSession({
+          url: args.url,
+          persona,
+          width: vp.width,
+          height: vp.height,
+          deviceScaleFactor: 2,
+          extraPrefs: {
+            ...(spec.prefs || {}),
+            ...(isMobile ? { dev_pointer_device: 'touch' } : {}),
+          },
+        });
+        currentIsMobile = isMobile;
       }
+      const { page } = session;
       await navigateRoute(page, shot.route, shot.waitMs || 1800, { reload: true });
       for (const step of shot.steps || []) {
         await runAction(page, step);
@@ -249,20 +277,25 @@ try {
       });
       console.log(`captured ${shot.id}.webp (${sizeKb.toFixed(1)} KB, ${boxes.length} annotation(s)${missed.length ? `, missed: ${missed.join(', ')}` : ''})`);
     } catch (err) {
-      await clearAnnotations(page).catch(() => {});
+      await clearAnnotations(session.page).catch(() => {});
       if (!continueOnError) throw err;
       failures.push({ id: shot.id, route: shot.route, error: err.message });
       console.error(`FAILED ${shot.id}: ${err.message}`);
     }
   }
 } finally {
-  await browser.close();
+  mergeMetrics(session.metrics);
+  await session.browser.close();
   fs.rmSync(tmpDir, { recursive: true, force: true });
 }
 
 const summary = {
-  ok: failures.length === 0 && metrics.severe_count === 0 && metrics.page_error_count === 0 && metrics.missing_mock_count === 0,
-  metrics,
+  ok:
+    failures.length === 0 &&
+    combinedMetrics.severe_count === 0 &&
+    combinedMetrics.page_error_count === 0 &&
+    combinedMetrics.missing_mock_count === 0,
+  metrics: combinedMetrics,
   captured: report.length,
   failed: failures.length,
   failures,
