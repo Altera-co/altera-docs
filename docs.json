@@ -46,6 +46,7 @@
               "faq/index",
               "start/pierwsze-15-minut-wlasciciel",
               "start/pierwsze-15-minut-pracownik",
+              "start/pierwsze-ustawienia-firmy",
               "faq/intro/onboarding",
               "faq/intro/welcome",
               "faq/intro/creating-company",
@@ -56,13 +57,19 @@
             "group": "Konto i dostęp",
             "pages": [
               "start/przelaczanie-firm-i-kont",
-              "start/uzytkownicy-i-uprawnienia"
+              "start/uzytkownicy-i-uprawnienia",
+              "start/logowanie-i-mfa",
+              "start/pakiety-i-subskrypcja",
+              "start/aplikacja-mobilna",
+              "start/instalacja-na-telefonie"
             ]
           },
           {
-            "group": "Zadania i powiadomienia",
+            "group": "Zadania, wiadomości i powiadomienia",
             "pages": [
               "zadania/przeglad",
+              "zadania/serie-i-automatyzacje",
+              "wiadomosci/przeglad",
               "faq/howto/notifications"
             ]
           },
@@ -71,11 +78,14 @@
             "pages": [
               "faq/modules/sales",
               "faq/intro/first-invoice",
+              "sprzedaz/zamowienia-i-zaliczki",
               "faq/howto/advance-invoice",
               "faq/howto/multiple-advances",
               "faq/howto/final-invoice",
               "faq/howto/proforma",
+              "sprzedaz/korekty-i-anulowanie",
               "faq/howto/correction",
+              "sprzedaz/faktury-cykliczne",
               "faq/howto/recurring-invoices",
               "faq/intro/partial-payment",
               "faq/howto/invoice-export"
@@ -87,6 +97,9 @@
               "faq/modules/expenses",
               "faq/intro/add-expense",
               "faq/howto/pdf-split",
+              "koszty/kategorie-i-projekty",
+              "koszty/weryfikacja-kontrahenta",
+              "koszty/akceptacja-i-komentarze",
               "faq/howto/reject-cost",
               "faq/howto/cost-to-settlement",
               "faq/howto/eobieg",
@@ -97,7 +110,10 @@
             "group": "Płatności i rozrachunki",
             "pages": [
               "faq/modules/payments",
+              "platnosci/kody-qr",
+              "platnosci/paczki-przelewow",
               "rozrachunki/przeglad",
+              "rozrachunki/automatyzacja-i-wyjatki",
               "faq/howto/openBanking"
             ]
           },
@@ -123,6 +139,7 @@
           {
             "group": "Listy i ustawienia",
             "pages": [
+              "kontrahenci/przeglad",
               "faq/howto/search-filters",
               "faq/howto/table-columns",
               "faq/intro/advanced-settings",
@@ -139,14 +156,27 @@
             "group": "Zacznij tutaj",
             "pages": [
               "biuro/przeglad",
-              "start/pierwsze-15-minut-ksiegowy"
+              "start/pierwsze-15-minut-ksiegowy",
+              "biuro/dodawanie-firmy"
             ]
           },
           {
             "group": "Codzienna praca i firmy",
             "pages": [
               "biuro/moja-praca",
-              "biuro/firmy"
+              "biuro/firmy",
+              "biuro/komunikacja",
+              "biuro/skrzynki-biura"
+            ]
+          },
+          {
+            "group": "Nadzór, zespół i rozliczenia",
+            "pages": [
+              "biuro/nadzor",
+              "biuro/zespol",
+              "biuro/czas-pracy",
+              "biuro/fakturowanie",
+              "biuro/ustawienia"
             ]
           }
         ]
@@ -177,6 +207,9 @@
               "pomoc/przycisk-zablokowany",
               "pomoc/slownik-statusow",
               "pomoc/bledy-ksef",
+              "pomoc/bledy-banku-i-rozrachunkow",
+              "pomoc/bledy-platnosci",
+              "pomoc/bledy-eksportu",
               "pomoc/logowanie",
               "pomoc/brak-modulu-lub-akcji",
               "faq/howto/missing-document",

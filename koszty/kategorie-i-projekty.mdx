@@ -1,0 +1,110 @@
+---
+title: "Jak przypisywać kategorie kosztów i projekty?"
+description: "Skonfiguruj kategorie kosztów i projekty, przypisuj je na całej fakturze lub na pozycjach i poznaj ich wpływ na Finanse oraz e-Obieg."
+---
+
+<Info>
+**Dla kogo:** osoby opisujące faktury kosztowe, kontrolujące budżety projektów i zarządzające słownikami w firmie.<br />
+**Uprawnienie:** przypisywanie na fakturach wymaga **Koszty** i **Edycja danych dokumentów** (dla faktur innych osób także **Podgląd faktur dodanych przez innych użytkowników**). Zarządzanie listami w ustawieniach wymaga **Ustawienia firmy** oraz odpowiednio **Zarządzanie kategoriami kosztów** lub **Zarządzanie projektami**.<br />
+**Pakiet:** Solo, Team i Business. Kategorie jednopoziomowe i projekty działają od pakietu Solo; **Dwupoziomowa kategoryzacja kosztów** oraz **e-Obieg** są dostępne w pakietach Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** kategorię kosztu i projekt możesz przypisać dla całej faktury albo osobno na poszczególnych pozycjach. Zmiana pól na poziomie całej faktury nadpisuje wartości ustawione wcześniej w pozycjach.
+
+## Skonfiguruj słowniki w ustawieniach
+
+Zanim zespół zacznie opisywać dokumenty, przygotuj listy kategorii i projektów w ustawieniach właściwej firmy:
+
+| Słownik | Ścieżka w Altera | Wymagane uprawnienie |
+| --- | --- | --- |
+| **Kategorie kosztów** | **Ustawienia → Koszty → Kategorie kosztów** | **Ustawienia firmy** + **Zarządzanie kategoriami kosztów** |
+| **Projekty** | **Ustawienia → Finanse → Projekty** | **Ustawienia firmy** + **Zarządzanie projektami** |
+
+W pakietach Team i Business możesz dodatkowo włączyć przełącznik **Dwupoziomowa kategoryzacja kosztów**. Na fakturach pojawią się wtedy dwa pola: **Kategoria I poziomu** i **Kategoria II poziomu**.
+
+Jeśli masz odpowiednie uprawnienie, nową kategorię lub projekt dodasz też wprost z pola wyboru na dokumencie (opcja `Utwórz i dodaj kategorię kosztu o nazwie „...”` lub `Utwórz i dodaj projekt o nazwie „...”`). Szczegółowy opis zakładania projektu znajdziesz w instrukcji [Jak dodać projekt i wybrać go przy nowej fakturze?](/faq/howto/projects-create).
+
+## Przypisz kategorię i projekt na dokumencie lub na pozycjach
+
+<Tabs>
+  <Tab title="Na całej fakturze (szczegóły kosztu)">
+    <Steps>
+      <Step title="Otwórz fakturę kosztową">
+        W **Koszty → Faktury** lub **Do weryfikacji** kliknij wybrany dokument.
+      </Step>
+      <Step title="Uzupełnij sekcję Kategoryzacja">
+        Wybierz **Kategoria kosztu** (przy kategoryzacji dwupoziomowej: **Kategoria I poziomu** i opcjonalnie **Kategoria II poziomu**) oraz **Projekt**.
+      </Step>
+      <Step title="Zapisz zmiany">
+        Kliknij **Zapisz** (przycisk **Zatwierdź** pojawia się wyłącznie przy wybranych błędach walidacji dokumentu). Zmiana trafi do wszystkich pozycji faktury.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Osobno dla każdej pozycji">
+    <Steps>
+      <Step title="Otwórz fakturę i przejdź do listy pozycji">
+        Rozwiń wybraną pozycję faktury, aby zobaczyć jej szczegółowe pola.
+      </Step>
+      <Step title="Ustaw kategorię i projekt na konkretnej pozycji">
+        Wybierz właściwą kategorię (I i II poziomu, jeśli są włączone) oraz projekt dla tej pozycji. Powtórz dla pozostałych pozycji, które dotyczą innego działu lub zlecenia.
+      </Step>
+      <Step title="Zapisz dokument bez zmieniania nagłówka">
+        Kliknij **Zapisz** (przycisk **Zatwierdź** pojawia się wyłącznie przy wybranych błędach walidacji dokumentu). Jeśli faktura ma wiele podobnych wierszy, możesz wcześniej użyć **Złącz pozycje… → Złącz pozycje wg. stawki VAT i wybranych kategorii**.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Masowo z listy kosztów">
+    <Steps>
+      <Step title="Zaznacz faktury na liście">
+        W **Koszty → Faktury** zaznacz jedną lub więcej faktur.
+      </Step>
+      <Step title="Użyj paska akcji">
+        Wybierz **Wybierz kategorię** albo **Wybierz projekt**, wskaż wartość z listy i zatwierdź.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+<Warning>
+Pod polami na poziomie całej faktury Altera wyświetla ostrzeżenie: `Zmiana kategorii kosztu lub projektu spowoduje nadpisanie tych wartości w pozycjach faktury.` Jeśli wcześniej podzieliłeś fakturę na różne kategorie lub projekty w poszczególnych wierszach, nie zmieniaj później kategorii ani projektu w sekcji **Kategoryzacja**, bo nadpiszesz ten podział.
+</Warning>
+
+<Check>
+Po zapisaniu ze szczegółów zobaczysz komunikat `Zapisano zmiany.`. Przy akcji z listy pojawi się potwierdzenie `Koszt został oznaczony kategorią „...”.` lub `Koszt został oznaczony projektem „...”.`.
+</Check>
+
+## Jak kategorie i projekty wpływają na Finanse i e-Obieg?
+
+| Moduł | Co zależy od kategorii kosztu | Co zależy od projektu |
+| --- | --- | --- |
+| **Finanse** | Koszty grupują się w tabeli **KOSZTY** według kategorii. Dokumenty bez przypisanej kategorii trafiają do wiersza **Bez kategorii**. | Filtr **Projekt** zawęża przychody, koszty i wynik do dokumentów oznaczonych wybranym projektem. |
+| **e-Obieg** | **Kategoria I poziomu** wyznacza osoby przypisane do etapów w ustawieniach **Kategorie i osoby**. Bez kategorii nie zaakceptujesz faktury w obiegu. | Projekt pomaga opisującemu i akceptującemu ocenić zasadność wydatku, ale nie zastępuje kategorii kosztu. |
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Nie możesz zaakceptować faktury w której nie ustawiono kategorii kosztu.">
+    Uzupełnij **Kategorię kosztu** (lub **Kategorię I poziomu**), zapisz zmiany na dokumencie i dopiero potem zaakceptuj koszt w zakładce **e-Obieg**.
+  </Accordion>
+  <Accordion title="Po zmianie projektu lub kategorii zniknął podział na pozycjach">
+    Zmiana pól w sekcji **Kategoryzacja** nadpisuje przypisania na wszystkich pozycjach dokumentu. Popraw kategorie lub projekty ponownie na poszczególnych wierszach i zapisz fakturę.
+  </Accordion>
+  <Accordion title="Nie widzę sekcji Kategorie kosztów albo Projekty w Ustawieniach">
+    Poproś administratora firmy o uprawnienie **Ustawienia firmy** oraz odpowiednio **Zarządzanie kategoriami kosztów** lub **Zarządzanie projektami**.
+  </Accordion>
+  <Accordion title="Możesz przeglądać propozycje. Aby zmienić kategorię, potrzebujesz uprawnień do edycji tego kosztu.">
+    Masz dostęp tylko do podglądu dokumentu. Do zmiany kategorii lub projektu potrzebujesz uprawnienia **Edycja danych dokumentów** w module **Koszty**.
+  </Accordion>
+  <Accordion title="Nie widzę pola Kategoria II poziomu">
+    Dwupoziomowa kategoryzacja wymaga pakietu Team lub Business oraz włączenia opcji **Dwupoziomowa kategoryzacja kosztów** w ustawieniach kosztów.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Jak sprawdzić miesięczne koszty według kategorii?](/faq/howto/cost-category-summary)
+- [Jak sprawdzić wynik projektu?](/faq/howto/project-result)
+- [Jak dodać projekt i wybrać go przy nowej fakturze?](/faq/howto/projects-create)
+- [Jak skonfigurować e-Obieg kosztów?](/faq/howto/eobieg)
+- [Jak akceptować, zwracać i komentować koszty?](/koszty/akceptacja-i-komentarze)

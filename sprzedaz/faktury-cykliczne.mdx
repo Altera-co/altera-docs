@@ -1,0 +1,140 @@
+---
+title: "Jak zarządzać fakturami cyklicznymi w Altera?"
+description: "Twórz, edytuj, wstrzymuj i kontroluj reguły cykliczne w Sprzedaży oraz sprawdzaj status wysyłki i KSeF."
+---
+
+<Info>
+**Dla kogo:** osoby wystawiające powtarzalne faktury abonamentowe, ryczałtowe lub najmu.<br />
+**Uprawnienie:** **Sprzedaż** oraz **Wystawianie faktury**.<br />
+**Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** w zakładce **Sprzedaż → Reguły cykliczne** ustawiasz szablon i harmonogram wystawiania faktur. Altera generuje dokumenty automatycznie dwa razy dziennie (o **05:00** i **21:00 UTC**, czyli **6:00 i 22:00 w czasie zimowym** oraz **7:00 i 23:00 w czasie letnim**), a każdą regułę możesz edytować, dezaktywować lub usunąć bez wpływu na już wystawione faktury.
+
+<Frame caption="Sprzedaż: zakładka Reguły cykliczne (1) i przycisk Filtry (2).">
+  <img src="/images/v3/sales/recurring-desktop.webp" alt="Lista reguł cyklicznych w module Sprzedaż" />
+</Frame>
+
+## Jak utworzyć regułę cykliczną?
+
+Regułę przygotujesz na dwa sposoby. Szczegółowe zrzuty krok po kroku znajdziesz też w [instrukcji ustawiania faktur cyklicznych](/faq/howto/recurring-invoices).
+
+<Tabs>
+  <Tab title="Z istniejącej faktury">
+    <Steps>
+      <Step title="Otwórz fakturę źródłową">
+        W **Sprzedaż → Faktury** otwórz dokument z docelowym nabywcą, pozycjami i warunkami płatności. Kolejne faktury przejmą te same parametry co faktura źródłowa.
+      </Step>
+      <Step title="Uruchom formularz reguły">
+        Wybierz **Więcej akcji → Faktura cykliczna**.
+      </Step>
+      <Step title="Ustaw harmonogram i powiadomienia">
+        Uzupełnij **Od kiedy wystawiać**, **Co ile wystawiać** (**Co tydzień**, **Co dwa tygodnie**, **Co miesiąc**, **Co dwa miesiące**, **Co kwartał**, **Co pół roku** lub **Co rok**) oraz **Do kiedy wystawiać** (**Do anulowania** albo **Do wybranej daty** z polem **Data końcowa**). Zaznacz wybrane opcje wysyłki i powiadomień.
+      </Step>
+      <Step title="Zapisz regułę">
+        Kliknij **Zapisz**.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Od zera">
+    <Steps>
+      <Step title="Otwórz zakładkę Reguły cykliczne">
+        Przejdź do **Sprzedaż → Reguły cykliczne** i kliknij **Nowa reguła cykliczna**.
+      </Step>
+      <Step title="Uzupełnij sekcję Reguła cykliczna">
+        Wpisz datę w polu **Od kiedy wystawiać**, wybierz częstotliwość, sposób zakończenia oraz opcje wysyłki i powiadomień. Przy wyborze **Do wybranej daty** formularz pokaże podgląd `Liczba wystąpień:`.
+      </Step>
+      <Step title="Wypełnij dane faktury">
+        Wskaż nabywcę, pozycje ze stawkami VAT, sposób i termin płatności oraz rachunek bankowy firmy przy przelewie.
+      </Step>
+      <Step title="Zapisz nową regułę">
+        Kliknij **Utwórz regułę cykliczną**.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+<Check>
+Zobaczysz komunikat `Utworzono nową regułę cykliczną.`, a reguła pojawi się na liście **Sprzedaż → Reguły cykliczne** ze statusem **Aktywna: Tak** i wypełnioną kolumną **Następna data wystawienia**.
+</Check>
+
+## Kiedy Altera generuje faktury?
+
+Altera przetwarza reguły cykliczne dwa razy dziennie według czasu UTC: o **05:00** oraz o **21:00 UTC**.
+
+- W czasie zimowym (CET) daje to godziny **6:00** i **22:00**.
+- W czasie letnim (CEST) daje to godziny **7:00** i **23:00** (reguła utworzona latem na przykład o **22:15** może zostać przetworzona jeszcze tego samego dnia).
+- Zapisanie reguły samo w sobie nie wystawia jeszcze żadnej faktury.
+
+## Automatyczna wysyłka do klienta a KSeF
+
+Opcja **Wysyłaj fakturę automatycznie do klienta** odpowiada wyłącznie za wysyłkę wiadomości e-mail do nabywcy. Obsługa KSeF działa niezależnie, zgodnie z ustawieniami w **Ustawienia → Integracje → KSeF**.
+
+| Opcja w regule | Co robi | Czego nie zastępuje |
+| --- | --- | --- |
+| **Wysyłaj fakturę automatycznie do klienta** | Wysyła wygenerowaną fakturę e-mailem do nabywcy. | Nie sprawdza za Ciebie poprawności adresu e-mail ani statusu przyjęcia w KSeF. |
+| **Powiadamiaj o wystawianiu** | Informuje o każdym wygenerowaniu faktury z reguły. | Nie potwierdza dostarczenia ani zapłaty przez klienta. |
+| **Powiadamiaj o niepowodzeniu wystawienia** | Informuje, gdy zaplanowane wystawienie zakończy się błędem. | Nie usuwa przyczyny błędu w szablonie faktury. |
+
+<Warning>
+Po terminie z kolumny **Następna data wystawienia** sprawdź zakładkę **Sprzedaż → Faktury**. Zweryfikuj wygenerowany dokument oraz osobno jego **KSeF: Status**, zwłaszcza po pierwszym uruchomieniu nowej reguły.
+</Warning>
+
+## Jak edytować, wstrzymać lub usunąć regułę?
+
+<Steps>
+  <Step title="Znajdź regułę na liście">
+    Otwórz **Sprzedaż → Reguły cykliczne**. Możesz filtrować listę między innymi po polu **Aktywna**, **Częstotliwość**, **Następna data wystawienia** i **Data zakończenia**.
+  </Step>
+  <Step title="Wstrzymaj lub wznów wystawianie">
+    Zaznacz regułę (lub do 50 reguł naraz) i wybierz **Dezaktywuj** na pasku akcji. Dla zatrzymanej reguły w tym samym miejscu pojawi się przycisk **Aktywuj**.
+  </Step>
+  <Step title="Zmień dane szablonu lub harmonogramu">
+    Zaznacz jedną regułę i wybierz **Edytuj**. Popraw harmonogram, nabywcę, pozycje lub płatność i zapisz przyciskiem **Zapisz regułę**.
+  </Step>
+  <Step title="Usuń niepotrzebną regułę">
+    Jeśli cykl ma zniknąć z listy na stałe, otwórz edycję reguły i wybierz **Usuń regułę**.
+  </Step>
+</Steps>
+
+<Check>
+Po zapisaniu zmian zobaczysz komunikat `Zapisano regułę cykliczną.`, po wstrzymaniu `Dezaktywowano regułę cykliczną.`, po wznowieniu `Aktywowano regułę cykliczną.`, a po usunięciu `Usunięto regułę cykliczną.`. Żadna z tych akcji nie zmienia faktur już wystawionych wcześniej.
+</Check>
+
+## Jak sprawdzać błędy i automatyczne wstrzymanie?
+
+W zakładce **Reguły cykliczne** otwórz [Dostosuj kolumny](/faq/howto/table-columns), jeśli nie widzisz kolumn diagnostycznych:
+
+- **Następna data wystawienia** pokazuje planowany termin kolejnego uruchomienia.
+- **Kolejne błędy** i **Data ostatniego błędu** wskazują, czy ostatnie próby wygenerowania się nie powiodły.
+- **Automatycznie wstrzymany** i **Powód zakończenia** informują, czy system sam zatrzymał regułę (na przykład po serii błędów lub po osiągnięciu daty końcowej).
+
+Gdy reguła ma błędy, otwórz **Edytuj**, sprawdź kompletność danych nabywcy, stawek VAT, rachunku bankowego i dat, zapisz zmiany, a następnie w razie potrzeby ponownie ją aktywuj.
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Data końcowa musi być późniejsza niż data początkowa.">
+    Pole **Data końcowa** musi wskazywać co najmniej dzień po dacie z pola **Od kiedy wystawiać**. Zmień jedną z dat albo przełącz opcję na **Do anulowania**.
+  </Accordion>
+  <Accordion title="Faktura cykliczna nie wygenerowała się od razu po zapisaniu">
+    Reguły uruchamiają się o **05:00** i **21:00 UTC** (**6:00 i 22:00** zimą, **7:00 i 23:00** latem). Sprawdź kolumnę **Następna data wystawienia** oraz czy kolumna **Aktywna** ma wartość **Tak**.
+  </Accordion>
+  <Accordion title="Reguła ma w kolumnie Automatycznie wstrzymany wartość Tak">
+    Kolejne próby wystawienia kończyły się błędem i system zatrzymał cykl. Włącz kolumny **Kolejne błędy** oraz **Data ostatniego błędu**, popraw dane w edycji reguły i wybierz **Aktywuj**.
+  </Accordion>
+  <Accordion title="Nie mogę utworzyć reguły cyklicznej z noty obciążeniowej albo zamówienia">
+    Akcja **Faktura cykliczna** nie jest dostępna dla zamówień ani not obciążeniowych. Utwórz regułę z faktury sprzedaży albo od zera przez **Nowa reguła cykliczna**.
+  </Accordion>
+  <Accordion title="Faktura została wystawiona, ale nie trafiła do KSeF">
+    Sprawdź ustawienia w **Ustawienia → Integracje → KSeF** oraz kolumnę **KSeF: Status** w zakładce **Faktury**. Szczegóły znajdziesz w przewodniku [Jak wysłać fakturę i sprawdzić jej status w KSeF?](/ksef/invoices).
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Instrukcja ze zrzutami: jak ustawić i zatrzymać faktury cykliczne](/faq/howto/recurring-invoices)
+- [Jak wysłać fakturę i sprawdzić jej status w KSeF?](/ksef/invoices)
+- [Jak ustawić powiadomienia?](/faq/howto/notifications)
+- [Jak dostosować kolumny tabeli?](/faq/howto/table-columns)

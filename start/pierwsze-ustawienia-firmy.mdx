@@ -1,0 +1,88 @@
+---
+title: "Jak ustawić firmę po rejestracji?"
+description: "Sprawdź dane sprzedawcy, rachunek i numerację. Przygotuj kategorie kosztów, odbiór dokumentów i współpracę z biurem."
+---
+
+<Info>
+**Dla kogo:** właściciel firmy lub osoba przygotowująca firmę do pracy.<br />
+**Uprawnienie:** **Ustawienia firmy**, a do odpowiednich sekcji także **Zarządzanie kategoriami kosztów** lub **Zarządzanie integracjami**.<br />
+**Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** przed wystawieniem pierwszej faktury sprawdź dane firmy, rachunek i ostatni numer użyty w poprzednim systemie. Potem zdecyduj, jak mają trafiać do firmy dokumenty kosztowe.
+
+<Tabs>
+  <Tab title="Ustawienia">
+    <Frame caption="Ustawienia: Osobiste informacje (1), Bezpieczeństwo (2) i Firma (3).">
+      <img src="/images/v3/start/settings-desktop.webp" alt="Panel Ustawienia w Altera na komputerze" />
+    </Frame>
+  </Tab>
+  <Tab title="Rachunki bankowe">
+    <Frame caption="Ustawienia rachunków bankowych (1) i Dodaj nowy rachunek (2).">
+      <img src="/images/v3/payments/bank-accounts-desktop.webp" alt="Lista rachunków bankowych firmy w Altera" />
+    </Frame>
+  </Tab>
+</Tabs>
+
+## Przygotuj sprzedaż
+
+<Steps>
+  <Step title="Porównaj dane z rejestrem">
+    W **Ustawienia → Firma → Dane firmy** sprawdź nazwę, NIP i adres. Jeśli obsługujesz kilka firm, przed zmianą danych upewnij się, że pracujesz w odpowiedniej.
+  </Step>
+  <Step title="Wskaż rachunek do wpłat">
+    Otwórz **Ustawienia → Firma → Rachunki bankowe**. Jeśli rachunku nie ma na liście, wybierz **Dodaj nowy rachunek**. Sprawdź numer i walutę. Jeśli ma to być główny rachunek, zaznacz **Ustaw ten rachunek jako domyślny**.
+  </Step>
+  <Step title="Sprawdź ustawienia nowych faktur">
+    Przejdź do **Ustawienia → Sprzedaż → Faktury**. W sekcji **Domyślne ustawienia wystawianych faktur** sprawdź typ faktury, walutę, język, rodzaj ceny i stawkę VAT. Te wartości zobaczysz w formularzu po wybraniu **Nowa faktura**.
+  </Step>
+  <Step title="Ustal numerację">
+    W sekcji **Numeracja faktur** sprawdź podgląd numeru. Jeśli potrzebujesz nowego schematu, wybierz **Dodaj nową numerację faktur**. Przy przenoszeniu serii zaznacz **Kontynuuję numerację z poprzedniego systemu**. W polu **Ostatni numer faktury** wpisz ostatni wykorzystany numer kolejny. Przykładowo, po fakturze FV/17/12/2026 wpisz 17, jeśli to numer kolejny w tej serii.
+  </Step>
+</Steps>
+
+<Warning>
+Numeracja dzienna zaczyna się każdego dnia od 1. Przy takim ustawieniu nie ma opcji kontynuacji z poprzedniego systemu. Jeśli dziś wystawiono już faktury w tej serii, przed wystawieniem kolejnej uzgodnij numerację z księgowością.
+</Warning>
+
+## Przygotuj odbiór kosztów i współpracę z biurem
+
+<Steps>
+  <Step title="Ustal kategorie">
+    Otwórz **Ustawienia → Koszty → Kategorie kosztów**. Przejrzyj listę i wybierz **Dodaj**, jeśli brakuje kategorii, np. „Transport”. W Solo możesz używać jednego poziomu kategorii. Od Team możesz dodać podkategorie.
+  </Step>
+  <Step title="Sprawdź adres do wysyłki dokumentów">
+    W **Ustawienia → Integracje → E-mail** sprawdź, czy firma ma już adres do przesyłania kosztów. Jeśli lista jest pusta, wybierz **Wygeneruj dedykowany adres**. Skopiuj go dla osób, które będą przekazywać dokumenty.
+  </Step>
+  <Step title="Sprawdź KSeF">
+    Otwórz **Ustawienia → Integracje → KSeF**. Sprawdź, czy widzisz **Połączono z KSeF** i czy włączono odbieranie faktur. Jeśli połączenia jeszcze nie ma, skorzystaj z [instrukcji autoryzacji](/ksef/connect).
+  </Step>
+  <Step title="Przejrzyj zaproszenie od biura">
+    Jeśli biuro zaprosiło firmę, otwórz **Ustawienia → Firma → Moje biuro**. Sprawdź zakres dostępu i płatnika pakietu. Tylko właściciel konta firmy może wybrać **Przyjmij zaproszenie**.
+  </Step>
+</Steps>
+
+<Check>
+W formularzu nowej faktury sprawdź dane sprzedawcy, rachunek i domyślne wartości. Jeśli chcesz zachować formularz bez wystawiania faktury, wybierz **Zapisz szkic**. W kosztach sprawdź dostępność przygotowanych kategorii.
+</Check>
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Rachunek jest na liście, ale nie ma transakcji">
+    Dodanie rachunku do faktur i połączenie z bankiem to osobne czynności. Sprawdź [ustawienia Open Banking](/faq/howto/openBanking).
+  </Accordion>
+  <Accordion title="Nie widzę kategorii kosztów lub integracji">
+    Sprawdź uprawnienia do konkretnej sekcji w tej firmie. Przy dostępie do ustawień możesz mieć uprawnienia tylko do części zmian.
+  </Accordion>
+  <Accordion title="Gdzie wpisać adres do odbioru dokumentów kosztowych?">
+    W **Integracje → E-mail** odczytasz adres wygenerowany przez Altera. Wpisz go jako odbiorcę wiadomości z dokumentem w swoim programie pocztowym.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Wystaw pierwszą fakturę](/faq/intro/first-invoice)
+- [Sprawdź, kto opłaca pakiet](/start/pakiety-i-subskrypcja)
+- [Dodaj pierwszy koszt](/faq/intro/add-expense)

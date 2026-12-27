@@ -1,0 +1,101 @@
+---
+title: "Jak zarządzać bazą kontrahentów w Altera?"
+description: "Dodawaj i edytuj kontrahentów z wyszukiwaniem po NIP, rozróżniaj firmy i osoby fizyczne oraz zarządzaj rachunkami i statusem białej listy VAT."
+---
+
+<Info>
+**Dla kogo:** osoby wystawiające faktury sprzedaży, weryfikujące dostawców kosztowych i dbające o aktualną kartotekę firm.<br />
+**Uprawnienie:** **Kontrahenci** (do przeglądania i edycji kartoteki). Dodanie kontrahenta do listy zaufanych wymaga dodatkowo uprawnienia **Ustawienia firmy** albo **Edycja danych dokumentów** (edycja ustawień zaufania i usunięcie z zaufanych zależą od tych uprawnień). Szybkie przejścia z listy wymagają dodatkowo uprawnień docelowego modułu: **Sprzedaż** (**Zobacz sprzedaż**), **Wystawianie faktury** (**Wystaw fakturę**) oraz **Koszty** (**Zobacz koszty**).<br />
+**Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** w module **Kontrahenci** przechowujesz kartoteki firm (z Polski, UE i spoza UE), automatycznie pobierasz ich dane po numerze NIP, dodajesz rachunki bankowe ze sprawdzeniem białej listy VAT i jednym kliknięciem przechodzisz do ich faktur sprzedaży lub kosztów.
+
+<Frame caption="Kontrahenci (1): przycisk Dodaj kontrahenta (2) i Filtry (3).">
+  <img src="/images/v3/settings/contractors-desktop.webp" alt="Lista kontrahentów w Altera z kolumną Zaufany kontrahent" />
+</Frame>
+
+## Dodaj lub edytuj kontrahenta
+
+<Steps>
+  <Step title="Otwórz formularz Dodaj kontrahenta">
+    Wejdź do modułu **Kontrahenci** i kliknij **Dodaj kontrahenta** (aby edytować istniejącą firmę, kliknij jej wiersz na liście).
+  </Step>
+  <Step title="Wybierz region i wyszukaj firmę po NIP">
+    Wybierz **Klient z Polski**, **Klient z UE** albo **Klient spoza UE**. Dla polskich firm wpisz 10-cyfrowy **Numer NIP** w pustym formularzu: Altera pobierze dane automatycznie. W każdej chwili możesz też kliknąć ikonę lupy **Wyszukaj** na końcu pola **Numer NIP** (dla Polski i UE).
+  </Step>
+  <Step title="Sprawdź adres, dane kontaktowe i identyfikator">
+    Zweryfikuj nazwę, adres, **Adres e-mail** (możesz podać kilka adresów oddzielonych przecinkiem, średnikiem lub spacją), telefon oraz opcjonalny **Zewnętrzny identyfikator**. Przy edycji istniejącego kontrahenta możesz zaznaczyć **Zaktualizuj e-mail na istniejących fakturach tego kontrahenta**.
+  </Step>
+  <Step title="Zapisz kartotekę">
+    Kliknij **Zapisz**.
+  </Step>
+</Steps>
+
+<Check>
+Zobaczysz komunikat `Pomyślnie dodano kontrahenta „...”.` (lub `Pomyślnie zapisano kontrahenta „...”.`). Kontrahent od razu pojawi się w podpowiedziach podczas wystawiania faktur sprzedaży i weryfikacji kosztów.
+</Check>
+
+## Firma w kartotece a osoba fizyczna na fakturze
+
+| Rodzaj kontrahenta | Gdzie go dodajesz | Czy trafia na listę zaufanych |
+| --- | --- | --- |
+| **Firma** (Polska, UE, poza UE) | W module **Kontrahenci** albo bezpośrednio przy wystawianiu faktury lub weryfikacji kosztu. | Tak, po uzupełnieniu nazwy, numeru podatkowego i kraju nadania. |
+| **Osoba fizyczna** | Bezpośrednio w formularzu faktury sprzedaży lub kosztowej, wybierając typ **Osoba fizyczna**. Kartoteka **Kontrahenci** służy do zapisywania podmiotów firmowych. | Nie. Przy fakturze kosztowej od osoby fizycznej dostępne jest wyłącznie **Zatwierdź jednorazowo**. |
+
+## Wyszukiwanie, ulubieni i szybkie akcje
+
+Na liście **Kontrahenci** możesz:
+
+- wyszukiwać kontrahentów po nazwie, NIP, adresie, adresie e-mail lub **Zewnętrznym identyfikatorze**,
+- filtrować listę po **Statusie zaufania** (**Aktywny** / **Brak**) i **Poziomie ryzyka** (**Niski**, **Średni**, **Wysoki**),
+- oznaczać częstych partnerów gwiazdką jako ulubionych (`Dodano „...” do ulubionych.`),
+- zaznaczyć wiersz i uruchomić szybkie akcje na pasku (albo w menu `⋯` w kartotece): **Wystaw fakturę**, **Zobacz sprzedaż**, **Zobacz koszty**, **Dodaj do zaufanych** oraz **Usuń** (do 50 kontrahentów naraz).
+
+## Rachunki bankowe, zaufany kontrahent i biała lista VAT
+
+Po zapisaniu kontrahenta na dole jego kartoteki pojawia się sekcja statusu zaufania (szczegóły weryfikacji na fakturach kosztowych opisuje osobny przewodnik [Weryfikacja kontrahenta i rachunku bankowego](/koszty/weryfikacja-kontrahenta)). Sam dostęp do modułu **Kontrahenci** pozwala otworzyć kartotekę, ale zapis zaufania wymaga uprawnienia **Ustawienia firmy** albo **Edycja danych dokumentów**.
+
+<Steps>
+  <Step title="Otwórz ustawienia zaufania">
+    W kartotece kontrahenta wybierz **Dodaj do zaufanych** (albo **Edytuj ustawienia**, jeśli kontrahent jest już zaufany).
+  </Step>
+  <Step title="Dodaj lub pobierz rachunki z białej listy VAT">
+    W sekcji **Numery kont bankowych** kliknij **Dodaj konto**, aby wpisać numer ręcznie, albo **Pobierz z białej listy**, aby automatycznie pobrać wszystkie rachunki widoczne dla tego NIP w wykazie podatników VAT.
+  </Step>
+  <Step title="Zweryfikuj status rachunku i zapisz">
+    Przy każdym polskim rachunku kliknij **Sprawdź**. Zobaczysz wynik z datą: `Rachunek jest na białej liście. Sprawdzono: ...` albo `Rachunku nie ma na białej liście. Sprawdzono: ...`. Ustaw **Poziom ryzyka**, opcjonalne **Domyślne ustawienia płatności** i zapisz.
+  </Step>
+</Steps>
+
+<Warning>
+Usunięcie kontrahenta z listy zaufanych (**Usuń z zaufanych**) jest operacją trwałą i wymaga podania **Powodu usunięcia** (co najmniej 10 znaków). Wszystkie zmiany rachunków i statusu zaufania sprawdzisz w oknie **Historia zmian** (**Historia zaufanego kontrahenta**).
+</Warning>
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Nie mogę wyszukać danych firmy po NIP">
+    Automatyczne wyszukiwanie po rejestrze działa dla regionów **Klient z Polski** i **Klient z UE**. Dla **Klienta spoza UE** uzupełnij dane ręcznie. Przy polskim NIP sprawdź, czy wpisałeś dokładnie 10 cyfr bez literówek.
+  </Accordion>
+  <Accordion title="Nie mogę dodać osoby fizycznej w module Kontrahenci">
+    Moduł **Kontrahenci** przechowuje dane firm. Osobę fizyczną wpisujesz bezpośrednio w formularzu faktury w **Sprzedaży** (wybierając typ **Osoba fizyczna**) lub na fakturze w **Kosztach**.
+  </Accordion>
+  <Accordion title="Nie znaleziono rachunków bankowych na białej liście dla tego kontrahenta.">
+    Kontrahent może nie być czynnym podatnikiem VAT, mieć siedzibę poza Polską albo nie zgłosić rachunku rozliczeniowego w rejestrze. Sprawdź NIP i zweryfikuj rachunek bezpośrednio z dostawcą przed przelewem.
+  </Accordion>
+  <Accordion title="Zmieniłem adres e-mail kontrahenta, ale stare faktury mają poprzedni adres">
+    Podczas edycji kartoteki zaznacz przed zapisaniem pole **Zaktualizuj e-mail na istniejących fakturach tego kontrahenta**.
+  </Accordion>
+  <Accordion title="Kontrahent już na liście zaufanych">
+    Akcja **Dodaj do zaufanych** na liście jest zablokowana, bo dostawca ma już status **Zaufany kontrahent**. Otwórz kartotekę kontrahenta i użyj **Edytuj ustawienia**, aby zmienić rachunki lub warunki płatności.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Jak weryfikować kontrahenta i rachunek bankowy na fakturze kosztowej?](/koszty/weryfikacja-kontrahenta)
+- [Jak wystawić pierwszą fakturę sprzedaży?](/faq/intro/first-invoice)
+- [Jak wygenerować paczkę przelewów?](/platnosci/paczki-przelewow)
+- [Jak zaprosić użytkownika i ustawić uprawnienia?](/start/uzytkownicy-i-uprawnienia)

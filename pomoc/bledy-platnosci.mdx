@@ -1,0 +1,89 @@
+---
+title: "Dlaczego bank odrzuca plik przelewów lub kod QR jest niedostępny?"
+description: "Sprawdź kodowanie ELIXIR, format ISO 20022, kwotę VAT przy częściowej płatności i dane potrzebne do kodu QR."
+---
+
+<Info>
+**Dla kogo:** osoby przygotowujące przelewy za koszty.<br />
+**Uprawnienie:** do kodu QR **Koszty** i **Edycja danych dokumentów**, do pliku **Płatności** i **Generowanie płatności**.<br />
+**Pakiet:** kod QR od Solo, pliki przelewów od Team ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** jeśli bank odrzucił plik, sprawdź, które przelewy przyjął, a potem porównaj format i kodowanie. Przy nieaktywnym kodzie QR zacznij od jednej faktury, jej waluty, rachunku odbiorcy i kwoty pozostałej do zapłaty.
+
+## Sprawdź sposób przygotowania przelewu
+
+<Tabs>
+  <Tab title="Plik ELIXIR">
+    <Steps>
+      <Step title="Sprawdź konto źródłowe">
+        W **Płatności → Do płatności** zaznacz dokumenty i wybierz **Utwórz płatność do kontrahenta**. W oknie **Zapłać** sprawdź pole **Z jakiego rachunku wykonać przelew**.
+      </Step>
+      <Step title="Dopasuj kodowanie">
+        Sprawdź, jakie kodowanie obsługuje wybrany w banku wariant importu. W polu **Kodowanie pliku ELIXIR** wybierz zgodny wariant UTF-8, ISO-8859-2 lub CP852. Wybór zapisuje się dla rachunku źródłowego i dotyczy wszystkich przelewów ELIXIR z tego rachunku.
+      </Step>
+      <Step title="Sprawdź wynik">
+        Po zmianie kodowania wygeneruj nowy plik. Jeśli korzystasz z kilku rachunków lub kodowań, sprawdź każdy plik osobno. Przed zatwierdzeniem w banku porównaj polskie znaki w nazwach odbiorców i tytułach.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Plik ISO 20022">
+    Przelewy zagraniczne i walutowe w formacie ISO 20022 trafiają do pliku XML w kodowaniu UTF-8. Zmiana kodowania ELIXIR nie wpłynie na ten plik.
+
+    W banku wybierz import odpowiedni dla przelewu i formatu XML. Jeśli bank wskazuje konkretny wiersz, sprawdź dane tego odbiorcy, IBAN i walutę. W Altera uzupełnij pola wskazane w sekcji **Brakujące dane odbiorcy**, jeśli się pojawi. Wygeneruj plik ponownie po poprawieniu danych.
+  </Tab>
+  <Tab title="Kod QR">
+    W **Koszty → Faktury** zaznacz jedną fakturę i wybierz **Kod QR płatności**. Jeśli akcja jest niedostępna, sprawdź kolejno:
+
+    - **Waluta.** Kod jest dostępny dla kosztu w PLN.
+    - **Rachunek odbiorcy.** Sprawdź, czy podano 26 cyfr albo polski IBAN z prefiksem PL i 26 cyframi. Porównaj cały numer z potwierdzonym rachunkiem odbiorcy.
+    - **Saldo.** Faktura opłacona, z zerowym saldem lub nadpłatą nie wymaga kolejnego przelewu. Przy częściowej płatności porównaj pozostałą kwotę z historią wpłat.
+    - **Przeliczenie waluty.** Jeśli brakuje kwoty w walucie faktury, sprawdź kurs i uzupełnij przeliczenie w [Rozrachunkach](/rozrachunki/przeglad). Samo wpisanie numeru rachunku nie usunie tej blokady.
+  </Tab>
+</Tabs>
+
+## Sprawdź VAT przy częściowej płatności MPP
+
+<Steps>
+  <Step title="Porównaj propozycję z historią wpłat">
+    Przy częściowo opłaconej fakturze z dodatnim VAT w PLN wybierz **Mechanizm podzielonej płatności** w formularzu ELIXIR. Pole **VAT w tym przelewie** pokazuje propozycję proporcjonalną. Sprawdź, ile VAT faktycznie zapłacono wcześniej.
+  </Step>
+  <Step title="Sprawdź górną granicę">
+    Wpisz kwotę z dokładnością do grosza. Kwota nie może przekraczać ani VAT na fakturze, ani wartości bieżącego przelewu. Jeśli na fakturze jest 230 zł VAT, a przelew wynosi 100 zł, limit w formularzu to 100 zł. Właściwa kwota zależy od poprzednich wpłat.
+  </Step>
+  <Step title="Potwierdź zero tylko po sprawdzeniu wpłat">
+    Jeśli cały VAT tej faktury został już opłacony, wpisz 0 i zaznacz **Potwierdzam, że VAT tej faktury został opłacony**. Pozostała kwota trafi do zwykłego przelewu. Puste pole przywraca wyliczenie proporcjonalne.
+  </Step>
+</Steps>
+
+<Warning>
+Po częściowym przyjęciu paczki przez bank nie importuj ponownie całego pliku. Porównaj przyjęte zlecenia z oryginalną listą. W **Płatności → Wygenerowane** wybierz **Utwórz ponownie** tylko dla odrzuconych pozycji, po sprawdzeniu, że w banku nie ma odpowiadających im zleceń.
+</Warning>
+
+<Check>
+Przed autoryzacją sprawdź w banku liczbę i sumę przelewów, rachunki, waluty, daty i podział VAT. Po realizacji porównaj operacje z historią rachunku. Samo wygenerowanie pliku lub zeskanowanie kodu nie potwierdza zapłaty.
+</Check>
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Nie udało się zapisać kodowania pliku ELIXIR. Spróbuj ponownie.">
+    Sprawdź wybrany rachunek źródłowy, wybierz kodowanie ponownie i poczekaj na zapis. Przed wygenerowaniem pliku odczytaj aktualny wybór.
+  </Accordion>
+  <Accordion title="Nie mogę zmienić kwoty VAT">
+    Sprawdź, czy przelew dotyczy częściowo rozliczonej faktury z VAT w PLN i czy nadal pozostało saldo do zapłaty. Jeśli saldo zmieniło się w trakcie pracy, otwórz płatność ponownie i porównaj kwoty.
+  </Accordion>
+  <Accordion title="Bank odrzuca plik mimo zgodnego kodowania">
+    Sprawdź format importu w banku i odczytaj pierwszy wskazany błąd. Jeśli problem wraca, zapisz nazwę banku, format, kodowanie, numer odrzuconej pozycji i treść komunikatu. Nie poprawiaj zawartości pliku w edytorze tekstu.
+  </Accordion>
+  <Accordion title="Nie mogę utworzyć płatności do kontrahenta">
+    Sprawdź, czy firma ma dostępny rachunek źródłowy i czy zaznaczenie obejmuje najwyżej 50 dokumentów. Jeśli brakuje samej akcji, sprawdź pakiet i uprawnienie **Generowanie płatności**.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Przygotuj przelew za koszt](/faq/modules/payments)
+- [Wyjaśnij różnicę w rozrachunkach](/pomoc/bledy-banku-i-rozrachunkow)
+- [Sprawdź, dlaczego akcja jest zablokowana](/pomoc/przycisk-zablokowany)

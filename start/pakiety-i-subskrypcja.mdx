@@ -1,0 +1,78 @@
+---
+title: "Który pakiet wybrać i kto opłaca subskrypcję?"
+description: "Porównaj Solo, Team i Business. Sprawdź, co zmieni przyjęcie zaproszenia od biura rachunkowego."
+---
+
+<Info>
+**Dla kogo:** właściciel firmy i osoby sprawdzające dostęp do funkcji.<br />
+**Uprawnienie:** **Ustawienia firmy** do sprawdzenia subskrypcji. Zaproszenie od biura przyjmuje właściciel konta firmy.<br />
+**Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** jeśli chcesz podłączyć bank, wystarczy Solo. Jeśli chcesz rozliczać transakcje z fakturami lub tworzyć pliki przelewów, wybierz co najmniej Team. Do automatycznego rozliczania potrzebujesz Business. W każdym pakiecie możesz zaprosić dowolną liczbę osób.
+
+## Porównaj pakiety
+
+| Funkcja | Solo | Team | Business |
+| --- | --- | --- | --- |
+| Użytkownicy firmy i księgowi | bez limitu | bez limitu | bez limitu |
+| Faktury sprzedażowe, KSeF i odczyt kosztów (OCR) | tak | tak | tak |
+| Projekty, Pliki, eksporty i integracje księgowe | tak | tak | tak |
+| Kategorie kosztów | jeden poziom | dwa poziomy | dwa poziomy |
+| Open Banking i synchronizacja transakcji | tak | tak | tak |
+| Eksport wyciągów MT940, CSV i PDF | tak | tak | tak |
+| Kod QR do przelewu | tak | tak | tak |
+| e-Obieg dokumentów i akceptacja wieloetapowa | nie | tak | tak |
+| Pliki przelewów do banku | nie | tak | tak |
+| Rozrachunki z ręcznym potwierdzaniem dopasowań | nie | tak | tak |
+| Reguły e-Obiegu i automatycznego przypisywania kosztów | nie | nie | tak |
+| Automatyczne rozliczanie i ponawianie prób | nie | nie | tak |
+| Automatyczna klasyfikacja w module Pliki | nie | nie | tak |
+| OpenAPI | nie | nie | tak |
+| Dziennik zdarzeń | nie | nie | tylko właściciel |
+
+## Sprawdź pakiet i płatnika
+
+<Steps>
+  <Step title="Wybierz firmę">
+    Otwórz **Ustawienia → Subskrypcje → Aplikacja**. Sprawdź pakiet tej firmy i wykorzystanie usług. Liczba użytkowników jest nieograniczona, ale OCR i połączenia bankowe mogą mieć własne limity.
+  </Step>
+  <Step title="Przeczytaj zaproszenie od biura">
+    Jeśli masz zaproszenie, przejdź do **Ustawienia → Firma → Moje biuro**. Sprawdź nazwę biura, firmę, pakiet i informację o finansowaniu.
+  </Step>
+  <Step title="Ustal, kto zapłaci po przyjęciu">
+    - Jeśli zaproszenie dotyczy tylko dostępu do firmy, płatnik pozostaje ten sam. Jeżeli firma sama opłaca pakiet, nadal będzie za niego płaciła.
+    - Przy oznaczeniu **Opłaca biuro** przeczytaj, czy biuro już finansuje pakiet, czy zacznie go opłacać po przyjęciu zaproszenia.
+
+    Gdy warunki się zgadzają, właściciel może wybrać **Przyjmij zaproszenie**.
+  </Step>
+</Steps>
+
+<Warning>
+Jeśli zaproszenie przewiduje przejęcie finansowania przez biuro i zakończenie własnej subskrypcji, po akceptacji wygasną też otwarte płatności za zmianę pakietu. Przed decyzją porównaj oba pakiety w tabeli.
+</Warning>
+
+<Check>
+Znasz pakiet aktywnej firmy, wiesz, kto go opłaca, i możesz wskazać funkcje potrzebne zespołowi. Jeśli pakiet finansuje biuro, uzgodnij z nim ewentualną zmianę.
+</Check>
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Mam Solo i widzę transakcje, ale nie mogę ich rozliczyć">
+    Solo pozwala pobierać dane bankowe i generować wyciągi. Moduł **Rozrachunki** jest dostępny od Team. Sprawdź też uprawnienia użytkownika w tej firmie.
+  </Accordion>
+  <Accordion title="Mam Business i nie mogę otworzyć dziennika">
+    Tylko właściciel firmy może przeglądać wpisy w **Ustawienia → Firma → Dziennik zdarzeń**. Samo uprawnienie **Ustawienia firmy** nie wystarczy.
+  </Accordion>
+  <Accordion title="Biuro opłaca pakiet, ale nie mogę podłączyć banku">
+    Zapytaj właściciela lub administratora biura o pozwolenie na pokrycie kosztów połączenia. Potem osoba upoważniona przez firmę udziela zgody w banku.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Sprawdź pierwsze ustawienia firmy](/start/pierwsze-ustawienia-firmy)
+- [Nadaj uprawnienia użytkownikom](/start/uzytkownicy-i-uprawnienia)
+- [Rozlicz transakcje z fakturami](/rozrachunki/przeglad)

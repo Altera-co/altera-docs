@@ -1,0 +1,113 @@
+---
+title: "Jak akceptować, zwracać i komentować koszty w e-Obiegu?"
+description: "Sprawdź uprawnienia etapów e-Obiegu, zaakceptuj lub zwróć fakturę, dodaj komentarz i przejrzyj zakładkę Historia."
+---
+
+<Info>
+**Dla kogo:** osoby opisujące faktury kosztowe, weryfikujące zasadność wydatków i akceptujące płatności.<br />
+**Uprawnienie:** **Koszty** (plus **Podgląd faktur dodanych przez innych użytkowników** dla dokumentów innych osób). Na poszczególnych etapach e-Obiegu potrzebujesz osobnych uprawnień: **Edycja danych dokumentów** (**Opis faktury**), **Akceptowanie kosztu (weryfikacja)** (**Akceptacja kosztu**) oraz **Akceptowanie kosztu do płatności** z odpowiednim limitem kwotowym (**Akceptacja płatności**). Zakładka **Komentarze** wymaga uprawnienia **Wiadomości**.<br />
+**Pakiet:** **e-Obieg** działa w pakietach Team i Business (dodatkowe **Zasady** wymagają pakietu Business). Zakładki **Komentarze** i **Historia** (na telefonie i w starszym układzie: **Historia zmian**) działają od pakietu Solo ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** po otwarciu faktury kosztowej pracujesz w trzech osobnych zakładkach: w **e-Obieg** akceptujesz lub zwracasz dokument na właściwym etapie, w **Komentarze** prowadzisz wątek wiadomości podpięty pod fakturę, a w **Historia** (na telefonie **Historia zmian**) sprawdzasz kto i kiedy zmienił dane dokumentu.
+
+<Frame caption="Zakładka e-Obieg (1) na fakturze kosztowej: bieżący etap, historia i przyciski decyzji.">
+  <img src="/images/v3/expenses/detail-995001-eobieg-desktop.webp" alt="Zakładka e-Obieg na szczegółach faktury kosztowej" />
+</Frame>
+
+## Jakie uprawnienie odpowiada za który etap?
+
+| Etap e-Obiegu | Przycisk decyzji | Wymagane uprawnienie |
+| --- | --- | --- |
+| **Opis faktury** | **Opisz fakturę** | **Edycja danych dokumentów** |
+| **Akceptacja kosztu** | **Zaakceptuj koszt** | **Akceptowanie kosztu (weryfikacja)** |
+| **Akceptacja płatności** | **Zaakceptuj do płatności** | **Akceptowanie kosztu do płatności** + limit kwotowy w ustawieniach e-Obiegu |
+| Dodatkowe sprawdzenie (reguła w pakiecie Business) | **Potwierdź sprawdzenie** | Przypisanie do sprawdzenia wynikające z zasady w e-Obiegu |
+
+Uprawnienia **Akceptowanie kosztu (weryfikacja)** i **Akceptowanie kosztu do płatności** są całkowicie niezależne. Osoba z uprawnieniem do weryfikacji nie zatwierdzi płatności, jeśli nie ma drugiego uprawnienia i wystarczającego limitu w **Ustawienia → Koszty → e-Obieg dokumentów → Limity i ścieżki**.
+
+## Jak sprawdzić i zaakceptować koszt?
+
+<Steps>
+  <Step title="Otwórz koszt i zweryfikuj dokument">
+    W **Koszty → Faktury** kliknij wiersz. W zakładce **Podgląd faktury** (lub **Podgląd FA(3)** dla faktur z KSeF) porównaj sprzedawcę, kwoty, rachunek i [kategorię kosztu](/koszty/kategorie-i-projekty). Jeśli zmieniasz dane na formularzu, najpierw je zapisz (`Przed wykonaniem akcji należy zapisać zmiany.`).
+  </Step>
+  <Step title="Przejdź do zakładki e-Obieg">
+    Sprawdź bieżący etap, przypisaną osobę (**Osoba odpowiedzialna**) oraz ewentualne blokady lub dodatkowe sprawdzenia. W starszym widoku e-Obiegu dostępny jest także skrót **Przypisz do mnie**.
+  </Step>
+  <Step title="Opcjonalnie dopisz komentarz do decyzji">
+    Wpisz notatkę w polu **Komentarz**. Jeśli chcesz zapisać samą notatkę bez zmiany etapu, kliknij **Skomentuj**. Jeśli od razu klikniesz przycisk akceptacji lub zwrotu, komentarz zostanie dołączony do decyzji.
+  </Step>
+  <Step title="Zatwierdź etap">
+    Kliknij **Opisz fakturę**, **Zaakceptuj koszt**, **Zaakceptuj do płatności** (na telefonie w nowym obiegu także **Zaakceptuj płatność**) albo **Potwierdź sprawdzenie**. Po zakończeniu wszystkich etapów status zmieni się na **Zakończony**.
+  </Step>
+</Steps>
+
+<Check>
+Decyzja pojawia się od razu w sekcji **Historia i komentarze** (w starszym widoku **Historia e-Obiegu**) z nazwiskiem osoby, datą, godziną oraz treścią komentarza. W widoku listy możesz też masowo akceptować faktury na tym samym etapie.
+</Check>
+
+<Warning>
+Status **Zakończony** w e-Obiegu nie oznacza wykonania przelewu ani opłacenia faktury. Aby opłacić zaakceptowany koszt, użyj [kodu QR](/platnosci/kody-qr) albo przygotuj [paczkę przelewów](/platnosci/paczki-przelewow).
+</Warning>
+
+## Zwrócenie w e-Obiegu a odrzucenie kosztu
+
+Te dwie akcje służą do różnych celów:
+
+| Akcja | Gdzie jest | Co robi |
+| --- | --- | --- |
+| **Zwróć** / **Zwróć do poprzedniego etapu** | Zakładka **e-Obieg** w szczegółach kosztu | Cofa dokument o jeden etap w obiegu (na przykład z **Akceptacja płatności** do **Akceptacja kosztu** lub **Opis faktury**), gdy brakuje danych lub opisu. W oknie **Zwrócić fakturę?** wpisujesz **Powód zwrotu**. |
+| **Odrzuć** | Pasek akcji na liście **Koszty → Faktury** lub w szczegółach kosztu | Wycofuje dokument z obiegu do zakładki **Odrzucone** z zapisanym **Powodem odrzucenia** (na przykład gdy faktura jest duplikatem albo dotyczy innej firmy). Możesz ją później przywrócić przyciskiem **Odzyskaj** ([instrukcja](/faq/howto/reject-cost)). |
+
+Nie możesz cofnąć faktury, gdy znajduje się na pierwszym etapie obiegu (`To pierwszy etap obiegu. Nie można cofnąć faktury do wcześniejszego etapu.`).
+
+## Komentarz w e-Obiegu a zakładka Komentarze
+
+<Tabs>
+  <Tab title="Komentarz w zakładce e-Obieg">
+    Służy do krótkich adnotacji bezpośrednio przy decyzji obiegu. Wpisujesz treść w polu **Komentarz** i klikasz **Skomentuj** (albo zatwierdzasz etap). Wpis trafia do sekcji **Historia i komentarze** (w starszym widoku **Historia e-Obiegu**).
+  </Tab>
+  <Tab title="Zakładka Komentarze (Wiadomości)">
+    Otwiera pełny wątek konwersacji przypięty do faktury (dostępny też w module [Wiadomości → Dokumenty](/wiadomosci/przeglad)), z obsługą załączników i powiadomień dla zespołu oraz księgowości. Wymaga uprawnienia **Wiadomości**.
+  </Tab>
+</Tabs>
+
+## Jak sprawdzić zakładkę Historia?
+
+W szczegółach kosztu otwórz zakładkę **Historia** (na telefonie i w starszym układzie pionowym: **Historia zmian**).
+
+- Zobaczysz chronologiczną listę wszystkich edycji dokumentu: kto i kiedy zmienił kontrahenta, kwoty, stawki VAT, kategorię kosztu, projekt, numer rachunku lub status płatności.
+- Możesz kliknąć wcześniejszy wpis, aby podejrzeć stan faktury z tego momentu w trybie podglądu historycznego.
+- Same decyzje akceptacji, zwrotów i zmian osoby odpowiedzialnej sprawdzisz w sekcji **Historia i komentarze** (w starszym widoku **Historia e-Obiegu**) w zakładce **e-Obieg**.
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Kwota faktury przekracza Twój limit akceptacji płatności. Poproś o akceptację osobę z wyższym limitem.">
+    Twój limit w **Ustawienia → Koszty → e-Obieg dokumentów → Limity i ścieżki** jest niższy niż kwota brutto dokumentu (w PLN). Przekaż akceptację osobie z wyższym limitem albo bez ograniczeń kwotowych.
+  </Accordion>
+  <Accordion title="Nie masz ustawionego limitu akceptacji płatności. Poproś administratora firmy o ustawienie limitu.">
+    Masz uprawnienie **Akceptowanie kosztu do płatności**, ale w konfiguracji e-Obiegu ustawiono dla Ciebie **Brak uprawnienia kwotowego**. Administrator musi przypisać limit w ustawieniach e-Obiegu.
+  </Accordion>
+  <Accordion title="Twoja akceptacja jest już zapisana w tym etapie.">
+    Ten etap wymaga akceptacji więcej niż jednej osoby (zasada wielu akceptujących). Twój głos został już zapisany, a dokument czeka na kolejną uprawnioną osobę.
+  </Accordion>
+  <Accordion title="Przed wykonaniem akcji należy zapisać zmiany.">
+    Edytowałeś pola faktury i nie zapisałeś zmian. Kliknij **Zapisz** (przycisk **Zatwierdź** pojawia się wyłącznie przy wybranych błędach walidacji dokumentu), a następnie wykonaj akcję w zakładce **e-Obieg**.
+  </Accordion>
+  <Accordion title="Nie możesz zaakceptować faktury w której nie ustawiono kategorii kosztu.">
+    Uzupełnij **Kategorię kosztu** (lub **Kategorię I poziomu**), zapisz fakturę i wróć do zakładki **e-Obieg**.
+  </Accordion>
+  <Accordion title="Brakuje wystarczającej liczby uprawnionych osób. Sprawdź uprawnienia, dostęp i limity w ustawieniach firmy.">
+    Dla bieżącego etapu albo zasady nie ma wystarczającej liczby aktywnych użytkowników z właściwym uprawnieniem i limitem kwotowym. Administrator musi poprawić uprawnienia w **Ustawienia → Firma → Użytkownicy** lub limity w **Ustawienia → Koszty → e-Obieg dokumentów**.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Jak skonfigurować e-Obieg kosztów?](/faq/howto/eobieg)
+- [Jak odrzucić koszt i przywrócić go do pracy?](/faq/howto/reject-cost)
+- [Jak korzystać z modułu Wiadomości?](/wiadomosci/przeglad)
+- [Jak przygotować paczkę przelewów?](/platnosci/paczki-przelewow)

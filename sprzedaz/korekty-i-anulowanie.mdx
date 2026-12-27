@@ -1,0 +1,97 @@
+---
+title: "Kiedy edytować szkic, kiedy wystawić korektę, a kiedy usunąć fakturę?"
+description: "Sprawdź, kiedy poprawisz fakturę sprzedaży bezpośrednio, kiedy wymaga korekty i jak działają blokady KSeF oraz offline24."
+---
+
+<Info>
+**Dla kogo:** osoby wystawiające, poprawiające i korygujące faktury sprzedaży.<br />
+**Uprawnienie:** **Sprzedaż** oraz **Wystawianie faktury**.<br />
+**Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** w Altera nie ma osobnego przycisku „Anuluj fakturę”. Szkic możesz dowolnie edytować lub usunąć. Po wystawieniu i przyjęciu w KSeF (**ZAAKCEPTOWANA**) albo po pobraniu potwierdzenia w trybie offline24 edycja i usunięcie są zablokowane, a jedyną drogą zmiany danych jest **Wystaw fakturę korygującą**.
+
+## Którą akcję wybrać?
+
+| Stan faktury | Edytuj | Usuń | Wystaw fakturę korygującą |
+| --- | --- | --- | --- |
+| **SZKIC** (zakładka **Szkice**) | tak | tak (trwale usuwa szkic) | nie |
+| **WYSTAWIONA** lub **WYSŁANA**, bez KSeF i bez blokad | tak, jeśli brak powiązanych faktur i blokady tylko do odczytu | tak (w firmach z obsługą księgową z podaniem powodu) | tak, po zmianie statusu na **WYSŁANA** |
+| **KSeF: OCZEKUJE NA WYSŁANIE** (offline24), przed pobraniem dokumentu dla nabywcy | tak, jeśli brak innych blokad | tak, jeśli brak innych blokad | po wysyłce do nabywcy i zakończeniu obsługi w KSeF |
+| **KSeF: OCZEKUJE NA WYSŁANIE** (offline24), po pobraniu lub wysłaniu potwierdzenia transakcji / wizualizacji OFFLINE | nie (treść zablokowana tylko do odczytu) | nie | po przyjęciu w KSeF |
+| **KSeF: PRZETWARZANA** | nie (trwa wysyłka) | nie (trwa wysyłka) | nie, poczekaj na wynik wysyłki |
+| **KSeF: ZAAKCEPTOWANA** | nie | nie | tak (wymaga statusu **WYSŁANA**) |
+| **KSeF: ODRZUCONA** lub **BŁĄD** | tak, o ile wcześniej nie utrwalono XML w trybie offline24 | tak, o ile nie jest tylko do odczytu | nie, najpierw popraw dane lub wyjaśnij błąd KSeF |
+
+## Kiedy wystarczy edycja lub usunięcie?
+
+<Steps>
+  <Step title="Szkice poprawiaj lub usuwaj od razu">
+    W **Sprzedaż → Szkice** kliknij wiersz i zmień dowolne pole. Aby usunąć niepotrzebny szkic, wybierz **Usuń** i potwierdź przyciskiem **Usuń szkic** w oknie **Czy na pewno chcesz usunąć szkic?**. Szkic zostaje usunięty trwale i nie trafia do KSeF.
+  </Step>
+  <Step title="Sprawdź blokady na fakturze wystawionej">
+    Na fakturze w zakładce **Faktury** sprawdź **KSeF: Status** oraz czy dokument ma powiązane faktury (na przykład korektę lub fakturę końcową). Jeśli faktura nie weszła w status **PRZETWARZANA** ani **ZAAKCEPTOWANA**, nie ma powiązań i nie została zablokowana w trybie offline24, możesz użyć **Edytuj** albo **Usuń**.
+  </Step>
+  <Step title="Podaj powód przy usuwaniu faktury wystawionej">
+    W oknie **Czy na pewno chcesz usunąć fakturę?** potwierdź przyciskiem **Usuń fakturę**. Jeśli Twoja firma korzysta z obsługi biura rachunkowego w Altera, wpisz **Powód usunięcia** (co najmniej 3 słowa). Usunięta faktura trafi do zakładki **Sprzedaż → Usunięte** wraz z zapisanym powodem.
+  </Step>
+</Steps>
+
+<Check>
+Po usunięciu szkicu zobaczysz komunikat `Szkic został odrzucony.`. Po usunięciu wystawionej faktury z podglądu zobaczysz komunikat `Faktura „...” została usunięta.`, a przy usuwaniu z listy `Pomyślnie usunięto fakturę.`.
+</Check>
+
+## Kiedy musisz wystawić korektę?
+
+Fakturę korygującą (**KORYGUJĄCA**) wystawiasz zawsze wtedy, gdy:
+
+- faktura ma status KSeF **ZAAKCEPTOWANA**,
+- faktura została już przekazana klientowi i chcesz zmienić kwoty, ilość, ceny, stawkę VAT, jednostkę lub opis,
+- chcesz poprawić błędny **NIP nabywcy** (w Altera podpowiedź przy polu NIP przypomina: `W celu zmiany numeru NIP wymagane jest wystawienie korekty do zera oraz wystawienie nowej faktury dla właściwego kontrahenta.`).
+
+<Steps>
+  <Step title="Upewnij się, że faktura pierwotna ma status WYSŁANA">
+    Altera wymaga wysłania faktury pierwotnej przed powiązaniem jej z korektą. Jeśli dokument ma status **WYSTAWIONA**, najpierw użyj **Wyślij**.
+  </Step>
+  <Step title="Uruchom korektę z dokumentu pierwotnego">
+    Otwórz fakturę i wybierz **Więcej akcji → Wystaw fakturę korygującą**. Jeśli korygujesz fakturę zaliczkową, tę samą opcję znajdziesz w jej menu akcji (główna akcja powiązania na zaliczce tworzy fakturę końcową).
+  </Step>
+  <Step title="Popraw pozycje, wpisz powód i wystaw">
+    Zmień dane po prawej stronie w sekcji **Pozycje faktury**, uzupełnij **Powód korekty**, porównaj **Przed korektą**, **Po korekcie** oraz **Różnicę** i wystaw dokument. Szczegółową instrukcję ze zrzutami znajdziesz w przewodniku [Jak wystawić fakturę korygującą?](/faq/howto/correction).
+  </Step>
+</Steps>
+
+<Warning>
+W trybie offline24 (status KSeF **OCZEKUJE NA WYSŁANIE**) pobranie lub wysłanie dokumentu **Potwierdzenie transakcji (domyślne)** albo **Wizualizacja OFFLINE (2 QR: OFFLINE + CERTYFIKAT)** utrwala źródłowy plik XML. Przed pobraniem zaznaczasz zgodę `Potwierdzam, że pobranie lub wysłanie zablokuje edycję treści faktury.` Od tej chwili faktura jest tylko do odczytu, nawet jeśli KSeF ją później odrzuci.
+</Warning>
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Nie można edytować po przyjęciu w KSeF. / Nie można usunąć faktury po przyjęciu w KSeF.">
+    Dokument ma status **ZAAKCEPTOWANA** w KSeF. Nie da się go już zmienić ani usunąć. Wybierz **Wystaw fakturę korygującą** (jeśli faktura ma status **WYSŁANA**).
+  </Accordion>
+  <Accordion title="Nie można edytować podczas wysyłki do KSeF. / Nie można usunąć faktury podczas wysyłki do KSeF.">
+    Dokument ma status **PRZETWARZANA**. Poczekaj na wynik wysyłki i odśwież podgląd faktury zamiast ponawiać wysyłkę.
+  </Accordion>
+  <Accordion title="Ta faktura została już potwierdzona i zablokowana. Jeśli chcesz wprowadzić jakieś zmiany skontaktuj się z wsparciem Altera.">
+    Dokument jest tylko do odczytu, na przykład po pobraniu lub wysłaniu potwierdzenia transakcji / wizualizacji OFFLINE w trybie offline24 albo po zablokowaniu okresu. Po przyjęciu faktury w KSeF wystaw korektę, a w pozostałych przypadkach skontaktuj się ze wsparciem lub księgowością.
+  </Accordion>
+  <Accordion title="Przed powiązaniem musisz wysłać fakturę pierwotną">
+    Akcja **Wystaw fakturę korygującą** wymaga statusu **WYSŁANA** na dokumencie pierwotnym. Najpierw użyj **Wyślij**, a potem ponownie uruchom korektę.
+  </Accordion>
+  <Accordion title="Nie możesz edytować tej faktury, ponieważ istnieją faktury powiązane do tej faktury pierwotnej">
+    Z fakturą powiązano już inny dokument, na przykład korektę lub fakturę końcową. Z tego samego powodu usunięcie zwróci komunikat `Nie możesz usunąć tej faktury, ponieważ są z nią powiązane inne faktury.`. Otwórz powiązane dokumenty i kolejną korektę wystaw do ostatniego dokumentu w łańcuchu.
+  </Accordion>
+  <Accordion title="Nie możesz wystawić drugiej faktury powiązanej do tej samej faktury pierwotnej">
+    Faktura ma już przypisaną korektę. Kolejną zmianę wystaw jako korektę do ostatniej wystawionej korekty.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Jak wystawić fakturę korygującą? (instrukcja ze zrzutami)](/faq/howto/correction)
+- [Jak wysłać fakturę i sprawdzić jej status w KSeF?](/ksef/invoices)
+- [Jak wyjaśnić błąd KSeF?](/pomoc/bledy-ksef)
+- [Co oznaczają statusy w Altera?](/pomoc/slownik-statusow)
