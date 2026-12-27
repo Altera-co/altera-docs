@@ -1,0 +1,38 @@
+{
+  "id": "vid-20",
+  "version": "v1",
+  "title": "Sprzedaż: Szkice, Reguły cykliczne i katalog produktów",
+  "persona": "owner",
+  "theme": "company",
+  "layout": "desktop",
+  "route": "/c/:companyUsername/sales",
+  "startWaitMs": 2600,
+  "beats": [
+    {
+      "title": "Przejdź do zakładki Szkice w module Sprzedaż",
+      "action": "click-text",
+      "target": "Szkice",
+      "zoom": 1.14,
+      "holdMs": 2000
+    },
+    {
+      "title": "Otwórz zakładkę Reguły cykliczne na liście sprzedaży",
+      "action": "click-text",
+      "target": "Reguły cykliczne",
+      "zoom": 1.14,
+      "holdMs": 2100
+    },
+    {
+      "title": "Przejdź do ustawień katalogu produktów",
+      "action": "route",
+      "route": "/c/:companyUsername/settings/sales/products",
+      "holdMs": 2200
+    },
+    {
+      "title": "Przejdź do kategorii produktów do raportowania sprzedaży",
+      "action": "route",
+      "route": "/c/:companyUsername/settings/sales/product-categories",
+      "holdMs": 2200
+    }
+  ]
+}

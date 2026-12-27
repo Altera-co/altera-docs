@@ -1,0 +1,68 @@
+{
+  "persona": "owner",
+  "theme": "company",
+  "shots": [
+    {
+      "id": "start/appearance-desktop",
+      "route": "/c/:companyUsername/dashboard",
+      "viewport": "desktop",
+      "waitMs": 2200,
+      "steps": [
+        { "action": "click-text", "target": "Wygląd", "exact": true, "waitMs": 900 }
+      ],
+      "annotations": [],
+      "dimOutside": false
+    },
+    {
+      "id": "settings/account-management-desktop",
+      "route": "/settings/general/account-management",
+      "viewport": "desktop",
+      "waitMs": 2000,
+      "annotations": [],
+      "dimOutside": false
+    },
+    {
+      "id": "settings/user-info-desktop",
+      "route": "/settings/general/user-info",
+      "viewport": "desktop",
+      "waitMs": 2000,
+      "annotations": [],
+      "dimOutside": false
+    },
+    {
+      "id": "sales/products-desktop",
+      "route": "/c/:companyUsername/settings/sales/products",
+      "viewport": "desktop",
+      "waitMs": 2000,
+      "annotations": [],
+      "dimOutside": false
+    },
+    {
+      "id": "sales/product-categories-desktop",
+      "route": "/c/:companyUsername/settings/sales/product-categories",
+      "viewport": "desktop",
+      "waitMs": 2000,
+      "annotations": [],
+      "dimOutside": false
+    },
+    {
+      "id": "payments/add-manual-desktop",
+      "route": "/c/:companyUsername/payments",
+      "viewport": "desktop",
+      "waitMs": 2000,
+      "steps": [
+        { "action": "click-text", "target": "Dodaj płatność", "exact": true, "waitMs": 1000 }
+      ],
+      "annotations": [],
+      "dimOutside": false
+    },
+    {
+      "id": "finances/accounting-desktop",
+      "route": "/c/:companyUsername/finances/accounting",
+      "viewport": "desktop",
+      "waitMs": 2200,
+      "annotations": [],
+      "dimOutside": false
+    }
+  ]
+}

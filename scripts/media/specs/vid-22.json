@@ -1,0 +1,43 @@
+{
+  "id": "vid-22",
+  "version": "v1",
+  "title": "Płatności: Dodaj płatność ręcznie i Wygenerowane",
+  "persona": "owner",
+  "theme": "company",
+  "layout": "desktop",
+  "route": "/c/:companyUsername/payments",
+  "startWaitMs": 2600,
+  "beats": [
+    {
+      "title": "Otwórz listę płatności w zakładce Do płatności",
+      "action": "hold",
+      "target": "Do płatności",
+      "exact": true,
+      "zoom": 1.14,
+      "holdMs": 1900
+    },
+    {
+      "title": "Otwórz okno Dodaj płatność do importu pliku XLSX",
+      "action": "click-text",
+      "target": "Dodaj płatność",
+      "exact": true,
+      "zoom": 1.16,
+      "holdMs": 2500
+    },
+    {
+      "title": "Zamknij okno importu klawiszem Esc",
+      "action": "key",
+      "key": "Escape",
+      "hud": "Esc",
+      "holdMs": 1400
+    },
+    {
+      "title": "Przejdź do zakładki Wygenerowane, aby sprawdzić paczki",
+      "action": "click-text",
+      "target": "Wygenerowane",
+      "exact": true,
+      "zoom": 1.14,
+      "holdMs": 2200
+    }
+  ]
+}

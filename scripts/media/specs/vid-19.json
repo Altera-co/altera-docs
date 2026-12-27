@@ -1,0 +1,50 @@
+{
+  "id": "vid-19",
+  "version": "v1",
+  "title": "Wygląd, język i ustawienia konta",
+  "persona": "owner",
+  "theme": "company",
+  "layout": "desktop",
+  "route": "/c/:companyUsername/dashboard",
+  "startWaitMs": 2600,
+  "beats": [
+    {
+      "title": "Otwórz menu Wygląd w dolnej części nawigacji",
+      "action": "click-text",
+      "target": "Wygląd",
+      "exact": true,
+      "zoom": 1.15,
+      "holdMs": 2400
+    },
+    {
+      "title": "Rozwiń Więcej motywów, aby zobaczyć dostępne warianty",
+      "action": "click-text",
+      "target": "Więcej motywów",
+      "exact": true,
+      "zoom": 1.18,
+      "holdMs": 2200
+    },
+    {
+      "title": "Zamknij menu Wygląd klawiszem Esc",
+      "action": "key",
+      "key": "Escape",
+      "hud": "Esc",
+      "holdMs": 1400
+    },
+    {
+      "title": "Otwórz menu Język i sprawdź dostępne języki",
+      "action": "click-text",
+      "target": "Język",
+      "exact": true,
+      "zoom": 1.15,
+      "holdMs": 2000
+    },
+    {
+      "title": "Zamknij menu języka klawiszem Esc",
+      "action": "key",
+      "key": "Escape",
+      "hud": "Esc",
+      "holdMs": 1400
+    }
+  ]
+}
