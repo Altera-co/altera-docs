@@ -1,0 +1,102 @@
+---
+title: "Jak zarządzać rozliczeniami, częściowymi wpłatami i kompensatami na fakturze kosztowej?"
+description: "Dodaj częściową wpłatę, kompensatę lub korektę kwoty do zapłaty na koszcie, sprawdź źródło rozliczenia i dowiedz się, kiedy blokowana jest ręczna zmiana statusu."
+---
+
+<Info>
+**Dla kogo:** osoby kontrolujące płatności za faktury kosztowe, księgowość oraz właściciele firm.<br />
+**Uprawnienie:** **Koszty** do podglądu rozliczeń. Dodawanie i usuwanie ręcznych wpłat oraz kompensat, a także edycja dodatkowych rozliczeń na fakturze, wymaga uprawnienia **Edycja danych dokumentów**.<br />
+**Pakiet:** rozliczenia bezpośrednio na fakturze działają w pakietach Solo, Team i Business. Automatyczne dopasowania z banku wymagają modułu **Rozrachunki** w pakietach Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** na szczegółach faktury kosztowej sekcja **Rozliczenia i płatności** zbiera w jednym miejscu kwotę brutto, dodatkowe korekty kwoty do zapłaty (obciążenia i odliczenia) oraz listę wszystkich wpłat, kompensat i zwrotów. Gdy płatność pochodzi z banku lub została ujęta w KSeF, Altera chroni ją przed przypadkowym usunięciem na dokumencie.
+
+## Z czego składa się sekcja Rozliczenia i płatności?
+
+Po otwarciu faktury w **Koszty → Faktury** w sekcji **Rozliczenia i płatności** widzisz:
+
+- **Podsumowanie salda:** **Wartość faktury brutto**, **Do zapłaty wg faktury**, **Razem zapłacono / skompensowano** oraz **Pozostało do zapłaty** (lub **Nadpłata** / **Nadpłata wg faktury**).
+- **Dodatkowe rozliczenia na fakturze:** obciążenia zwiększające kwotę do zapłaty oraz odliczenia zmniejszające kwotę do zapłaty (np. rozliczenie wcześniejszej nadpłaty, kaucji albo salda z poprzedniego okresu).
+- **Wpłaty i kompensaty:** lista wszystkich zarejestrowanych zdarzeń zmniejszających pozostałą kwotę do zapłaty wraz z ich źródłem, datą i opisem.
+
+## Jak dodać częściową wpłatę lub kompensatę?
+
+<Steps>
+  <Step title="Otwórz sekcję Rozliczenia i płatności">
+    W **Koszty → Faktury** otwórz wybrany dokument i przewiń do karty **Rozliczenia i płatności**.
+  </Step>
+  <Step title="Kliknij Dodaj wpłatę lub kompensatę">
+    W części **Wpłaty i kompensaty** kliknij **Dodaj wpłatę lub kompensatę**.
+  </Step>
+  <Step title="Wybierz rodzaj i wpisz kwotę">
+    Wskaż rodzaj wpisu: **Wpłata** albo **Kompensata**. W polu **Kwota** wpisz faktycznie rozliczoną część kwoty lub użyj skrótu **Cała pozostała kwota**.
+  </Step>
+  <Step title="Uzupełnij datę, metodę i opis">
+    Ustaw **Data rozliczenia**, dla wpłaty wybierz **Metoda płatności** i opcjonalnie wpisz **Dokument lub opis** (np. numer faktury sprzedaży użytej do kompensaty). Zapisz wpis.
+  </Step>
+</Steps>
+
+<Check>
+Zobaczysz komunikat o zapisaniu wpisu rozliczenia, a pole **Pozostało do zapłaty** oraz status płatności faktury przeliczą się od razu. Przy niepełnym rozliczeniu dokument otrzymuje status częściowo opłacony.
+</Check>
+
+## Jak dodać obciążenie lub odliczenie do kwoty do zapłaty?
+
+Jeśli kwota faktycznie do zapłaty różni się od wartości brutto pozycji (na przykład dostawca doliczył odsetki poza VAT albo potrącił wcześniejszą nadpłatę):
+
+1. W części **Dodatkowe rozliczenia na fakturze** kliknij **Edytuj rozliczenia**, a potem **Dodaj korektę kwoty do zapłaty**.
+2. Wybierz rodzaj **Obciążenie** (powiększa kwotę do zapłaty) lub **Odliczenie** (pomniejsza kwotę do zapłaty).
+3. Wpisz **Kwota** oraz obowiązkowy **Powód korekty** i kliknij **Zapisz rozliczenia**.
+
+Jeśli OCR odczytał rozliczenie poza VAT jako osobną pozycję z VAT 0,00 i niezerową kwotą brutto, możesz też otworzyć menu tej pozycji i wybrać **Przenieś do rozliczeń**. Pozycja zniknie ze specyfikacji VAT i pojawi się jako korekta kwoty do zapłaty, bez zmiany końcowej kwoty do zapłaty.
+
+## Źródła rozliczeń i zasady usuwania
+
+Każdy wpis w tabeli rozliczeń ma oznaczenie swojego źródła:
+
+| Źródło | Skąd pochodzi wpis | Czy można go usunąć na fakturze? |
+| --- | --- | --- |
+| **Ręcznie** | Dodany przez użytkownika na fakturze lub szybkim oznaczeniem jako opłacona. | Tak, przyciskiem **Usuń wpis** (po potwierdzeniu). |
+| **Z banku** | Dopasowany do przelewu bankowego w module [Rozrachunki](/rozrachunki/przeglad). | Nie. Wpis jest zablokowany na fakturze; odepnij dopasowanie w **Rozrachunkach**. |
+| **Z KSeF** | Częściowa zapłata lub korekta odczytana z pliku XML faktury z KSeF (etykieta **Ujęta w KSeF**). | Nie. Wpłata ujęta w fakturze KSeF nie może zostać usunięta. |
+| **Z OCR** | Dodatkowe rozliczenie (obciążenie lub odliczenie) odczytane przez OCR z dokumentu. | Tak, podczas edycji w sekcji **Dodatkowe rozliczenia na fakturze** (jeśli dokument jest edytowalny). |
+| **Historyczna** | Wpis przeniesiony ze starszego stanu płatności faktury. | Zależnie od uprawnień i statusu dokumentu. |
+
+## Kiedy ręczna zmiana statusu na „Nieopłacona” jest zablokowana?
+
+Altera blokuje szybkie ręczne oznaczenie faktury jako nieopłaconej, jeśli rozliczenie wymaga precyzyjnego cofnięcia źródła:
+
+- **Wpłata z banku:** komunikat „Ta faktura ma wpłatę z przelewu bankowego. Odepnij dopasowanie w Rozrachunkach.”. Jeśli masz dostęp do modułu, użyj skrótu **Zobacz w Rozrachunkach** i tam użyj [cofnięcia rozliczenia](/rozrachunki/automatyzacja-i-wyjatki).
+- **Brak przeliczenia walutowego w Rozrachunkach:** komunikat „Dopasowanie bankowe nie ma przeliczonej kwoty w walucie faktury. Uzupełnij je w Rozrachunkach.” (etykieta **Brak kursu**). Uzupełnij kwotę w walucie dokumentu w Rozrachunkach.
+- **Wpłaty częściowe z KSeF:** komunikat „Wpłaty częściowe ujęte w fakturze KSeF nie mogą zostać cofnięte zbiorczo.”.
+- **Ręczne raty lub kompensaty:** komunikat „Faktura ma ręczne wpłaty lub kompensaty. Usuń wybrane wpisy w tabeli rozliczeń.”. Usuń konkretny wpis przyciskiem **Usuń wpis** zamiast korzystać z szybkiego przełącznika statusu.
+- **Zerowa kwota lub nadpłata dokumentu:** komunikat „Ta faktura nie ma dodatniej kwoty pozostałej do zapłaty.”.
+
+<Warning>
+Usunięcie ręcznej wpłaty lub kompensaty zmienia wyłącznie stan rozliczeń w Altera i nie cofa przelewu w banku. Nie możesz też zmienić waluty faktury, dopóki dokument ma zapisane wpłaty lub dodatkowe rozliczenia („Usuń dodane rozliczenia lub wpłaty, aby zmienić walutę faktury.”).
+</Warning>
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Nie mogę usunąć wpisu wpłaty z tabeli rozliczeń">
+    Sprawdź etykietę źródła przy wierszu. Wpisów **Z banku** nie usuniesz na fakturze: kliknij **Zobacz w Rozrachunkach** i cofnij dopasowanie na transakcji bankowej. Wpisów **Z KSeF** (oznaczonych **Ujęta w KSeF**) nie można usunąć, ponieważ wynikają z treści faktury ustrukturyzowanej.
+  </Accordion>
+  <Accordion title="Kwota przekracza pozostałą kwotę do zapłaty">
+    Formularz nowej wpłaty lub kompensaty ogranicza kwotę do bieżącej wartości **Pozostało do zapłaty**. Jeśli chcesz zapisać inną kwotę, sprawdź istniejące wpisy lub zaktualizuj sekcję **Dodatkowe rozliczenia na fakturze**.
+  </Accordion>
+  <Accordion title="Pole waluty na fakturze kosztowej jest zablokowane">
+    Gdy faktura ma już dodane wpłaty, kompensaty lub korekty kwoty do zapłaty, zmiana waluty jest zablokowana. Usuń najpierw ręczne wpisy rozliczeń, zmień walutę, zapisz koszt i dopiero potem dodaj rozliczenia ponownie.
+  </Accordion>
+  <Accordion title="Część korekt została zmieniona w międzyczasie na serwerze">
+    Inna osoba zapisała zmiany w dodatkowych rozliczeniach, gdy formularz był otwarty. Sprawdź oznaczone wiersze, kliknij **Zatwierdź zmianę** przy zaktualizowanych pozycjach i ponownie zapisz rozliczenia.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Jak rozliczać transakcje z banku w Rozrachunkach?](/rozrachunki/przeglad)
+- [Jak ręcznie dopasować transakcję bankową?](/rozrachunki/reczne-dopasowanie)
+- [Jak rozliczyć płatności w walucie obcej?](/rozrachunki/waluty)
+- [Jak działają rozliczenia na fakturze sprzedaży?](/sprzedaz/rozliczenia-na-fakturze)

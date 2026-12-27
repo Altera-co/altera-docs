@@ -1,13 +1,20 @@
 ---
 title: "Jak podzielić PDF na osobne faktury kosztowe?"
-description: "Rozdziel kilka faktur z jednego PDF-a przed importem i sprawdź każdy dokument po odczycie OCR."
+description: "Rozdziel kilka faktur z jednego PDF-a podczas dodawania albo z podglądu kosztu i sprawdź każdy dokument po odczycie OCR."
 ---
 
-Jeden PDF może zawierać kilka różnych faktur. Podziel go przed dodaniem do **Kosztów**, aby każda faktura miała osobny wpis. Nie rozdzielaj stron, które razem tworzą jedną fakturę.
+<Info>
+**Dla kogo:** osoby dodające i sprawdzające faktury kosztowe.<br />
+**Uprawnienie:** **Koszty** i **Dodawanie plików do przetworzenia**. Do poprawiania odczytanych danych i odrzucenia lub usunięcia oryginału także **Edycja danych dokumentów**.<br />
+**Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon, granice stron najwygodniej ustawić na komputerze · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** jeden PDF może zawierać kilka różnych faktur. Podziel go, aby każda faktura miała osobny wpis. Zrobisz to podczas dodawania pliku albo później, z listy lub ze szczegółów kosztu. Nie rozdzielaj stron, które razem tworzą jedną fakturę.
 
 ## 1. Wybierz plik
 
-Otwórz właściwą firmę, przejdź do **Koszty** i kliknij **Nowy koszt → Dodaj pliki z dysku**. Wskaż wielostronicowy PDF.
+Otwórz właściwą firmę, przejdź do **Koszty** i kliknij **Nowy koszt**. Przeciągnij PDF do okna albo kliknij **Wybierz pliki**.
 
 Aplikacja otworzy panel **Wykryto dokument wielostronicowy**. Sprawdź podglądy stron. W przykładzie plik zawiera dwie różne, jednostronicowe faktury z fikcyjnymi danymi.
 
@@ -17,7 +24,7 @@ Aplikacja otworzy panel **Wykryto dokument wielostronicowy**. Sprawdź podglądy
 
 Jeśli każda strona to osobna faktura, kliknij **Podziel co stronę**. Jeśli faktury zajmują kilka stron, klikaj linie między stronami w miejscach, w których kończy się jeden dokument i zaczyna kolejny.
 
-Sprawdź planowany podział przed potwierdzeniem. Dla jednej faktury obejmującej cały PDF wybierz **Pozostaw dokument bez zmian**.
+Strony możesz też przeciągnąć w inne miejsce albo usunąć z podziału. **Resetuj** przywraca układ początkowy. Dla jednej faktury obejmującej cały PDF wybierz **Pozostaw dokument bez zmian**.
 
 <img src="/images/instructions-20260921/pdf-split-action-light.jpg" alt="Podział po każdej stronie i przycisk Podziel dokument na 2 osobne faktury" />
 
@@ -29,13 +36,36 @@ W panelu **Nowy koszt** sprawdź nazwy i liczbę plików po podziale. Następnie
 
 <img src="/images/instructions-20260921/pdf-split-files-light.jpg" alt="Dwa osobne pliki po podziale i przycisk Dodaj pliki" />
 
+## Podziel dokument, który jest już w Kosztach
+
+Jeśli zauważysz kilka faktur dopiero w podglądzie, nie musisz dodawać pliku od nowa.
+
+<Steps>
+  <Step title="Wybierz Podziel dokument">
+    W szczegółach kosztu otwórz **Więcej akcji** i wybierz **Podziel dokument**. Najpierw zapisz lub odrzuć rozpoczęte zmiany. Tę samą akcję znajdziesz na liście **Faktury** i **Do weryfikacji** po zaznaczeniu jednego dokumentu.
+  </Step>
+  <Step title="Ustaw podział">
+    W oknie **Edytuj dokument wielostronicowy** wskaż granice faktur i potwierdź liczbę nowych dokumentów.
+  </Step>
+  <Step title="Zdecyduj o oryginale">
+    W oknie **Nowy koszt** sprawdź pliki. Dla dokumentu z **Do weryfikacji** możesz zaznaczyć **Usuń oryginalny plik**, a dla dokumentu z **Faktur** **Odrzuć oryginalny plik**. Opcja jest widoczna, gdy masz odpowiednie uprawnienie, a dokument nie jest tylko do odczytu.
+  </Step>
+  <Step title="Dodaj nowe pliki">
+    Kliknij **Dodaj pliki** i poczekaj na odczyt.
+  </Step>
+</Steps>
+
+<Warning>
+Jeśli zostawisz oryginał obok nowych dokumentów, ta sama kwota może trafić do kosztów dwa razy. Zanim usuniesz lub odrzucisz oryginał, sprawdź, czy podział obejmuje wszystkie strony.
+</Warning>
+
 ## 4. Sprawdź każdą fakturę po odczycie
 
-Poczekaj na odczyt OCR. W zakładce **Do weryfikacji** znajdź każdy dokument po jego numerze, sprzedawcy i kwocie.
+Poczekaj na odczyt OCR. W zakładce **Do weryfikacji** znajdź każdy dokument po jego numerze, sprzedawcy i kwocie. Jeśli go tam nie ma, zajrzyj do **Faktur**. Dokument bez uwag do danych może trafić od razu na tę listę.
 
 <img src="/images/instructions-20260921/pdf-split-result-light.jpg" alt="Dwie osobne faktury kosztowe po imporcie, o kwotach 123 zł i 246 zł brutto" />
 
-Otwórz fakturę i porównaj formularz z podglądem PDF-a. Sprawdź numer, dane stron, daty, pozycje, kwoty, termin i formę płatności. Opcję **Faktura jest już opłacona** ustaw zgodnie z rzeczywistą zapłatą. Odczyt OCR może wymagać poprawienia.
+Otwórz fakturę i porównaj formularz z podglądem PDF-a. Sprawdź numer, dane stron, daty, pozycje, kwoty, termin i formę płatności. Po podziale zwróć szczególną uwagę na numer: każdy nowy dokument powinien mieć własny, a suma pozycji powinna dotyczyć tylko jego stron. Opcję **Faktura jest już opłacona** ustaw zgodnie z rzeczywistą zapłatą.
 
 <img src="/images/instructions-20260921/pdf-split-check-fields-light.jpg" alt="Porównanie osobnego PDF-a z formularzem, terminem płatności i niezaznaczoną opcją Faktura jest już opłacona" />
 
@@ -43,8 +73,38 @@ Dalsze sprawdzanie i zapis opisuje [instrukcja dodania kosztu](/faq/intro/add-ex
 
 ## 5. Potwierdź zapis każdego dokumentu
 
-Po zapisie aplikacja może przejść do następnej faktury. Wróć przyciskiem **Wstecz** do listy i wybierz **Faktury**. Sprawdź ten sam numer, kwotę, termin i status zapłaty. Powtórz kontrolę dla pozostałych dokumentów z pliku.
+Po zapisie aplikacja może przejść do następnej faktury. Wróć przyciskiem **Wstecz** do listy i wybierz **Faktury**. Wyszukaj numer każdej faktury z pliku i sprawdź kwotę, termin oraz status zapłaty.
 
 <img src="/images/instructions-20260921/pdf-split-verified-light.jpg" alt="Pierwsza faktura po zatwierdzeniu: 123 zł brutto, termin 12.10.2026 i status Nieopłacona" />
 
+<Check>
+W **Fakturach** jest tyle osobnych dokumentów, ile faktur zawierał PDF. Każdy ma własny numer i kwotę, a oryginał nie dubluje ich na liście.
+</Check>
+
 Zatwierdzenie danych nie oznacza akceptacji kosztu do płatności ani wykonania przelewu. [Wybierz następny krok w Kosztach](/faq/modules/expenses).
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Plik jest zaszyfrowany lub uszkodzony">
+    Otwórz PDF na swoim urządzeniu. Jeśli wymaga hasła, poproś nadawcę o wersję bez zabezpieczenia. Jeśli się nie otwiera, pobierz go ponownie ze źródła.
+  </Accordion>
+  <Accordion title="Podziel dokument jest nieaktywne">
+    Akcja działa dla jednego dokumentu, który ma więcej niż jedną stronę. Kilku faktur na tej samej stronie nie rozdzielisz w ten sposób. Zeskanuj je osobno.
+  </Accordion>
+  <Accordion title="Nie widzę akcji Podziel dokument">
+    Sprawdź, czy masz uprawnienie **Dodawanie plików do przetworzenia**.
+  </Accordion>
+  <Accordion title="Nie widzę opcji usunięcia lub odrzucenia oryginału">
+    Podziel dokument, a potem poproś osobę z uprawnieniem **Edycja danych dokumentów** o uporządkowanie oryginału. Dokumentu tylko do odczytu nie usuniesz ani nie odrzucisz.
+  </Accordion>
+  <Accordion title="Po podziale numer lub kwota się nie zgadza">
+    Popraw dane zgodnie z podglądem. Inne błędy odczytu opisuje [pomoc dotycząca OCR i plików PDF](/pomoc/ocr-i-pdf).
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Rozwiąż problem z odczytem faktury](/pomoc/ocr-i-pdf)
+- [Sprawdź dokument oznaczony jako Duplikat](/faq/howto/duplicate-cost)
+- [Odrzuć zbędny koszt](/faq/howto/reject-cost)

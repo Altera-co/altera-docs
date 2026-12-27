@@ -1,0 +1,54 @@
+---
+title: "Jak wystawić fakturę w walucie obcej?"
+description: "Wybierz walutę i rachunek do przelewu, sprawdź kurs NBP oraz VAT w złotych na fakturze, korekcie i rozliczeniu zaliczek."
+---
+
+<Info>
+**Dla kogo:** osoby rozliczające sprzedaż w EUR lub innej walucie obcej.<br />
+**Uprawnienie:** **Sprzedaż** oraz **Wystawianie faktury**.<br />
+**Pakiet:** Solo, Team i Business.<br />
+**Gdzie:** **Sprzedaż → Nowa faktura** · komputer i telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** ustaw daty i walutę przed wprowadzeniem pozycji. Sprawdź kurs widoczny przy walucie, kwotę VAT w złotych i numer rachunku, na który ma trafić przelew.
+
+## Przygotuj fakturę
+
+1. Wprowadź datę wystawienia i sprawdź pole **Data sprzedaży**. Formularz pobiera kursy NBP dla dnia poprzedzającego sprzedaż. Po zmianie daty sprawdź podpowiedź ponownie.
+2. Nad pozycjami otwórz pole **Waluta** i wybierz np. EUR. Pod polem sprawdź kurs jednej jednostki waluty i datę kursu. Jeśli w danym dniu nie było tabeli, data dostępnego kursu może być wcześniejsza.
+3. Wpisz ceny w wybranej walucie. Sprawdź wartości netto, VAT i brutto w podglądzie oraz przeliczenie VAT na PLN.
+4. W sekcji **Płatności** ustaw **Forma płatności** na **Przelew**. W polu **Wybrany numer rachunku** wskaż konto, na które chcesz otrzymać tę walutę.
+5. Sprawdź podgląd i wybierz **Wystaw fakturę**. Na liście sprzedaży możesz porównać kolumny **Kurs wymiany** i **Kwota VAT (PLN)**.
+
+<Check>
+Przy jednej pozycji za 100 EUR netto i stawce 23% podatek wynosi 23 EUR. Jeśli przykładowy kurs wynosi 4,30 zł za 1 EUR, VAT po przeliczeniu wynosi 98,90 zł. Należność brutto pozostaje w EUR i wynosi 123 EUR.
+</Check>
+
+<Warning>
+Jeżeli wystawiasz fakturę przed datą sprzedaży, porównaj podpowiedź z kursem zapisanym na dokumencie. Przy automatycznym ustalaniu kursu bez wskazanej daty kursu Altera bierze pod uwagę wcześniejszą z dat sprzedaży i wystawienia. Wyjaśnij rozbieżności z księgowością przed wysyłką.
+</Warning>
+
+## Korekta i faktura końcowa
+
+| Dokument | Co sprawdzić |
+| --- | --- |
+| [Korekta](/sprzedaz/korekty-i-anulowanie) | Zacznij od faktury źródłowej. Waluta jest zablokowana. Altera domyślnie korzysta z kursu faktury pierwotnej, jeśli jest dostępny. Porównaj zmianę VAT w PLN z dokumentem źródłowym. |
+| [Faktura końcowa](/sprzedaz/zamowienia-i-zaliczki) | Wybierz zaliczki tego samego nabywcy z jednego zamówienia. Wszystkie muszą mieć tę samą walutę co faktura końcowa. Sprawdź kwoty zaliczek oraz pozostałą należność. |
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Dlaczego nie mogę zmienić waluty szkicu?">
+    Walutę blokują już zapisane rozliczenia i wpłaty. Sprawdź sekcję **Rozliczenia i płatności**. Nie usuwaj prawidłowych wpłat tylko po to, aby odblokować pole.
+  </Accordion>
+  <Accordion title="Co zrobić, jeśli brakuje rachunku walutowego?">
+    Sprawdź konta firmy. Jeśli widzisz **Dodaj numer konta bankowego**, uzupełnij dane rachunku. W przeciwnym razie poproś o to administratora firmy.
+  </Accordion>
+  <Accordion title="Dlaczego kurs zapłaty jest inny?">
+    Kurs na fakturze służy do przeliczenia wartości dokumentu. Przy rozliczaniu przelewu Altera pokazuje relację faktycznie przypisanych kwot.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+Jeżeli przelew przyszedł w innej walucie, [sprawdź obie kwoty w Rozrachunkach](/rozrachunki/waluty).

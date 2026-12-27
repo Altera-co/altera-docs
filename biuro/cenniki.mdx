@@ -1,0 +1,107 @@
+---
+title: "Jak zmienić cennik firmy w Biurze?"
+description: "Ustaw stawki od wybranego miesiąca, zmień ceny tylko jednego okresu i zastosuj szablon cennika wielu firmom."
+---
+
+<Info>
+**Dla kogo:** osoby ustalające ceny usług biura rachunkowego.<br />
+**Uprawnienie:** zmiany wprowadza właściciel lub administrator biura. Osoby z dostępem do kwot mogą mieć sam podgląd.<br />
+**Pakiet:** moduł nie zależy od pakietu firmy: Solo, Team lub Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon, zmiany dla wielu firm najwygodniej na komputerze · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** każda firma ma własny cennik z historią wersji. Nowe stawki ustawisz **Od miesiąca** albo tylko dla jednego okresu. Rozliczenia zatwierdzone lub przekazane do fakturowania zachowują swoje ceny.
+
+## Zmień cennik jednej firmy
+
+<Steps>
+  <Step title="Otwórz Cennik firmy">
+    W **Fakturowanie** otwórz firmę i jej cennik, a potem wybierz **Edytuj cennik**.
+  </Step>
+  <Step title="Wybierz zakres zmiany">
+    **Od miesiąca** ustawia nowe warunki na stałe, od wskazanego okresu. Druga opcja, zaczynająca się od słowa **Tylko**, zmienia ceny jednego miesiąca.
+  </Step>
+  <Step title="Ustaw usługi i stawki">
+    Dodaj usługi z katalogu albo użyj **Skopiuj szablon**. Cennik może mieć od 1 do 100 pozycji.
+  </Step>
+  <Step title="Dodaj limit, jeśli jest częścią umowy">
+    Włącz **Limit w cenie abonamentu**, wpisz **Ilość w cenie** i wybierz, czy limit odnawia się co miesiąc, czy co rok.
+  </Step>
+  <Step title="Zapisz">
+    Wybierz **Zapisz**. Jeśli zmiana dotyczy istniejących miesięcy, zobaczysz okno **Potwierdź wpływ zmiany**. Sprawdź listę i wybierz **Zapisz zmianę**.
+  </Step>
+</Steps>
+
+<Check>
+Nowa wersja jest widoczna w **Historia** jako **Obowiązująca teraz** albo **Zaplanowana**.
+</Check>
+
+<Warning>
+Zmiana od wcześniejszego miesiąca może przeliczyć wszystkie otwarte okresy od tej daty. Przed zapisem sprawdź sekcję **Otwarte miesiące do aktualizacji**.
+</Warning>
+
+## Które miesiące się zmienią?
+
+| Miesiąc | Skutek zmiany |
+| --- | --- |
+| Otwarty, objęty zmianą | Dostanie nowe stawki. |
+| Z indywidualnymi korektami | Zachowa je, jeśli zostawisz zaznaczone **Zachowaj lokalne korekty**. |
+| Zatwierdzony lub przekazany do fakturowania | Pozostanie bez zmian. |
+| Z zamkniętym miesiącem czasu pracy | Pozostanie bez zmian. |
+
+Jeśli musisz poprawić zatwierdzony miesiąc, najpierw [otwórz ponownie rozliczenie](/biuro/fakturowanie).
+
+## Zaplanuj podwyżkę lub zmień plan
+
+W historii cennika rozwiniesz stawki przez **Pokaż stawki**. Dla wersji oznaczonej **Zaplanowana** możesz użyć:
+
+- **Edytuj warunki**, aby poprawić stawki,
+- **Przesuń początek**, aby zmienić miesiąc,
+- **Anuluj wersję**, aby z niej zrezygnować.
+
+Wersji, która już obowiązuje, nie przesuniesz ani nie anulujesz. Dodaj nowe warunki od wybranego miesiąca.
+
+## Zastosuj szablon wielu firmom
+
+<Steps>
+  <Step title="Wybierz szablon">
+    W **Ustawienia biura → Szablony cenników** wybierz **Zastosuj firmom**.
+  </Step>
+  <Step title="Wskaż firmy i miesiąc">
+    Zaznacz firmy, ustaw **Od miesiąca** i podaj **Powód zmiany**.
+  </Step>
+  <Step title="Sprawdź podgląd">
+    Wybierz **Sprawdź zmiany**. Porównaj ceny firm z grupy **Wymaga decyzji** albo wyklucz je z operacji.
+  </Step>
+  <Step title="Ustaw cennik">
+    Potwierdź przyciskiem **Ustaw cennik dla…** z liczbą firm. Operacja działa w tle, więc możesz zamknąć aplikację.
+  </Step>
+</Steps>
+
+Wynik każdej firmy sprawdzisz w **Historia zastosowań**. Firma dostaje własną kopię cen. Późniejsza edycja szablonu nie zmieni jej cennika.
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Brak cennika dla tego miesiąca. To nie oznacza cen zerowych.">
+    Ustaw cennik od właściwego miesiąca. Bez niego Altera nie wyliczy pełnej kwoty.
+  </Accordion>
+  <Accordion title="Nie można zmienić cen tego miesiąca, ponieważ rozliczenie jest zatwierdzone lub przekazane do fakturowania.">
+    Otwórz ponownie rozliczenie w **Fakturowaniu**, jeśli korekta jest uzasadniona, albo ustaw stawki od kolejnego miesiąca.
+  </Accordion>
+  <Accordion title="Masz dostęp tylko do podglądu cen. Cenniki może zmieniać właściciel lub administrator biura.">
+    Przekaż mu firmę, nowe stawki i miesiąc, od którego mają obowiązywać.
+  </Accordion>
+  <Accordion title="Dane zmieniły się po podglądzie. Zachowano szkic. Sprawdź wpływ ponownie na aktualnych danych przed zapisem.">
+    Wróć do edycji, porównaj aktualne stawki i ponów sprawdzenie.
+  </Accordion>
+  <Accordion title="Nie mogę usunąć usługi z miesiąca">
+    Usługa ma już zapisaną wykonaną pracę. Najpierw wyjaśnij te wpisy w **Usługi do rozliczenia**.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Uzupełnij katalog usług](/biuro/katalog-uslug)
+- [Sprawdź i zatwierdź kwoty](/biuro/fakturowanie)
+- [Poznaj ustawienia biura](/biuro/ustawienia)

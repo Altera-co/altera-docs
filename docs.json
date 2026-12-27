@@ -61,7 +61,9 @@
               "start/logowanie-i-mfa",
               "start/pakiety-i-subskrypcja",
               "start/aplikacja-mobilna",
-              "start/instalacja-na-telefonie"
+              "start/instalacja-na-telefonie",
+              "start/skanowanie-i-udostepnianie",
+              "start/zgloszenia-i-kontakt"
             ]
           },
           {
@@ -69,7 +71,9 @@
             "pages": [
               "zadania/przeglad",
               "zadania/serie-i-automatyzacje",
+              "zadania/terminy-i-zamkniecie-miesiaca",
               "wiadomosci/przeglad",
+              "wiadomosci/komentarze-do-dokumentow",
               "faq/howto/notifications"
             ]
           },
@@ -78,6 +82,7 @@
             "pages": [
               "faq/modules/sales",
               "faq/intro/first-invoice",
+              "sprzedaz/szkice",
               "sprzedaz/zamowienia-i-zaliczki",
               "faq/howto/advance-invoice",
               "faq/howto/multiple-advances",
@@ -87,6 +92,12 @@
               "faq/howto/correction",
               "sprzedaz/faktury-cykliczne",
               "faq/howto/recurring-invoices",
+              "sprzedaz/rozliczenia-na-fakturze",
+              "sprzedaz/zwolnienie-z-vat",
+              "sprzedaz/faktura-w-walucie",
+              "sprzedaz/nota-obciazeniowa",
+              "sprzedaz/wysylka-i-przypomnienia",
+              "sprzedaz/pdf-w-innym-jezyku",
               "faq/intro/partial-payment",
               "faq/howto/invoice-export"
             ]
@@ -96,10 +107,16 @@
             "pages": [
               "faq/modules/expenses",
               "faq/intro/add-expense",
+              "koszty/pobierz-z-ksef",
               "faq/howto/pdf-split",
               "koszty/kategorie-i-projekty",
               "koszty/weryfikacja-kontrahenta",
               "koszty/akceptacja-i-komentarze",
+              "koszty/zbiorcze-zatwierdzanie",
+              "koszty/autoryzacja-platnosci",
+              "koszty/rozliczenia-i-wplaty",
+              "koszty/podsumowanie-vat",
+              "koszty/eksport",
               "faq/howto/reject-cost",
               "faq/howto/cost-to-settlement",
               "faq/howto/eobieg",
@@ -113,7 +130,10 @@
               "platnosci/kody-qr",
               "platnosci/paczki-przelewow",
               "rozrachunki/przeglad",
+              "rozrachunki/reczne-dopasowanie",
+              "rozrachunki/waluty",
               "rozrachunki/automatyzacja-i-wyjatki",
+              "rozrachunki/wyciagi",
               "faq/howto/openBanking"
             ]
           },
@@ -140,11 +160,14 @@
             "group": "Listy i ustawienia",
             "pages": [
               "kontrahenci/przeglad",
+              "kontrahenci/podmiot3",
               "faq/howto/search-filters",
               "faq/howto/table-columns",
               "faq/intro/advanced-settings",
               "faq/howto/invoice-defaults-check",
-              "faq/howto/invoice-numbering-check"
+              "faq/howto/invoice-numbering-check",
+              "ustawienia/dziennik-zdarzen",
+              "ustawienia/jpk-fa"
             ]
           }
         ]
@@ -164,7 +187,12 @@
             "group": "Codzienna praca i firmy",
             "pages": [
               "biuro/moja-praca",
+              "biuro/podatki",
+              "biuro/import-podatkow",
+              "biuro/zamykanie-miesiaca",
               "biuro/firmy",
+              "biuro/karta-firmy",
+              "biuro/koszty-firm",
               "biuro/komunikacja",
               "biuro/skrzynki-biura"
             ]
@@ -174,8 +202,11 @@
             "pages": [
               "biuro/nadzor",
               "biuro/zespol",
+              "biuro/harmonogramy",
               "biuro/czas-pracy",
               "biuro/fakturowanie",
+              "biuro/cenniki",
+              "biuro/katalog-uslug",
               "biuro/ustawienia"
             ]
           }
@@ -207,9 +238,13 @@
               "pomoc/przycisk-zablokowany",
               "pomoc/slownik-statusow",
               "pomoc/bledy-ksef",
+              "pomoc/niezgodny-nabywca",
+              "pomoc/ocr-i-pdf",
               "pomoc/bledy-banku-i-rozrachunkow",
               "pomoc/bledy-platnosci",
               "pomoc/bledy-eksportu",
+              "pomoc/powiadomienia-nie-przychodza",
+              "pomoc/skrzynka-biura",
               "pomoc/logowanie",
               "pomoc/brak-modulu-lub-akcji",
               "faq/howto/missing-document",
@@ -224,8 +259,10 @@
           {
             "group": "Integracje",
             "pages": [
+              "integrations/integracja-ksiegowa",
               "integrations/symfonia-fk",
               "integrations/enova",
+              "integrations/mapowanie-i-duplikaty",
               "integrations/swift-settle",
               {
                 "group": "Pilot MCP (DEV)",
@@ -340,7 +377,7 @@
     },
     {
       "source": "/integrations",
-      "destination": "/integrations/symfonia-fk"
+      "destination": "/integrations/integracja-ksiegowa"
     },
     {
       "source": "/faq/eobieg",

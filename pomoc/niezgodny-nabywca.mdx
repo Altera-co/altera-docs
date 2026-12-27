@@ -1,0 +1,110 @@
+---
+title: "Co zrobić, gdy koszt ma status Błędny nabywca?"
+description: "Porównaj NIP z faktury z danymi swojej firmy, świadomie potwierdź koszt albo przenieś go do właściwej firmy."
+---
+
+<Info>
+**Dla kogo:** osoby sprawdzające faktury kosztowe.<br />
+**Uprawnienie:** **Koszty** i **Edycja danych dokumentów**. Do przeniesienia dokumentu potrzebujesz też **Dodawanie plików do przetworzenia** w firmie docelowej.<br />
+**Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** oznaczenie **Błędny nabywca** pojawia się, gdy NIP nabywcy odczytany z dokumentu różni się od NIP-u Twojej firmy. Najpierw sprawdź numer na oryginale faktury. Potem zatwierdź koszt, przenieś go do właściwej firmy albo wyjaśnij sprawę ze sprzedawcą.
+
+## Sprawdź, skąd wynika różnica
+
+<Steps>
+  <Step title="Otwórz koszt">
+    Przejdź do **Koszty → Do weryfikacji** i otwórz dokument.
+  </Step>
+  <Step title="Przeczytaj sekcję Do sprawdzenia">
+    Użyj **Pokaż pole** lub **Pokaż sekcję**, aby przejść do danych nabywcy.
+  </Step>
+  <Step title="Porównaj trzy miejsca">
+    Sprawdź NIP nabywcy w podglądzie faktury, w formularzu kosztu i w danych Twojej firmy.
+  </Step>
+</Steps>
+
+| Co widzisz | Co zrobić |
+| --- | --- |
+| Na fakturze jest Twój NIP, a w formularzu inny | Zatwierdź koszt. To błąd odczytu, a nie błąd na fakturze. |
+| Na fakturze jest NIP innej Twojej firmy | Przenieś koszt do tej firmy. |
+| Na fakturze jest NIP obcej firmy | Ustal ze sprzedawcą, czy dokument trafił do właściwej osoby. |
+| Na dokumencie nie ma NIP-u nabywcy | Sprawdź, czy firma może rozliczyć taki koszt. |
+
+## Zatwierdź koszt swojej firmy
+
+Danych nabywcy nie edytujesz w formularzu kosztu. Jeśli faktura jest wystawiona na Twoją firmę, a numer został źle odczytany, możesz zatwierdzić koszt mimo ostrzeżenia.
+
+<Steps>
+  <Step title="Upewnij się, że oryginał jest prawidłowy">
+    Porównaj każdą cyfrę NIP-u w podglądzie z danymi Twojej firmy.
+  </Step>
+  <Step title="Uzupełnij pozostałe wymagane pola">
+    Sprawdź numer faktury, daty, sprzedawcę, pozycje, kwoty i płatność.
+  </Step>
+  <Step title="Zapisz dane">
+    Wybierz **Zatwierdź** albo **Zapisz**. Nazwa przycisku zależy od uwag do dokumentu. Zapis oznacza, że potwierdzasz poprawność danych.
+  </Step>
+</Steps>
+
+<Check>
+Koszt znika z zakładki **Do weryfikacji** i jest widoczny w **Koszty → Faktury**.
+</Check>
+
+Jeśli podgląd jest nieczytelny, usuń ten koszt i dodaj lepszy plik.
+
+## Czy mogę zatwierdzić koszt mimo innego NIP-u?
+
+Tak. Różnica w NIP-ie nabywcy jest ostrzeżeniem, które możesz świadomie potwierdzić po uzupełnieniu innych wymaganych danych. Zrób to tylko wtedy, gdy dokument naprawdę dotyczy Twojej firmy.
+
+<Warning>
+Zatwierdzenie w Altera nie poprawia faktury i nie rozstrzyga, czy możesz odliczyć VAT lub zaliczyć wydatek do kosztów. Jeśli na dokumencie jest inny NIP, przed zatwierdzeniem zapytaj księgowość, czy sprzedawca powinien wystawić korektę.
+</Warning>
+
+## Brak NIP nabywcy
+
+Przy oznaczeniu **Brak NIP nabywcy** zobaczysz komunikat „Nie odczytano NIP nabywcy. Upewnij się, że Twoja firma może rozliczyć ten koszt.”. Sprawdź cały dokument, bo numer może być nieczytelny albo umieszczony poza sekcją nabywcy. Jeśli go nie ma, ustal z księgowością dalszy sposób rozliczenia.
+
+## Przenieś koszt do innej firmy
+
+<Steps>
+  <Step title="Wybierz Przenieś do innej firmy">
+    Zaznacz koszt w zakładce **Do weryfikacji** albo **Odrzucone**. Akcję znajdziesz też w szczegółach takiego dokumentu. Niezapisane zmiany trzeba najpierw zapisać.
+  </Step>
+  <Step title="Wskaż firmę">
+    W polu **Firma** wybierz właściwego nabywcę i użyj **Potwierdź**.
+  </Step>
+  <Step title="Sprawdź koszt w nowej firmie">
+    Przełącz firmę, znajdź dokument w **Do weryfikacji** i uzupełnij kategorię oraz projekt. Przypisania z poprzedniej firmy nie są przenoszone.
+  </Step>
+</Steps>
+
+<Check>
+Zobaczysz potwierdzenie z nazwą firmy docelowej, a koszt zniknie z listy obecnej firmy.
+</Check>
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Nie widzę akcji Przenieś do innej firmy">
+    Akcja działa dla dokumentów z zakładek **Do weryfikacji** i **Odrzucone**. Musisz móc edytować koszty w obecnej firmie i dodawać pliki do kosztów w co najmniej jednej innej firmie.
+  </Accordion>
+  <Accordion title="Nie można przenieść kosztu powiązanego z inną fakturą do innej firmy.">
+    Dokument jest powiązany na przykład z korektą. Ustal z księgowością, jak rozliczyć cały zestaw dokumentów.
+  </Accordion>
+  <Accordion title="Koszt w e-Obiegu nie daje się przenieść">
+    Aktywne zasady e-Obiegu w jednej z firm mogą blokować przeniesienie. Dodaj dokument we właściwej firmie, a kopię w niewłaściwej odrzuć zgodnie z zasadami obiegu.
+  </Accordion>
+  <Accordion title="NIP jest prawidłowy, ale ostrzeżenie zostało">
+    Sprawdź, czy w danych firmy w Altera jest właściwy NIP. Jeśli jest, zatwierdź koszt. Gdy to samo dzieje się przy kolejnych fakturach, [zgłoś problem](/start/zgloszenia-i-kontakt) z numerem faktury.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Wyjaśnij pozostałe błędy odczytu](/pomoc/ocr-i-pdf)
+- [Sprawdź kontrahenta i rachunek](/koszty/weryfikacja-kontrahenta)
+- [Przełącz firmę](/start/przelaczanie-firm-i-kont)
+- [Poznaj znaczenie statusów](/pomoc/slownik-statusow)

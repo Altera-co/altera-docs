@@ -1,26 +1,45 @@
 ---
 title: "Gdzie sprawdzić rachunki i dostęp do Open Banking?"
-description: "Znajdź stan połączenia rachunku i punkt rozpoczęcia konfiguracji synchronizacji."
+description: "Sprawdź stan połączenia rachunku z bankiem, uruchom synchronizację EasyCheck, odnów zgodę i przejdź do Rozrachunków lub eksportu wyciągów."
 ---
+
+<Info>
+**Dla kogo:** właściciele firm, osoby z działu finansowego oraz księgowi konfigurujący połączenie bankowe firmy.<br />
+**Uprawnienie:** **Ustawienia firmy** (podgląd rachunków i konfiguracja synchronizacji) oraz **Finanse** (eksport wyciągów MT940, PDF i CSV). Do rozliczania transakcji potrzebujesz dodatkowo **Rozrachunki** i **Zarządzanie rozliczeniami**.<br />
+**Pakiet:** Solo, Team i Business. W pakiecie Solo dostępne są połączenie z bankiem i eksport wyciągów; moduł **Rozrachunki** działa od pakietu Team, a automatyczne rozliczanie w Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** stan połączenia bankowego i punkt uruchomienia synchronizacji z **EasyCheck** znajdziesz w **Ustawienia → Firma → Rachunki bankowe**. Zgoda daje wyłącznie odczyt historii rachunku (bez możliwości zlecania przelewów) i obowiązuje **90 dni**.
 
 ## 1. Otwórz rachunki właściwej firmy
 
-Sprawdź firmę, kliknij **Ustawienia**, rozwiń **Firma** i wybierz **Rachunki bankowe**.
+Sprawdź aktywną firmę, kliknij **Ustawienia**, rozwiń **Firma** i wybierz **Rachunki bankowe**.
 
 <img src="/images/instructions-20260921/bank-accounts.png" alt="Ustawienia Firma Rachunki bankowe z rachunkiem demonstracyjnym i stanem integracji" />
 
-Porównaj numer i walutę rachunku. Lista pokazuje również informacje dotyczące **Automatycznych rozrachunków** i **Open Banking**. Samo dodanie numeru rachunku nie oznacza połączenia go z bankiem.
+Porównaj numer i walutę rachunku. Lista pokazuje stan połączenia oraz kolumny dotyczące **Automatycznych rozrachunków** i **Open Banking** (w tym daty zakresu danych i ważności integracji). Samo dodanie numeru rachunku w ustawieniach nie pobiera jeszcze transakcji z banku.
 
-## 2. Znajdź konfigurację synchronizacji
+## 2. Uruchom lub odnów synchronizację z EasyCheck
 
-Niżej na tej stronie znajduje się opis integracji oraz przycisk **Włącz synchronizację z Easy Check**. Przed dalszym krokiem przeczytaj przedstawiony zakres zgody.
+Niżej na tej stronie znajduje się opis integracji oraz przycisk **Włącz synchronizację z Easy Check** (dla już połączonych firm **Podłącz więcej kont**, a przy pojedynczym rachunku akcja **Połącz**). Zgoda działa wyłącznie w trybie odczytu historii rachunku i nie upoważnia Altera do zlecania przelewów.
 
 <img src="/images/instructions-20260921/bank-connect-entry.png" alt="Punkt rozpoczęcia synchronizacji z Easy Check w ustawieniach rachunków" />
 
-<Note>
-Ta instrukcja obejmuje odnalezienie rachunku i punktu konfiguracji. Nie opisuje jeszcze autoryzacji w konkretnym banku, odnowienia zgody ani weryfikacji pobranych transakcji. Te kroki wymagają osobnego sprawdzenia na kontrolowanym rachunku testowym.
-</Note>
+Po wyborze połączenia przeczytaj warunki w oknie zgody, wybierz **Potwierdzam** i dokończ autoryzację w swoim banku. Zgoda jest ważna przez **90 dni**; po jej wygaśnięciu (status **Przedawnione** lub **Autoryzacja wygasła**) ponownie autoryzuj dostęp w banku, aby wznowić pobieranie transakcji. Pełną instrukcję krok po kroku znajdziesz w przewodniku [Jak połączyć rachunek bankowy przez EasyCheck?](/integrations/swift-settle).
+
+## 3. Rozrachunki i eksport wyciągów
+
+- **Rozliczanie faktur z transakcjami:** pobrane przelewy trafiają do modułu [Rozrachunki](/rozrachunki/przeglad), gdzie sprawdzasz propozycje dopasowań i potwierdzasz rozliczenia. Sam status połączenia bankowego ani sam import transakcji nie potwierdzają pełnej zapłaty faktury.
+- **Eksport wyciągów MT940, PDF i CSV:** na liście **Rachunki bankowe** możesz zaznaczyć od 1 do 10 zsynchronizowanych rachunków i wyeksportować wyciąg przez **Generuj Wyciąg** ([szczegóły eksportu wyciągów](/rozrachunki/wyciagi)). W Altera 3.3 formaty **MT940**, **PDF** i **CSV** służą wyłącznie do eksportu danych pobranych przez Open Banking; aplikacja nie ma ręcznego importu plików wyciągów z dysku.
 
 ## Płatności a dane z rachunku
 
-Przygotowanie przelewu to osobny proces: zobacz [kod QR oraz plik przelewów w Płatnościach](/faq/modules/payments). Nie traktuj samego stanu połączenia bankowego jako potwierdzenia opłacenia konkretnej faktury.
+Przygotowanie przelewu wychodzącego to osobny proces: zobacz [kod QR oraz plik przelewów w Płatnościach](/faq/modules/payments). Jeśli brakuje transakcji, wygasła zgoda albo pojawił się błąd synchronizacji, sprawdź [rozwiązywanie problemów z bankiem i rozrachunkami](/pomoc/bledy-banku-i-rozrachunkow).
+
+## Co dalej?
+
+- [Jak połączyć rachunek bankowy przez EasyCheck?](/integrations/swift-settle)
+- [Jak rozliczyć transakcje z banku z fakturami?](/rozrachunki/przeglad)
+- [Jak wyeksportować wyciągi bankowe (MT940, PDF, CSV)?](/rozrachunki/wyciagi)
+- [Dlaczego brakuje transakcji z banku lub nie można jej rozliczyć?](/pomoc/bledy-banku-i-rozrachunkow)

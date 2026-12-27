@@ -1,31 +1,52 @@
 ---
 title: "Od dodania kosztu do potwierdzenia zapłaty"
-description: "Sprawdź dane, opisz koszt, wykonaj wymagane akceptacje, przygotuj płatność i zakończ obieg po zapłacie."
+description: "Sprawdź dane, opisz koszt, wykonaj bieżące zadanie w e-Obiegu, przygotuj płatność i sprawdź saldo po pełnej lub częściowej zapłacie."
 ---
 
-Koszt przechodzi przez kilka różnych etapów. Zatwierdzenie danych OCR, opisanie faktury, akceptacja wydatku i zapis zapłaty mają inne znaczenie. Poniżej pokazujemy kolejność w firmie korzystającej z wieloetapowego obiegu.
+<Info>
+**Dla kogo:** osoby opisujące, akceptujące i rozliczające faktury kosztowe.<br />
+**Uprawnienie:** **Koszty** oraz uprawnienie do danego kroku: **Edycja danych dokumentów** (opis), **Akceptowanie kosztu (weryfikacja)** lub **Akceptowanie kosztu do płatności**.<br />
+**Pakiet:** e-Obieg wymaga pakietu Team lub Business. Sprawdzanie danych, kody QR i rozliczenia na fakturze działają też w Solo ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
 
-Przykłady przedstawiają dane demonstracyjne. Nie przelewaj pieniędzy na rachunki ze zrzutów. Zrzuty pokazują dokumenty DEMO/OCR/2026/002 i DEMO/OCR/2026/003. Numer przy każdej akcji pozwala rozpoznać wybrany dokument.
+**W skrócie:** sprawdzenie danych, opis faktury, akceptacja wydatku i zapis zapłaty to osobne kroki. Poniższy przykład pokazuje obieg z trzema etapami. W Twojej firmie etapów może być mniej, a kolejny krok zawsze wskazuje **Bieżące zadanie** w zakładce **e-Obieg**.
+
+Przykłady przedstawiają dane demonstracyjne. Nie przelewaj pieniędzy na rachunki ze zrzutów. Zrzuty pokazują dokumenty DEMO/OCR/2026/002 i DEMO/OCR/2026/003.
+
+## Sprawdź, jaki obieg działa w firmie
+
+| Obieg | Kolejne kroki |
+| --- | --- |
+| Podstawowy | akceptacja płatności |
+| 2-etapowy | opis faktury → akceptacja płatności |
+| 3-etapowy | opis faktury → akceptacja kosztu → akceptacja płatności |
+
+Zasady firmy mogą dodać kolejne sprawdzenia, na przykład zależnie od kwoty lub kontrahenta. Zobaczysz je w sekcji **Pozostałe sprawdzenia**. Ustawienia opisuje instrukcja [e-Obiegu](/faq/howto/eobieg).
 
 ## 1. Dodaj dokument i sprawdź jego dane
 
-[Dodaj fakturę z pliku i sprawdź OCR](/faq/intro/add-expense) lub [prześlij ją e-mailem](/faq/howto/email). Porównaj numer, kontrahenta, daty, rachunek i kwoty z oryginałem. Zatwierdź dopiero poprawne dane.
+[Dodaj fakturę z pliku i sprawdź OCR](/faq/intro/add-expense), [prześlij ją e-mailem](/faq/howto/email) lub [pobierz z KSeF](/koszty/pobierz-z-ksef). Porównaj numer, kontrahenta, daty, rachunek i kwoty z oryginałem.
 
 <img src="/images/instructions-20260921/ocr-verify-top-002.png" alt="Podgląd faktury i pola danych podczas weryfikacji OCR" />
+
+Gdy dane są poprawne, kliknij **Zapisz**. Przycisk **Zatwierdź** zobaczysz zamiast niego tylko wtedy, gdy dokument ma błąd wymagający sprawdzenia.
 
 Odszukaj ten sam dokument w **Koszty → Faktury**. Jeśli go nie widzisz, [sprawdź zakładki i filtry](/faq/howto/missing-document).
 
 ## 2. Uzupełnij kategorię i projekt
 
-Kliknij wiersz dokumentu. W szczegółach przewiń do **Kategoria kosztu**, otwórz pole i wybierz kategorię odpowiadającą wydatkowi. W przykładzie jest to **Projektowanie**. Jeśli przypisanie jest już prawidłowe, zachowaj je. Jeżeli pojawi się ostrzeżenie o zmianie kategorii w pozycjach i resecie kategorii II poziomu, przeczytaj je przed potwierdzeniem. Potwierdź **Ok** tylko wtedy, gdy ten zakres zmiany odpowiada Twojej decyzji. Jeśli koszt dotyczy konkretnego zlecenia, otwórz **Projekt** i wybierz istniejący projekt z listy. Samo wpisanie nazwy w polu wyszukiwania nie zastępuje wyboru pozycji. Kategoria opisuje rodzaj wydatku, a projekt przypisuje go do konkretnej realizacji.
+Kliknij wiersz dokumentu. W szczegółach przewiń do **Kategoria kosztu**, otwórz pole i wybierz kategorię odpowiadającą wydatkowi. W przykładzie jest to **Projektowanie**. Jeśli koszt dotyczy konkretnego zlecenia, otwórz **Projekt** i wybierz istniejący projekt z listy. Kategoria opisuje rodzaj wydatku, a projekt przypisuje go do konkretnej realizacji.
 
 Jeśli projektu jeszcze nie ma, [dodaj go w ustawieniach firmy](/faq/howto/projects-create), a następnie wróć do kosztu. Przykładowo usługa graficzna może mieć kategorię **Projektowanie** i należeć do projektu **Rebranding Forma**.
+
+Zmiana kategorii lub projektu całej faktury nadpisuje wartości w jej pozycjach. Jeśli aplikacja pokaże ostrzeżenie, przeczytaj je i potwierdź **Ok** tylko wtedy, gdy zakres zmiany jest właściwy.
 
 <img src="/images/instructions-20260928/cost-category-warning.jpg" alt="Ostrzeżenie przed zmianą kategorii w pozycjach i resetem kategorii II poziomu" />
 
 <img src="/images/instructions-20260928/cost-category-options.jpg" alt="Otwarta lista kategorii kosztu z opcją Projektowanie" />
 
-Przy zmianie istniejącego projektu aplikacja może zapytać o ustawienie tego samego projektu we wszystkich pozycjach. Sprawdź zakres przed potwierdzeniem **Ok**.
+Podobnie działa zmiana istniejącego projektu.
 
 <img src="/images/instructions-20260928/cost-project-warning.jpg" alt="Ostrzeżenie o ustawieniu tego samego projektu we wszystkich pozycjach kosztu" />
 
@@ -35,13 +56,13 @@ Przy zmianie istniejącego projektu aplikacja może zapytać o ustawienie tego s
 
 <img src="/images/instructions-20260928/cost-classification-save.jpg" alt="Wybrane Projektowanie i Rebranding Forma oraz przycisk Zapisz" />
 
-Kliknij **Zapisz**, a następnie wróć do listy przyciskiem **Wstecz**. Otwórz ponownie ten sam dokument i sprawdź zapisane wartości **Kategoria kosztu** i **Projekt**. Porównaj numer faktury, aby nie sprawdzić sąsiedniego dokumentu. Zapis danych nie kończy automatycznie etapu opisu w obiegu.
+Kliknij **Zapisz**, a następnie wróć do listy przyciskiem **Wstecz**. Otwórz ponownie ten sam dokument i sprawdź **Kategorię kosztu** oraz **Projekt**. Zapis danych nie kończy automatycznie etapu opisu w obiegu.
 
 <img src="/images/instructions-20260928/cost-classification-result.jpg" alt="Ponownie otwarty DEMO/OCR/2026/002 z zapisaną kategorią Projektowanie i projektem Rebranding Forma" />
 
 ### Drugi sposób: przypisanie z listy
 
-Kategorię i projekt możesz również wybrać bez otwierania szczegółów. Zaznacz checkbox przy właściwym koszcie i sprawdź **Zaznaczonych elementów: 1**. Kliknij **Wybierz projekt** lub **Wybierz kategorię** na dolnym pasku, a następnie wybierz pozycję z listy.
+Kategorię i projekt możesz również wybrać bez otwierania szczegółów. Zaznacz checkbox przy właściwym koszcie i sprawdź **Zaznaczonych elementów: 1**. Kliknij **Wybierz projekt** lub **Wybierz kategorię**, a następnie wskaż pozycję z listy.
 
 <img src="/images/instructions-20260928/cost-list-classify-action.jpg" alt="Jeden zaznaczony koszt i akcje Wybierz projekt oraz Wybierz kategorię" />
 
@@ -49,53 +70,119 @@ Kategorię i projekt możesz również wybrać bez otwierania szczegółów. Zaz
 
 <img src="/images/instructions-20260928/cost-list-category-options.jpg" alt="Lista kategorii otwarta z paska zaznaczonego kosztu" />
 
-Po wyborze sprawdź komunikat oraz przypisanie przy tym samym numerze faktury. W tej ścieżce wyboru projektu nie musisz otwierać szczegółów i klikać ich przycisku Zapisz. Przy zaznaczeniu kilku kosztów decyzja obejmuje cały zaznaczony zakres.
+Po wyborze sprawdź komunikat oraz przypisanie przy tym samym numerze faktury. W tej ścieżce nie klikasz już **Zapisz**. Przy zaznaczeniu kilku kosztów zmiana obejmie wszystkie.
 
-## 4. Zakończ opisywanie faktury
+## 4. Sprawdź bieżące zadanie i wymagane osoby
 
-Zaznacz checkbox przy właściwym dokumencie. Na dolnym pasku sprawdź **Zaznaczonych elementów: 1**, a następnie kliknij **Opisz fakturę**.
+Otwórz zakładkę **e-Obieg** w szczegółach kosztu. Zanim klikniesz przycisk decyzji, sprawdź:
+
+- **Bieżące zadanie**: który krok trwa i kto może go wykonać.
+- Oznaczenie **Wymagana imiennie**: decyzję musi podjąć wskazana osoba. Akceptacja kogoś innego jej nie zastąpi.
+- **Pozostałe sprawdzenia**: dodatkowe kontrole z przyciskiem **Potwierdź sprawdzenie**.
+
+Jeśli etap wymaga kilku akceptacji, po Twojej decyzji dokument poczeka na pozostałe osoby.
+
+## 5. Przejdź przez etapy obiegu
+
+Poniżej widzisz przykład obiegu 3-etapowego. Jeśli w Twojej firmie nie ma któregoś kroku, przejdź do następnego.
+
+### Opisz fakturę
+
+Zaznacz checkbox przy właściwym dokumencie. Na dolnym pasku sprawdź **Zaznaczonych elementów: 1**, a następnie kliknij **Opisz fakturę**. Jeśli nie ma kategorii, najpierw uzupełnij ją w szczegółach.
 
 <img src="/images/instructions-20260921/cost-lifecycle-describe-action.png" alt="Zaznaczony koszt i akcja Opisz fakturę na dolnym pasku" />
 
-W sprawdzonym obiegu aplikacja potwierdza, że faktura została opisana i czeka na weryfikację kosztu. Jeśli nie ma kategorii, najpierw uzupełnij ją w szczegółach.
+### Zaakceptuj wydatek
 
-## 5. Zaakceptuj wydatek
-
-Osoba uprawniona do oceny kosztu sprawdza jego zasadność i wybiera **Zaakceptuj koszt**. W przykładzie przycisk jest dostępny na pasku zaznaczonego dokumentu.
+Osoba uprawniona do oceny kosztu sprawdza jego zasadność i wybiera **Zaakceptuj koszt**.
 
 <img src="/images/instructions-20260921/cost-lifecycle-approve-cost.png" alt="Akcja Zaakceptuj koszt po zakończeniu opisywania faktury" />
 
-Po tej akcji koszt czeka na akceptację do płatności. W Twojej firmie te czynności mogą być przypisane różnym osobom, a konfiguracja obiegu może obejmować mniej etapów. Brak przycisku nie jest powodem do pomijania wymaganej akceptacji.
-
-## 6. Zaakceptuj koszt do płatności
+### Zaakceptuj koszt do płatności
 
 Po sprawdzeniu dokumentu osoba uprawniona wybiera **Zaakceptuj do płatności**.
 
 <img src="/images/instructions-20260921/cost-lifecycle-approve-payment.png" alt="Osobna akcja Zaakceptuj do płatności po akceptacji kosztu" />
 
-Ta czynność pozwala przejść do przygotowania płatności. Nie wykonuje przelewu i nie oznacza faktury jako opłaconej. W tym obiegu już po akceptacji do płatności pojawia się **e-Obieg zakończony**, mimo że status płatności pozostaje **NIEOPŁACONA**. Sprawdzaj oba stany osobno.
+Ta czynność pozwala przejść do przygotowania płatności. Nie wykonuje przelewu i nie oznacza faktury jako opłaconej. Obieg może być zakończony, choć faktura nadal ma status **NIEOPŁACONA**. Sprawdzaj oba stany osobno.
+
+Wiele faktur na tym samym etapie możesz [zatwierdzić zbiorczo](/koszty/zbiorcze-zatwierdzanie).
+
+### Zwróć dokument, jeśli czegoś brakuje
+
+W zakładce **e-Obieg** wybierz **Zwróć**. W oknie **Zwrócić fakturę?** wpisz **Powód zwrotu** i kliknij **Zwróć do poprzedniego etapu**. Napisz konkretnie, co trzeba uzupełnić, na przykład „Brak numeru zamówienia”. Po poprawce dokument ponownie przejdzie przez wymagane akceptacje.
+
+Zwrot nie jest tym samym co [odrzucenie kosztu](/faq/howto/reject-cost), które wycofuje dokument do osobnej zakładki.
+
+## 6. Popraw dane w trakcie obiegu
+
+Jeśli zmienisz fakturę, która ma już akceptacje, przy zapisie może pojawić się okno **Skutki zmiany w e-Obiegu**. Podaje ono liczbę akceptacji i sprawdzeń do ponowienia.
+
+- **Zapisz zmiany** zapisuje poprawkę. Wskazane osoby muszą ponownie podjąć decyzję.
+- **Wróć do edycji** pozwala jeszcze zmienić dane przed zapisem.
+
+Po zakończeniu obiegu późniejsze zmiany trafiają do historii dokumentu i nie wymagają ponownych akceptacji. Dlatego przed płatnością porównaj kwotę i rachunek jeszcze raz.
 
 ## 7. Przygotuj przelew zgodnie z procesem firmy
 
 Wybór zależy od organizacji pracy i pilności:
 
 - **Pojedynczy przelew w aplikacji bankowej:** zaznacz jeden dokument i kliknij **Kod QR płatności**. Porównaj dane przed zeskanowaniem.
-- **Przygotowanie płatności w ustalonym terminie lub paczki przelewów:** przejdź do **Płatności → Do płatności**, odszukaj dokument i przygotuj plik do banku.
+- **Przygotowanie płatności w ustalonym terminie lub paczki przelewów:** przejdź do **Płatności → Do płatności**, odszukaj dokument i przygotuj plik do banku. [Paczki przelewów](/platnosci/paczki-przelewow) są dostępne w pakietach Team i Business.
 
-Oba warianty, wraz z akcjami i zrzutami, opisuje [instrukcja QR i modułu Płatności](/faq/modules/payments).
+Oba warianty opisuje [instrukcja QR i modułu Płatności](/faq/modules/payments).
 
 <img src="/images/instructions-20260921/cost-lifecycle-qr.png" alt="Kod QR dla DEMO/OCR/2026/002 z kwotą 1230 zł i przyciskiem Oznacz jako opłacone" />
 
-## 8. Potwierdź rzeczywistą zapłatę i zapisz rozliczenie
+## 8. Zapisz pełną lub częściową zapłatę
 
 Sprawdź w banku, czy przelew został wykonany. Utworzenie pliku, import, zeskanowanie QR lub zaplanowanie przyszłej daty nie potwierdzają zapłaty.
 
-Po potwierdzeniu pełnej zapłaty wybierz **Oznacz jako opłacone** w oknie QR lub **Oznacz jako opłaconą** na pasku listy. W przykładzie po tej akcji lista pokazuje **OPŁACONA** oraz **e-Obieg zakończony**.
+<Tabs>
+  <Tab title="Pełna zapłata">
+    Wybierz **Oznacz jako opłacone** w oknie QR lub **Oznacz jako opłaconą** na pasku listy. Status faktury zmieni się na **OPŁACONA**.
+  </Tab>
+  <Tab title="Częściowa zapłata">
+    1. W szczegółach kosztu przejdź do **Rozliczenia i płatności** i kliknij **Dodaj wpłatę lub kompensatę**.
+    2. Wybierz **Wpłata** i w polu **Kwota** wpisz faktycznie zapłaconą część.
+    3. Uzupełnij **Data rozliczenia** i **Metoda płatności**, a potem zapisz wpis.
+    4. Sprawdź **Pozostało do zapłaty**.
+
+    Przykład: przy fakturze na 1230 zł i wpłacie 500 zł do zapłaty zostaje 730 zł. Gdy zapłacisz resztę, dodaj drugi wpis i użyj skrótu **Cała pozostała kwota**.
+  </Tab>
+</Tabs>
 
 <img src="/images/instructions-20260921/cost-lifecycle-paid.png" alt="Szczegóły tego samego kosztu: numer faktury, status OPŁACONA i zakończony e-Obieg" />
 
-Przy częściowej zapłacie nie oznaczaj całej faktury jako opłaconej. Wyjaśnij rozliczenie z osobą odpowiedzialną za płatności. Ta instrukcja pokazuje pełne rozliczenie pojedynczego kosztu.
+Jeśli przelew został już dopasowany z banku, nie dodawaj go ręcznie drugi raz. Zasady i źródła wpisów opisuje instrukcja [rozliczeń na fakturze kosztowej](/koszty/rozliczenia-i-wplaty). Dla faktur sprzedaży służy [zapisanie wpłaty lub kompensaty](/faq/intro/partial-payment).
 
-## Co sprawdzić na końcu?
+## 9. Sprawdź saldo
 
-Porównaj numer dokumentu, kwotę, kategorię, projekt i status. Zespół powinien wiedzieć, kto zatwierdził koszt i czy zapłata została potwierdzona. Przypisane dokumenty możesz następnie wykorzystać do [sprawdzenia wyniku projektu](/faq/howto/project-result).
+<Check>
+W sekcji **Rozliczenia i płatności** porównaj **Razem zapłacono / skompensowano** ze wszystkimi wpłatami, kompensatami i zwrotami. Wpisy bankowe sprawdź osobno z historią rachunku. Przy pełnej zapłacie nic nie pozostaje do zapłaty, a przy częściowej **Pozostało do zapłaty** zgadza się z różnicą.
+</Check>
+
+Na końcu porównaj numer dokumentu, kategorię i projekt. Zakładka **e-Obieg** pokaże, kto podjął decyzje.
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Nie widzę przycisku akceptacji">
+    Sprawdź **Bieżące zadanie**. Dokument może czekać na wskazaną osobę lub inny etap. Możesz też nie mieć uprawnienia albo wystarczającego [limitu akceptacji](/koszty/autoryzacja-platnosci).
+  </Accordion>
+  <Accordion title="Po edycji wróciły zadania do wykonania">
+    Zmiana wpłynęła na wcześniejsze akceptacje. Osoby wskazane w zakładce **e-Obieg** muszą ponownie sprawdzić dokument.
+  </Accordion>
+  <Accordion title="Obieg jest zakończony, a faktura nadal nieopłacona">
+    To prawidłowy stan przed zapłatą. Przygotuj przelew, sprawdź go w banku i dopiero wtedy zapisz rozliczenie.
+  </Accordion>
+  <Accordion title="Nie mogę cofnąć statusu Opłacona">
+    Sprawdź wpisy w sekcji **Rozliczenia i płatności**. Wpłatę z banku odepniesz w [Rozrachunkach](/rozrachunki/przeglad), a ręczny wpis usuniesz przyciskiem **Usuń wpis**.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Akceptuj, zwracaj i komentuj koszty](/koszty/akceptacja-i-komentarze)
+- [Zarządzaj wpłatami i kompensatami](/koszty/rozliczenia-i-wplaty)
+- [Sprawdź wynik projektu](/faq/howto/project-result)

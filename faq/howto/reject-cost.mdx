@@ -1,21 +1,37 @@
 ---
 title: "Jak odrzucić koszt i przywrócić go do pracy?"
-description: "Odrzuć sprawdzony dokument z podaniem powodu, znajdź go w Odrzuconych i użyj Odzyskaj."
+description: "Odrzuć sprawdzony dokument z podaniem powodu, odróżnij odrzucenie od zwrotu w e-Obiegu i użyj Odzyskaj."
 ---
 
-Jeśli koszt nie powinien przejść dalej w obiegu, odrzuć go z czytelnym powodem. Odrzucenie nie jest informacją o zapłacie. Dokument pozostaje dostępny w osobnej zakładce.
+<Info>
+**Dla kogo:** osoby sprawdzające i opisujące faktury kosztowe.<br />
+**Uprawnienie:** **Koszty** i **Edycja danych dokumentów**.<br />
+**Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** jeśli koszt nie powinien przejść dalej, użyj **Odrzuć** i podaj czytelny powód. Dokument trafi do zakładki **Odrzucone**, skąd możesz go odzyskać. Odrzucenie nie jest informacją o zapłacie.
+
+## Odrzuć czy zwróć?
+
+| Sytuacja | Akcja | Co się stanie |
+| --- | --- | --- |
+| Faktura jest właściwa, ale brakuje opisu, kategorii lub danych | **Zwróć** w zakładce **e-Obieg** | Dokument wróci do poprzedniego etapu z powodem zwrotu. Zostanie na liście **Faktury**. |
+| Faktura nie dotyczy firmy, jest zbędną kopią albo nie powinna być rozliczana | **Odrzuć** na liście **Koszty → Faktury** | Dokument trafi do **Odrzuconych** z powodem odrzucenia. |
+
+Zwrot opisuje instrukcja [akceptacji i komentarzy](/koszty/akceptacja-i-komentarze). Poniżej znajdziesz odrzucenie i odzyskanie.
 
 ## 1. Sprawdź dokument i wybierz Odrzuć
 
-Otwórz **Koszty → Faktury** we właściwej firmie. Sprawdź numer, sprzedawcę i kwotę. Zaznacz checkbox przy właściwej fakturze i kliknij **Odrzuć** na pasku wyboru.
+Otwórz **Koszty → Faktury** we właściwej firmie. Sprawdź numer, sprzedawcę i kwotę. Zaznacz checkbox przy właściwej fakturze i kliknij **Odrzuć** na pasku wyboru. Odrzucenie dokumentu do zakładki **Odrzucone** wykonujesz wyłącznie z poziomu listy (przycisk o podobnej nazwie w szczegółach kosztu cofa lub ponownie otwiera etap w e-Obiegu zamiast przenosić fakturę do **Odrzuconych**).
 
 <img src="/images/instructions-20260921/cost-reject-action-light.jpg" alt="Zaznaczony koszt i przycisk Odrzuć na pasku akcji" />
 
-Instrukcja pokazuje dokument po sprawdzeniu danych OCR. Jeśli akcja jest niedostępna, sprawdź etap dokumentu i uprawnienia, zamiast zastępować ją usunięciem.
+Naraz odrzucisz najwyżej **50 dokumentów**. Powód wpisany w oknie dotyczy wszystkich zaznaczonych, więc grupuj tylko te, które odrzucasz z tej samej przyczyny.
 
 ## 2. Podaj powód
 
-W oknie **Czy na pewno chcesz odrzucić fakturę?** wpisz **Powód odrzucenia**. Opisz, co trzeba wyjaśnić, na przykład niewłaściwego nabywcę lub brak potwierdzenia zamówienia. Sprawdź dokument przed kliknięciem **Odrzuć fakturę**.
+W oknie **Czy na pewno chcesz odrzucić fakturę?** wpisz **Powód odrzucenia**. Opisz, co trzeba wyjaśnić, na przykład niewłaściwego nabywcę lub brak potwierdzenia zamówienia. Sprawdź dokument i kliknij **Odrzuć fakturę**.
 
 <img src="/images/instructions-20260921/cost-reject-reason-light.jpg" alt="Okno potwierdzenia odrzucenia z wpisanym powodem i przyciskiem Odrzuć fakturę" />
 
@@ -31,10 +47,35 @@ Przewiń tabelę w poziomie, jeśli nie widzisz kolumn **Powód odrzucenia** i *
 
 ## 4. Przywróć koszt po wyjaśnieniu
 
-Jeśli dokument powinien wrócić do dalszej pracy, zaznacz go w **Odrzuconych** i kliknij **Odzyskaj**.
+Jeśli dokument powinien wrócić do dalszej pracy, zaznacz go w **Odrzuconych** i kliknij **Odzyskaj**. Tu również obowiązuje limit 50 dokumentów.
 
 <img src="/images/instructions-20260921/cost-recover-action-light.jpg" alt="Zaznaczona odrzucona faktura i akcja Odzyskaj" />
 
-Po operacji sprawdź, czy zniknął z **Odrzuconych**, i odszukaj go w **Fakturach**. Ponownie sprawdź dane i etap obiegu przed dalszą akceptacją. Odzyskanie nie wykonuje płatności.
+<Check>
+Dokument zniknął z **Odrzuconych** i jest widoczny w **Fakturach**.
+</Check>
 
-[Wróć do zadań w Kosztach](/faq/modules/expenses).
+Ponownie sprawdź dane i etap obiegu przed dalszą akceptacją. Odzyskanie nie wykonuje płatności.
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Nie widzę akcji Odrzuć lub Odzyskaj">
+    Obie akcje wymagają uprawnienia **Edycja danych dokumentów**. Sam dostęp do **Kosztów** nie wystarcza. Poproś administratora firmy o sprawdzenie [uprawnień](/start/uzytkownicy-i-uprawnienia).
+  </Accordion>
+  <Accordion title="Wybrano faktury tylko do odczytu">
+    Co najmniej jeden zaznaczony dokument jest zablokowany do edycji. Odznacz go i powtórz akcję dla pozostałych. Sposób obsługi zablokowanego kosztu ustal z księgowością.
+  </Accordion>
+  <Accordion title="Akcja działa dla najwyżej 50 elementów naraz">
+    Zmniejsz zaznaczenie i odrzuć lub odzyskaj dokumenty w kilku partiach.
+  </Accordion>
+  <Accordion title="Czy odrzuconą fakturę można usunąć?">
+    Tak, z zakładki **Odrzucone**, jeśli masz **Edycję danych dokumentów** i dokument nie jest tylko do odczytu. Usuwaj tylko dokumenty, których na pewno nie potrzebujesz. Zbędną kopię najpierw [porównaj z oryginałem](/faq/howto/duplicate-cost).
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Akceptuj, zwracaj i komentuj koszty](/koszty/akceptacja-i-komentarze)
+- [Wyjaśnij niezgodnego nabywcę](/pomoc/niezgodny-nabywca)
+- [Wróć do zadań w Kosztach](/faq/modules/expenses)

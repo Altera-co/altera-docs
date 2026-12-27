@@ -1,0 +1,82 @@
+---
+title: "Jak ustawić limity i ścieżki autoryzacji płatności w e-Obiegu?"
+description: "Skonfiguruj uprawnienia kwotowe osób akceptujących płatności, poznaj różnicę między brakiem limitu a limitem zero oraz ułóż ścieżki autoryzacyjne."
+---
+
+<Info>
+**Dla kogo:** właściciele firm i administratorzy konfigurujący odpowiedzialność za akceptację płatności kosztowych.<br />
+**Uprawnienie:** do konfiguracji potrzebujesz **Ustawienia firmy** oraz **Zarządzanie kategoriami kosztów**. Do samego zatwierdzania faktur na etapie płatności użytkownik musi mieć w profilu uprawnienie **Akceptowanie kosztu do płatności**.<br />
+**Pakiet:** Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** w **Ustawienia → Koszty → Autoryzacja płatności** (lub w zakładce **Limity i ścieżki** w **Ustawienia → Koszty → e-Obieg dokumentów**) ustalasz osobno maksymalne kwoty akceptacji dla każdej uprawnionej osoby oraz kolejność w ścieżkach autoryzacyjnych. Gdy kwota faktury przekracza limit pierwszej osoby, Altera automatycznie kieruje ją do kolejnej osoby na ścieżce z wystarczającym limitem.
+
+## Kto może zatwierdzać płatność?
+
+Aby użytkownik mógł kliknąć **Zaakceptuj do płatności** na fakturze kosztowej, musi spełniać **oba** warunki naraz:
+
+1. W **Ustawienia → Firma → Użytkownicy** ma włączone uprawnienie **Akceptowanie kosztu do płatności** (niezależne od uprawnienia **Akceptowanie kosztu (weryfikacja)**).
+2. W sekcji **Limity** ma przypisane uprawnienie kwotowe pokrywające kwotę kontrolną faktury.
+
+Limit dotyczy **kwoty brutto w PLN** lub kwoty do zapłaty, jeśli jest podana. Dla faktur w walutach obcych Altera przelicza kwotę po kursie z faktury, a dla korekt liczy wartość zmiany.
+
+## Trzy rodzaje limitu: brak uprawnienia, kwota (w tym 0 zł) i bez ograniczeń
+
+W tabeli **Limity** dla każdej osoby z uprawnieniem **Akceptowanie kosztu do płatności** ustawiasz pole **Uprawnienie kwotowe**:
+
+| Ustawienie w polu Uprawnienie kwotowe | Jak działa w e-Obiegu |
+| --- | --- |
+| **Brak uprawnienia kwotowego** | Osoba nie może zatwierdzić żadnej płatności, nawet jeśli ma uprawnienie **Akceptowanie kosztu do płatności**. |
+| **Do wskazanej kwoty** (np. `5000 zł`) | Osoba może zatwierdzić płatność faktur, których kwota kontrolna w PLN nie przekracza podanego progu. |
+| **Do wskazanej kwoty** ustawione na **`0 zł`** | Limit `0 zł` nie pozwala zatwierdzić żadnej dodatniej kwoty. Dokumenty zerowe, ujemne i opłacone pomijają akceptację płatności automatycznie (`Akceptację płatności pominięto dla zerowej lub ujemnej kwoty dokumentu.`). |
+| **Bez ograniczeń kwotowych** | Osoba może zatwierdzić każdą kwotę. Zalecamy, aby co najmniej jedna aktywna osoba w firmie miała to ustawienie. |
+
+## Jak skonfigurować limity i ścieżki autoryzacyjne?
+
+<Steps>
+  <Step title="Otwórz ustawienia autoryzacji płatności">
+    Przejdź do **Ustawienia → Koszty → Autoryzacja płatności** albo otwórz **Ustawienia → Koszty → e-Obieg dokumentów** i wybierz zakładkę **Limity i ścieżki** (oba miejsca prowadzą do tego samego edytora).
+  </Step>
+  <Step title="Przypisz limity osobom akceptującym płatności">
+    W sekcji **Limity** ustaw dla każdego użytkownika właściwe **Uprawnienie kwotowe**. Przy wyborze **Do wskazanej kwoty** wpisz **Kwota limitu** w zł. Zalecamy nadanie co najmniej jednej osobie ustawienia **Bez ograniczeń kwotowych**.
+  </Step>
+  <Step title="Utwórz ścieżki autoryzacyjne">
+    W sekcji **Ścieżki autoryzacyjne** kliknij **Dodaj ścieżkę**. Dodaj kolejne osoby przyciskiem **Dodaj osobę do ścieżki** (od osób z niższym limitem do osoby **Bez ograniczeń kwotowych**) i w razie potrzeby zmień ich kolejność strzałkami góra/dół.
+  </Step>
+  <Step title="Zapisz szkic i opublikuj zmiany">
+    Kliknij **Zapisz szkic** (nowe limity nie działają jeszcze na fakturach). Następnie kliknij **Opublikuj zmiany…**, sprawdź podgląd wpływu na otwarte faktury w obiegu i potwierdź przyciskiem **Opublikuj zmiany**.
+  </Step>
+</Steps>
+
+<Check>
+Pod każdą osobą na ścieżce widzisz jej aktualny limit. Kiedy faktura trafia na etap **Akceptacja płatności**, Altera sprawdza ścieżkę od osoby przypisanej do danej kategorii kosztu i automatycznie pomija osoby ze zbyt niskim limitem, kierując dokument od razu do pierwszej dostępnej osoby z wystarczającym limitem.
+</Check>
+
+<Warning>
+Osoby z niższym limitem nie muszą ręcznie „przepychać” ani przekazywać faktury w górę ścieżki. Jeśli jednak usuniesz komuś uprawnienie kwotowe albo zmienisz ścieżkę tak, że żaden aktywny użytkownik nie ma wystarczającego limitu, etap akceptacji płatności zablokuje się do czasu poprawienia konfiguracji.
+</Warning>
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Lista w sekcji Limity jest pusta">
+    W tabeli pojawiają się tylko użytkownicy, którzy mają włączone uprawnienie **Akceptowanie kosztu do płatności**. Nadaj je wybranym osobom w **Ustawienia → Firma → Użytkownicy** i wróć do ustawień autoryzacji płatności.
+  </Accordion>
+  <Accordion title="Użytkownik widzi komunikat „Nie masz ustawionego limitu akceptacji płatności”">
+    Konto ma uprawnienie **Akceptowanie kosztu do płatności**, ale w sekcji **Limity** nadal widnieje **Brak uprawnienia kwotowego**. Zmień ustawienie na **Do wskazanej kwoty** albo **Bez ograniczeń kwotowych**, zapisz szkic i opublikuj zmiany.
+  </Accordion>
+  <Accordion title="Na fakturze widzę komunikat „Brakuje wystarczającej liczby uprawnionych osób”">
+    Kwota faktury przekracza limit wszystkich aktywnych osób przypisanych do etapu akceptacji płatności. Podnieś limit wybranej osoby albo nadaj co najmniej jednej osobie na ścieżce ustawienie **Bez ograniczeń kwotowych**, a następnie zapisz szkic i opublikuj zmiany.
+  </Accordion>
+  <Accordion title="Nie widzę strony Autoryzacja płatności w Ustawieniach">
+    Dostęp do tej sekcji wymaga jednocześnie dwóch uprawnień: **Ustawienia firmy** oraz **Zarządzanie kategoriami kosztów**. Sprawdź też, czy firma korzysta z pakietu Team lub Business.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Jak skonfigurować e-Obieg kosztów?](/faq/howto/eobieg)
+- [Jak akceptować, zwracać i komentować koszty w e-Obiegu?](/koszty/akceptacja-i-komentarze)
+- [Jak zbiorczo zatwierdzać koszty w e-Obiegu?](/koszty/zbiorcze-zatwierdzanie)
+- [Jak zaprosić użytkownika i ustawić uprawnienia?](/start/uzytkownicy-i-uprawnienia)

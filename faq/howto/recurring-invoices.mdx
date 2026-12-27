@@ -3,7 +3,7 @@ title: "Jak ustawić i zatrzymać faktury cykliczne?"
 description: "Utwórz regułę z istniejącej faktury albo od zera, zaplanuj pierwsze wystawienie i zatrzymaj cykl."
 ---
 
-Reguła cykliczna służy do wystawiania faktur według harmonogramu. Możesz przygotować ją na dwa sposoby:
+Reguła cykliczna służy do wystawiania faktur według harmonogramu. Wybierz jedną z dwóch ścieżek.
 
 - **Z istniejącej faktury**, gdy chcesz powtarzać dokument z tym samym nabywcą, pozycjami i parametrami płatności.
 - **Od zera**, gdy dopiero rozpoczynasz cykliczne rozliczenia. Uzupełniasz dane faktury i ustawiasz przyszłą datę pierwszego wystawienia, bez wcześniejszego wystawiania dokumentu źródłowego.
@@ -18,13 +18,11 @@ W **Sprzedaż → Faktury** otwórz właściwy dokument. Sprawdź nabywcę, pozy
 
 1. W **Od kiedy wystawiać** wpisz datę pierwszego wystawienia.
 2. W **Co ile wystawiać** wybierz częstotliwość, na przykład **Co miesiąc**.
-3. W **Do kiedy wystawiać** wybierz **Do anulowania** albo **Do wybranej daty**. Dla drugiej opcji uzupełnij **Datę końcową** i sprawdź wyświetlaną liczbę wystąpień.
+3. W polu **Do kiedy wystawiać** wybierz **Do anulowania**, jeśli cykl nie ma ustalonego końca. Przy opcji **Do wybranej daty** uzupełnij pole **Data końcowa** datą późniejszą od początkowej i sprawdź liczbę wystąpień.
 4. Zdecyduj, czy włączyć **Wysyłaj fakturę automatycznie do klienta**, **Powiadamiaj o wystawianiu** i **Powiadamiaj o niepowodzeniu wystawienia**. Automatyczną wysyłkę włącz dopiero po sprawdzeniu odbiorcy i danych faktury.
 5. Kliknij **Zapisz**.
 
 <img src="/images/instructions-20260921/recurring-form-light.jpg" alt="Formularz miesięcznej reguły: początek 28.10.2026, koniec 29.10.2026, jedno wystąpienie i wyłączona wysyłka do klienta" />
-
-W przykładzie wybrano przyszłą datę, jedno wystąpienie i wyłączono wysyłkę do klienta. Przy ustawianiu własnego cyklu sprawdź informację o godzinach przetwarzania w formularzu. Zapisanie reguły nie oznacza natychmiastowego wystawienia faktury.
 
 ## Opcja 2. Od zera z przyszłym terminem wystawienia
 
@@ -34,22 +32,28 @@ Otwórz **Sprzedaż → Reguły cykliczne** i kliknij **Nowa reguła cykliczna**
 
 ### Zaplanuj pierwsze wystawienie
 
-W sekcji **Reguła cykliczna** wpisz przyszłą datę w **Od kiedy wystawiać**. Wybierz częstotliwość, zakończenie cyklu i opcje wysyłki oraz powiadomień, tak jak w pierwszej ścieżce. Data pierwszego wystawienia określa początek harmonogramu; nie jest terminem zapłaty faktury.
+W sekcji **Reguła cykliczna** wpisz przyszłą datę w **Od kiedy wystawiać**. Wybierz częstotliwość, zakończenie cyklu i opcje wysyłki oraz powiadomień, tak jak w pierwszej ścieżce. Termin zapłaty faktury ustalasz osobno.
 
 <img src="/images/instructions-20260921/recurring-new-schedule-light.jpg" alt="Harmonogram nowej reguły od zera: przyszła data pierwszego wystawienia, częstotliwość i ustawienia wysyłki" />
 
 ### Uzupełnij dane faktury i zapisz regułę
 
 1. W dalszej części formularza wybierz nabywcę lub wpisz jego dane. Sprawdź pełny adres i dane kontaktowe, szczególnie jeśli włączasz wysyłkę do klienta.
-2. Dodaj pozycje: nazwę towaru lub usługi, ilość, jednostkę, cenę i właściwą stawkę VAT. Uzupełnij pozostałe dane wymagane dla swojej faktury i sprawdź podsumowanie.
+2. Dodaj pozycje. Dla każdej wpisz nazwę towaru lub usługi, ilość, jednostkę, cenę i właściwą stawkę VAT. Uzupełnij pozostałe dane wymagane dla swojej faktury i sprawdź podsumowanie.
 3. W sekcji **Płatności** ustaw formę płatności, a dla przelewu sprawdź rachunek. Oznaczenie zapłaty powinno odpowiadać rzeczywiście otrzymanej wpłacie.
 4. Sprawdź harmonogram oraz dane dokumentu i kliknij **Utwórz regułę cykliczną**. W tej ścieżce przycisk zapisuje nową regułę wraz z przygotowanymi danymi faktury.
 
 <img src="/images/instructions-20260921/recurring-new-line-light.jpg" alt="Dane pozycji nowej reguły cyklicznej oraz przycisk Utwórz regułę cykliczną" />
 
+## O której godzinie powstają faktury?
+
+Altera sprawdza harmonogram dwa razy dziennie, o **05:00 i 21:00 UTC**. W Polsce są to **6:00 i 22:00 zimą (CET)** oraz **7:00 i 23:00 latem (CEST)**. Godziny 6:00 i 22:00 w opisie formularza odpowiadają czasowi zimowemu. Samo zapisanie reguły nie wystawia faktury.
+
+Opcja **Wysyłaj fakturę automatycznie do klienta** dotyczy e-maila. Wysyłkę do KSeF sprawdź osobno w **Ustawienia → Integracje → KSeF**.
+
 ## Sprawdź regułę na liście
 
-Otwórz **Sprzedaż → Reguły cykliczne**. Sprawdź nabywcę, **Aktywna**, **Wysyłaj automatycznie**, częstotliwość oraz następną datę wystawienia. Gdy nie widzisz którejś kolumny, przewiń tabelę w poziomie.
+Otwórz **Sprzedaż → Reguły cykliczne**. Sprawdź nabywcę i kolumny **Aktywna**, **Wysyłaj automatycznie**, **Częstotliwość** oraz **Następna data wystawienia**. Gdy nie widzisz którejś kolumny, przewiń tabelę w poziomie.
 
 <img src="/images/instructions-20260921/recurring-new-created-light.jpg" alt="Nowa reguła na liście: aktywna, bez automatycznej wysyłki i z przyszłą datą rozpoczęcia" />
 
@@ -57,12 +61,20 @@ Po zaplanowanym terminie sprawdź także zakładkę **Faktury**. Otwórz wygener
 
 ## Zatrzymaj kolejne wystawienia
 
-Na liście **Reguły cykliczne** zaznacz właściwy wiersz i kliknij **Dezaktywuj** na pasku wyboru.
+Na liście **Reguły cykliczne** zaznacz aktywne reguły i wybierz **Dezaktywuj**. Możesz zmienić stan maksymalnie 50 reguł naraz. Aby wznowić cykle, zaznacz nieaktywne reguły i wybierz **Aktywuj**. Akcja zależy od stanu pierwszej zaznaczonej reguły i dotyczy całego wyboru, dlatego grupuj reguły o tym samym stanie.
 
 <img src="/images/instructions-20260921/recurring-deactivate-action-light.jpg" alt="Zaznaczona aktywna reguła oraz przycisk Dezaktywuj" />
 
-Sprawdź komunikat **Dezaktywowano regułę cykliczną** i wartość **Aktywna: Nie**. Po wybraniu nieaktywnej reguły przycisk zmienia się na **Aktywuj**. Dezaktywacja dotyczy kolejnych wystawień; sprawdź osobno faktury, które już znajdują się na liście.
+Po zatrzymaniu sprawdź, czy w kolumnie **Aktywna** każda wybrana reguła ma wartość **Nie**. Wcześniej wystawione faktury pozostają na liście **Faktury**.
 
 <img src="/images/instructions-20260921/recurring-disabled-light.jpg" alt="Reguła po dezaktywacji: Aktywna Nie, przycisk Aktywuj i potwierdzenie zatrzymania" />
 
-Jeśli zatrzymanie zwróci błąd, odśwież listę i sprawdź rzeczywistą wartość **Aktywna**. Zgłoś problem, gdy nadal wynosi **Tak**. Nie uznawaj samego kliknięcia za potwierdzenie zatrzymania cyklu.
+## Dlaczego cykl się zatrzymał?
+
+Po trzech kolejnych nieudanych próbach wystawienia Altera automatycznie wstrzymuje regułę. Dotyczy to również cyklu ustawionego **Do anulowania**.
+
+1. W menu [Dostosuj kolumny](/faq/howto/table-columns) włącz **Kolejne błędy**, **Data ostatniego błędu**, **Automatycznie wstrzymany** i **Powód zakończenia**.
+2. Jeśli minęła data końcowa, sprawdź harmonogram. Jeśli przyczyną były błędy, zaznacz regułę, wybierz **Edytuj** i sprawdź dane nabywcy, pozycje oraz płatność.
+3. Po poprawieniu danych wybierz **Zapisz regułę**. Jeśli reguła nadal jest nieaktywna i cykl ma trwać dalej, wybierz **Aktywuj**. Sprawdź kolumnę **Następna data wystawienia** oraz ostatnie wystawione faktury.
+
+[Sprawdź szczegóły zarządzania regułami cyklicznymi](/sprzedaz/faktury-cykliczne).

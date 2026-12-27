@@ -1,0 +1,57 @@
+---
+title: "Jak dodać obciążenie, odliczenie, wpłatę lub kompensatę do faktury?"
+description: "Ustal kwotę do zapłaty, rozlicz otrzymane środki i sprawdź saldo przed wystawieniem faktury."
+---
+
+<Info>
+**Dla kogo:** osoby wystawiające faktury z dodatkowymi rozliczeniami.<br />
+**Uprawnienie:** **Sprzedaż** oraz **Wystawianie faktury**.<br />
+**Pakiet:** Solo, Team i Business.<br />
+**Gdzie:** **Sprzedaż → Szkice** (przed wystawieniem) oraz **Sprzedaż → Faktury** (wpłaty i kompensaty po wystawieniu) · komputer i telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** obciążenie i odliczenie zmieniają kwotę **Do zapłaty**. Wpłata i kompensata zmniejszają kwotę **Pozostało**. Wybierz rodzaj wpisu według tego, czy zmieniasz należność, czy odnotowujesz jej spłatę.
+
+## Ustal należność
+
+1. Wybierz walutę i [zapisz szkic faktury](/sprzedaz/szkice). Otwórz go do edycji i przejdź do **Rozliczenia i płatności**.
+2. W części **Dodatkowe rozliczenia na fakturze** wybierz **Dodaj korektę kwoty do zapłaty**.
+3. Wybierz **Obciążenie**, aby zwiększyć należność, albo **Odliczenie**, aby ją zmniejszyć. Wpisz kwotę i **Powód korekty**. Wybierz **Zapisz rozliczenia**.
+
+## Zarejestruj zapłatę
+
+W części **Wpłaty i kompensaty** wybierz **Dodaj wpłatę lub kompensatę**. Podaj kwotę i datę rozliczenia. Dla wpisu **Wpłata** wskaż metodę płatności. Przy kompensacie w polu **Dokument lub opis** wpisz np. numer faktury, z którą rozliczasz należność. Zatwierdź przyciskiem **Dodaj wpłatę lub kompensatę** i sprawdź podgląd.
+
+| Przykład | Do zapłaty | Pozostało |
+| --- | ---: | ---: |
+| Faktura na 1 000 zł brutto | 1 000 zł | 1 000 zł |
+| Po doliczeniu 50 zł | 1 050 zł | 1 050 zł |
+| Po odliczeniu 20 zł | 1 030 zł | 1 030 zł |
+| Po wpłacie 300 zł | 1 030 zł | 730 zł |
+| Po kompensacie 200 zł | 1 030 zł | 530 zł |
+
+<Check>
+W tym przykładzie suma pozycji brutto nadal wynosi 1 000 zł. W podsumowaniu **Do zapłaty wg faktury** wynosi 1 030 zł, **Razem zapłacono / skompensowano** wynosi 500 zł, a **Pozostało do zapłaty** wynosi 530 zł.
+</Check>
+
+<Warning>
+Rozliczenia dodane przed wystawieniem trafiają na PDF i do danych wysyłanych do KSeF. Sprawdź je przed wysyłką. Późniejsze wpłaty aktualizują saldo w Altera. Nie zmieniają treści dokumentu przyjętego przez KSeF.
+</Warning>
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Dlaczego nie mogę zmienić waluty?">
+    Walutę blokują dodane rozliczenia lub wpłaty. Sprawdź wpisy w szkicu przed zmianą waluty. Jeśli dokument został już wystawiony, ustal z księgowością właściwy sposób poprawy.
+  </Accordion>
+  <Accordion title="Dlaczego nie mogę usunąć wpłaty?">
+    Wpłaty z oznaczeniem **Ujęta w KSeF** nie można usunąć. Wpłatę **Z banku** sprawdź przez **Zobacz w Rozrachunkach**. Tam możesz odpiąć błędne dopasowanie.
+  </Accordion>
+  <Accordion title="Co zrobić, gdy kwota przekracza saldo?">
+    Sprawdź, czy ten sam przelew nie jest już widoczny jako wpłata z banku. Nie rejestruj go ponownie ręcznie.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+Zobacz, [jak dopasować przelew do jednej lub kilku faktur](/rozrachunki/reczne-dopasowanie).

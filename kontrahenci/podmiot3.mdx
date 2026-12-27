@@ -1,0 +1,57 @@
+---
+title: "Jak dodać do faktury odbiorcę innego niż nabywca?"
+description: "Wskaż rolę Podmiot3 w KSeF, dodaj płatnika lub jednostkę JST i uzupełnij ID-Wew."
+---
+
+<Info>
+**Dla kogo:** osoby wystawiające faktury z dodatkowym odbiorcą lub płatnikiem.<br />
+**Uprawnienie:** **Sprzedaż** oraz **Wystawianie faktury**.<br />
+**Pakiet:** Solo, Team i Business.<br />
+**Gdzie:** **Sprzedaż → Nowa faktura → Dane nabywcy** · komputer i telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** pozostaw dane kupującego w części **Dane nabywcy**. Dodatkową stronę faktury dodaj przez **Dodaj kolejnego kontrahenta**. W XML KSeF dane tej strony trafiają do elementu `Podmiot3`.
+
+## Wybierz rolę dodatkowej strony
+
+1. Uzupełnij dane nabywcy. Przykładowo, jeśli kupującym jest gmina, a towar odbiera szkoła, jako nabywcę wpisz gminę.
+2. Pod danymi nabywcy wybierz **Dodaj kolejnego kontrahenta**. Uzupełnij nazwę, adres i dane identyfikacyjne dodatkowej strony.
+3. Sprawdź pole **Rola podmiotu trzeciego**. Domyślna wartość to **Płatnik**. Zmień ją, jeśli dodajesz odbiorcę.
+
+   | Sytuacja | Rola w formularzu |
+   | --- | --- |
+   | Towar odbiera oddział firmy | **Odbiorca** |
+   | Inny podmiot ma zapłacić za fakturę | **Płatnik** |
+   | Jednostka samorządu terytorialnego wskazała odrębną jednostkę odbierającą | **Odbiorca - Jednostka Samorządu Terytorialnego** |
+   | Odbiorcą jest członek grupy VAT | **Odbiorca - Członek Grupy VAT** |
+
+4. Jeżeli kontrahent przekazał identyfikator wewnętrzny KSeF, sprawdź warunki poniżej. Gdy na fakturze potrzebny jest jeszcze inny podmiot, powtórz dodawanie. Formularz pozwala dodać do trzech podmiotów trzecich.
+
+## Wpisz ID-Wew
+
+Pole **ID-Wew - 5-cyfrowy identyfikator wewnętrzny** pojawia się, gdy NIP dodatkowej strony zgadza się z NIP-em nabywcy albo sprzedawcy, a rola to **Odbiorca** lub jedna z ról odbiorcy albo wystawcy dla JST lub grupy VAT.
+
+Wpisz tylko pięć cyfr po myślniku. Jeśli przekazany identyfikator kończy się na `-00123`, wpisz `00123`. Altera połączy NIP i końcówkę przy tworzeniu XML.
+
+<Check>
+Przed wystawieniem sprawdź osobno nazwę i NIP nabywcy oraz nazwę, rolę i identyfikator dodatkowej strony. W przykładzie ze szkołą gmina pozostaje nabywcą.
+</Check>
+
+<Warning>
+Nie zmieniaj NIP-u tylko po to, aby pojawiło się pole ID-Wew. Jeśli jednostka podała własny NIP, sprawdź z nią, jakich danych oczekuje na fakturze.
+</Warning>
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Dlaczego przy płatniku nie widać ID-Wew?">
+    Rola **Płatnik** nie udostępnia tego pola. Jeśli dodajesz oddział jako odbiorcę, sprawdź rolę i zgodność NIP-u.
+  </Accordion>
+  <Accordion title="Czy podmiot trzeci dostanie e-mail z fakturą?">
+    Rola na fakturze opisuje udział w transakcji. Adres odbiorcy wiadomości sprawdź osobno w formularzu **Wyślij**.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+Zobacz, jak [uzupełnić kartotekę kontrahentów](/kontrahenci/przeglad) i [wysłać dokument e-mailem](/sprzedaz/wysylka-i-przypomnienia).

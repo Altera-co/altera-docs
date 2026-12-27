@@ -1,0 +1,61 @@
+---
+title: "Jak ręcznie dopasować przelew do jednej lub kilku faktur?"
+description: "Znajdź dokument przy braku propozycji, zmień wybór Altera i rozlicz część wpłaty lub podziel ją między faktury."
+---
+
+<Info>
+**Dla kogo:** osoby rozliczające wpływy i obciążenia na rachunku firmy.<br />
+**Uprawnienie:** **Rozrachunki** oraz **Zarządzanie rozliczeniami**.<br />
+**Pakiet:** Team i Business.<br />
+**Gdzie:** **Rozrachunki** · komputer i telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** przy statusie **Bez propozycji** wybierz **Dopasuj**. Jeśli Altera sugeruje niewłaściwą fakturę, otwórz szczegóły przelewu i wybierz **Edytuj dopasowanie**.
+
+## Znajdź właściwy dokument
+
+1. Na liście transakcji odszukaj przelew po kontrahencie lub opisie. Sprawdź rachunek, kierunek, datę i kwotę.
+2. Zaznacz jeden przelew **Bez propozycji** i wybierz **Dopasuj**. Możesz też otworzyć szczegóły transakcji i użyć **Edytuj dopasowanie**.
+3. W części **Dodaj dokument** wpisz numer faktury lub nazwę kontrahenta. Porównaj dokument z tytułem przelewu i dodaj go do sekcji **Dopasowane dokumenty**.
+4. W polu **Kwota alokacji** wpisz część przelewu przypadającą na ten dokument. Jeśli faktura ma inną walutę, [uzupełnij drugą kwotę](/rozrachunki/waluty).
+5. Sprawdź sumę, w razie potrzeby uzupełnij **Powód zmiany** i wybierz **Zapisz dopasowanie**.
+
+## Zmień propozycję
+
+Jeżeli wybrano złą fakturę, usuń ją z dopasowania i wyszukaj właściwą. W widoku **Szybkie rozrachunki** możesz odznaczyć błędny dokument i wskazać inny w części **Inne propozycje**. Przed wybraniem **Połącz i następna** sprawdź **Wybrane dokumenty**. Jeśli brakuje informacji, wybierz **Pomiń**.
+
+## Podziel przelew lub rozlicz część kwoty
+
+Przy przelewie na 1 000 zł za dwie faktury ustaw przy pierwszej 600 zł. Dodaj drugi dokument i przypisz mu 400 zł. Jeśli cała kwota została już przypisana do pierwszej faktury, najpierw zmniejsz jej udział.
+
+| Co zapisujesz | Status przelewu | Co jeszcze sprawdzić |
+| --- | --- | --- |
+| 600 zł i 400 zł do dwóch faktur | **Podzielone** | Czy obie części pokrywają należności i czy suma zgadza się z przelewem. |
+| 600 zł z przelewu na 1 000 zł do jednej faktury | **Częściowe** | Do przypisania pozostaje 400 zł. |
+| Cały przelew 400 zł do faktury na 1 000 zł bez wcześniejszych wpłat | **Rozliczone** | Na fakturze pozostaje jeszcze 600 zł. |
+
+<Check>
+Po zapisie otwórz szczegóły transakcji, a następnie każdy powiązany dokument. Status przelewu mówi, jak rozdysponowano środki. Saldo faktury pokazuje, ile jeszcze trzeba zapłacić.
+</Check>
+
+<Warning>
+Zapis zmienia powiązania i może zmienić status płatności faktury. Przy poprawianiu podziału pozostaw na liście wszystkie prawidłowe dokumenty. Nie dodawaj tej samej wpłaty drugi raz na fakturze.
+</Warning>
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Dlaczego przycisk Dopasuj jest nieaktywny?">
+    Wybierz tylko jedną transakcję **Bez propozycji**. Gdy istnieje już propozycja, przejdź do **Edytuj dopasowanie** w szczegółach transakcji.
+  </Accordion>
+  <Accordion title="Wyszukiwanie nie znajduje faktury. Co sprawdzić?">
+    Sprawdź aktywną firmę, kierunek przelewu i numer dokumentu. Spróbuj wyszukać kontrahenta. Jeśli faktury jeszcze nie ma w Altera, dodaj ją przed dopasowaniem.
+  </Accordion>
+  <Accordion title="Dlaczego nie mogę zapisać podziału?">
+    Każda przypisana kwota musi być dodatnia. Suma w walucie przelewu nie może przekraczać jego wartości. Jeśli ktoś zmienił rozliczenie w międzyczasie, odśwież dane i sprawdź aktualny podział.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+Jeżeli transakcja nie wymaga faktury, sprawdź [jak obsłużyć wyjątek](/rozrachunki/automatyzacja-i-wyjatki).

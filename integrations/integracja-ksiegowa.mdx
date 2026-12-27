@@ -1,0 +1,85 @@
+---
+title: "Bezpośrednia integracja księgowa a eksport pliku: jak przekazywać dokumenty?"
+description: "Porównaj bezpośrednią integrację księgową (EAI) z eksportem plików, sprawdź dostępność dla enova365 i innych programów oraz dowiedz się, jak uruchomić połączenie z pomocą Altera."
+---
+
+<Info>
+**Dla kogo:** właściciele firm, administratorzy oraz biura rachunkowe przekazujące faktury sprzedaży i kosztów do programu księgowego.<br />
+**Uprawnienie:** dla ekranu **Integracja księgowa** potrzebujesz **Ustawienia firmy** oraz **Zarządzanie integracjami**. Dla eksportu pliku wystarczą **Generowanie raportów** w module **Sprzedaż** lub **Koszty**.<br />
+**Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+<Note>
+**Chcesz uruchomić bezpośrednią integrację księgową?** Skontaktuj się z zespołem Altera pod adresem [wsparcie@altera.co](mailto:wsparcie@altera.co) albo ze swoim opiekunem. Pomożemy uruchomić połączenie i skonfigurować integrację dla pojedynczej firmy lub całego biura rachunkowego.
+</Note>
+
+**W skrócie:** Altera pozwala przekazywać dokumenty do programu księgowego na dwa sposoby: przez **eksport pliku** (z listy Sprzedaży lub Kosztów) albo przez **bezpośrednią integrację księgową (EAI)** w **Ustawienia → Integracje → Integracja księgowa**. W wersji 3.3 bezpośredni import dokumentów na produkcji jest aktywny dla **enova365**; dla pozostałych programów produkcyjnie korzystasz z eksportu pliku.
+
+## Porównanie metod przekazywania dokumentów
+
+| Kryterium | Eksport pliku | Bezpośrednia integracja księgowa (EAI) |
+| --- | --- | --- |
+| **Jak działa** | Pobierasz plik ze **Sprzedaż → Faktury** lub **Koszty → Faktury** i wczytujesz go ręcznie w programie księgowym. | Dodatek (konektor) programu księgowego łączy bazę z Altera, synchronizuje słowniki i odbiera dokumenty według opublikowanego mapowania. |
+| **Dostępność w Altera 3.3** | Formaty: **Symfonia FK**, **Symfonia FK v2**, **Comarch Optima**, **enova365**, **WAPRO XML**, **Fakt XML**, **InsERT EDI++**, **Import specjalny FI** (koszty), **KSeF FA(3)**, **JPK_FA(4)** (sprzedaż). | Produkcyjny bezpośredni import dokumentów aktywny dla **enova365**. |
+| **Kontrola duplikatów i mapowanie** | Zależy od mechanizmów importu po stronie programu księgowego. | Wbudowane [Mapowanie v2 oraz Kontrola duplikatów i etapy](/integrations/mapowanie-i-duplikaty) w Altera. |
+| **Kiedy wybrać** | Gdy przekazujesz paczki dokumentów okresowo albo korzystasz z programu bez aktywnego połączenia bezpośredniego. | Gdy pracujesz z **enova365** i chcesz na bieżąco przekazywać dokumenty dla jednej lub wielu firm z pełnym podglądem wyników. |
+
+Dla programów takich jak Comarch ERP Optima, InsERT Rewizor nexo, Symfonia FK, WAPRO czy Fakt w wersji 3.3 nie ma samodzielnego włączenia bezpośredniego importu dokumentów na produkcji. Przekazuj do nich dokumenty przez eksport pliku, a jeśli planujesz wdrożenie połączenia bezpośredniego, napisz na [wsparcie@altera.co](mailto:wsparcie@altera.co).
+
+## Jak uruchomić bezpośrednią integrację księgową?
+
+<Steps>
+  <Step title="Skontaktuj się z zespołem Altera">
+    Napisz na [wsparcie@altera.co](mailto:wsparcie@altera.co) lub do swojego opiekuna i podaj, z jakiego programu księgowego korzystasz oraz czy połączenie dotyczy jednej firmy, czy biura rachunkowego. Pomożemy przygotować instalację dodatku i udostępnimy parowanie.
+  </Step>
+  <Step title="Sparuj dodatek programu księgowego z Altera">
+    Uruchom parowanie w dodatku programu księgowego i potwierdź połączenie w Altera. Po sparowaniu otwórz **Ustawienia → Integracje → Integracja księgowa**.
+  </Step>
+  <Step title="Sprawdź stan połączenia i słowniki">
+    Na górnej karcie zobaczysz nazwę firmy, program księgowy, nazwę bazy i status (**Połączono**). Czas ostatniego kontaktu dodatku znajdziesz w sekcji **Dane techniczne**, a stan słowników (**Aktualność słowników**) w sekcji standardowego mapowania.
+  </Step>
+  <Step title="Skonfiguruj mapowanie i monitoruj Przekazanie dokumentów">
+    Ustaw reguły w sekcji mapowania ([instrukcja Mapowania v2 i duplikatów](/integrations/mapowanie-i-duplikaty)). W sekcji **Przekazanie dokumentów** sprawdzisz wynik każdego przekazywanego dokumentu, próby dodatku i zdarzenia Altera.
+  </Step>
+</Steps>
+
+<Check>
+Gdy połączenie ma status **Połączono**, aktualne słowniki oraz opublikowane i potwierdzone mapowanie, zobaczysz informację „Konfiguracja dopuszcza import. Wynik sprawdzisz przy dokumencie.”. Zakres przekazywanych dokumentów wyznacza data **Dokumenty wystawione od** ustawiona przy parowaniu (domyślnie dzisiejsza).
+</Check>
+
+## Odłączenie połączenia
+
+Jeśli musisz rozłączyć bazę programu księgowego z firmą w Altera, w **Ustawienia → Integracje → Integracja księgowa** użyj akcji **Odłącz połączenie**:
+
+- Program księgowy natychmiast traci dostęp do firmy, a niewykorzystane zaproszenia parowania zostają unieważnione.
+- Historia dotychczasowych operacji w sekcji **Przekazanie dokumentów** pozostaje dostępna do wglądu.
+- Ponowne połączenie będzie wymagało nowego parowania z dodatkiem.
+
+<Warning>
+Odłączenie połączenia **nie cofa** zapisu dokumentu, który został już wcześniej rozpoczęty w programie księgowym. Jeśli wynik którejś operacji ma status **Wynik wymaga wyjaśnienia**, najpierw zweryfikuj ten dokument bezpośrednio w programie księgowym.
+</Warning>
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Widzę komunikat „Najpierw połącz program księgowy”">
+    Dla aktywnej firmy nie ma jeszcze sparowanego dodatku księgowego. Napisz na [wsparcie@altera.co](mailto:wsparcie@altera.co) lub do opiekuna, abyśmy pomogli uruchomić i sparować połączenie, albo użyj eksportu pliku z modułów **Sprzedaż** i **Koszty**.
+  </Accordion>
+  <Accordion title="Widzę komunikat „Czekamy na aktualne słowniki z programu księgowego”">
+    Połączenie jest aktywne, ale dodatek nie wysłał jeszcze aktualnych słowników (definicji dokumentów, stawek VAT, płatności). Odśwież słowniki po stronie dodatku programu księgowego, a potem odśwież ekran **Integracja księgowa** w Altera.
+  </Accordion>
+  <Accordion title="Dlaczego nie widzę w historii dokumentów sprzed połączenia?">
+    Zakres wyznacza data **Dokumenty wystawione od** ustawiona przy parowaniu (domyślnie dzisiejsza). Połączenie obejmie także wcześniej zadekretowane dokumenty wystawione od tej daty. Przez eksport pliku przekaż tylko dokumenty wystawione wcześniej.
+  </Accordion>
+  <Accordion title="Nie widzę sekcji Integracja księgowa w Ustawieniach">
+    Sprawdź w **Ustawienia → Firma → Użytkownicy**, czy Twoje konto ma jednocześnie **Ustawienia firmy** oraz **Zarządzanie integracjami**.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Jak skonfigurować Mapowanie v2 i czytać Kontrolę duplikatów?](/integrations/mapowanie-i-duplikaty)
+- [Integracja z enova365: eksport plików i połączenie bezpośrednie](/integrations/enova)
+- [Jak zaimportować koszty do Symfonia FK?](/integrations/symfonia-fk)
+- [Jak wyeksportować faktury kosztowe?](/koszty/eksport)

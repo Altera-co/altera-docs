@@ -9,7 +9,7 @@ Poniżej używamy fikcyjnego zamówienia **ZAM 3/9/2026** na **1000 zł** oraz z
 
 ## 1. Wystaw pierwszą zaliczkę
 
-W **Sprzedaż → Zamówienia** odszukaj dokument po numerze i nabywcy. Zaznacz jego checkbox i kliknij **Nowa zaliczka** na dolnym pasku.
+W **Sprzedaż → Zamówienia** odszukaj dokument po numerze i nabywcy. Zaznacz pole przy zamówieniu i kliknij **Nowa zaliczka** na dolnym pasku.
 
 <img src="/images/instructions-20260921/multiple-advances-order-action-light.jpg" alt="Zaznaczone zamówienie ZAM 3/9/2026 oraz akcja Nowa zaliczka" />
 
@@ -17,47 +17,58 @@ W formularzu sprawdź numer zamówienia, jego wartość, **Poprzednie zaliczki**
 
 <img src="/images/instructions-20260921/multiple-advances-first-form-light.jpg" alt="Pierwsza zaliczka 100 zł do zamówienia 1000 zł, bez wcześniejszych zaliczek" />
 
-Przy sprzedaży zwolnionej z VAT wybierz **Przejdź do pełnego edytora** i sprawdź **Podstawę prawną zwolnienia**. Sama obecność podstawy na zamówieniu nie wystarcza do potwierdzenia danych zaliczki. Nie wybieraj podstawy tylko w celu usunięcia błędu wysyłki.
+Przy sprzedaży zwolnionej z VAT wybierz **Przejdź do pełnego edytora** i sprawdź pole **Podstawa prawna zwolnienia** na zaliczce.
 
 Sprawdź datę, numerację i płatność. Opcję **Faktura już opłacona** zaznacz tylko po potwierdzeniu wpływu pieniędzy. Wybierz **Wystaw** albo, gdy chcesz od razu przekazać dokument do aktywnego KSeF, **Wyślij do KSeF**. Sprawdź wynik na liście **Faktury** i osobno status KSeF.
 
 ## 2. Wróć do tego samego zamówienia
 
-W **Zamówieniach** ponownie zaznacz **ZAM 3/9/2026** i kliknij **Nowa zaliczka**. Poczekaj na wczytanie powiązanych dokumentów.
+W zakładce **Zamówienia** ponownie zaznacz **ZAM 3/9/2026** i kliknij **Nowa zaliczka**. Poczekaj na wczytanie powiązanych dokumentów.
 
-W przykładzie formularz pokazuje wcześniejszą **ZAL 3/9/2026 na 100 zł** oraz **900 zł** pozostałe z zamówienia. Wpisz kwotę obecnej zaliczki, czyli **200 zł**. To kwota drugiego dokumentu, nie suma obu zaliczek.
+W przykładzie formularz pokazuje wcześniejszą **ZAL 3/9/2026 na 100 zł** oraz **900 zł** pozostałe z zamówienia. Wpisz tylko wartość drugiej zaliczki, czyli **200 zł**.
 
 <img src="/images/instructions-20260921/multiple-advances-second-form-light.jpg" alt="Druga zaliczka 200 zł oraz wcześniejsza ZAL 3/9/2026 na 100 zł i pozostałe 900 zł" />
 
-Sprawdź dane i wystaw drugą zaliczkę. Przed ponowieniem po niepewnym wyniku sprawdź listę **Faktury**, aby nie utworzyć dodatkowego dokumentu.
-
+Sprawdź dane i wystaw drugą zaliczkę. W **Sprzedaż → Zamówienia** sprawdź kolumny **Zafakturowano** i **Pozostało**. Bez korekt suma zaliczek wynosi 300 zł, a do rozliczenia pozostaje **1000 zł − 100 zł − 200 zł = 700 zł**. To saldo zamówienia. Wpłaty nabywcy sprawdź osobno na fakturach.
 
 Po wysłaniu sprawdź status KSeF. Na poniższym zrzucie druga zaliczka ma potwierdzenie **Zaakceptowana** oraz numer KSeF.
 
 <img src="/images/instructions-20260921/multiple-advances-second-accepted-light.jpg" alt="Druga zaliczka 200 zł z numerem KSeF i potwierdzeniem Zaakceptowana" />
 
-## 3. Rozlicz obie zaliczki na fakturze końcowej
+## 3. Sprawdź korekty i wybierz zamówienie
 
-Po zakończeniu sprzedaży otwórz jedną z zaliczek. Sprawdź jej powiązanie z zamówieniem i, jeśli firma korzysta z KSeF, status przyjęcia. Wybierz **Więcej akcji → Wystaw fakturę końcową**.
+W historii zaliczek sprawdź, do którego dokumentu odnosi się każda korekta. Uwzględnij jej kwotę ze znakiem. Na przykład korekta −50 zł do drugiej zaliczki zmniejsza sumę z 300 zł do 250 zł. Z zamówienia pozostaje 750 zł. Kolejna korekta +20 zł zwiększa sumę zaliczek do 270 zł, więc pozostaje 730 zł.
+
+W przykładzie na zrzutach nie ma korekt. W **Sprzedaż → Zamówienia** zaznacz jedno zamówienie i wybierz **Wystaw fakturę końcową**. Możesz też otworzyć wysłaną zaliczkę i wybrać **Więcej akcji → Wystaw fakturę końcową**.
+
+<Warning>
+Altera blokuje wystawienie jednej faktury końcowej z zaliczek do różnych zamówień, nawet gdy nabywca jest ten sam. Sprawdź numery zamówień i rozlicz każde osobno.
+</Warning>
 
 <img src="/images/instructions-20260921/multiple-advances-final-action-light.jpg" alt="Menu przyjętej zaliczki z akcją Wystaw fakturę końcową" />
 
-W sekcji **Faktury powiązane** formularz rozpoczyna od zaliczki, z której uruchomiono akcję. Kliknij **Numer powiązanej faktury**, wyszukaj drugą zaliczkę i wybierz ją z wyników. Przed wyborem sprawdź numer, nabywcę, kwotę i to samo zamówienie.
+## 4. Rozlicz zaliczki na fakturze końcowej
+
+Po wskazaniu zaliczki powiązanej z zamówieniem Altera pobiera pozostałe zaliczki do tego zamówienia oraz ich korekty. W sekcji **Faktury powiązane** sprawdź numery obu zaliczek. Jeśli druga już widnieje na liście, nie dodawaj jej ponownie. Zrzut pokazuje pole **Numer powiązanej faktury**, w którym możesz wyszukać dokument po numerze.
 
 <img src="/images/instructions-20260921/multiple-advances-add-related-action-light.jpg" alt="Wyszukiwanie drugiej zaliczki ZAL 4/9/2026 na 200 zł w polu Numer powiązanej faktury" />
 
-W **Podsumowaniu** sprawdź wszystkie trzy wartości: **Wartość zaliczek 300 zł**, **Wartość faktury końcowej 1000 zł** oraz **Kwota do zapłaty 700 zł**. Jeśli widzisz 900 zł do zapłaty, sprawdź, czy dodano także drugą zaliczkę na 200 zł.
+W sekcji **Podsumowanie** sprawdź, czy **Wartość zaliczek** wynosi 300 zł, **Wartość faktury końcowej** wynosi 1000 zł, a **Kwota do zapłaty** wynosi 700 zł. Jeśli widzisz 900 zł, sprawdź numer zamówienia, status drugiej zaliczki i jej korekty przed wystawieniem.
 
 <img src="/images/instructions-20260921/multiple-advances-final-summary-light.jpg" alt="Podsumowanie obu zaliczek: 300 zł, całe zamówienie 1000 zł i pozostała kwota 700 zł" />
 
 Sprawdź pozostałe dane i płatność. Przy przelewie wybierz rachunek firmy. W przykładzie pozostawiono dokument nieopłacony i wybrano gotówkę. Wystaw fakturę lub przekaż ją od razu do aktywnego KSeF przyciskiem **Wyślij do KSeF**.
 
-## 4. Sprawdź dokument końcowy
+## 5. Sprawdź dokument końcowy
 
-Otwórz wystawioną fakturę. Porównaj jej PDF z zamówieniem i obiema zaliczkami: numery, sumę zaliczek oraz pozostałą kwotę. Sprawdź osobno status zapłaty i KSeF. Rozliczenie zaliczek na fakturze końcowej nie zastępuje zapisania rzeczywistych wpłat.
+Otwórz wystawioną fakturę. Porównaj numery i kwoty na PDF z zamówieniem i obiema zaliczkami. Osobno sprawdź status zapłaty i KSeF. Rozliczenie zaliczek na fakturze końcowej nie zastępuje zapisania rzeczywistych wpłat.
 
 W przykładzie końcowa faktura **ZAL-K 2/9/2026** rozlicza **ZAL 3/9/2026** i **ZAL 4/9/2026**, a kwota do zapłaty wynosi **700 zł**.
 
 <img src="/images/instructions-20260921/multiple-advances-final-issued-light.jpg" alt="Przyjęta faktura końcowa ZAL-K 2/9/2026 z dwiema zaliczkami oraz kwotą 700 zł do zapłaty" />
+
+## Co zrobić przy pokryciu 100% zamówienia?
+
+Jeśli zaliczki po korektach pokrywają 1000 zł z 1000 zł, nie wystawisz kolejnej zaliczki. Jeżeli potrzebujesz [faktury końcowej](/faq/howto/final-invoice), wybierz **Wystaw fakturę końcową** przy zamówieniu. Przy niezmienionych pozycjach sprawdź, czy do zapłaty pozostaje **0 zł**. Jeśli istnieje już dokument końcowy, otwórz powiązane faktury.
 
 [Zobacz pełną i częściową wpłatę](/faq/intro/partial-payment).

@@ -114,13 +114,12 @@ o porównanie kilku autoryzowanych firm. Każda rozmowa ma własny kontekst.
 | --- | --- |
 | Firmy | Nazwy firm objętych zgodą, do których nadal masz dostęp |
 | Podsumowanie miesięczne | Przychód netto, koszty netto i ich różnica z analityki Altera, w PLN |
-| Faktury sprzedaży | Numer, dostępny typ/status, daty, nazwa nabywcy, netto/VAT/brutto, waluta, termin i oznaczenie płatności |
-| Dokumenty kosztowe | Analogiczne dane dokumentu oraz nazwa sprzedawcy |
-| Szczegóły dokumentu | Nagłówek i maksymalnie 50 pozycji z dostępnymi nazwami, ilościami, jednostkami i kwotami |
+| Faktury sprzedaży | Numer, dostępny typ/status, daty wystawienia i sprzedaży, nazwa nabywcy, netto/VAT/brutto, waluta, termin i oznaczenie płatności |
+| Dokumenty kosztowe | Analogiczne dane dokumentu oraz nazwa sprzedawcy (dokumenty kosztowe ze statusem `ERROR` są wykluczone) |
+| Szczegóły dokumentu | Nagłówek oraz pozycje z nazwami, ilościami, jednostkami i kwotami; do 50 pozycji na stronę (domyślnie pierwsze 50 pozycji, a przy stronicowaniu kolejne strony przez `itemsPage` i `itemsHasMore`) |
+| Raporty dokumentów (sprzedaż i koszty) | Zbiorcze sumy nagłówków z filtrowanych dokumentów dla 1 do 5 wyraźnie wskazanych firm, za okres do 366 dni, z opcjonalnym porównaniem okresów (`compareWith`), grupowaniem (`none`, `month`, `counterpartyName`, `counterpartyTaxId`) i rankingiem top-N (do 50 pozycji przy grupowaniu po NIP/kraju i jawnej walucie) |
 
-Listy dokumentów są filtrowane według daty wystawienia. Nie udostępniają skanów,
-PDF, rachunków bankowych, transakcji bankowych, danych KSeF ani pełnej księgi.
-Niektóre pola mogą być nieznane. MCP nie zmienia faktur ani nie wykonuje płatności.
+Listy i raporty dokumentów filtrują domyślnie według **daty wystawienia** (`issueDate`), a opcjonalnie według **daty sprzedaży** (`saleDate`), za okres nie dłuższy niż **366 dni**. Wspólne filtry obejmują wyszukiwanie (`search`), nazwę kontrahenta (`counterpartyName`), dokładny identyfikator podatkowy (`counterpartyTaxId`: kraj i numer), walutę (`currency`), zakres kwoty brutto (`grossMin` / `grossMax`), statusy oraz typy dokumentów. Dane nie obejmują skanów, plików PDF, rachunków bankowych, transakcji bankowych, danych KSeF ani pełnej księgi. Niektóre pola mogą być nieznane. MCP nie zmienia faktur ani nie wykonuje płatności.
 
 ## Poproś o odpowiedź, raport lub widok
 
@@ -131,8 +130,12 @@ Zastąp nazwy przykładowe własnymi firmami:
 > Przygotuj tabelę dokumentów kosztowych firmy A wystawionych we wrześniu 2026.
 > Pokaż numer, datę, sprzedawcę, netto, VAT, brutto i walutę. Uwzględnij wszystkie dostępne strony.
 
+> Przygotuj zbiorczy raport sprzedaży firmy A za III kwartał 2026 według daty sprzedaży (`saleDate`), pogrupowany po miesiącach i walutach, oraz porównaj go z II kwartałem 2026.
+
+> Przygotuj zestawienie top 10 dostawców firmy A w PLN według kwoty netto w III kwartale 2026 (grupowanie po identyfikatorze podatkowym) z porównaniem do poprzedniego kwartału.
+
 > Przygotuj XLSX na podstawie tych dokumentów, z podsumowaniem według sprzedawcy
-> i waluty. Dodaj informację o źródle, okresie i zakresie danych. Bez widgetu.
+> i waluty. Dodaj informację o źródle, okresie, podstawie daty i zakresie danych. Bez widgetu.
 
 > Porównaj miesięczne przychody netto firmy A i firmy B od lipca do września 2026.
 
@@ -148,23 +151,18 @@ Własny raport można przygotować również bez skilla.
 
 ## Jak czytać wyniki
 
-W raporcie sprawdź firmę, okres i jego podstawę, walutę, netto/brutto, czas pobrania
-oraz informację o kompletności odczytu. Dane mogą być ograniczone Twoimi uprawnieniami.
+W raporcie sprawdź firmę, podstawę daty (`issueDate` lub `saleDate`) i okres, walutę, podstawę kwot (netto/VAT/brutto), czas pobrania, ostrzeżenia (`warnings`) oraz kompletność odczytu (`hasMore`, `itemsTotal`, `itemsTruncated`, `itemsHasMore`). Dane mogą być ograniczone Twoimi bieżącymi uprawnieniami, polityką firmy oraz regułami widoczności dokumentów własnych i poufnych.
 
-<Accordion title="Zakres, aktualizacja i obliczenia">
-Listy mają do 50 dokumentów na stronę. Agent powinien pobierać kolejne strony,
-gdy raport wymaga całego dostępnego zbioru. Przerwany odczyt lub limit klienta
-oznacza raport częściowy. Szczegóły dokumentu zawierają maksymalnie 50 pozycji;
-pełna kwota nagłówka nie oznacza, że otrzymano wszystkie pozycje.
+<Accordion title="Zakres, stronicowanie, raporty i kompletność odczytu">
+**Stronicowanie list i raportów:** listy dokumentów (domyślnie 20, maksymalnie 50 na stronę) oraz grupy w raportach (domyślnie i maksymalnie 50 na stronę) mają limit **50 pozycji na stronę** i do 1000 stron. Agent powinien pobierać kolejne strony dopóki `hasMore` ma wartość `true`, jeśli raport wymaga pełnego dostępnego zbioru. Przerwany odczyt lub limit klienta oznacza raport częściowy. W raporcie każda zwrócona grupa sumuje wszystkie pasujące nagłówki dokumentów, ale pojedyncza strona nie musi zawierać wszystkich grup.
 
-Czas pobrania wskazuje odczyt danych. Podsumowanie analityczne może aktualizować
-się z opóźnieniem; czas odpowiedzi nie jest datą ostatniego przeliczenia agregatu.
-Osobne strony i wywołania nie są jednym zamrożonym stanem bazy.
+**Pozycje dokumentu (`itemsPage` / `itemsHasMore`):** szczegóły dokumentu zwracają do **50 pozycji na stronę**. Bez podania parametrów stronicowania odpowiedź zawiera wyłącznie pierwsze 50 pozycji (z polami `itemsTotal` i `itemsTruncated`). Przekazanie `itemsPage` (oraz opcjonalnie `itemsPageSize` od 1 do 50) włącza stronicowanie i zwraca `itemsHasMore` oraz `itemsTotal`. Flaga `itemsTruncated` oznacza, że pojedyncza odpowiedź nie zawiera wszystkich pozycji dokumentu (również na ostatniej stronie). Sumy w nagłówku pozostają niezależne od stronicowania pozycji.
 
-Kwoty w różnych walutach pozostają osobno. Suma dokumentów kosztowych może różnić
-się od kosztów analitycznych. Oznaczenie płatności pochodzi z dokumentu i nie
-potwierdza przelewu bankowego. Raport dostępnych dokumentów nie potwierdza
-kompletności księgowości ani wysokości podatku.
+**Raporty zagregowane i brakujące wartości:** raporty `get_sales_report` i `get_cost_report` sumują zapisane nagłówki dokumentów bez przeliczania walut. Waluta, typ dokumentu i status zawsze pozostają rozdzielone (dotyczy to także korekt, szkiców i faktur pro forma). VAT jest zapisaną różnicą brutto minus netto. Jeśli dokument ma brakującą kwotę netto lub brutto, odpowiadająca suma w grupie pozostaje nieznana (zwracana jest liczba brakujących wartości).
+
+**Grupowanie po kontrahencie i ranking:** grupowanie `counterpartyName` opiera się wyłącznie na zapisanej nazwie, a nie zweryfikowanej tożsamości prawnej. Grupowanie `counterpartyTaxId` używa zapisanego numeru podatkowego i jawnego dwuliterowego kodu kraju bez walidacji rejestrowej ani normalizacji zapisu; dokumenty bez użytecznego numeru lub kraju trafiają do wspólnej grupy niezidentyfikowanej (`counterparty: null`), która nie opisuje jednego kontrahenta. Przy rankingu top-N (wymaga `counterpartyTaxId` i jawnej waluty) grupy z `rank: null` (niezidentyfikowane, z brakującą kwotą lub obecne tylko w okresie bazowym) pozostają poza top-N, więc wynik może mieć więcej niż N grup i nie należy ich przedstawiać jako sklasyfikowanych kontrahentów. Przy porównaniu okresów procent zmiany ma status `available` wyłącznie przy dodatniej bazie (w przeciwnym razie: `zero_baseline`, `negative_baseline` lub `missing_amount`).
+
+**Spójność, czas pobrania i porównanie z analityką:** czas pobrania wskazuje moment odczytu danych. Podsumowanie analityczne (w PLN) może aktualizować się z opóźnieniem; czas odpowiedzi nie jest datą ostatniego przeliczenia agregatu. Osobne strony, wywołania i firmy nie tworzą jednego zamrożonego stanu bazy (jedynie przy grupowaniu `counterpartyTaxId` oba porównywane okresy jednej firmy pochodzą z jednego zapytania). Błąd dostępu, zapytania lub audytu odrzuca cały raport i nie zwraca częściowego portfela jako sukcesu. Kwoty w różnych walutach pozostają osobno. Suma dokumentów kosztowych może różnić się od kosztów analitycznych. Oznaczenie płatności pochodzi wyłącznie ze statusu dokumentu w Altera i nie potwierdza przelewu bankowego. Raport dostępnych dokumentów nie potwierdza kompletności księgowości ani wysokości podatku.
 </Accordion>
 
 ## Zmień dostęp lub odłącz połączenie

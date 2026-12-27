@@ -1,17 +1,30 @@
 ---
 title: "Jak przesłać fakturę kosztową e-mailem?"
-description: "Znajdź adres importu swojej firmy, wyślij załącznik i sprawdź odczytany dokument w Kosztach."
+description: "Znajdź adres importu swojej firmy, wyślij PDF, sprawdź historię dostarczonych dokumentów i odczytany koszt."
 ---
 
-Fakturę otrzymaną pocztą możesz przesłać na adres importu firmy w Altera. Po imporcie sprawdź dokument i dane OCR tak samo jak po ręcznym dodaniu pliku.
+<Info>
+**Dla kogo:** osoby konfigurujące odbiór faktur e-mailem i sprawdzające przesłane koszty.<br />
+**Uprawnienie:** adresy i historia wymagają uprawnień **Ustawienia firmy** oraz **Zarządzanie integracjami**. Do sprawdzenia dokumentu potrzebujesz modułu **Koszty**.<br />
+**Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** wyślij fakturę w formacie **PDF** na adres importu firmy w Altera. Po imporcie sprawdź dokument i dane OCR tak samo jak po ręcznym dodaniu pliku.
 
 ## 1. Otwórz ustawienia e-maila
 
-Sprawdź wybraną firmę. Kliknij ikonę **Ustawienia** na górze aplikacji, rozwiń **Integracje** i wybierz **E-mail**.
+Sprawdź wybraną firmę. Otwórz **Ustawienia → Integracje → E-mail** i znajdź sekcję **Przesyłanie dokumentów kosztowych drogą mailową**.
 
-Jeśli firma nie ma jeszcze adresu, zobaczysz **Wygeneruj dedykowany adres**. Opcja **Adres do wysyłki faktur poufnych** dotyczy osobnego zakresu dostępu. W przykładzie używamy zwykłego adresu, bez zaznaczania tej opcji.
+Jeśli firma nie ma jeszcze adresu, kliknij **Wygeneruj dedykowany adres**. Gdy adres już istnieje, przycisk nazywa się **Wygeneruj kolejny adres**.
 
 <img src="/images/instructions-20260921/email-create-action.png" alt="Ustawienia Integracje E-mail oraz przycisk Wygeneruj dedykowany adres" />
+
+### Kiedy użyć adresu do faktur poufnych?
+
+Przed wygenerowaniem adresu możesz zaznaczyć **Adres do wysyłki faktur poufnych**. Dokumenty wysłane na taki adres zobaczą tylko użytkownicy z uprawnieniem **Dostęp do faktur poufnych**. W przykładzie używamy zwykłego adresu, bez zaznaczania tej opcji.
+
+Zwykłe adresy znajdziesz pod nagłówkiem **Adresy do wysyłki:**, a poufne pod **Adresy do wysyłki faktur poufnych:**.
 
 ## 2. Skopiuj adres właściwej firmy
 
@@ -25,9 +38,11 @@ Zrzuty pochodzą ze środowiska demonstracyjnego. Nie przepisuj adresu ze zrzutu
 
 ## 3. Wyślij wiadomość z załącznikiem
 
-W swojej poczcie utwórz wiadomość lub przekaż otrzymaną fakturę. W polu odbiorcy wklej skopiowany adres, dodaj plik PDF i sprawdź, czy załącznik rzeczywiście znajduje się w wiadomości. Następnie wyślij wiadomość.
+W swojej poczcie utwórz wiadomość lub przekaż otrzymaną fakturę. W polu odbiorcy wklej skopiowany adres, dodaj plik PDF i sprawdź, czy załącznik rzeczywiście znajduje się w wiadomości. Następnie ją wyślij.
 
-Najpierw sprawdź pojedynczy dokument. Zanim ustawisz automatyczne przekazywanie wiadomości u swojego dostawcy poczty, ustal zakres i unikaj wielokrotnego wysyłania tych samych faktur.
+- Przyjmowane są tylko pliki **PDF**. Zdjęcie, archiwum ZIP lub link do pobrania faktury nie utworzą kosztu.
+- Każdy poprawny PDF tworzy osobny koszt. Jeśli jeden plik zawiera kilka faktur, [podziel go](/faq/howto/pdf-split).
+- Zanim ustawisz automatyczne przekazywanie wiadomości, sprawdź działanie na jednym dokumencie i unikaj wielokrotnego wysyłania tych samych faktur.
 
 ## 4. Sprawdź wynik w Altera
 
@@ -39,8 +54,54 @@ Porównaj podgląd z rozpoznanymi danymi. W przykładzie e-mailem przesłano fak
 
 <img src="/images/instructions-20260921/email-result.png" alt="Szczegóły faktury przesłanej e-mailem z podglądem PDF i danymi OCR" />
 
-Dokończ [sprawdzenie danych i zatwierdzenie kosztu](/faq/intro/add-expense). Wysłanie wiadomości nie oznacza akceptacji kosztu ani jego opłacenia.
+Dokończ [sprawdzenie danych i zapis kosztu](/faq/intro/add-expense). Wysłanie wiadomości nie oznacza akceptacji kosztu ani jego opłacenia.
 
-## Jeśli nie widzisz dokumentu
+## 5. Sprawdź historię dostarczonych dokumentów
 
-Sprawdź adres odbiorcy, załącznik, wybraną firmę, zakładkę oraz filtry w Kosztach. W ustawieniach e-maila dostępna jest też **Historia dostarczonych dokumentów**, ale jej pusty wynik nie przesądza o nieudanym imporcie. W naszym teście dokument pojawił się w Kosztach mimo pustej historii. Przed ponowną wysyłką wyszukaj numer faktury, aby uniknąć duplikatu.
+W ustawieniach e-maila przejdź do **Historia dostarczonych dokumentów**. Historię konkretnego adresu otworzysz też ikoną **Otwórz historię dostarczonych dokumentów** obok niego.
+
+Zawęź listę filtrami:
+
+- **Skrzynka odbiorcza**: jeden z adresów firmy albo **Wszystkie**.
+- **Data od** i **Data do**: okres, w którym Altera odebrała wiadomość.
+- **Nadawca**: adres, z którego przyszła wiadomość.
+- **Faktury poufne**: wiadomości wysłane na adres poufny.
+
+Porównaj kolumny **Załączniki otrzymane** i **Załączniki zaakceptowane**. W kolumnie **Utworzone koszty** kliknij **Otwórz**, aby przejść do dokumentu. Starsze wpisy pokaże **Załaduj więcej**.
+
+| Status | Co oznacza | Co zrobić |
+| --- | --- | --- |
+| **SUKCES** | Wiadomość została przetworzona. | Otwórz utworzony koszt i sprawdź dane. |
+| **CZĘŚCIOWY SUKCES** | Przyjęto tylko część załączników. | Porównaj liczby i dodaj brakujące faktury jako PDF. |
+| **W TRAKCIE** | Przetwarzanie jeszcze trwa. | Poczekaj, zanim wyślesz wiadomość ponownie. |
+| **BŁĄD** | Nie utworzono kosztu. | Wskaż status, aby przeczytać przyczynę. |
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Brak załączników">
+    Wiadomość dotarła bez pliku. Sprawdź kopię w folderze wysłanych i wyślij ją ponownie z załączonym PDF-em. Link w treści nie jest załącznikiem.
+  </Accordion>
+  <Accordion title="Nieprawidłowe załączniki">
+    Żaden plik nie został przyjęty jako PDF. Zapisz fakturę w tym formacie i wyślij jeszcze raz. Sama zmiana rozszerzenia pliku nie wystarczy. Zdjęcie możesz [dodać z telefonu](/start/skanowanie-i-udostepnianie).
+  </Accordion>
+  <Accordion title="Wiadomości nie ma w historii">
+    Wyczyść filtry i ustaw **Skrzynka odbiorcza: Wszystkie**. Potem porównaj adres odbiorcy z adresem skopiowanym z ustawień właściwej firmy. Wiadomość wysłana na błędny adres nie pojawi się w historii Twojej firmy.
+  </Accordion>
+  <Accordion title="Historia pokazuje SUKCES, ale nie widzę kosztu">
+    Kliknij **Otwórz** w kolumnie **Utworzone koszty** albo wyszukaj numer w **Do weryfikacji** i **Fakturach**. Dokument z adresu poufnego wymaga uprawnienia **Dostęp do faktur poufnych**. Zobacz też [brakujący dokument](/faq/howto/missing-document).
+  </Accordion>
+  <Accordion title="Nie widzę ustawień E-mail">
+    Poproś administratora firmy o uprawnienia **Ustawienia firmy** i **Zarządzanie integracjami**.
+  </Accordion>
+</AccordionGroup>
+
+<Warning>
+Przed ponowną wysyłką wyszukaj numer faktury w **Kosztach**. Dwukrotne wysłanie tego samego pliku może utworzyć [duplikat](/faq/howto/duplicate-cost).
+</Warning>
+
+## Co dalej?
+
+- [Sprawdź i zapisz koszt](/faq/intro/add-expense)
+- [Rozwiąż problem z odczytem PDF](/pomoc/ocr-i-pdf)
+- [Skanuj i udostępniaj dokumenty z telefonu](/start/skanowanie-i-udostepnianie)

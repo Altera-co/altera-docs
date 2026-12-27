@@ -1,0 +1,97 @@
+---
+title: "Dlaczego Altera źle odczytała fakturę lub plik PDF?"
+description: "Popraw dane w sekcji Do sprawdzenia, rozdziel kilka faktur z jednego PDF-a i wyjaśnij błąd pliku."
+---
+
+<Info>
+**Dla kogo:** osoby dodające i sprawdzające faktury kosztowe.<br />
+**Uprawnienie:** **Koszty**, a do poprawek także **Edycja danych dokumentów**. Do dodania lub podziału pliku: **Dodawanie plików do przetworzenia**.<br />
+**Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon, porównywanie z podglądem najwygodniej na komputerze · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** Altera odczytuje dane z plików automatycznie, ale wynik trzeba porównać z dokumentem. Otwórz **Koszty → Do weryfikacji**, sprawdź oznaczenie i sekcję **Do sprawdzenia**, a potem popraw dane albo dodaj czytelniejszy plik.
+
+## Znajdź rozwiązanie po oznaczeniu
+
+| Oznaczenie | Co oznacza | Następny krok |
+| --- | --- | --- |
+| **Błąd pliku** | Pliku nie udało się odczytać albo jakość jest za niska. | Sprawdź plik i dodaj go ponownie. |
+| **Dokument nie jest fakturą** | Dokument nie wygląda jak faktura lub inny dokument kosztowy. | Sprawdź, czy wybrano właściwy plik. |
+| **Wiele faktur w pliku** | Jeden plik zawiera więcej niż jedną fakturę. | Podziel dokument. |
+| **Błąd kategoryzacji danych** | Automatyczny odczyt się nie zakończył. | Wybierz **Ponów auto-przetwarzanie**. |
+| **Błąd danych faktury** | Brakuje numeru, daty, waluty lub innych podstawowych danych. | Uzupełnij pola z oryginału. |
+| **Nieprawidłowe sumy** | Pozycje nie zgadzają się z podsumowaniem. | Porównaj kwoty i stawki VAT. |
+| **Błąd danych płatności** | Brakuje formy, terminu lub danych do przelewu. | Sprawdź sekcję płatności. |
+| **Błędny nabywca** | NIP nabywcy różni się od NIP-u firmy. | Zobacz [niezgodny nabywca](/pomoc/niezgodny-nabywca). |
+| **Duplikat** | Podobna faktura jest już w firmie. | [Porównaj oba dokumenty](/faq/howto/duplicate-cost). |
+
+## Popraw odczytane dane
+
+<Steps>
+  <Step title="Otwórz Do sprawdzenia">
+    Przeczytaj uwagi nad formularzem. **Pokaż pole** przeniesie Cię do miejsca, które wymaga poprawy.
+  </Step>
+  <Step title="Porównaj dane z podglądem">
+    Sprawdź numer, daty, NIP-y, walutę, kwoty, rachunek i termin płatności, także wtedy, gdy nie mają ostrzeżenia. Danych nabywcy nie zmienisz w formularzu. Przy różnicy skorzystaj z instrukcji [niezgodnego nabywcy](/pomoc/niezgodny-nabywca).
+  </Step>
+  <Step title="Sprawdź VAT">
+    Przy komunikacie **Uzupełnij stawkę VAT** lub **Sprawdź stawkę VAT** popraw wskazane pozycje i porównaj sumy.
+  </Step>
+  <Step title="Zapisz koszt">
+    Wybierz **Zatwierdź** albo **Zapisz**, zależnie od przycisku widocznego przy dokumencie.
+  </Step>
+</Steps>
+
+<Check>
+Koszt jest widoczny w **Koszty → Faktury**, a jego numer, kwota i sprzedawca zgadzają się z oryginałem.
+</Check>
+
+<Warning>
+Popraw dane tak, aby odpowiadały dokumentowi. Nie zmieniaj kwot tylko po to, żeby zniknęło ostrzeżenie. Błąd na samej fakturze musi poprawić sprzedawca.
+</Warning>
+
+## Kilka faktur w jednym PDF-ie
+
+Najwygodniej podzielić plik podczas dodawania. Gdy zobaczysz **Wykryto dokument wielostronicowy**, wskaż granice faktur albo wybierz **Podziel co stronę**. Jeśli wszystkie strony należą do jednej faktury, użyj **Pozostaw dokument bez zmian**.
+
+Dokument dodany wcześniej podzielisz z listy **Do weryfikacji** akcją **Podziel dokument**. Zaznacz jeden wielostronicowy plik. Podczas podziału możesz zdecydować o usunięciu oryginału, ale najpierw sprawdź, czy żadna strona nie została pominięta. Kolejność kroków opisuje [podział PDF](/faq/howto/pdf-split).
+
+## Dokument nie jest fakturą
+
+Jeśli to umowa, protokół lub regulamin, dodaj go do **Plików**, a kopię w kosztach usuń. Jeśli to jednak faktura albo inny dokument kosztowy, sprawdź jakość podglądu. Możesz ponowić odczyt albo uzupełnić dane ręcznie.
+
+## Przygotuj czytelny plik
+
+- Wybierz oryginalny PDF od sprzedawcy zamiast zdjęcia ekranu.
+- Na zdjęciu pokaż cały dokument, bez cieni i uciętych krawędzi.
+- Usuń hasło z PDF-a, jeśli masz do tego prawo.
+- Każdą fakturę dodaj jako osobny plik.
+- Przed ponownym dodaniem wyszukaj numer faktury, żeby nie utworzyć duplikatu.
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Plik jest zaszyfrowany lub uszkodzony">
+    Otwórz go na swoim urządzeniu. Jeśli wymaga hasła, poproś nadawcę o wersję bez zabezpieczenia. Jeśli się nie otwiera, pobierz go ponownie ze źródła.
+  </Accordion>
+  <Accordion title="Ten rodzaj pliku nie jest obsługiwany">
+    Zapisz fakturę jako PDF lub zdjęcie. Dokument innego rodzaju możesz przekazać przez **Dodaj w Plikach**, jeśli ta opcja jest widoczna.
+  </Accordion>
+  <Accordion title="Podziel dokument jest niedostępne">
+    Zaznacz jeden dokument, który ma więcej niż jedną stronę. Kilku faktur na jednej stronie nie rozdzielisz tą akcją. Zeskanuj je osobno.
+  </Accordion>
+  <Accordion title="Ponowne przetwarzanie daje ten sam wynik">
+    Nie powtarzaj go bez zmian. Dodaj czytelniejszy plik albo uzupełnij dane ręcznie.
+  </Accordion>
+  <Accordion title="Faktury nie ma ani w Fakturach, ani w Do weryfikacji">
+    Sprawdź firmę, filtry i zakładkę **Odrzucone**. Dalsze kroki znajdziesz w instrukcji [brakującego dokumentu](/faq/howto/missing-document).
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Dodaj i zatwierdź koszt](/faq/intro/add-expense)
+- [Podziel PDF na faktury](/faq/howto/pdf-split)
+- [Zeskanuj dokument telefonem](/start/skanowanie-i-udostepnianie)
+- [Zgłoś problem z odczytem](/start/zgloszenia-i-kontakt)

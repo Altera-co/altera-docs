@@ -1,0 +1,117 @@
+---
+title: "Jak wyeksportować faktury kosztowe z Altera?"
+description: "Ustaw filtry lub zaznacz wybrane koszty, wybierz format eksportu (PDF, Excel, KSeF FA(3) lub program księgowy), pobierz ponad 50 PDF i odbierz gotowy plik."
+---
+
+<Info>
+**Dla kogo:** osoby przekazujące dokumenty kosztowe księgowości, właściciele firm oraz księgowi.<br />
+**Uprawnienie:** **Koszty** oraz **Generowanie raportów**. Jeśli chcesz wyeksportować także faktury dodane przez inne osoby w firmie, potrzebujesz uprawnienia **Podgląd faktur dodanych przez innych użytkowników**.<br />
+**Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** z **Koszty → Faktury** wyeksportujesz koszty według aktywnych filtrów listy albo wyłącznie dla zaznaczonych wierszy. Masz do wyboru formaty **PDF**, **Excel**, **KSeF FA(3)** oraz gotowe formaty programów księgowych; przy pobieraniu ponad 50 plików PDF użyj opcji **Eksportuj wybrane**.
+
+## Filtry a zaznaczenie wierszy
+
+Zanim uruchomisz eksport, zdecyduj, co ma trafić do pliku:
+
+- **Brak zaznaczonych wierszy:** Altera wyeksportuje wszystkie dokumenty widoczne w bieżącej zakładce spełniające aktywne filtry (zakres dat, status, kategorię, kontrahenta, wyszukiwaną frazę). Aktywne filtry zobaczysz jako etykiety w oknie eksportu i możesz je tam jeszcze zmodyfikować.
+- **Zaznaczone wiersze:** Altera wyeksportuje wyłącznie wskazane dokumenty i wyświetli w oknie komunikat „Zostaną wyeksportowane zaznaczone dokumenty.”.
+
+Zwróć uwagę na aktywną zakładkę: eksport z zakładki **Faktury** nie obejmuje dokumentów czekających w **Do weryfikacji** ani wycofanych w **Odrzucone**.
+
+## Jak wyeksportować koszty krok po kroku?
+
+<Tabs>
+  <Tab title="Komputer">
+    <Steps>
+      <Step title="Ustaw zakres dokumentów">
+        Otwórz **Koszty → Faktury**. Ustaw odpowiednie **Filtry** (np. okres według daty wystawienia lub daty dodania) albo zaznacz konkretne wiersze na liście.
+      </Step>
+      <Step title="Otwórz okno eksportu">
+        Kliknij **Eksportuj** na pasku nad tabelą (albo przy zaznaczeniu ponad 50 faktur użyj **Eksportuj wybrane** z podpowiedzi przycisku **Pobierz**).
+      </Step>
+      <Step title="Wybierz format eksportu">
+        Sprawdź podsumowanie filtrów lub informację o zaznaczonych dokumentach, a następnie wybierz **Format eksportu**. Dla formatu **Fakt XML** uzupełnij dodatkowe ustawienia paczki (odliczenie VAT, kolumnę KPiR, opcjonalny typ zakupu i stawki dodatkowe zgodne z konfiguracją programu Fakt).
+      </Step>
+      <Step title="Uruchom i odbierz plik">
+        Kliknij **Eksportuj plik**. Zobaczysz komunikat „Rozpoczęto przygotowanie eksportu. Plik otworzy się automatycznie, gdy będzie gotowy.”.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Telefon">
+    <Steps>
+      <Step title="Otwórz listę i ustaw filtry">
+        Wejdź do **Koszty → Faktury** i ustaw filtry okresu lub zaznacz wybrane koszty.
+      </Step>
+      <Step title="Wybierz Eksportuj z menu Więcej">
+        Otwórz menu **Więcej** na pasku ekranu i stuknij **Eksportuj**.
+      </Step>
+      <Step title="Wskaż format i pobierz plik">
+        Wybierz **Format eksportu**, uzupełnij ewentualne opcje (np. dla **Fakt XML**) i kliknij **Eksportuj plik**.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Dostępne formaty eksportu kosztów
+
+| Format eksportu | Zastosowanie | Uwagi |
+| --- | --- | --- |
+| **PDF** | Paczka dokumentów źródłowych do podglądu lub archiwum. | Działa także dla ponad 50 dokumentów. |
+| **Excel** | Zestawienie tabelaryczne kosztów do analizy i kontroli. | Zawiera dane faktur zgodne z zakresem eksportu. |
+| **KSeF FA(3)** | Struktura XML faktur zgodna z KSeF FA(3). | Do dalszej wymiany w standardzie KSeF. |
+| **Symfonia FK** / **Symfonia FK v2** | Import do Symfonia Finanse i Księgowość. | Wymaga konfiguracji profilu importu ([instrukcja Symfonia FK](/integrations/symfonia-fk)). |
+| **Import specjalny FI** | Dedykowany format importu specjalnego dla księgowości. | Dostępny wyłącznie w module Koszty. |
+| **Comarch Optima** | Import plikiem do Comarch ERP Optima. | Wybierz uzgodniony z księgowością zakres okresu. |
+| **enova365** | Import plikiem do enova365. | Dla stałego przekazywania dostępna jest też [bezpośrednia integracja z enova365](/integrations/enova). |
+| **WAPRO XML** | Import plikiem do systemów WAPRO. | Sprawdź zgodność okresu przed wczytaniem. |
+| **Fakt XML** | Import plikiem do programu Fakt. | W oknie eksportu określasz odliczenie VAT i KPiR dla całej paczki. |
+| **InsERT EDI++** | Import plikiem do programów InsERT (np. Rachmistrz / Rewizor). | Plik gotowy do wczytania w programie księgowym. |
+
+Format **JPK_FA(4)** nie występuje w module **Koszty** i jest dostępny wyłącznie w eksporcie faktur sprzedaży ([ustawienia JPK_FA(4)](/ustawienia/jpk-fa)).
+
+## Jak pobrać ponad 50 plików PDF?
+
+Bezpośredni przycisk **Pobierz** na pasku zaznaczenia obsługuje jednorazowo do **50 dokumentów**. Gdy zaznaczysz ponad 50 faktur kosztowych:
+
+1. Przy akcji **Pobierz** pojawi się podpowiedź limitu z przyciskiem **Eksportuj wybrane** (jeśli masz uprawnienie **Generowanie raportów**).
+2. Kliknij **Eksportuj wybrane**, aby otworzyć okno eksportu dla dokładnie tej grupy faktur.
+3. Wybierz format **PDF** i kliknij **Eksportuj plik**.
+
+## Odbiór gotowego pliku
+
+Po zleceniu eksportu pozostaw Altera otwartą. Gdy plik będzie gotowy, pobieranie uruchomi się automatycznie w przeglądarce lub aplikacji. Przy dużych paczkach przygotowanie trwa dłużej; sprawdź też folder pobrań przeglądarki oraz listę **Powiadomienia** (filtr **Wszystkie**).
+
+<Check>
+Otwórz pobrany plik lub archiwum ZIP i porównaj liczbę dokumentów oraz okres z listą w **Koszty → Faktury**. Przed importem do programu księgowego sprawdź, czy wszystkie dokumenty zostały wczytane.
+</Check>
+
+<Warning>
+W formacie **Fakt XML** ustawienia odliczenia VAT i KPiR dotyczą całej eksportowanej paczki. Jeśli faktury wymagają różnych zasad odliczenia (np. paliwo do samochodu osobowego i zwykłe usługi), wyeksportuj je w osobnych paczkach.
+</Warning>
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Eksport jest pusty lub brakuje w nim części faktur">
+    Sprawdź aktywną zakładkę, rodzaj daty w filtrach (data wystawienia a data dodania), wyszukiwaną frazę oraz to, czy przypadkiem nie masz zaznaczonego pojedynczego wiersza. Szczegółową listę kontrolną znajdziesz w poradniku [Co zrobić, gdy eksport jest pusty lub brakuje pliku?](/pomoc/bledy-eksportu).
+  </Accordion>
+  <Accordion title="Nie widzę przycisku Eksportuj">
+    Sprawdź, czy Twoje konto ma w module **Koszty** uprawnienie **Generowanie raportów**. Na telefonie przycisk **Eksportuj** znajduje się w menu **Więcej**.
+  </Accordion>
+  <Accordion title="Nie mogę pobrać więcej niż 50 faktur przyciskiem Pobierz">
+    Przycisk **Pobierz** ma limit 50 dokumentów. Użyj podpowiedzi **Eksportuj wybrane** i wybierz format **PDF** w oknie eksportu albo zawęź zaznaczenie do mniejszych paczek.
+  </Accordion>
+  <Accordion title="Zleciłem eksport, ale plik się nie pobrał">
+    Sprawdź, czy przeglądarka nie zablokowała automatycznego pobierania lub wyskakującego okna, i zajrzyj do **Powiadomień**. Jeśli pojawił się komunikat „Nie udało się przygotować eksportu. Spróbuj ponownie.”, spróbuj dla krótszego zakresu dat.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Co zrobić, gdy eksport jest pusty lub brakuje pliku?](/pomoc/bledy-eksportu)
+- [Jak zaimportować koszty do Symfonia FK?](/integrations/symfonia-fk)
+- [Integracja z enova365: eksport plików i połączenie bezpośrednie](/integrations/enova)
+- [Bezpośrednia integracja księgowa a eksport pliku](/integrations/integracja-ksiegowa)

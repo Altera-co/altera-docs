@@ -1,64 +1,94 @@
 ---
 title: "Symfonia FK: import danych eksportowanych z Altera"
-description: "Pobierz aktualny szablon Altera dla Symfonia FK, skonfiguruj profil importu specjalnego i wczytaj eksport faktur kosztowych w kilku krokach."
+description: "Pobierz aktualny szablon Altera dla Symfonia FK, skonfiguruj profil importu specjalnego i wczytaj plik eksportu z modułów Sprzedaż lub Koszty."
 ---
-Aby prawidłowo przeprowadzić import specjalny do Symfonia FK, konieczne jest najpierw odpowiednie skonfigurowanie programu, a następnie poprawne wykonanie samych importów. Poniżej znajdziesz szczegółowe kroki, które pomogą Ci w tym procesie.
 
-### Przygotowanie programu Symfonia Finanse i Księgowość - Konfiguracja Profilu importu
-Przed przystąpieniem do importu danych, musisz przygotować program Symfonia FK poprzez odpowiednią konfigurację formatów importu. Zapewni to, że dane będą wprowadzane do systemu w sposób spójny i bezbłędny.
-1. Pobierz aktualny plik konfiguracyjny
-    - [Szablon importu z dnia 23.02.2026 pobierzesz tutaj](https://prod-altera-stack-altera-documentsrepositorybucke-4nq5ayqd3jmf.s3.eu-central-1.amazonaws.com/altera-symfonia-fik.ams)
-    - Skopiuj szablon do katalogu z Szablonami Symfonia FK (przykładowo `C:\Program Files\Symfonia\SymfoniaERP\26.1\szablon\`)
+<Info>
+**Dla kogo:** księgowi, pracownicy biur rachunkowych oraz właściciele firm przekazujący dokumenty z Altera do Symfonia Finanse i Księgowość.<br />
+**Uprawnienie:** **Sprzedaż** lub **Koszty** oraz **Generowanie raportów** w wybranym module (do pobrania eksportu z Altera).<br />
+**Pakiet:** Solo, Team i Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** eksport z Altera na komputerze i telefonie, konfiguracja i import w programie Symfonia FK · **Sprawdzono w wersji:** 3.3.
+</Info>
 
-2. Stwórz katalog, w którym będą przechowywane pliki eksportu z systemu Altera i pliki archiwalne
-    - Katalog importu może znajdować się gdziekolwiek na dysku, ważne, abyśmy mogli go łatwo zidentyfikować i podać jego ścieżkę w konfiguracji programu Symfonia FK.
-    - Katalog archiwum będzie zawierał przetworzone pliki, sugerujemy podkatalog katalogu importu.
+**W skrócie:** w Altera 3.3 dokumenty do Symfonia FK przekazujesz przez **eksport pliku** z modułów **Sprzedaż → Faktury** oraz **Koszty → Faktury** (formaty **Symfonia FK** lub **Symfonia FK v2**), a następnie wczytujesz je w programie za pomocą **Importu specjalnego**. Porównanie metod przekazywania danych do programów księgowych znajdziesz w poradniku [Bezpośrednia integracja księgowa a eksport pliku](/integrations/integracja-ksiegowa).
+
+## Przygotowanie programu Symfonia Finanse i Księgowość: konfiguracja profilu importu
+
+Przed pierwszym importem skonfiguruj w Symfonia FK profil importu specjalnego, aby program rozpoznawał strukturę plików eksportowanych z Altera.
+
+<Note>
+Przykładowa ścieżka katalogu szablonów (`26.1`) i nazwy poleceń zależą od zainstalowanej wersji programu Symfonia FK / Symfonia ERP. Link do pomocy producenta w kroku 11 poniżej wskazuje archiwalną dokumentację wersji **2024.1a**; jeśli w Twojej wersji okna wyglądają inaczej, sprawdź opis **Importu specjalnego** w dokumentacji dla używanej wersji Symfonia.
+</Note>
+
+1. Pobierz aktualny plik konfiguracyjny:
+    - [Szablon importu z dnia 23.02.2026 pobierzesz tutaj](https://prod-altera-stack-altera-documentsrepositorybucke-4nq5ayqd3jmf.s3.eu-central-1.amazonaws.com/altera-symfonia-fik.ams).
+    - Skopiuj pobrany szablon do katalogu szablonów Twojej instalacji Symfonia FK (przykładowo `C:\Program Files\Symfonia\SymfoniaERP\26.1\szablon\`).
+
+2. Utwórz katalog, w którym będziesz zapisywać pliki eksportu z Altera, oraz katalog na pliki archiwalne:
+    - Katalog importu może znajdować się w dowolnym miejscu na dysku, do którego użytkownik ma uprawnienia zapisu.
+    - Katalog archiwum służy do przechowywania przetworzonych plików (wygodnie utworzyć go jako podkatalog katalogu importu).
 
 3. Uruchom Symfonia FK i zaloguj się na swoje konto.
 
 4. Przejdź do ustawień profili importu:
-    - Wybierz polecenie "Dokumenty import" z bocznego paska programu (Ctrl + Shift + 1).
-    - Wybierz "Import specjalny"
-    - Wybierz "Profil importu"
+    - Wybierz polecenie **Dokumenty import** z bocznego paska programu (`Ctrl + Shift + 1`).
+    - Wybierz **Import specjalny**.
+    - Wybierz **Profil importu**.
+
 <img alt="Profile importu" height="230" src="/images/import-specjalny.png"/>
+
 5. Stwórz nowy profil importu:
-    - W oknie "Katalogi wymiany danych" kliknij przycisk "Nowy".
-    - W polu "Nazwa" wpisz "Altera" aby łatwo zidentyfikować profil na liście.
-    - W polu "Katalog" wybierz ścieżkę do katalogu, w którym będą zapisywane pliki eksportu z systemu Altera (stworzyliśmy go w punkcie 2).
-    - Pole "maska pliku" pozostaw z ustawieniem standardowym `*.* (Wszystkie pliki)`. Możesz też wyszukać tylko rozszerzenia plików eksportu, np. `*.csv`.
-    - W polu "Szablon" wybierz plik szablonu importu, który został wcześniej skopiowany do katalogu z szablonami Symfonia FK.
-    - W polu "Katalog archiwum" wybierz ścieżkę katalogu, do którego będą przenoszone pliki, dla których import został ukończony (stworzyliśmy go w punkcie 2).
-    - Pole "Katalog danych zwrotnych" pozostaw puste.
-    - Zatwierdź pole "Ja będę importował dane dla tego profilu".
+    - W oknie **Katalogi wymiany danych** kliknij przycisk **Nowy**.
+    - W polu **Nazwa** wpisz `Altera`, aby łatwo rozpoznać profil na liście.
+    - W polu **Katalog** wskaż ścieżkę do katalogu na pliki eksportu z Altera (utworzonego w punkcie 2).
+    - Pole **Maska pliku** pozostaw z ustawieniem standardowym `*.* (Wszystkie pliki)`. Możesz też zawęzić widok do wybranego rozszerzenia, na przykład `*.csv`.
+    - W polu **Szablon** wybierz plik szablonu importu skopiowany wcześniej do katalogu szablonów Symfonia FK.
+    - W polu **Katalog archiwum** wskaż katalog, do którego mają trafiać zaimportowane pliki (utworzony w punkcie 2).
+    - Pole **Katalog danych zwrotnych** pozostaw puste.
+    - Zaznacz opcję **Ja będę importował dane dla tego profilu**.
+
 <img alt="Konfiguracja" height="230" src="/images/konfiguracja.png"/>
 
 6. Zapisz ustawienia:
-    - Kliknij "Zapisz" aby potwierdzić dane nowego profilu.
+    - Kliknij **Zapisz**, aby zatwierdzić nowy profil.
 
-### Wykonywanie importu danych
-Po odpowiednim skonfigurowaniu programu możesz przystąpić do wykonywania importów danych.
+## Wykonywanie eksportu w Altera i importu do Symfonia FK
 
-1. Uruchom system Altera i zaloguj się na swoje konto.
-2. Przejdź do odpowiedniego modułu, z którego chcesz wykonać eksport danych (w naszym przypadku Koszty).
-3. Wybierz odpowiednie filtry i kryteria, aby wyeksportować tylko te dane, które chcesz zaimportować do Symfonii FK.
-4. Wykonaj eksport danych z systemu Altera.
-    - Naciśnij przycisk "Eksportuj"
+Po jednorazowym skonfigurowaniu profilu możesz pobierać paczki eksportu zarówno ze **Sprzedaż → Faktury**, jak i z **Koszty → Faktury** (na przykładzie poniżej pokazano moduł **Koszty**).
+
+1. Zaloguj się do Altera i wybierz właściwą firmę.
+2. Otwórz **Sprzedaż → Faktury** albo **Koszty → Faktury**.
+3. Ustaw filtry okresu i kryteria listy albo zaznacz konkretne wiersze, które chcesz przekazać do Symfonia FK. Bez zaznaczenia wierszy Altera wyeksportuje dokumenty widoczne według aktywnych filtrów; przy zaznaczonych wierszach wyeksportuje wyłącznie wybór.
+4. Uruchom eksport w Altera:
+    - Na komputerze kliknij **Eksportuj** (albo **Eksportuj wybrane** przy zaznaczonych wierszach); na telefonie otwórz menu **Więcej** i wybierz **Eksportuj**.
+
 <img alt="Przycisk" height="250" src="/images/eksport.png"/>
-    - Upewnij się, że filtry spełniają Twoje oczekiwania.
-    - Wybierz rodzaj eksportu - **Symfonia FK**
-    - Zatwierdź klikając przycisk "Eksportuj plik"
+
+    - Sprawdź podsumowanie filtrów lub informację o zaznaczonych dokumentach.
+    - W polu **Format eksportu** wybierz **Symfonia FK** (albo **Symfonia FK v2**, zgodnie z używanym w firmie profilem i szablonem).
+    - Kliknij **Eksportuj plik**.
+
 <img alt="Eksport z Altera" height="250" src="/images/eksport-danych.png"/>
-    - Po przetworzeniu przez system pobierz gotowy plik z danymi
-5. Przenieś plik eksportu do katalogu, który został wcześniej skonfigurowany w profilu importu Symfonii FK.
-6. Uruchom program Symfonia FK i zaloguj się na swoje konto.
-7. Przejdź do ustawień profili importu:
-    - Wybierz polecenie "Dokumenty import" (Ctrl + Shift + 1) z bocznego paska programu.
-    - Wybierz "Import specjalny"
-8. Wybierz odpowiedni profil importu ("Altera") z listy i kliknij przycisk "Użyj".
+
+    - Pozostaw Altera otwartą do pobrania pliku. Po przygotowaniu plik otworzy się automatycznie w przeglądarce (w razie potrzeby sprawdź też zakładkę **Powiadomienia**).
+5. Przenieś pobrany plik eksportu do katalogu skonfigurowanego w profilu importu Symfonia FK.
+6. Uruchom Symfonia FK i zaloguj się na swoje konto.
+7. Przejdź do importu specjalnego:
+    - Wybierz **Dokumenty import** (`Ctrl + Shift + 1`) z bocznego paska programu.
+    - Wybierz **Import specjalny**.
+8. Wybierz profil importu **Altera** z listy i kliknij **Użyj**.
+
 <img alt="Wczytywanie" height="262" src="/images/wczytywanie.png"/>
-9. Jeżeli wszystko zostało poprawnie skonfigurowane, a plik znajduje się w katalogu wymiany danych, program Symfonia FK wyświetli go na liście w oknie "Dane oczekujące na wczytanie".
-10. Kliknij przycisk "Wczytaj" aby rozpocząć proces importu danych do systemu.
-11. Jeśli w trakcie importu system napotka na nowe dane, może Cię poprosić o uzgodnienie ich z istniejącymi rekordami. Postępuj zgodnie z instrukcjami na ekranie.
-Informację od producenta dotyczącą uzgodnienia danych znajdziesz w [tej dokumentacji](https://pomoc.symfonia.pl/data/fk/ERP/2024_1_a/data/import_s.htm).
-12. Po zakończeniu importu dane zostaną wczytane do bufora systemu Symfonia FK a plik przeniesiony do Archiwum.
-    - W zależności od sposobu instalacji i przypisanych dostępów do katalogów, możesz zobaczyć komunikat informujący o błędzie tworzenia katalogu archiwum. Możesz go zignorować, katalog już istnieje - stworzyliśmy go w pierwszych krokach.
+
+9. Gdy plik znajduje się w katalogu wymiany danych, Symfonia FK wyświetli go w oknie **Dane oczekujące na wczytanie**.
+10. Kliknij **Wczytaj**, aby rozpocząć import dokumentów do bufora.
+11. Jeśli w trakcie importu program napotka nowe dane (na przykład nowego kontrahenta), poprosi o ich uzgodnienie z istniejącymi rekordami. Postępuj zgodnie z komunikatami na ekranie. Ogólny opis uzgadniania danych w imporcie specjalnym znajdziesz w [dokumentacji producenta dla wersji 2024.1a](https://pomoc.symfonia.pl/data/fk/ERP/2024_1_a/data/import_s.htm) (dla nowszych wydań Symfonia ERP / FK zweryfikuj ewentualne różnice w pomocy swojej wersji).
+12. Po zakończeniu importu dokumenty trafią do bufora Symfonia FK, a plik zostanie przeniesiony do katalogu archiwum.
+    - Zależnie od sposobu instalacji i uprawnień do katalogów może pojawić się komunikat o błędzie tworzenia katalogu archiwum. Jeśli katalog został już utworzony w pierwszych krokach i plik trafił do archiwum, możesz go zignorować.
+
+## Co dalej?
+
+- [Jak wyeksportować faktury kosztowe z Altera?](/koszty/eksport)
+- [Jak wyeksportować faktury sprzedaży?](/faq/howto/invoice-export)
+- [Co zrobić, gdy eksport jest pusty lub brakuje pliku?](/pomoc/bledy-eksportu)
+- [Bezpośrednia integracja księgowa a eksport pliku](/integrations/integracja-ksiegowa)

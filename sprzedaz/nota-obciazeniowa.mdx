@@ -1,0 +1,59 @@
+---
+title: "Jak wystawić i wysłać notę obciążeniową?"
+description: "Utwórz notę z przeterminowanej faktury, sprawdź wyliczenie rekompensaty lub wpisz kwotę samodzielnie."
+---
+
+<Info>
+**Dla kogo:** osoby rozliczające opóźnienia w płatnościach i inne obciążenia poza VAT.<br />
+**Uprawnienie:** **Sprzedaż** oraz **Wystawianie faktury**.<br />
+**Pakiet:** Solo, Team i Business.<br />
+**Gdzie:** **Sprzedaż → Faktury** · komputer i telefon · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** jeśli chcesz skorzystać z kalkulacji rekompensaty, zacznij od nieopłaconej faktury po terminie płatności. Samodzielną notę możesz utworzyć również bez powiązania z fakturą.
+
+## Wystaw notę z faktury
+
+1. Otwórz fakturę i sprawdź termin oraz stan wpłat. W menu działań wybierz **Wystaw notę obciążeniową**.
+2. Sprawdź pole **Powiązana faktura**. W polu **Powód** wybierz **Rekompensata za nieterminową płatność** i sprawdź walutę noty.
+3. W sekcji **Kalkulacja rekompensaty** porównaj próg z wartością brutto faktury źródłowej w PLN. Altera stosuje następujące progi.
+
+   | Brutto faktury w PLN | Kwota w EUR |
+   | --- | ---: |
+   | Do 5 000 zł włącznie | 40 |
+   | Powyżej 5 000 zł i poniżej 50 000 zł | 70 |
+   | Od 50 000 zł | 100 |
+
+4. Sprawdź **Kurs EUR (NBP)** i **Data kursu EUR**. Altera szuka ostatniego dostępnego kursu sprzed miesiąca, w którym upłynął termin płatności. Porównaj kwotę dokładną z kwotą po zaokrągleniu w dół do pełnych jednostek waluty noty. Ta druga trafia do pola **Kwota**.
+5. Uzupełnij daty, sposób płatności i pole **Opis / podstawa**. Przy przelewie sprawdź rachunek. Wybierz **Zapisz**.
+
+<Warning>
+Kalkulacja opiera się na kwocie brutto faktury, również przy częściowej wpłacie. Przed wystawieniem sprawdź historię płatności, zasadność rekompensaty i to, czy dla tej należności wystawiono już notę.
+</Warning>
+
+## Wystaw samodzielną notę
+
+W module **Sprzedaż** rozwiń menu przy **Nowa faktura** i wybierz **Nota obciążeniowa**. Wskaż kontrahenta oraz powód, np. **Kara umowna** lub **Odszkodowanie**. Wpisz dodatnią kwotę w wybranej walucie, opisz podstawę i wybierz **Zapisz**. Bez faktury źródłowej kwotę podajesz samodzielnie.
+
+## Przekaż dokument kontrahentowi
+
+Otwórz zapisaną notę, wybierz **Wyślij**, sprawdź adres, temat i treść wiadomości, a następnie potwierdź przyciskiem **Wyślij**. Możesz również wybrać **Pobierz**, aby przekazać PDF inną drogą.
+
+<Check>
+W podglądzie sprawdź numer noty, kontrahenta i kwotę. Nota pozostaje poza VAT i nie podlega wysyłce do KSeF. Nie czekaj na numer KSeF.
+</Check>
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Dlaczego działanie jest niedostępne?">
+    Sprawdź, czy termin płatności już minął i czy faktura nie jest oznaczona jako zapłacona. Data przypadająca dziś nie oznacza jeszcze opóźnienia.
+  </Accordion>
+  <Accordion title="Co zrobić, jeśli brakuje kalkulacji?">
+    Sprawdź termin faktury i dostępność kursu NBP. Wybierz **Spróbuj ponownie**. Jeśli masz niezależnie zweryfikowaną kwotę, możesz ją wpisać ręcznie.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+Jeśli wystarczy przypomnieć o zaległości, [wyślij przypomnienie o płatności](/sprzedaz/wysylka-i-przypomnienia).

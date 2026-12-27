@@ -1,0 +1,127 @@
+---
+title: "Dlaczego wspólna skrzynka biura nie odbiera lub nie wysyła wiadomości?"
+description: "Sprawdź przekierowanie poczty, blokadę Microsoft 5.7.520, rekordy DNS oraz przypisanie rozmów."
+---
+
+<Info>
+**Dla kogo:** osoby zarządzające pocztą biura rachunkowego.<br />
+**Uprawnienie:** właściciel lub administrator biura. Potrzebny jest też dostęp do ustawień poczty i domeny.<br />
+**Pakiet:** moduł nie zależy od pakietu firmy: Solo, Team lub Business ([porównanie pakietów](https://altera.co/pricing)).<br />
+**Gdzie:** najwygodniej na komputerze · **Sprawdzono w wersji:** 3.3.
+</Info>
+
+**W skrócie:** otwórz **Komunikacja → Skrzynki** i sprawdź kolumny **Odbiór** i **Wysyłka**. Odbiór zależy od przekierowania poczty, a wysyłka od rekordów DNS. To dwa niezależne kroki.
+
+## Co pokazuje stan skrzynki?
+
+| Miejsce | Stan | Co zrobić |
+| --- | --- | --- |
+| **Odbiór** | **Czeka na przekierowanie** | Sprawdź regułę w poczcie i wyślij wiadomość próbną. |
+| **Odbiór** | **Aktywny** | Altera odebrała co najmniej jedną wiadomość. |
+| **Wysyłka** | **Czeka na DNS** | Dodaj brakujące rekordy i sprawdź je ponownie. |
+| **Wysyłka** | **Błąd** | Porównaj każdy rekord z wartością w Altera. |
+| **Wysyłka** | **Gotowa** | Możesz odpowiadać z adresu biura. |
+
+Szczegóły otworzysz przyciskiem **Pokaż konfigurację**.
+
+## Wiadomości nie docierają do Altera
+
+<Steps>
+  <Step title="Porównaj adres przekierowania">
+    W Altera użyj **Kopiuj adres** i porównaj go z adresem w regule poczty. Po użyciu **Wygeneruj nowy adres…** poprzedni przestaje działać.
+  </Step>
+  <Step title="Sprawdź, czy reguła jest włączona">
+    Powinna obejmować wszystkie wiadomości i zostawiać kopię w skrzynce źródłowej.
+  </Step>
+  <Step title="Wyślij wiadomość próbną">
+    Napisz na adres biura z innego konta, na przykład prywatnego.
+  </Step>
+  <Step title="Sprawdź obie skrzynki">
+    Jeśli wiadomość jest w poczcie biura, a nie ma jej w **Komunikacji**, problem dotyczy przekierowania. Sprawdź też kolejki **Nieprzypisane** i **Bez firmy**.
+  </Step>
+</Steps>
+
+<Check>
+**Odbiór** ma stan **Aktywny**, a wiadomość próbna jest widoczna w **Komunikacji**.
+</Check>
+
+### Google Workspace
+
+Gmail wysyła na adres przekierowania wiadomość z kodem potwierdzającym. Znajdziesz ją w **Komunikacji** jako nową rozmowę. Wpisz kod w Gmailu i dopiero potem włącz przekazywanie.
+
+Dla grupy Google użyj reguły routingu opisanej w konfiguracji skrzynki. Nie dodawaj adresu Altera jako zewnętrznego członka grupy, bo wiadomości mogą dotrzeć ze zmienionym nadawcą.
+
+### Microsoft 365 i błąd 5.7.520
+
+Microsoft 365 domyślnie blokuje automatyczne przekazywanie poza organizację. Nadawca może wtedy dostać zwrot z błędem `5.7.520`.
+
+<Steps>
+  <Step title="Przekaż sprawę administratorowi domeny">
+    Podaj mu adres skrzynki biura, adres przekierowania i kod błędu.
+  </Step>
+  <Step title="Poproś o zezwolenie na przekazywanie">
+    Ustawienie znajduje się w Microsoft Defender, w zasadach filtrowania spamu wychodzącego. Zezwolenie najlepiej ograniczyć do skrzynki biura.
+  </Step>
+  <Step title="Powtórz próbę">
+    Po zmianie zasad wyślij nową wiadomość. Odrzuconych wcześniej wiadomości Altera nie odzyska.
+  </Step>
+</Steps>
+
+<Warning>
+Nie zezwalaj na przekazywanie poczty z całej organizacji, jeśli wystarczy jedna skrzynka. Taka zasada może ułatwić wyprowadzenie danych poza firmę.
+</Warning>
+
+## Nie mogę wysyłać z adresu biura
+
+<Steps>
+  <Step title="Otwórz rekordy DNS">
+    W konfiguracji skrzynki sprawdź **Typ**, **Host** i **Wartość** każdego rekordu. Służą one do uwierzytelnienia nadawcy, między innymi przez SPF i DKIM.
+  </Step>
+  <Step title="Przekaż je osobie zarządzającej domeną">
+    Do kopiowania użyj **Kopiuj host** i **Kopiuj wartość**. Ręczne przepisywanie często kończy się literówką.
+  </Step>
+  <Step title="Porównaj zapis w panelu domeny">
+    Niektóre panele same dopisują nazwę domeny do pola hosta. Sprawdź, czy nie pojawiła się dwa razy.
+  </Step>
+  <Step title="Wybierz Sprawdź DNS">
+    Zmiany mogą zacząć działać dopiero po kilku godzinach.
+  </Step>
+</Steps>
+
+<Warning>
+Nie usuwaj istniejących rekordów pocztowych domeny. Jeśli panel pokazuje konflikt z obecnym rekordem SPF, poproś administratora o połączenie wpisów. Dwa osobne rekordy SPF dla tego samego hosta mogą zakłócić wysyłkę poczty.
+</Warning>
+
+## Rozmowa nie trafia do właściwej osoby
+
+| Gdzie jest rozmowa | Przyczyna | Co zrobić |
+| --- | --- | --- |
+| **Bez firmy** | Altera nie rozpoznała nadawcy albo jego adres pasuje do kilku firm. | [Przypisz firmę](/biuro/komunikacja) i zdecyduj o kolejnych wiadomościach. |
+| **Nieprzypisane** | Automatyczne przypisanie jest wyłączone albo firma nie ma osoby w wybranej roli. | Sprawdź skrzynkę i [role przy firmie](/biuro/zespol). |
+| U innej osoby | Ta osoba ma wybraną rolę w firmie nadawcy. | Zmień rolę w skrzynce lub osobę przy firmie. |
+
+## Najczęstsze problemy
+
+<AccordionGroup>
+  <Accordion title="Nie widzę zakładki Skrzynki">
+    Mają ją właściciel i administrator biura. Pracownik odpowiada na rozmowy, ale nie zmienia konfiguracji.
+  </Accordion>
+  <Accordion title="Rekordy DNS nie są jeszcze aktywne.">
+    Porównaj wszystkie wartości i odczekaj kilka godzin. Wielokrotne sprawdzanie nie przyspieszy zmiany.
+  </Accordion>
+  <Accordion title="Skrzynka jest wyłączona">
+    Wybierz **Włącz skrzynkę**, a potem wyślij wiadomość próbną. Wyłączona skrzynka nie odbiera i nie wysyła wiadomości.
+  </Accordion>
+  <Accordion title="Odpowiedzi nie ma w folderze Wysłane">
+    To prawidłowe działanie. Odpowiedzi wysłane z Altera zobaczysz w **Komunikacji**, a nie w folderze programu pocztowego.
+  </Accordion>
+  <Accordion title="Skrzynka ma zły adres">
+    Zapisanego adresu nie zmienisz. Dodaj nową skrzynkę z właściwym adresem, sprawdź jej działanie i dopiero potem wyłącz poprzednią.
+  </Accordion>
+</AccordionGroup>
+
+## Co dalej?
+
+- [Wróć do konfiguracji skrzynki](/biuro/skrzynki-biura)
+- [Odpowiadaj na wiadomości](/biuro/komunikacja)
+- [Zgłoś problem do wsparcia](/start/zgloszenia-i-kontakt)
