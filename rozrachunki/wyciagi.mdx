@@ -1,6 +1,6 @@
 ---
 title: "Jak wyeksportować wyciągi bankowe (MT940, PDF, CSV) z Altera?"
-description: "Wygeneruj wyciąg bankowy w formacie MT940, PDF lub CSV dla maksymalnie 10 zsynchronizowanych rachunków, sprawdź zasady sald i dowiedz się, skąd pochodzą transakcje."
+description: "Wygeneruj wyciąg bankowy MT940, PDF lub CSV dla maksymalnie 10 zsynchronizowanych rachunków i sprawdź zasady wyliczania sald."
 ---
 
 <Info>
@@ -12,13 +12,17 @@ description: "Wygeneruj wyciąg bankowy w formacie MT940, PDF lub CSV dla maksym
 
 **W skrócie:** w Altera **eksportujesz** wyciągi bankowe w formatach **MT940**, **PDF** lub **CSV** na podstawie transakcji pobranych przez Open Banking. W wersji 3.3 nie ma ręcznego importu plików wyciągów bankowych z dysku (np. wczytywania plików MT940 albo CSV do aplikacji).
 
+<Frame caption="Ustawienia → Firma → Rachunki bankowe: w tym miejscu wygenerujesz wyciąg MT940, PDF lub CSV.">
+  <img src="/images/v3/payments/bank-accounts-desktop.webp" alt="Ekran rachunków bankowych firmy w ustawieniach Altera" />
+</Frame>
+
 <Warning>
 Altera 3.3 służy wyłącznie do **eksportu** wyciągów na bazie aktywnej synchronizacji bankowej. Jeśli potrzebujesz rozliczać transakcje z fakturami w module [Rozrachunki](/rozrachunki/przeglad), podłącz rachunki przez [Open Banking](/faq/howto/openBanking); nie wgrasz wyciągu ręcznie z pliku.
 </Warning>
 
 ## Jakie formaty wyciągów są dostępne?
 
-| Format | Plik wynikowy | Kiedy warto wybrać |
+| Format | Plik wynikowy | Kiedy wybrać |
 | --- | --- | --- |
 | **MT940** (domyślny) | `.mt940` (lub `.zip` dla wielu miesięcy/rachunków) | Do wczytania wyciągu w programie księgowym obsługującym standard MT940. |
 | **PDF** | `.pdf` (lub `.zip`) | Do czytelnego wydruku, weryfikacji lub archiwum dokumentów. |
@@ -40,7 +44,7 @@ Altera 3.3 służy wyłącznie do **eksportu** wyciągów na bazie aktywnej sync
     Wybierz **Format** (**PDF**, **MT940** albo **CSV**) oraz daty **Od** i **Do**. Zakres dat w kalendarzu jest ograniczony do okresu synchronizacji dostępnego dla wybranych rachunków.
   </Step>
   <Step title="Wygeneruj i pobierz plik">
-    Kliknij **Generuj**. Zobaczysz komunikat „Rozpoczęto przygotowanie eksportu. Plik otworzy się automatycznie, gdy będzie gotowy.”.
+    Kliknij **Generuj**. Zobaczysz komunikat „Rozpoczęto przygotowanie eksportu. Plik otworzy się automatycznie, gdy będzie gotowy”.
   </Step>
 </Steps>
 
@@ -53,7 +57,7 @@ Gdy wybierzesz jeden rachunek i zakres mieszczący się w jednym miesiącu, otrz
 W formacie **MT940** wyciąg zawiera saldo otwarcia i saldo zamknięcia okresu:
 
 - Gdy bank przekazał przez Open Banking spójne salda po każdej transakcji w wybranym okresie, Altera wylicza saldo otwarcia i zamknięcia bezpośrednio z tych sald.
-- Gdy bank nie udostępnia sald po transakcjach albo ciągłość sald w okresie jest niepełna, Altera ustawia saldo otwarcia na `0,00`, a saldo zamknięcia wylicza jako sumę transakcji w wybranym okresie.
+- Gdy bank nie udostępnia sald po transakcjach albo ciągłość sald w okresie jest niepełna, Altera ustawia saldo otwarcia na 0,00, a saldo zamknięcia wylicza jako sumę transakcji w wybranym okresie.
 
 Przed zaksięgowaniem wyciągu MT940 w programie księgowym porównaj saldo końcowe z wyciągiem w bankowości elektronicznej, szczególnie w pierwszym miesiącu po podłączeniu rachunku.
 
@@ -67,7 +71,7 @@ Przed zaksięgowaniem wyciągu MT940 w programie księgowym porównaj saldo koń
     Jednorazowy eksport wyciągu obsługuje do 10 rachunków. Podziel rachunki na mniejsze grupy i wygeneruj osobne paczki.
   </Accordion>
   <Accordion title="Nie mogę wybrać starszej daty w polu Od lub nowszej w polu Do">
-    Kalendarz ogranicza wybór do zakresu synchronizacji pobranego z banku (kolumna **Open Banking** na liście rachunków). Pole **Do** nie może być wcześniejsze niż pole **Od** (`Data „Do” nie może być wcześniejsza niż data „Od”.`).
+    Kalendarz ogranicza wybór do zakresu synchronizacji pobranego z banku (kolumna **Open Banking** na liście rachunków). Pole **Do** nie może być wcześniejsze niż pole **Od** („Data «Do» nie może być wcześniejsza niż data «Od»”).
   </Accordion>
   <Accordion title="Otrzymuję błąd uprawnień po kliknięciu Generuj">
     Wygenerowanie wyciągu bankowego wymaga uprawnienia **Finanse** na Twoim koncie w tej firmie (samo uprawnienie **Ustawienia firmy** wystarcza jedynie do podglądu listy rachunków). Poproś administratora firmy o włączenie dostępu do **Finansów**.

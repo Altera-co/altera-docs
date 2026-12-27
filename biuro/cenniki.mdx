@@ -1,6 +1,6 @@
 ---
 title: "Jak zmienić cennik firmy w Biurze?"
-description: "Ustaw stawki od wybranego miesiąca, zmień ceny tylko jednego okresu i zastosuj szablon cennika wielu firmom."
+description: "Zmień stawki na jeden miesiąc lub na stałe. Sprawdź, jak ustawić ten sam cennik dla kilku firm."
 ---
 
 import { DocVideo } from "/snippets/doc-video.mdx";
@@ -29,7 +29,7 @@ import { DocVideo } from "/snippets/doc-video.mdx";
     W **Fakturowanie** otwórz firmę i jej cennik, a potem wybierz **Edytuj cennik**.
   </Step>
   <Step title="Wybierz zakres zmiany">
-    **Od miesiąca** ustawia nowe warunki na stałe, od wskazanego okresu. Druga opcja, zaczynająca się od słowa **Tylko**, zmienia ceny jednego miesiąca.
+    Wybierz **Od miesiąca**, jeśli nowe stawki mają obowiązywać na stałe od wskazanego okresu. Jeśli zmiana dotyczy jednego miesiąca, wybierz opcję zaczynającą się od słowa **Tylko**.
   </Step>
   <Step title="Ustaw usługi i stawki">
     Dodaj usługi z katalogu albo użyj **Skopiuj szablon**. Cennik może mieć od 1 do 100 pozycji.
@@ -57,7 +57,7 @@ Zmiana od wcześniejszego miesiąca może przeliczyć wszystkie otwarte okresy o
 | Otwarty, objęty zmianą | Dostanie nowe stawki. |
 | Z indywidualnymi korektami | Zachowa je, jeśli zostawisz zaznaczone **Zachowaj lokalne korekty**. |
 | Zatwierdzony lub przekazany do fakturowania | Pozostanie bez zmian. |
-| Z zamkniętym miesiącem czasu pracy | Pozostanie bez zmian. |
+| Z zamkniętą ewidencją czasu pracy | Pozostanie bez zmian. |
 
 Jeśli musisz poprawić zatwierdzony miesiąc, najpierw [otwórz ponownie rozliczenie](/biuro/fakturowanie).
 
@@ -71,7 +71,7 @@ W historii cennika rozwiniesz stawki przez **Pokaż stawki**. Dla wersji oznaczo
 
 Wersji, która już obowiązuje, nie przesuniesz ani nie anulujesz. Dodaj nowe warunki od wybranego miesiąca.
 
-## Zastosuj szablon wielu firmom
+## Ustaw cennik dla wielu firm z jednego szablonu
 
 <Steps>
   <Step title="Wybierz szablon">
@@ -81,14 +81,14 @@ Wersji, która już obowiązuje, nie przesuniesz ani nie anulujesz. Dodaj nowe w
     Zaznacz firmy, ustaw **Od miesiąca** i podaj **Powód zmiany**.
   </Step>
   <Step title="Sprawdź podgląd">
-    Wybierz **Sprawdź zmiany**. Porównaj ceny firm z grupy **Wymaga decyzji** albo wyklucz je z operacji.
+    Wybierz **Sprawdź zmiany**. Porównaj ceny w firmach z grupy **Wymaga decyzji** albo pomiń te firmy.
   </Step>
   <Step title="Ustaw cennik">
     Potwierdź przyciskiem **Ustaw cennik dla…** z liczbą firm. Operacja działa w tle, więc możesz zamknąć aplikację.
   </Step>
 </Steps>
 
-Wynik każdej firmy sprawdzisz w **Historia zastosowań**. Firma dostaje własną kopię cen. Późniejsza edycja szablonu nie zmieni jej cennika.
+W sekcji **Historia zastosowań** sprawdzisz wynik dla każdej firmy. Każda z nich dostaje własną kopię cennika. Późniejsza edycja szablonu nie zmieni jej cennika.
 
 ## Najczęstsze problemy
 
@@ -100,13 +100,13 @@ Wynik każdej firmy sprawdzisz w **Historia zastosowań**. Firma dostaje własn�
     Otwórz ponownie rozliczenie w **Fakturowaniu**, jeśli korekta jest uzasadniona, albo ustaw stawki od kolejnego miesiąca.
   </Accordion>
   <Accordion title="Masz dostęp tylko do podglądu cen. Cenniki może zmieniać właściciel lub administrator biura.">
-    Przekaż mu firmę, nowe stawki i miesiąc, od którego mają obowiązywać.
+    Podaj mu nazwę firmy, nowe stawki i miesiąc, od którego mają obowiązywać.
   </Accordion>
   <Accordion title="Dane zmieniły się po podglądzie. Zachowano szkic. Sprawdź wpływ ponownie na aktualnych danych przed zapisem.">
     Wróć do edycji, porównaj aktualne stawki i ponów sprawdzenie.
   </Accordion>
   <Accordion title="Nie mogę usunąć usługi z miesiąca">
-    Usługa ma już zapisaną wykonaną pracę. Najpierw wyjaśnij te wpisy w **Usługi do rozliczenia**.
+    Ktoś już odnotował wykonanie tej usługi. Najpierw sprawdź wpisy w sekcji **Usługi do rozliczenia**.
   </Accordion>
 </AccordionGroup>
 

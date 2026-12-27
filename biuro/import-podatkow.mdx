@@ -5,12 +5,12 @@ description: "Pobierz szablon CSV lub Excel, uzupełnij kwoty, sprawdź dopasowa
 
 <Info>
 **Dla kogo:** osoby wpisujące podatki i wyniki wielu firm w biurze rachunkowym.<br />
-**Uprawnienie:** aktywne członkostwo w biurze i dostęp do kwot importowanych firm.<br />
+**Uprawnienie:** aktywne członkostwo w biurze i dostęp do kwot firm, których dotyczy import.<br />
 **Pakiet:** moduł nie zależy od pakietu firmy: Solo, Team lub Business ([porównanie pakietów](https://altera.co/pricing)).<br />
 **Gdzie:** najwygodniej na komputerze · **Sprawdzono w wersji:** 3.3.
 </Info>
 
-**W skrócie:** w oknie [Wpisz podatki](/biuro/podatki) wybierz **Importuj plik**, pobierz szablon i uzupełnij kwoty. Altera pokaże podgląd dopasowań, a zapisze dane dopiero po Twoim potwierdzeniu. Puste pole jest pomijane, a wpisane `0` zapisuje zero.
+**W skrócie:** w oknie [Wpisz podatki](/biuro/podatki) wybierz **Importuj plik**, pobierz szablon i uzupełnij kwoty. W podglądzie sprawdź, do których firm Altera przypisała kwoty. Dane zapiszą się dopiero po Twoim potwierdzeniu. Puste pole pozostawia poprzednią kwotę, a `0` zastępuje ją zerem.
 
 ## Przygotuj plik
 
@@ -53,7 +53,7 @@ Jeśli firmy mają własne kategorie podatków, szablon zawiera także kolumny z
     Zwróć uwagę na nazwę firmy, NIP i pozycje oznaczone **Do zastąpienia**.
   </Step>
   <Step title="Potwierdź zastąpienie">
-    Jeśli import zmienia zapisane kwoty, zaznacz „Potwierdzam zastąpienie istniejących kwot pokazanych w podglądzie.”.
+    Jeśli import zmienia zapisane kwoty, zaznacz „Potwierdzam zastąpienie istniejących kwot pokazanych w podglądzie”.
   </Step>
   <Step title="Wybierz Zapisz i zatwierdź kwoty">
     Poczekaj na zakończenie i sprawdź statusy pozycji.
@@ -69,7 +69,7 @@ Jeśli firmy mają własne kategorie podatków, szablon zawiera także kolumny z
 | **Zapisano** | Kwota została zapisana. |
 
 <Check>
-Import się zakończył, gdy pozycje do zapisania mają status **Zapisano**. Dla pewności otwórz **Firmy → Kwoty** i porównaj kilka firm z plikiem.
+Po zakończeniu importu sprawdź, czy wszystkie wybrane pozycje mają status **Zapisano**. Otwórz **Firmy → Kwoty** i porównaj kwoty kilku firm z plikiem.
 </Check>
 
 <Warning>

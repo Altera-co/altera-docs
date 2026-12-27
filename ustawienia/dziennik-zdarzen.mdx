@@ -1,16 +1,16 @@
 ---
 title: "Jak przeglądać Dziennik zdarzeń firmy?"
-description: "Sprawdź kto ma dostęp do Dziennika zdarzeń w pakiecie Business, filtruj wpisy w oknie do 90 dni, analizuj szczegóły i porównaj dziennik z zakładką Historia na dokumencie."
+description: "W pakiecie Business sprawdź, kto zmienił dane firmy. Wyszukaj wpisy z wybranego okresu i porównaj je z historią dokumentu."
 ---
 
 <Info>
 **Dla kogo:** właściciele kont firm kontrolujący bezpieczeństwo, zmiany w ustawieniach i aktywność zespołu oraz księgowości.<br />
-**Uprawnienie:** wyłącznie **właściciel konta firmy** posiadający uprawnienie **Ustawienia firmy**.<br />
+**Uprawnienie:** wyłącznie **właściciel konta firmy** z uprawnieniem **Ustawienia firmy**.<br />
 **Pakiet:** **Business** ([porównanie pakietów](https://altera.co/pricing)).<br />
 **Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
 </Info>
 
-**W skrócie:** **Dziennik zdarzeń** w **Ustawienia → Firma → Dziennik zdarzeń** pokazuje chronologiczną, niemodyfikowalną historię działań w całej firmie z ostatnich **1080 dni** (ok. 3 lat). Z poziomu jednego widoku przejrzysz działania użytkowników, księgowości i procesów systemowych oraz otworzysz szczegółowe dane techniczne zdarzenia.
+**W skrócie:** **Dziennik zdarzeń** znajdziesz w **Ustawienia → Firma → Dziennik zdarzeń**. Zobaczysz tam w kolejności chronologicznej działania użytkowników, księgowości i systemu z ostatnich **1080 dni** (około 3 lat). Możesz sprawdzić szczegóły techniczne każdego zdarzenia. Wpisów nie można zmieniać.
 
 <Frame caption="Ustawienia → Firma → Dziennik zdarzeń: lista wpisów tylko do odczytu z filtrami i statusem operacji.">
   <img src="/images/v3/settings/audit-log-desktop.webp" alt="Dziennik zdarzeń firmy w ustawieniach Altera" />
@@ -18,12 +18,12 @@ description: "Sprawdź kto ma dostęp do Dziennika zdarzeń w pakiecie Business,
 
 ## Kto może otworzyć Dziennik zdarzeń?
 
-Dostęp do **Dziennika zdarzeń** jest ściśle ograniczony ze względów bezpieczeństwa:
+Ze względów bezpieczeństwa dostęp do **Dziennika zdarzeń** zależy od pakietu i tego, kto loguje się do Altera.
 
 - Firma musi korzystać z pakietu **Business**.
 - Zalogowana osoba musi być **właścicielem konta firmy** i mieć uprawnienie **Ustawienia firmy**.
-- Zwykli pracownicy oraz administratorzy niebędący właścicielem firmy nie odczytają wpisów z dziennika.
-- Wszystkie wpisy są wyłącznie do odczytu („Historia działań w firmie. Wpisy są tylko do odczytu.”) i nie można ich edytować ani usuwać.
+- Pracownicy i administratorzy, którzy nie są właścicielami konta firmy, nie mają dostępu do wpisów.
+- W dzienniku zobaczysz komunikat „Historia działań w firmie. Wpisy są tylko do odczytu”. Nie możesz ich edytować ani usuwać.
 
 ## Jak wyszukać i sprawdzić zdarzenie?
 
@@ -32,40 +32,40 @@ Dostęp do **Dziennika zdarzeń** jest ściśle ograniczony ze względów bezpie
     Przejdź do **Ustawienia → Firma → Dziennik zdarzeń**.
   </Step>
   <Step title="Ustaw okres i filtry">
-    Wybierz **Okres** (**Data od** i **Data do**). Jednorazowe zapytanie może obejmować maksymalnie **90 dni** w ramach dostępnej 1080-dniowej historii i nie może wykraczać poza dzisiejszą datę. W razie potrzeby zawęź wyniki filtrami.
+    Wybierz **Okres** (**Data od** i **Data do**). Możesz przeszukać do **90 dni** naraz z ostatnich 1080 dni. Data końcowa nie może być późniejsza niż dzisiejsza. W razie potrzeby zawęź wyniki filtrami.
   </Step>
   <Step title="Otwórz Szczegóły zdarzenia">
     Kliknij wybrany wiersz, aby otworzyć okno **Szczegóły zdarzenia**.
   </Step>
   <Step title="Sprawdź Przegląd lub Dane techniczne">
-    W zakładce **Przegląd** przeczytasz czytelne podsumowanie zdarzenia, wykonawcy, obiektu i identyfikatorów diagnostycznych. W zakładce **Dane techniczne** zobaczysz surowe **Metadane zdarzenia** oraz **Zapisane dane powiązanego obiektu** (przydatne przy zgłoszeniach do wsparcia).
+    W zakładce **Przegląd** sprawdzisz, kto wykonał czynność i czego dotyczyła. Znajdziesz tam też identyfikatory przydatne przy zgłoszeniu do wsparcia. Zakładka **Dane techniczne** zawiera **Metadane zdarzenia** oraz **Zapisane dane powiązanego obiektu**.
   </Step>
 </Steps>
 
 ## Dostępne filtry w Dzienniku zdarzeń
 
-| Filtr | Co pozwala zawęzić |
+| Filtr | Co możesz wybrać lub wpisać |
 | --- | --- |
-| **Szukaj w opisie** | Wyszukiwanie tekstowe w opisie zdarzenia. |
-| **Okres** (**Data od** / **Data do**) | Zakres maksymalnie 90 dni wstecz w ramach 1080 dni retencji. |
+| **Szukaj w opisie** | Fragment opisu zdarzenia. |
+| **Okres** (**Data od** / **Data do**) | Do 90 dni z ostatnich 1080 dni. |
 | **Wynik** | **Sukces**, **Niepowodzenie**, **W toku**, **Częściowy sukces**. |
 | **Aktor** | **Użytkownik**, **Użytkownik firmy**, **System**, **Księgowy**. |
 | **Obszar** | M.in. **Faktura**, **Koszt**, **Płatność**, **Płatność ręczna**, **Wpis finansowy**, **Plik**, **Dokument**, **Użytkownik**, **Firma**, **Kontrahent**, **Produkt**, **Kategoria**, **Kategoria kosztów**, **Projekt**, **Załącznik wiadomości**, **Reguła faktury cyklicznej**, **E-mail**, **Okres pracy**, **Inne**. |
 | **Czynność** | M.in. **Utworzenie**, **Aktualizacja**, **Usunięcie**, **Przesłanie**, **Pobranie**, **Przetworzenie**, **Wygenerowanie**, **Zatwierdzenie**, **Odrzucenie**, **Wysłanie**, **Odebranie**, **Powiązanie**, **Odłączenie**, **Komentarz**, **Wyświetlenie**, **Wyszukiwanie**, **Konfiguracja**, **Aktywacja**, **Dezaktywacja**, **Archiwizacja**, **Przywrócenie**, **Logowanie**, **Wylogowanie**, **Zdarzenie systemowe**. |
-| **Użytkownik** | Wskazanie konkretnej osoby z zespołu firmy lub przypisanego księgowego. |
+| **Użytkownik** | Osobę z zespołu firmy lub przypisanego księgowego. |
 
-W sekcji **Diagnostyka** w **Szczegółach zdarzenia** znajdziesz **ID wpisu**, **ID żądania**, **ID korelacji** oraz dokładny **Czas** lokalny wraz z przesunięciem UTC. Przekaż te identyfikatory wsparciu Altera, jeśli wyjaśniasz nietypową operację.
+W sekcji **Diagnostyka** w **Szczegółach zdarzenia** znajdziesz **ID wpisu**, **ID żądania** i **ID korelacji**. Pole **Czas** pokazuje dokładną godzinę lokalną oraz różnicę względem czasu uniwersalnego (UTC). Jeśli wyjaśniasz nietypową operację, przekaż identyfikatory wsparciu Altera.
 
 <Check>
-Gdy lista zwraca więcej wyników, użyj przycisku **Pokaż więcej** na dole tabeli, aby doczytać kolejne starsze wpisy w wybranym oknie dat.
+Jeśli na dole tabeli widzisz **Pokaż więcej**, wybierz ten przycisk, żeby zobaczyć starsze wpisy z tego samego okresu.
 </Check>
 
 ## Dziennik zdarzeń a zakładka Historia na dokumencie
 
 | Cecha | **Dziennik zdarzeń** | Zakładka **Historia** (na telefonie **Historia zmian**) |
 | --- | --- | --- |
-| **Zakres** | Cała firma: dokumenty, ustawienia, użytkownicy, eksporty, wysyłki e-mail, faktury cykliczne, działania systemowe i księgowości. | Jeden otwarty dokument (np. pojedyncza faktura kosztowa). |
-| **Co pokazuje** | Zdarzenie, wynik, wykonawcę, identyfikatory techniczne i powiązane metadane. | Kolejne wersje i edycje pól dokumentu z możliwością podglądu historycznego stanu faktury. |
+| **Zakres** | Cała firma, w tym dokumenty, ustawienia, użytkownicy i eksporty. Także wysyłka e-maili, faktury cykliczne oraz działania systemu i księgowości. | Jeden otwarty dokument (np. pojedyncza faktura kosztowa). |
+| **Co pokazuje** | Zdarzenie, wynik, wykonawcę, identyfikatory techniczne i powiązane metadane. | Kolejne wersje dokumentu i zmiany w polach. Możesz podejrzeć fakturę sprzed zmiany. |
 | **Kto ma dostęp** | Wyłącznie **właściciel konta firmy** z uprawnieniem **Ustawienia firmy**. | Każdy użytkownik mający dostęp do danego dokumentu. |
 | **Pakiet** | **Business**. | Solo, Team i Business. |
 
@@ -73,16 +73,16 @@ Gdy lista zwraca więcej wyników, użyj przycisku **Pokaż więcej** na dole ta
 
 <AccordionGroup>
   <Accordion title="Nie widzę sekcji Dziennik zdarzeń lub otrzymuję odmowę dostępu">
-    Sprawdź trzy warunki: firma musi mieć aktywny pakiet **Business**, Twoje konto musi być **właścicielem konta firmy**, a w uprawnieniach musisz mieć włączone **Ustawienia firmy**.
+    Sprawdź, czy firma ma aktywny pakiet **Business**. Musisz też być **właścicielem konta firmy** i mieć uprawnienie **Ustawienia firmy**.
   </Accordion>
-  <Accordion title="Komunikat „Wybierz okres do 90 dni w dostępnej historii, nie późniejszy niż dzisiaj.”">
-    Jedno zapytanie nie może obejmować więcej niż 90 dni ani daty późniejszej niż dzisiaj, ani dat starszych niż 1080 dni. Jeśli szukasz starszego zdarzenia w ramach 1080 dni, podziel poszukiwania na kolejne 90-dniowe przedziały.
+  <Accordion title="Komunikat „Wybierz okres do 90 dni w dostępnej historii, nie późniejszy niż dzisiaj”">
+    Wybierz maksymalnie 90 dni z ostatnich 1080 dni. Sprawdź, czy data końcowa nie wypada w przyszłości. Jeśli nie znasz dokładnej daty zdarzenia, przeszukuj kolejne okresy po 90 dni.
   </Accordion>
-  <Accordion title="Brak zapisanych danych powiązanego obiektu w zakładce Dane techniczne">
-    Nie wszystkie typy zdarzeń zapisują pełny zrzut powiązanego obiektu („Brak zapisanych danych powiązanego obiektu.”). Podstawowe metadane zdarzenia, wykonawca i identyfikatory diagnostyczne są nadal dostępne.
+  <Accordion title="W zakładce Dane techniczne brakuje szczegółów">
+    Przy niektórych zdarzeniach Altera nie zapisuje wszystkich danych powiązanego elementu. Zobaczysz wtedy komunikat „Brak zapisanych danych powiązanego obiektu”. Nadal możesz sprawdzić podstawowe dane zdarzenia, wykonawcę i identyfikatory diagnostyczne.
   </Accordion>
   <Accordion title="Chcę tylko sprawdzić, kto zmienił kategorię na jednej fakturze kosztowej">
-    Nie potrzebujesz do tego Dziennika zdarzeń ani pakietu Business. Otwórz ten koszt i sprawdź zakładkę **Historia** (na telefonie **Historia zmian**), a dla decyzji akceptacji zakładkę **e-Obieg** ([instrukcja](/koszty/akceptacja-i-komentarze)).
+    Nie potrzebujesz do tego Dziennika zdarzeń ani pakietu Business. Otwórz ten koszt i sprawdź zakładkę **Historia** (na telefonie **Historia zmian**). Decyzje o akceptacji znajdziesz w zakładce **e-Obieg** ([instrukcja](/koszty/akceptacja-i-komentarze)).
   </Accordion>
 </AccordionGroup>
 

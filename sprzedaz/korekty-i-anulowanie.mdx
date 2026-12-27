@@ -12,6 +12,10 @@ description: "Sprawdź, kiedy poprawisz fakturę sprzedaży bezpośrednio, kiedy
 
 **W skrócie:** w Altera nie ma osobnego przycisku „Anuluj fakturę”. Szkic możesz dowolnie edytować lub usunąć. Po wystawieniu i przyjęciu w KSeF (**ZAAKCEPTOWANA**) albo po pobraniu potwierdzenia w trybie offline24 edycja i usunięcie są zablokowane, a jedyną drogą zmiany danych jest **Wystaw fakturę korygującą**.
 
+<Frame caption="Podgląd wystawionej faktury sprzedaży: status KSeF decyduje, czy możesz ją usunąć, czy musisz wystawić korektę.">
+  <img src="/images/v3/sales/preview-990002-desktop.webp" alt="Podgląd faktury sprzedaży ze statusem KSeF w Altera" />
+</Frame>
+
 ## Którą akcję wybrać?
 
 | Stan faktury | Edytuj | Usuń | Wystaw fakturę korygującą |
@@ -39,7 +43,7 @@ description: "Sprawdź, kiedy poprawisz fakturę sprzedaży bezpośrednio, kiedy
 </Steps>
 
 <Check>
-Po usunięciu szkicu zobaczysz komunikat `Szkic został odrzucony.`. Po usunięciu wystawionej faktury z podglądu zobaczysz komunikat `Faktura „...” została usunięta.`, a przy usuwaniu z listy `Pomyślnie usunięto fakturę.`.
+Po usunięciu szkicu zobaczysz komunikat „Szkic został odrzucony”. Po usunięciu wystawionej faktury z podglądu zobaczysz komunikat „Faktura «...» została usunięta”, a przy usuwaniu z listy „Pomyślnie usunięto fakturę”.
 </Check>
 
 ## Kiedy musisz wystawić korektę?
@@ -48,7 +52,7 @@ Fakturę korygującą (**KORYGUJĄCA**) wystawiasz zawsze wtedy, gdy:
 
 - faktura ma status KSeF **ZAAKCEPTOWANA**,
 - faktura została już przekazana klientowi i chcesz zmienić kwoty, ilość, ceny, stawkę VAT, jednostkę lub opis,
-- chcesz poprawić błędny **NIP nabywcy** (w Altera podpowiedź przy polu NIP przypomina: `W celu zmiany numeru NIP wymagane jest wystawienie korekty do zera oraz wystawienie nowej faktury dla właściwego kontrahenta.`).
+- chcesz poprawić błędny **NIP nabywcy** (w Altera podpowiedź przy polu NIP przypomina: „W celu zmiany numeru NIP wymagane jest wystawienie korekty do zera oraz wystawienie nowej faktury dla właściwego kontrahenta”).
 
 <Steps>
   <Step title="Upewnij się, że faktura pierwotna ma status WYSŁANA">
@@ -63,7 +67,7 @@ Fakturę korygującą (**KORYGUJĄCA**) wystawiasz zawsze wtedy, gdy:
 </Steps>
 
 <Warning>
-W trybie offline24 (status KSeF **OCZEKUJE NA WYSŁANIE**) pobranie lub wysłanie dokumentu **Potwierdzenie transakcji (domyślne)** albo **Wizualizacja OFFLINE (2 QR: OFFLINE + CERTYFIKAT)** utrwala źródłowy plik XML. Przed pobraniem zaznaczasz zgodę `Potwierdzam, że pobranie lub wysłanie zablokuje edycję treści faktury.` Od tej chwili faktura jest tylko do odczytu, nawet jeśli KSeF ją później odrzuci.
+W trybie offline24 (status KSeF **OCZEKUJE NA WYSŁANIE**) pobranie lub wysłanie dokumentu **Potwierdzenie transakcji (domyślne)** albo **Wizualizacja OFFLINE (2 QR: OFFLINE + CERTYFIKAT)** utrwala źródłowy plik XML. Przed pobraniem zaznaczasz zgodę „Potwierdzam, że pobranie lub wysłanie zablokuje edycję treści faktury”. Od tej chwili faktura jest tylko do odczytu, nawet jeśli KSeF ją później odrzuci.
 </Warning>
 
 ## Najczęstsze problemy
@@ -82,7 +86,7 @@ W trybie offline24 (status KSeF **OCZEKUJE NA WYSŁANIE**) pobranie lub wysłani
     Akcja **Wystaw fakturę korygującą** wymaga statusu **WYSŁANA** na dokumencie pierwotnym. Najpierw użyj **Wyślij**, a potem ponownie uruchom korektę.
   </Accordion>
   <Accordion title="Nie możesz edytować tej faktury, ponieważ istnieją faktury powiązane do tej faktury pierwotnej">
-    Z fakturą powiązano już inny dokument, na przykład korektę lub fakturę końcową. Z tego samego powodu usunięcie zwróci komunikat `Nie możesz usunąć tej faktury, ponieważ są z nią powiązane inne faktury.`. Otwórz powiązane dokumenty i kolejną korektę wystaw do ostatniego dokumentu w łańcuchu.
+    Z fakturą powiązano już inny dokument, na przykład korektę lub fakturę końcową. Z tego samego powodu usunięcie zwróci komunikat „Nie możesz usunąć tej faktury, ponieważ są z nią powiązane inne faktury”. Otwórz powiązane dokumenty i kolejną korektę wystaw do ostatniego dokumentu w łańcuchu.
   </Accordion>
   <Accordion title="Nie możesz wystawić drugiej faktury powiązanej do tej samej faktury pierwotnej">
     Faktura ma już przypisaną korektę. Kolejną zmianę wystaw jako korektę do ostatniej wystawionej korekty.

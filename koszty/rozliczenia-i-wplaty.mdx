@@ -1,6 +1,6 @@
 ---
 title: "Jak zarządzać rozliczeniami, częściowymi wpłatami i kompensatami na fakturze kosztowej?"
-description: "Dodaj częściową wpłatę, kompensatę lub korektę kwoty do zapłaty na koszcie, sprawdź źródło rozliczenia i dowiedz się, kiedy blokowana jest ręczna zmiana statusu."
+description: "Dodaj częściową wpłatę, kompensatę lub korektę kwoty do zapłaty na koszcie i sprawdź, kiedy blokowana jest ręczna zmiana statusu."
 ---
 
 <Info>
@@ -67,14 +67,14 @@ Każdy wpis w tabeli rozliczeń ma oznaczenie swojego źródła:
 
 Altera blokuje szybkie ręczne oznaczenie faktury jako nieopłaconej, jeśli rozliczenie wymaga precyzyjnego cofnięcia źródła:
 
-- **Wpłata z banku:** komunikat „Ta faktura ma wpłatę z przelewu bankowego. Odepnij dopasowanie w Rozrachunkach.”. Jeśli masz dostęp do modułu, użyj skrótu **Zobacz w Rozrachunkach** i tam użyj [cofnięcia rozliczenia](/rozrachunki/automatyzacja-i-wyjatki).
-- **Brak przeliczenia walutowego w Rozrachunkach:** komunikat „Dopasowanie bankowe nie ma przeliczonej kwoty w walucie faktury. Uzupełnij je w Rozrachunkach.” (etykieta **Brak kursu**). Uzupełnij kwotę w walucie dokumentu w Rozrachunkach.
-- **Wpłaty częściowe z KSeF:** komunikat „Wpłaty częściowe ujęte w fakturze KSeF nie mogą zostać cofnięte zbiorczo.”.
-- **Ręczne raty lub kompensaty:** komunikat „Faktura ma ręczne wpłaty lub kompensaty. Usuń wybrane wpisy w tabeli rozliczeń.”. Usuń konkretny wpis przyciskiem **Usuń wpis** zamiast korzystać z szybkiego przełącznika statusu.
-- **Zerowa kwota lub nadpłata dokumentu:** komunikat „Ta faktura nie ma dodatniej kwoty pozostałej do zapłaty.”.
+- **Wpłata z banku:** komunikat „Ta faktura ma wpłatę z przelewu bankowego. Odepnij dopasowanie w Rozrachunkach”. Jeśli masz dostęp do modułu, użyj skrótu **Zobacz w Rozrachunkach** i tam użyj [cofnięcia rozliczenia](/rozrachunki/automatyzacja-i-wyjatki).
+- **Brak przeliczenia walutowego w Rozrachunkach:** komunikat „Dopasowanie bankowe nie ma przeliczonej kwoty w walucie faktury. Uzupełnij je w Rozrachunkach” (etykieta **Brak kursu**). Uzupełnij kwotę w walucie dokumentu w Rozrachunkach.
+- **Wpłaty częściowe z KSeF:** komunikat „Wpłaty częściowe ujęte w fakturze KSeF nie mogą zostać cofnięte zbiorczo”.
+- **Ręczne raty lub kompensaty:** komunikat „Faktura ma ręczne wpłaty lub kompensaty. Usuń wybrane wpisy w tabeli rozliczeń”. Usuń konkretny wpis przyciskiem **Usuń wpis** zamiast korzystać z szybkiego przełącznika statusu.
+- **Zerowa kwota lub nadpłata dokumentu:** komunikat „Ta faktura nie ma dodatniej kwoty pozostałej do zapłaty”.
 
 <Warning>
-Usunięcie ręcznej wpłaty lub kompensaty zmienia wyłącznie stan rozliczeń w Altera i nie cofa przelewu w banku. Nie możesz też zmienić waluty faktury, dopóki dokument ma zapisane wpłaty lub dodatkowe rozliczenia („Usuń dodane rozliczenia lub wpłaty, aby zmienić walutę faktury.”).
+Usunięcie ręcznej wpłaty lub kompensaty zmienia wyłącznie stan rozliczeń w Altera i nie cofa przelewu w banku. Nie możesz też zmienić waluty faktury, dopóki dokument ma zapisane wpłaty lub dodatkowe rozliczenia („Usuń dodane rozliczenia lub wpłaty, aby zmienić walutę faktury”).
 </Warning>
 
 ## Najczęstsze problemy

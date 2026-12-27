@@ -1,6 +1,6 @@
 ---
 title: "Jak skonfigurować Mapowanie v2 i czytać Kontrolę duplikatów?"
-description: "Skonfiguruj mapowanie domyślne i wyjątki w Mapowaniu v2, przetestuj szkic w Prognozie przed publikacją i zinterpretuj wyniki sekcji Kontrola duplikatów i etapy."
+description: "Ustaw domyślne reguły i wyjątki w Mapowaniu v2. Sprawdź szkic przed publikacją i zobacz, jak odczytać wynik kontroli duplikatów."
 ---
 
 import { DocVideo } from "/snippets/doc-video.mdx";
@@ -16,7 +16,7 @@ import { DocVideo } from "/snippets/doc-video.mdx";
 Potrzebujesz pomocy przy ułożeniu mapowania albo wyjaśnieniu statusu w kontroli duplikatów? Napisz na [wsparcie@altera.co](mailto:wsparcie@altera.co) lub skontaktuj się ze swoim opiekunem. Pomożemy przejść przez konfigurację i bezpieczną publikację.
 </Note>
 
-**W skrócie:** w **Ustawienia → Integracje → Integracja księgowa** sekcja **Mapowanie v2** rozdziela konfigurację **Zakupów**, **Sprzedaży** i **Słowników**, pozwala układać **Wyjątki** sprawdzane od góry oraz testować **Szkic** w **Prognozie** zanim go opublikujesz. W dolnej sekcji **Przekazanie dokumentów** kliknięcie wiersza dokumentu otwiera panel **Kontrola duplikatów i etapy**.
+**W skrócie:** otwórz **Ustawienia → Integracje → Integracja księgowa**. W sekcji **Mapowanie v2** osobno ustawisz reguły dla **Zakupów**, **Sprzedaży** i **Słowników**. Altera sprawdza **Wyjątki** od góry listy. Zanim opublikujesz **Szkic**, sprawdź go w **Prognozie**. Aby zobaczyć wynik importu, w sekcji **Przekazanie dokumentów** u dołu ekranu kliknij wiersz dokumentu. Otworzy się panel **Kontrola duplikatów i etapy**.
 
 <DocVideo
   src="https://media.docs.altera.co/videos/v3/integrations/vid-16-v1.mp4"
@@ -32,23 +32,26 @@ Potrzebujesz pomocy przy ułożeniu mapowania albo wyjaśnieniu statusu w kontro
 
 ## Jak działa Mapowanie v2?
 
-Edytor **Mapowanie v2** (dostępny na połączeniach obsługujących nową wersję mapowania, w tym w **enova365**; starsze połączenia pokazują standardowe **Mapowanie dokumentów**) składa się z czterech zakładek: **Zakupy**, **Sprzedaż**, **Słowniki** i **Prognoza**.
+Edytor **Mapowanie v2** znajdziesz w połączeniach, które obsługują tę wersję mapowania, m.in. w **enova365**. Starsze połączenia pokazują standardowe **Mapowanie dokumentów**. W nowym edytorze masz do dyspozycji cztery zakładki. Są to **Zakupy**, **Sprzedaż**, **Słowniki** i **Prognoza**.
 
-### 1. Domyślnie według rodzaju dokumentu i Słowniki
+### Ustawienia domyślne i słowniki
 
-- W zakładkach **Zakupy** i **Sprzedaż** w sekcji **Domyślnie według rodzaju dokumentu** wskazujesz docelowe pozycje ze słowników programu księgowego dla standardowych dokumentów krajowych, do których nie pasuje żaden wyjątek (m.in. **Definicja dokumentu**, **Rejestr VAT**, **Schemat księgowania** lub kolumny KPiR).
-- W zakładce **Słowniki** mapujesz każdą **Stawkę VAT** osobno (stawki **0% (kraj)**, **0% (WDT)** i **0% (eksport)** pozostają rozróżnione, nawet jeśli wskazują tę samą pozycję w programie), **Formy płatności** i **Rejestry płatności**.
+- W zakładkach **Zakupy** i **Sprzedaż** otwórz sekcję **Domyślnie według rodzaju dokumentu**. Wybierz pozycje ze słowników programu księgowego, takie jak **Definicja dokumentu**, **Rejestr VAT**, **Schemat księgowania** lub kolumny KPiR. Te ustawienia dotyczą standardowych dokumentów krajowych, do których nie pasuje żaden wyjątek.
+- W zakładce **Słowniki** przypisz każdą **Stawkę VAT** osobno. Stawki **0% (kraj)**, **0% (WDT)** i **0% (eksport)** pozostają odrębne, nawet jeśli wskażesz dla nich tę samą pozycję w programie. Ustaw też **Formy płatności** i **Rejestry płatności**.
 - Sekcja **Zawsze wstrzymywane lub pomijane** pokazuje reguły ochronne, których nie można wyłączyć: do programu księgowego nie trafiają **pro forma**, **zamówienia**, **noty obciążeniowe** ani **dokumenty niezaakceptowane księgowo**.
 
-### 2. Wyjątki (sprawdzane od góry)
+### Wyjątki sprawdzane od góry listy
 
-Gdy część dokumentów wymaga innego typu dokumentu, rejestru albo wstrzymania przed księgowaniem:
+Dodaj wyjątek, jeśli chcesz zmienić typ dokumentu lub rejestr albo wstrzymać dokument przed księgowaniem.
 
-1. Kliknij **Dodaj wyjątek**, nadaj **Nazwę wyjątku** i ustaw warunki w sekcji **GDY** (puste pole oznacza dowolną wartość; dokument musi spełnić wszystkie wypełnione warunki, np. **Siedziba kontrahenta**, **Rodzaj transakcji VAT**, **Waluta obca**, **Odwrotne obciążenie**, **Faktura do paragonu**, **Środek trwały na pozycjach**, **Przeważające MPK**, **Przeważający projekt**, **Seria numeracji**, **Zerowa faktura końcowa**).
+1. Kliknij **Dodaj wyjątek**, nadaj **Nazwę wyjątku** i ustaw warunki w sekcji **GDY**. Puste pole dopuszcza dowolną wartość. Dokument musi spełnić wszystkie warunki, które uzupełnisz. Możesz skorzystać między innymi z poniższych pól.
+   - Dane kontrahenta i transakcji sprawdzisz za pomocą pól **Siedziba kontrahenta**, **Rodzaj transakcji VAT**, **Waluta obca** i **Odwrotne obciążenie**.
+   - Przy sprawdzaniu dokumentu i jego pozycji możesz wybrać pola **Faktura do paragonu** i **Środek trwały na pozycjach**.
+   - Do wyboru masz też pola **Przeważające MPK**, **Przeważający projekt**, **Seria numeracji** i **Zerowa faktura końcowa**.
 2. W sekcji **WTEDY** wybierz działanie: **Przypisz** (wskaż docelowe pozycje w programie), **Wstrzymaj** (zatrzymaj dokument przed importem) albo **Jak dokument korygowany** (dla korekt).
 3. Kliknij **Zastosuj w szkicu**. Kolejność wyjątków zmienisz przyciskami przesuwania w górę i w dół. **Wygrywa pierwszy pasujący wyjątek od góry.**
 
-Ważna zasada dla dokumentów zagranicznych i specjalnych: wyjątek z działaniem **Przypisz** dla dokumentu zagranicznego lub specjalnego musi jawnie wskazywać **Rodzaj transakcji VAT** (np. WNT, WDT, Import usług art. 28b, OSS). Wyjątek z działaniem **Wstrzymaj** działa również bez wskazywania rodzaju transakcji VAT.
+Jeśli dla dokumentu zagranicznego lub specjalnego wybierzesz **Przypisz**, musisz wskazać **Rodzaj transakcji VAT** (np. WNT, WDT, Import usług art. 28b, OSS). Wyjątek z działaniem **Wstrzymaj** działa również bez wskazywania rodzaju transakcji VAT.
 
 ## Szkic, Prognoza, podgląd mapowania i publikacja
 
@@ -57,19 +60,19 @@ Ważna zasada dla dokumentów zagranicznych i specjalnych: wyjątek z działanie
     Po wprowadzeniu zmian kliknij **Zapisz szkic**. Zapis szkicu nie zmienia działającego mapowania i niczego nie wysyła do programu księgowego.
   </Step>
   <Step title="Uruchom Prognozę na ostatnich dokumentach">
-    Przejdź do zakładki **Prognoza** i kliknij **Uruchom prognozę** (albo **Uruchom ponownie** po poprawkach). Prognoza sprawdza ostatnie dokumenty firmy według zapisanego szkicu: przy każdym wyjątku pokazuje liczbę pasujących dokumentów oraz wskazuje, które dokumenty zostałyby przypisane, pominięte albo wstrzymane. Prognoza **nie tworzy operacji** i **niczego nie wysyła**.
+    Przejdź do zakładki **Prognoza** i kliknij **Uruchom prognozę** (albo **Uruchom ponownie** po poprawkach). Prognoza sprawdza ostatnie dokumenty firmy według reguł z zapisanego szkicu. Przy każdym wyjątku zobaczysz liczbę pasujących dokumentów. Sprawdzisz też, które dokumenty Altera przypisałaby, pominęła lub wstrzymała. Prognoza **nie tworzy operacji** i **niczego nie wysyła**.
   </Step>
   <Step title="Opublikuj mapowanie">
-    Gdy wynik prognozy jest zgodny z oczekiwaniami, kliknij **Zapisz i opublikuj**. Opublikowane mapowanie przechodzi w stan **Czeka na sprawdzenie** do momentu potwierdzenia przez dodatek programu księgowego, a następnie zmienia stan na **Gotowe**.
+    Gdy wynik prognozy jest zgodny z oczekiwaniami, kliknij **Zapisz i opublikuj**. Po publikacji zobaczysz status **Czeka na sprawdzenie**. Gdy dodatek programu księgowego potwierdzi mapowanie, status zmieni się na **Gotowe**.
   </Step>
 </Steps>
 
 ### Podgląd mapowania (Funkcja w odbiorze) a aktywna publikacja
 
-Zwróć uwagę na ewentualny komunikat **Funkcja w odbiorze** na górze sekcji **Mapowanie v2**:
+Sprawdź, czy u góry sekcji **Mapowanie v2** widzisz komunikat **Funkcja w odbiorze**. Oznacza on, że połączenie działa w trybie podglądu.
 
-- Gdy połączenie działa w trybie **podglądu mapowania**, szkice, prognozy i publikacje Mapowania v2 są zapisywane w Altera, ale obecne mapowanie działa bez zmian, a wykonanie Mapowania v2 pozostaje wyłączone.
-- Gdy wykonanie Mapowania v2 jest aktywne na połączeniu (np. w produkcyjnej integracji **enova365**), opublikowana i potwierdzona wersja obsługuje nowe dokumenty rejestrowane na połączeniu, a kolejny szkic zacznie działać dopiero po następnej publikacji.
+- W trybie **podglądu mapowania** Altera zapisuje szkice, prognozy i publikacje Mapowania v2. Przy imporcie nadal stosuje dotychczasowe reguły. Opublikowane reguły Mapowania v2 jeszcze nie działają.
+- Jeśli Mapowanie v2 jest aktywne, np. w produkcyjnej integracji z **enova365**, opublikowane i potwierdzone reguły obejmują nowe dokumenty zarejestrowane w tym połączeniu. Kolejny szkic zacznie działać dopiero po następnej publikacji.
 
 <Warning>
 Jeśli po aktualizacji słowników programu księgowego zobaczysz stan **Nieaktualne pozycje**, oznacza to, że część wybranych pozycji zniknęła z programu albo została dezaktywowana. Dokumenty korzystające z takich pozycji zostaną wstrzymane do czasu poprawienia mapowania i ponownej publikacji.
@@ -77,33 +80,37 @@ Jeśli po aktualizacji słowników programu księgowego zobaczysz stan **Nieaktu
 
 ## Jak czytać sekcję Kontrola duplikatów i etapy?
 
-W sekcji **Przekazanie dokumentów** kliknij konkretny wiersz dokumentu, aby otworzyć jego szczegóły. Na połączeniach zapisujących obserwacje dodatku zobaczysz sekcję **Kontrola duplikatów i etapy**.
+W sekcji **Przekazanie dokumentów** kliknij konkretny wiersz dokumentu, aby otworzyć jego szczegóły. Jeśli połączenie zapisuje obserwacje dodatku, zobaczysz sekcję **Kontrola duplikatów i etapy**.
 
-Dodatek zapisuje w niej przebieg kolejnych etapów (**Weryfikacja danych dokumentu**, **Walidacja**, **Kontrola duplikatów**, **Rozpoczęcie zapisu**, **Zapis w programie księgowym**, **Odczyt po zapisie**, **Załączniki**) wraz z wynikiem każdego etapu (**zakończony**, **zatrzymany**, **błąd**, **pominięty**, **wynik nieznany**) oraz porównanie zgodności pól (numer, numer KSeF, NIP wystawcy i nabywcy, data wystawienia, kierunek, rodzaj dokumentu, waluta, kwota brutto) bez ujawniania wartości zapisanych w programie księgowym.
+Dodatek zapisuje przebieg i wynik każdego etapu. Najpierw zobaczysz etapy **Weryfikacja danych dokumentu**, **Walidacja** i **Kontrola duplikatów**. Kolejne to **Rozpoczęcie zapisu**, **Zapis w programie księgowym**, **Odczyt po zapisie** i **Załączniki**.
+
+Przy każdym etapie znajdziesz jeden z wyników. Może to być **zakończony**, **zatrzymany**, **błąd**, **pominięty** lub **wynik nieznany**.
+
+W szczegółach sprawdzisz też, czy zgadzają się numer dokumentu, numer KSeF, NIP wystawcy i nabywcy oraz data wystawienia. Porównanie obejmuje również kierunek, rodzaj dokumentu, walutę i kwotę brutto. Nie zobaczysz przy tym wartości zapisanych w programie księgowym.
 
 ### Co oznaczają werdykty kontroli duplikatów?
 
 | Werdykt | Co oznacza | Zalecane działanie |
 | --- | --- | --- |
-| **Brak kandydatów** | W sprawdzonym zakresie programu księgowego nie znaleziono podobnych dokumentów. | Dokument jest czysty pod kątem duplikatów w sprawdzonym zakresie. |
-| **Potwierdzony wcześniejszy import** | Program księgowy ma już dokument ze znacznikiem EAI tej operacji i takim samym stanem danych. | Nie importuj ponownie; zapis został już wcześniej potwierdzony. |
+| **Brak kandydatów** | W sprawdzonym zakresie programu księgowego nie znaleziono podobnych dokumentów. | Wynik dotyczy tylko sprawdzonego zakresu. |
+| **Potwierdzony wcześniejszy import** | Program księgowy ma już dokument ze znacznikiem EAI tej operacji i takim samym stanem danych. | Nie importuj dokumentu ponownie. Dodatek potwierdził wcześniejszy zapis. |
 | **Możliwe duplikaty** | W programie księgowym znaleziono podobne dokumenty bez potwierdzonego powiązania EAI (np. dodane wcześniej ręcznie lub plikiem). | Sprawdź wskazany dokument w programie księgowym, aby uniknąć podwójnego zaksięgowania. |
-| **Wymaga uzgodnienia** | W programie księgowym istnieje znacznik EAI, którego nie da się jednoznacznie potwierdzić dla tej operacji. | Przed kolejną próbą zweryfikuj dokument bezpośrednio w programie księgowym; w razie wątpliwości napisz na [wsparcie@altera.co](mailto:wsparcie@altera.co). |
-| **Kontrola niepełna** | Dodatek nie odczytał całego zakresu (np. przekroczono czas, limit wyników albo brak uprawnień do odczytu). | Brak kandydatów **nie oznacza** braku duplikatu; sprawdź uprawnienia dodatku lub zweryfikuj dokument w programie księgowym. |
+| **Wymaga uzgodnienia** | W programie księgowym istnieje znacznik EAI, którego nie da się jednoznacznie potwierdzić dla tej operacji. | Przed kolejną próbą zweryfikuj dokument bezpośrednio w programie księgowym. W razie wątpliwości napisz na [wsparcie@altera.co](mailto:wsparcie@altera.co). |
+| **Kontrola niepełna** | Dodatek nie odczytał całego zakresu (np. przekroczono czas, limit wyników albo brak uprawnień do odczytu). | Brak kandydatów **nie oznacza** braku duplikatu. Sprawdź uprawnienia dodatku lub zweryfikuj dokument w programie księgowym. |
 | **Kontrola nie została uruchomiona** | Dodatek zapisał etapy bez przeprowadzenia kontroli duplikatów. | Sprawdź wynik etapów i status operacji. |
 
 <Check>
-W oknie szczegółów operacji sprawdzisz również **Ostatnią obserwację**, **Historię obserwacji**, **Próby dodatku** oraz **Zdarzenia aplikacji**. Pamiętaj, że jest to historia zapisana po stronie Altera, a nie pełny dziennik programu księgowego.
+W oknie szczegółów operacji sprawdzisz również **Ostatnią obserwację**, **Historię obserwacji**, **Próby dodatku** oraz **Zdarzenia aplikacji**. Widzisz tu tylko historię zapisaną w Altera. Nie obejmuje ona pełnego dziennika programu księgowego.
 </Check>
 
 ## Najczęstsze problemy
 
 <AccordionGroup>
   <Accordion title="Nie mogę zapisać szkicu Mapowania v2">
-    Sprawdź czerwone oznaczenia w zakładkach **Zakupy**, **Sprzedaż** i **Słowniki** („Uzupełnij pozycje zaznaczone w edytorze, żeby zapisać szkic.”). Wybrana pozycja może być pusta, nieaktywna w programie albo niezgodna z wybranym rodzajem dokumentu lub transakcji VAT.
+    Gdy zobaczysz komunikat „Uzupełnij pozycje zaznaczone w edytorze, żeby zapisać szkic”, sprawdź czerwone oznaczenia w zakładkach **Zakupy**, **Sprzedaż** i **Słowniki**. Wybrana pozycja może być pusta, nieaktywna w programie albo niezgodna z wybranym rodzajem dokumentu lub transakcji VAT.
   </Accordion>
   <Accordion title="Dokument trafił do innego wyjątku niż oczekiwałem">
-    Wyjątki sprawdzane są od góry i wygrywa pierwszy pasujący. Otwórz zakładkę **Prognoza**, sprawdź który wyjątek przejął dokument i przesuń bardziej szczegółowy wyjątek wyżej na liście.
+    Wyjątki sprawdzane są od góry i wygrywa pierwszy pasujący. Otwórz zakładkę **Prognoza** i sprawdź, który wyjątek pasował do dokumentu. Przesuń bardziej szczegółowy wyjątek wyżej na liście.
   </Accordion>
   <Accordion title="Opublikowałem Mapowanie v2, ale dokumenty nadal używają starego mapowania">
     Sprawdź dwa miejsca: czy na górze sekcji nie ma komunikatu **Funkcja w odbiorze** (tryb podglądu bez włączonego wykonania) oraz czy karta gotowości w programie nie pokazuje nadal stanu **Czeka na sprawdzenie** zamiast **Gotowe**.

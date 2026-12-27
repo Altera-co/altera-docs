@@ -1,6 +1,6 @@
 ---
 title: "Jak sprawdzać i poprawiać Podsumowanie VAT na fakturze kosztowej?"
-description: "Rozróżnij dopuszczalne zaokrąglenie VAT od błędu rozbieżności kwot, przejdź szybko do niezgodnej pozycji i skoryguj lub potwierdź podsumowanie VAT."
+description: "Odróżnij zaokrąglenie VAT od błędu rozbieżności kwot, przejdź szybko do niezgodnej pozycji i popraw lub potwierdź podsumowanie VAT."
 ---
 
 <Info>
@@ -14,7 +14,7 @@ description: "Rozróżnij dopuszczalne zaokrąglenie VAT od błędu rozbieżnoś
 
 ## Kiedy widać sekcję Podsumowanie VAT?
 
-W szczegółach faktury kosztowej Altera pokazuje tabelę **Podsumowanie VAT** (pogrupowaną według stawek VAT, w tym OSS z kodem kraju), gdy kwoty podsumowania z dokumentu źródłowego różnią się od sumy pozycji („Pokazujemy kwoty z podsumowania VAT dokumentu, bo różnią się od sumy pozycji.”) albo gdy wymagana jest kontrola kwot VAT. Dla faktur rozliczeniowych lub końcowych może pojawić się także sekcja **VAT rozliczenia**.
+W szczegółach faktury kosztowej Altera pokazuje tabelę **Podsumowanie VAT** (pogrupowaną według stawek VAT, w tym OSS z kodem kraju), gdy kwoty podsumowania z dokumentu źródłowego różnią się od sumy pozycji („Pokazujemy kwoty z podsumowania VAT dokumentu, bo różnią się od sumy pozycji”) albo gdy wymagana jest kontrola kwot VAT. Dla faktur rozliczeniowych lub końcowych może pojawić się także sekcja **VAT rozliczenia**.
 
 ## Zaokrąglenie VAT a błąd rozbieżności
 
@@ -51,8 +51,8 @@ Po poprawieniu pozycji znikają czerwone oznaczenia w **Podsumowaniu VAT**, a su
 
 Dla faktur pobranych z KSeF tabela podsumowania pochodzi bezpośrednio z pliku XML:
 
-- Komunikat „Podsumowanie VAT z dokumentu KSeF jest tylko do odczytu.” oznacza, że nie edytujesz ręcznie wierszy podsumowania VAT z KSeF.
-- Pozycje dokumentu źródłowego zachowują oryginalny układ („Zachowujemy pozycje i kolejność dokumentu źródłowego. Nie można ich scalać, dzielić ani przestawiać.”).
+- Komunikat „Podsumowanie VAT z dokumentu KSeF jest tylko do odczytu” oznacza, że nie edytujesz ręcznie wierszy podsumowania VAT z KSeF.
+- Pozycje dokumentu źródłowego zachowują oryginalny układ („Zachowujemy pozycje i kolejność dokumentu źródłowego. Nie można ich scalać, dzielić ani przestawiać”).
 - Jeśli w KSeF wykryto rozbieżność (np. między pozycjami a podsumowaniem albo między sumą podsumowania a kwotą do zapłaty), zweryfikuj **Podgląd FA(3)** i poproś sprzedawcę o korektę lub skonsultuj ujęcie z księgowością.
 
 <Warning>
@@ -62,17 +62,17 @@ Nie używaj przycisku **Potwierdzam i zapisuję**, zanim nie porównasz kwot z o
 ## Najczęstsze problemy
 
 <AccordionGroup>
-  <Accordion title="Widzę komunikat „Kwoty VAT się nie zgadzają. Sprawdź kwoty na fakturze.”">
+  <Accordion title="Widzę komunikat „Kwoty VAT się nie zgadzają. Sprawdź kwoty na fakturze”">
     Porównaj wiersze w **Podsumowanie VAT** z sumą pozycji w danej stawce oraz z podglądem PDF. Najczęściej jedna z pozycji ma źle odczytaną stawkę VAT, nieprawidłową podstawę ceny (netto zamiast brutto) albo błąd OCR w kwocie.
   </Accordion>
   <Accordion title="Nie mogę edytować wierszy Podsumowania VAT na fakturze z KSeF">
-    To zamierzone działanie: dane podsumowania z pliku XML KSeF są chronione przed edycją („Podsumowanie VAT z dokumentu KSeF jest tylko do odczytu.”). Jeśli sprzedawca wystawił fakturę z błędem rachunkowym, powinien wystawić fakturę korygującą w KSeF.
+    To zamierzone działanie: dane podsumowania z pliku XML KSeF są chronione przed edycją („Podsumowanie VAT z dokumentu KSeF jest tylko do odczytu”). Jeśli sprzedawca wystawił fakturę z błędem rachunkowym, powinien wystawić fakturę korygującą w KSeF.
   </Accordion>
   <Accordion title="Co robi przycisk Dopasuj do pozycji?">
     Zastępuje zapisane podsumowanie VAT nowymi wierszami wyliczonymi dokładnie z aktualnych pozycji faktury. Użyj go po poprawieniu błędnych pozycji OCR, gdy stare podsumowanie pochodziło z niepoprawnego odczytu.
   </Accordion>
   <Accordion title="Po edycji kwoty zniknęło wcześniejsze potwierdzenie rozbieżności">
-    Każda zmiana kwot, waluty lub podstawy ceny unieważnia wcześniejszą akceptację rozbieżności („Zaakceptowana rozbieżność kwot. Zmiana kwot wymaga ponownego potwierdzenia.”), aby nie przeoczyć nowego błędu.
+    Każda zmiana kwot, waluty lub podstawy ceny unieważnia wcześniejszą akceptację rozbieżności („Zaakceptowana rozbieżność kwot. Zmiana kwot wymaga ponownego potwierdzenia”), aby nie przeoczyć nowego błędu.
   </Accordion>
 </AccordionGroup>
 

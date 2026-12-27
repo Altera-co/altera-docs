@@ -1,6 +1,6 @@
 ---
 title: "Jak wygenerować paczkę przelewów ELIXIR lub ISO 20022?"
-description: "Wybierz zaakceptowane faktury w Do płatności, dobierz kodowanie ELIXIR lub ISO 20022 XML, ustaw MPP i numer KSeF oraz sprawdź zakładkę Wygenerowane."
+description: "Wybierz faktury w Do płatności, dobierz format ELIXIR lub ISO 20022 XML, ustaw MPP i numer KSeF oraz sprawdź zakładkę Wygenerowane."
 ---
 
 import { DocVideo } from "/snippets/doc-video.mdx";
@@ -37,9 +37,9 @@ import { DocVideo } from "/snippets/doc-video.mdx";
 
 ## Zanim zaczniesz
 
-- Upewnij się, że firma ma dodany co najmniej jeden rachunek w **Ustawienia → Firma → Rachunki bankowe** ([rachunki i Open Banking](/faq/howto/openBanking)). Bez rachunku źródłowego Altera zablokuje eksport komunikatem `Brak rachunku bankowego w ustawieniach firmy z którego ma zostać wykonany przelew`.
+- Upewnij się, że firma ma dodany co najmniej jeden rachunek w **Ustawienia → Firma → Rachunki bankowe** ([rachunki i Open Banking](/faq/howto/openBanking)). Bez rachunku źródłowego Altera zablokuje eksport komunikatem „Brak rachunku bankowego w ustawieniach firmy z którego ma zostać wykonany przelew”.
 - Sprawdź, czy faktury przeszły wymagany [e-Obieg](/koszty/akceptacja-i-komentarze) i mają status **Dane kompletne**.
-- W przypadku nowych dostawców lub zmienionych numerów kont sprawdź [weryfikację kontrahenta i białą listę VAT](/koszty/weryfikacja-kontrahenta).
+- Dla nowych dostawców lub zmienionych numerów kont sprawdź [weryfikację kontrahenta i białą listę VAT](/koszty/weryfikacja-kontrahenta).
 
 ## Wygeneruj paczkę przelewów
 
@@ -62,7 +62,7 @@ import { DocVideo } from "/snippets/doc-video.mdx";
 </Steps>
 
 <Check>
-Zobaczysz komunikat `Pomyślnie utworzono płatność.` albo `Pomyślnie utworzono ... płatności.`, a dokumenty przeniosą się do zakładki **Wygenerowane** ze statusem **Wyeksportowana**.
+Zobaczysz komunikat „Pomyślnie utworzono płatność” albo „Pomyślnie utworzono ... płatności”, a dokumenty przeniosą się do zakładki **Wygenerowane** ze statusem **Wyeksportowana**.
 </Check>
 
 ## ELIXIR a ISO 20022 XML (UTF-8)
@@ -87,9 +87,9 @@ Altera ostrzega przed pominięciem MPP, gdy co najmniej jedna faktura w przelewi
 
 Gdy zaznaczysz **Mechanizm podzielonej płatności** dla częściowo rozliczonej faktury:
 
-1. Sprawdź pole **VAT w tym przelewie**. Altera proponuje kwotę wyliczoną proporcjonalnie (`Wyliczono proporcjonalnie`) i pokazuje podział `Na rachunek VAT ... · Na rachunek rozliczeniowy ...`.
-2. Jeśli wcześniejsza wpłata obejmowała inną część podatku VAT, wpisz właściwą kwotę w dopuszczalnym zakresie (`Wpisz kwotę od 0,00 zł do ...`). W dowolnym momencie wrócisz do wyliczenia proporcjonalnego przyciskiem **Przywróć ...**.
-3. Jeśli cały VAT tej faktury został już wcześniej opłacony, wpisz `0,00 zł` i zaznacz **Potwierdzam, że VAT tej faktury został opłacony**. Pozostała kwota trafi wtedy do zwykłego przelewu.
+1. Sprawdź pole **VAT w tym przelewie**. Altera proponuje kwotę wyliczoną proporcjonalnie („Wyliczono proporcjonalnie”) i pokazuje podział „Na rachunek VAT ... · Na rachunek rozliczeniowy ...”.
+2. Jeśli wcześniejsza wpłata obejmowała inną część podatku VAT, wpisz właściwą kwotę w dopuszczalnym zakresie („Wpisz kwotę od 0,00 zł do ...”). W dowolnym momencie wrócisz do wyliczenia proporcjonalnego przyciskiem **Przywróć ...**.
+3. Jeśli cały VAT tej faktury został już wcześniej opłacony, wpisz 0,00 zł i zaznacz **Potwierdzam, że VAT tej faktury został opłacony**. Pozostała kwota trafi wtedy do zwykłego przelewu.
 
 ## Opcja „Użyj numeru KSeF, jeśli jest dostępny (cały eksport)”
 

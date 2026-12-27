@@ -1,6 +1,6 @@
 ---
 title: "Faktury kosztowe z KSeF i lista zaufanych kontrahentów"
-description: "Włącz odbiór dokumentów z KSeF (Podmiot 2 i Podmiot 3), pobieraj koszty ręcznie przez Pobierz z KSeF i bezpiecznie weryfikuj kontrahentów oraz rachunki bankowe."
+description: "Włącz odbiór faktur z KSeF dla Podmiotu 2 i Podmiotu 3. Sprawdź, jak pobrać koszty ręcznie i zweryfikować rachunek dostawcy."
 ---
 
 <Info>
@@ -10,20 +10,20 @@ description: "Włącz odbiór dokumentów z KSeF (Podmiot 2 i Podmiot 3), pobier
 **Gdzie:** komputer / telefon · **Sprawdzono w wersji:** 3.3.
 </Info>
 
-Po włączeniu odbioru z KSeF w module **Koszty** pojawiają się faktury od dostawców, także od nieznanych wcześniej kontrahentów. W Altera działa **lista zaufanych kontrahentów**, która ułatwia codzienną pracę i chroni przed niezweryfikowanymi dokumentami oraz zmianą numeru rachunku.
+Po włączeniu odbioru z KSeF w module **Koszty** pojawiają się faktury od dostawców, także od nieznanych wcześniej kontrahentów. W Altera **lista zaufanych kontrahentów** pomaga rozpoznać dokumenty wymagające sprawdzenia i zauważyć zmianę numeru rachunku dostawcy.
 
 ## Włącz odbiór dokumentów i sprawdź zakresy
 
-Aby faktury zakupowe trafiały do modułu **Koszty**, w **Ustawienia → Integracje → KSeF** włącz przełącznik **Pobieranie dokumentów z KSeF** oraz wybierz odpowiednie role w sekcji **Zakres pobierania dokumentów**:
+Aby odbierać faktury zakupowe w module **Koszty**, przejdź do **Ustawienia → Integracje → KSeF** i włącz **Pobieranie dokumentów z KSeF**. W sekcji **Zakres pobierania dokumentów** wybierz role, w których firma występuje na fakturach.
 
 - **Podmiot 2, firma jako nabywca:** podstawowy zakres dla faktur kosztowych, na których firma jest kupującym.
-- **Podmiot 3, firma jako podmiot trzeci:** dodatkowy zakres, gdy firma występuje na fakturze jako odbiorca, płatnik, oddział, jednostka JST lub członek grupy VAT (zobacz też [Podmiot3 na fakturach](/kontrahenci/podmiot3)).
+- **Podmiot 3, firma jako podmiot trzeci:** dodatkowy zakres dla firmy wskazanej na fakturze jako odbiorca, płatnik lub oddział. Obejmuje też jednostkę JST i członka grupy VAT (zobacz też [Podmiot3 na fakturach](/kontrahenci/podmiot3)).
 
 Połączenie z KSeF i konfigurację zakresów opisuje strona [KSeF w Altera](/ksef/overview).
 
 ## Ręczne pobieranie faktur (Pobierz z KSeF)
 
-Nowe dokumenty z włączonych zakresów spływają automatycznie w tle. Jeśli nie chcesz czekać na kolejną synchronizację, uruchom ręczne pobranie bezpośrednio w **Koszty → Faktury**:
+Altera automatycznie pobiera nowe dokumenty z włączonych zakresów. Jeśli nie chcesz czekać na kolejną synchronizację, przejdź do **Koszty → Faktury** i pobierz faktury ręcznie.
 
 - **Na komputerze:** kliknij **Pobierz z KSeF** na górnym pasku nad tabelą (obok **Eksportuj**).
 - **Na telefonie:** otwórz menu **Więcej** na pasku ekranu i wybierz **Pobierz z KSeF**.
@@ -52,7 +52,7 @@ W formularzu zaufania możesz zapisać zaufane rachunki bankowe dostawcy, poziom
 
 ### Nowy rachunek bankowy zaufanego kontrahenta
 
-Jeśli zaufany dostawca wystawi fakturę z metodą płatności **Przelew** oraz numerem rachunku spoza zapisanej listy jego kont, Altera oznaczy koszt statusem **Do weryfikacji** z komunikatem `Konto bankowe nie jest na liście zaufanych.`.
+Jeśli na fakturze od zaufanego dostawcy widnieje metoda płatności **Przelew**, Altera porówna podany numer rachunku z listą kont dostawcy. Gdy numeru nie ma na liście, koszt otrzyma status **Do weryfikacji**. Zobaczysz komunikat „Konto bankowe nie jest na liście zaufanych”.
 
 <Warning>
 Zmiana numeru rachunku u stałego dostawcy może oznaczać próbę wyłudzenia przelewu. Zanim dodasz nowe konto do zaufanych, zweryfikuj rachunek na białej liście VAT i potwierdź zmianę z dostawcą niezależnym kanałem (na przykład telefonicznie).
