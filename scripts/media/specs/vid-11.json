@@ -1,24 +1,23 @@
 {
   "id": "vid-11",
-  "version": "v1",
+  "version": "v2",
+  "recorder": "ios-simulator",
   "title": "Altera na telefonie: Pulpit, Sprzedaż, Koszty i Wiadomości",
   "persona": "owner",
   "theme": "company",
   "layout": "mobile",
   "route": "/c/:companyUsername/dashboard",
-  "startWaitMs": 2000,
+  "startWaitMs": 1000,
   "beats": [
     {
-      "title": "Sprawdź Pulpit i listę Do zrobienia na telefonie",
+      "title": "Sprawdź Pulpit i szybkie akcje",
       "action": "hold",
-      "target": "Do zrobienia",
-      "holdMs": 2800
+      "holdMs": 2600
     },
     {
       "title": "Przewiń Pulpit do Kalendarza i wyników",
       "action": "scroll",
       "direction": "down",
-      "amount": 340,
       "holdMs": 2600
     },
     {
@@ -28,7 +27,7 @@
       "holdMs": 2400
     },
     {
-      "title": "Sprawdź fakturę 990002 i Numer KSeF",
+      "title": "Sprawdź szczegóły faktury i numer KSeF",
       "action": "route",
       "route": "/c/:companyUsername/sales?previewInvoice=990002",
       "holdMs": 2800
@@ -40,7 +39,7 @@
       "holdMs": 2400
     },
     {
-      "title": "Otwórz koszt 995001 i sprawdź e-Obieg",
+      "title": "Otwórz koszt i sprawdź status e-Obiegu",
       "action": "route",
       "route": "/c/:companyUsername/expenses?selectedInvoice=995001",
       "holdMs": 2800
@@ -52,7 +51,7 @@
       "holdMs": 2400
     },
     {
-      "title": "Otwórz wątek Nowy termin płatności",
+      "title": "Otwórz wątek z księgowością",
       "action": "click-text",
       "target": "Nowy termin płatności",
       "holdMs": 2800

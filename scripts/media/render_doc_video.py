@@ -199,6 +199,28 @@ def make_desktop_base(
     return canvas, app_box
 
 
+def make_rounded_mask(w: int, h: int, radius: int, ss: int = 4) -> Image.Image:
+    big = Image.new("L", (w * ss, h * ss), 0)
+    d = ImageDraw.Draw(big)
+    d.rounded_rectangle((0, 0, w * ss - 1, h * ss - 1), radius=radius * ss, fill=255)
+    return big.resize((w, h), Image.Resampling.LANCZOS)
+
+
+def make_dynamic_island(width: int = 116, height: int = 30, ss: int = 4) -> Image.Image:
+    img = Image.new("RGBA", (width * ss, height * ss), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    r = (height * ss) // 2
+    d.rounded_rectangle((0, 0, width * ss - 1, height * ss - 1), radius=r, fill=(10, 12, 12, 255))
+    # Subtle camera lens reflection on the right end
+    lx = (width - 17) * ss
+    ly = (height * ss) // 2
+    lr_outer = 6 * ss
+    lr_inner = 3 * ss
+    d.ellipse((lx - lr_outer, ly - lr_outer, lx + lr_outer, ly + lr_outer), fill=(22, 28, 34, 255))
+    d.ellipse((lx - lr_inner, ly - lr_inner, lx + lr_inner, ly + lr_inner), fill=(36, 56, 76, 255))
+    return img.resize((width, height), Image.Resampling.LANCZOS)
+
+
 def make_mobile_base(
     beats: list[dict],
     active_idx: int,
@@ -206,17 +228,57 @@ def make_mobile_base(
     repo_root: Path,
     logo: Image.Image | None,
     heading: str,
+    src_w: int = 390,
+    src_h: int = 844,
 ) -> tuple[Image.Image, tuple[int, int, int, int]]:
-    canvas = Image.new("RGB", (W, H), FRAME_BG)
-    draw = ImageDraw.Draw(canvas)
+    canvas = Image.new("RGBA", (W, H), FRAME_BG)
 
-    # Left side: phone frame (42% width)
-    phone_w = 432
-    phone_h = round(phone_w * 844 / 390)
+    # Left side: sleek modern iPhone 17 Pro Max bezel with native aspect ratio
+    phone_h = 948
+    phone_w = round(phone_h * src_w / max(1, src_h))
     px = (round(W * 0.42) - phone_w) // 2 + 20
     py = (H - phone_h) // 2
-    draw.rounded_rectangle((px - 14, py - 14, px + phone_w + 14, py + phone_h + 14), radius=42, fill="#15211C")
-    draw.rounded_rectangle((px - 2, py - 2, px + phone_w + 2, py + phone_h + 2), radius=30, outline="#2C3E36", width=2)
+    outer_pad = 12
+    screen_r = 48
+    outer_r = screen_r + outer_pad
+
+    # Layered soft drop shadow behind phone
+    shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shadow)
+    for expand, offset_y, alpha in ((16, 18, 18), (9, 11, 26), (3, 5, 34)):
+        sd.rounded_rectangle(
+            (
+                px - outer_pad - expand,
+                py - outer_pad + offset_y - expand // 2,
+                px + phone_w + outer_pad + expand,
+                py + phone_h + outer_pad + offset_y + expand // 2,
+            ),
+            radius=outer_r + expand,
+            fill=(16, 28, 22, alpha),
+        )
+    canvas = Image.alpha_composite(canvas, shadow)
+
+    draw = ImageDraw.Draw(canvas)
+    # Side hardware buttons (left: Action + Volume, right: Side/Power)
+    btn_color = "#3A423F"
+    draw.rounded_rectangle((px - outer_pad - 3, py + 150, px - outer_pad + 1, py + 188), radius=2, fill=btn_color)
+    draw.rounded_rectangle((px - outer_pad - 3, py + 216, px - outer_pad + 1, py + 278), radius=2, fill=btn_color)
+    draw.rounded_rectangle((px - outer_pad - 3, py + 292, px - outer_pad + 1, py + 354), radius=2, fill=btn_color)
+    draw.rounded_rectangle((px + phone_w + outer_pad - 1, py + 240, px + phone_w + outer_pad + 3, py + 332), radius=2, fill=btn_color)
+
+    # Outer titanium/graphite housing + inner black bezel
+    draw.rounded_rectangle(
+        (px - outer_pad, py - outer_pad, px + phone_w + outer_pad, py + phone_h + outer_pad),
+        radius=outer_r,
+        fill="#2E3532",
+        outline="#525C57",
+        width=2,
+    )
+    draw.rounded_rectangle(
+        (px - 8, py - 8, px + phone_w + 8, py + phone_h + 8),
+        radius=screen_r + 8,
+        fill="#101513",
+    )
 
     # Right side: live Polish checklist
     rx = round(W * 0.44)
@@ -234,9 +296,13 @@ def make_mobile_base(
         cx, cy = rx + 36, y + 38
         badge_fill = accent if (is_active or is_done) else "#9BB0A6"
         draw.ellipse((cx - 17, cy - 17, cx + 17, cy + 17), fill=badge_fill)
-        label = "✓" if is_done else str(idx + 1)
-        lw = measure_text(label, 20, True, repo_root)
-        draw_text(draw, (round(cx - lw / 2), cy + 7), label, 20, "#FFFFFF", True, repo_root)
+        if is_done:
+            # Crisp vector checkmark (Alegreya Sans lacks the Unicode checkmark glyph)
+            draw.line([(cx - 7, cy + 1), (cx - 2, cy + 6), (cx + 8, cy - 5)], fill="#FFFFFF", width=3, joint="curve")
+        else:
+            label = str(idx + 1)
+            lw = measure_text(label, 20, True, repo_root)
+            draw_text(draw, (round(cx - lw / 2), cy + 7), label, 20, "#FFFFFF", True, repo_root)
         draw_text(
             draw,
             (rx + 70, y + 46),
@@ -250,7 +316,7 @@ def make_mobile_base(
         if y > H - 100:
             break
 
-    return canvas, (px, py, phone_w, phone_h)
+    return canvas.convert("RGB"), (px, py, phone_w, phone_h)
 
 
 def zoom_crop(frame: Image.Image, target_rect: list[float] | None, zoom: float, factor: float) -> Image.Image:
@@ -266,13 +332,27 @@ def zoom_crop(frame: Image.Image, target_rect: list[float] | None, zoom: float, 
     return frame.crop((round(left), round(top), round(left + cw), round(top + ch)))
 
 
-def fit_paste(base: Image.Image, frame: Image.Image, box: tuple[int, int, int, int]) -> Image.Image:
+def fit_paste(
+    base: Image.Image,
+    frame: Image.Image,
+    box: tuple[int, int, int, int],
+    mobile_mask: Image.Image | None = None,
+    dynamic_island: Image.Image | None = None,
+) -> Image.Image:
     ax, ay, aw, ah = box
+    out = base.copy()
+    if mobile_mask is not None:
+        resized = frame.resize((aw, ah), Image.Resampling.LANCZOS)
+        out.paste(resized, (ax, ay), mobile_mask)
+        if dynamic_island is not None:
+            ix = ax + (aw - dynamic_island.width) // 2
+            iy = ay + 15
+            out.paste(dynamic_island, (ix, iy), dynamic_island)
+        return out
     fw, fh = frame.size
     scale = min(aw / fw, ah / fh)
     nw, nh = round(fw * scale), round(fh * scale)
     resized = frame.resize((nw, nh), Image.Resampling.LANCZOS)
-    out = base.copy()
     ox = ax + (aw - nw) // 2
     oy = ay + (ah - nh) // 2
     out.paste(resized, (ox, oy))
@@ -317,9 +397,18 @@ def main() -> int:
     bases: list[tuple[Image.Image, tuple[int, int, int, int]]] = []
     for idx, beat in enumerate(beats):
         if layout == "mobile":
-            bases.append(make_mobile_base(beats, idx, accent, repo_root, logo, heading))
+            bases.append(make_mobile_base(beats, idx, accent, repo_root, logo, heading, src_w=src_w, src_h=src_h))
         else:
             bases.append(make_desktop_base(idx, len(beats), beat["title"], accent, repo_root, logo))
+
+    mobile_mask: Image.Image | None = None
+    dynamic_island: Image.Image | None = None
+    if layout == "mobile" and bases:
+        _, (_, _, pw, ph) = bases[0]
+        mobile_mask = make_rounded_mask(pw, ph, radius=48, ss=4)
+        # simctl io recordVideo already renders the native Apple Dynamic Island pill.
+        if timeline.get("recorder") != "ios-simulator":
+            dynamic_island = make_dynamic_island(width=116, height=30, ss=4)
 
     # Build output timeline segments with optional adaptive speed-up on wait segments
     segments = []
@@ -469,7 +558,7 @@ def main() -> int:
                 factor = 0.0
 
             cropped = zoom_crop(src_frame, seg["targetRect"], seg["zoom"], factor)
-            composed = fit_paste(base_img, cropped, app_box)
+            composed = fit_paste(base_img, cropped, app_box, mobile_mask=mobile_mask, dynamic_island=dynamic_island)
             if not poster_saved and seg["idx"] == 0 and i == min(seg_frames - 1, 10):
                 composed.resize((1280, 720), Image.Resampling.LANCZOS).save(
                     out_poster, format="WEBP", quality=85, method=6
@@ -478,7 +567,11 @@ def main() -> int:
             encoder.stdin.write(composed.tobytes())
             written += 1
         decoder.stdout.close()
-        decoder.wait()
+        dec_rc = decoder.wait()
+        if dec_rc != 0:
+            encoder.stdin.close()
+            encoder.wait()
+            raise RuntimeError(f"ffmpeg decode failed for beat {seg['idx']} (rc={dec_rc})")
 
     encoder.stdin.close()
     rc = encoder.wait()
