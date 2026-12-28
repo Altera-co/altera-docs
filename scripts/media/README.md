@@ -8,13 +8,13 @@ Deterministyczne narzędzia do tworzenia zrzutów ekranu WebP (z adnotacjami) or
 - `python3` z `Pillow` i `numpy`.
 - `ffmpeg` i `ffprobe` (`brew install ffmpeg`).
 - `cwebp` (`brew install webp`) dla kompresji WebP (w razie braku skrypt używa Pillow).
-- `wrangler` zalogowany do konta Cloudflare Altera (`b5f4f7c9b6244f17cdf118362f486712`).
+- `wrangler` zalogowany do konta Cloudflare oraz ustawione zmienne środowiskowe `ALTERA_DOCS_MEDIA_ACCOUNT_ID` (lub `CLOUDFLARE_ACCOUNT_ID`) i `ALTERA_DOCS_MEDIA_BUCKET`.
 
 ## 1. Uruchomienie aplikacji demo (PROD)
 
 ```bash
 # Klient firmy (Manufaktura Lipowa sp. z o.o.)
-cd /Users/lukasz/IdeaProjects/altera-app
+cd /path/to/altera-app
 tool/agent/run.sh --web --mode demo --config PROD --demo-account owner --serve-only --out /tmp/docs-app-owner
 
 # Biuro rachunkowe (Biuro Altera / Janusz Tomaszewski)
@@ -33,7 +33,7 @@ tool/agent/poke.sh --session /tmp/docs-app-owner stop
 NODE_PATH="$(npm root -g)" node scripts/media/capture_shots.mjs \
   --url http://127.0.0.1:<PORT> \
   --spec /tmp/shots-spec.json \
-  --out /Users/lukasz/IdeaProjects/altera-docs/images/v3
+  --out ./images/v3
 ```
 
 Specyfikacja `shots-spec.json`:

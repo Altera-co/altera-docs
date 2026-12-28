@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Blur test context NIP (3827483924) in selected KSeF manual screenshots.
+"""Blur test context NIP in selected KSeF manual screenshots.
 
 - 01, 02: grantor („Uprawniający”) — wąskie pasy tylko na wierszach z numerem NIP.
 - 03: bez zmian (nie stosujemy blur).
@@ -16,7 +16,7 @@ from PIL import Image, ImageFilter
 
 # (left, upper, right, lower); Pillow: right/lower są wyłączne (jak range).
 # Pudełka pochodzą z OCR (tesseract na 3× upscale) z bezpiecznym marginesem ±6–8 px.
-# Każde pokrywa wyłącznie znacznik „3827483924”, bez sąsiadujących nagłówków/etykiet.
+# Każde pokrywa wyłącznie numer NIP w kolumnie kontekstu, bez sąsiadujących nagłówków/etykiet.
 CONFIG: dict[str, tuple[list[tuple[int, int, int, int]], float]] = {
     "ksef-manual-permission-01.png": (
         [
