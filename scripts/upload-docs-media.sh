@@ -1,13 +1,23 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ACCOUNT_ID="${ALTERA_DOCS_MEDIA_ACCOUNT_ID:-b5f4f7c9b6244f17cdf118362f486712}"
-BUCKET="${ALTERA_DOCS_MEDIA_BUCKET:-altera-docs-media}"
+ACCOUNT_ID="${ALTERA_DOCS_MEDIA_ACCOUNT_ID:-${CLOUDFLARE_ACCOUNT_ID:-}}"
+BUCKET="${ALTERA_DOCS_MEDIA_BUCKET:-}"
 PUBLIC_BASE_URL="${ALTERA_DOCS_MEDIA_URL:-https://media.docs.altera.co}"
 
 if [ "$#" -ne 2 ]; then
   echo "Usage: upload-docs-media.sh <local-file> <r2-key>" >&2
   echo "Example: upload-docs-media.sh /tmp/out/vid-01-v1.mp4 videos/v3/start/vid-01-v1.mp4" >&2
+  exit 1
+fi
+
+if [ -z "$ACCOUNT_ID" ]; then
+  echo "Error: set ALTERA_DOCS_MEDIA_ACCOUNT_ID or CLOUDFLARE_ACCOUNT_ID" >&2
+  exit 1
+fi
+
+if [ -z "$BUCKET" ]; then
+  echo "Error: set ALTERA_DOCS_MEDIA_BUCKET" >&2
   exit 1
 fi
 
