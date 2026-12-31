@@ -4,15 +4,15 @@
         "id": "vmkem8axekx2a"
     },
     "info": {
-        "title": "OpenAPI",
+        "title": "Altera.app OpenAPI",
         "version": "1.0",
-        "summary": "OpenApi",
+        "summary": "REST API for sales invoices, expense workflows, projects, contractors, and data exports in Altera.app.",
         "contact": {
             "name": "Altera Support",
             "url": "https://altera.co",
             "email": "wsparcie@altera.co"
         },
-        "description": "",
+        "description": "Official OpenAPI specification for Altera.app (Altera sp. z o.o.). Use these endpoints to manage sales invoices, expense documents, projects, cost categories, contractors, and exports.",
         "license": {
             "url": "https://altera.co/regulamin",
             "name": "Terms of services for Altera.app"

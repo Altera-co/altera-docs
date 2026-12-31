@@ -1,7 +1,8 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Altera Docs",
+  "name": "Altera.app",
+  "description": "Oficjalna dokumentacja i centrum pomocy Altera.app (Altera sp. z o.o.): polskiego systemu finansów dla MŚP i biur rachunkowych do obsługi KSeF, faktur, kosztów, płatności, rozrachunków i OpenAPI.",
   "colors": {
     "primary": "#0D9373",
     "light": "#07C983",
@@ -11,6 +12,48 @@
   "logo": {
     "light": "/logo/light.png",
     "dark": "/logo/dark.png"
+  },
+  "seo": {
+    "indexing": "navigable",
+    "metatags": {
+      "og:locale": "pl_PL"
+    },
+    "paths": [
+      {
+        "path": "openapi",
+        "metatags": {
+          "og:locale": "en_US"
+        }
+      }
+    ],
+    "organization": {
+      "id": "https://altera.co/#organization",
+      "name": "Altera.app",
+      "legalName": "Altera sp. z o.o.",
+      "url": "https://altera.co/",
+      "logo": "https://altera.co/branding/altera-favicon.png",
+      "sameAs": [
+        "https://www.linkedin.com/company/altera-app",
+        "https://www.linkedin.com/company/altera-nowy-wymiar-ksiegowosci/",
+        "https://github.com/Altera-co",
+        "https://www.facebook.com/Altera.co",
+        "https://apps.apple.com/pl/app/altera/id1568660475",
+        "https://play.google.com/store/apps/details?id=co.altera.app"
+      ]
+    }
+  },
+  "metadata": {
+    "timestamp": true
+  },
+  "contextual": {
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "perplexity",
+      "mcp"
+    ]
   },
   "feedback": {
     "thumbsRating": true
@@ -36,279 +79,325 @@
     }
   },
   "navigation": {
-    "tabs": [
+    "languages": [
       {
-        "tab": "Dla firm",
-        "groups": [
+        "language": "pl",
+        "default": true,
+        "tabs": [
           {
-            "group": "Zacznij tutaj",
-            "pages": [
-              "faq/index",
-              "start/pierwsze-15-minut-wlasciciel",
-              "start/pierwsze-15-minut-pracownik",
-              "start/pierwsze-ustawienia-firmy",
-              "faq/intro/onboarding",
-              "faq/intro/welcome",
-              "faq/intro/creating-company",
-              "faq/intro/your-dashboard"
-            ]
-          },
-          {
-            "group": "Konto i dostęp",
-            "pages": [
-              "start/przelaczanie-firm-i-kont",
-              "start/uzytkownicy-i-uprawnienia",
-              "start/logowanie-i-mfa",
-              "start/pakiety-i-subskrypcja",
-              "start/aplikacja-mobilna",
-              "start/instalacja-na-telefonie",
-              "start/skanowanie-i-udostepnianie",
-              "start/wyglad-i-nawigacja",
-              "start/usuniecie-konta",
-              "start/zgloszenia-i-kontakt"
-            ]
-          },
-          {
-            "group": "Zadania, wiadomości i powiadomienia",
-            "pages": [
-              "zadania/przeglad",
-              "zadania/serie-i-automatyzacje",
-              "zadania/terminy-i-zamkniecie-miesiaca",
-              "wiadomosci/przeglad",
-              "wiadomosci/komentarze-do-dokumentow",
-              "wiadomosci/asystent-ai",
-              "faq/howto/notifications"
-            ]
-          },
-          {
-            "group": "Sprzedaż",
-            "pages": [
-              "faq/modules/sales",
-              "faq/intro/first-invoice",
-              "sprzedaz/szkice",
-              "sprzedaz/zamowienia-i-zaliczki",
-              "faq/howto/advance-invoice",
-              "faq/howto/multiple-advances",
-              "faq/howto/final-invoice",
-              "faq/howto/proforma",
-              "sprzedaz/korekty-i-anulowanie",
-              "faq/howto/correction",
-              "sprzedaz/faktury-cykliczne",
-              "faq/howto/recurring-invoices",
-              "sprzedaz/rozliczenia-na-fakturze",
-              "sprzedaz/zwolnienie-z-vat",
-              "sprzedaz/faktura-w-walucie",
-              "sprzedaz/nota-obciazeniowa",
-              "sprzedaz/wysylka-i-przypomnienia",
-              "sprzedaz/pdf-w-innym-jezyku",
-              "faq/intro/partial-payment",
-              "sprzedaz/produkty-i-kategorie",
-              "faq/howto/invoice-export"
-            ]
-          },
-          {
-            "group": "Koszty i e-Obieg",
-            "pages": [
-              "faq/modules/expenses",
-              "faq/intro/add-expense",
-              "koszty/pobierz-z-ksef",
-              "faq/howto/pdf-split",
-              "koszty/kategorie-i-projekty",
-              "koszty/zalaczniki",
-              "koszty/faktury-poufne",
-              "koszty/weryfikacja-kontrahenta",
-              "koszty/akceptacja-i-komentarze",
-              "koszty/zbiorcze-zatwierdzanie",
-              "koszty/autoryzacja-platnosci",
-              "koszty/rozliczenia-i-wplaty",
-              "koszty/podsumowanie-vat",
-              "koszty/eksport",
-              "faq/howto/reject-cost",
-              "faq/howto/cost-to-settlement",
-              "faq/howto/eobieg",
-              "faq/howto/email"
-            ]
-          },
-          {
-            "group": "Płatności i rozrachunki",
-            "pages": [
-              "faq/modules/payments",
-              "platnosci/kody-qr",
-              "platnosci/paczki-przelewow",
-              "platnosci/reczne-i-import",
-              "rozrachunki/przeglad",
-              "rozrachunki/reczne-dopasowanie",
-              "rozrachunki/waluty",
-              "rozrachunki/automatyzacja-i-wyjatki",
-              "rozrachunki/wyciagi",
-              "faq/howto/openBanking"
-            ]
-          },
-          {
-            "group": "Finanse i projekty",
-            "pages": [
-              "faq/modules/finance",
-              "finanse/ksiegowosc-i-kadry",
-              "faq/howto/project-result",
-              "faq/howto/projects-create",
-              "faq/howto/cost-category-summary"
-            ]
-          },
-          {
-            "group": "Pliki",
-            "pages": [
-              "faq/modules/files",
-              "faq/howto/files-search-restore",
-              "faq/howto/files-metadata",
-              "faq/howto/files-confirm-read",
-              "faq/howto/doc-export"
-            ]
-          },
-          {
-            "group": "Listy i ustawienia",
-            "pages": [
-              "kontrahenci/przeglad",
-              "kontrahenci/podmiot3",
-              "faq/howto/search-filters",
-              "faq/howto/table-columns",
-              "faq/intro/advanced-settings",
-              "faq/howto/invoice-defaults-check",
-              "faq/howto/invoice-numbering-check",
-              "ustawienia/dziennik-zdarzen",
-              "ustawienia/jpk-fa"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Dla biur rachunkowych",
-        "groups": [
-          {
-            "group": "Zacznij tutaj",
-            "pages": [
-              "biuro/przeglad",
-              "start/pierwsze-15-minut-ksiegowy",
-              "biuro/dodawanie-firmy"
-            ]
-          },
-          {
-            "group": "Codzienna praca i firmy",
-            "pages": [
-              "biuro/moja-praca",
-              "biuro/podatki",
-              "biuro/import-podatkow",
-              "biuro/zamykanie-miesiaca",
-              "biuro/firmy",
-              "biuro/karta-firmy",
-              "biuro/koszty-firm",
-              "biuro/komunikacja",
-              "biuro/skrzynki-biura"
-            ]
-          },
-          {
-            "group": "Nadzór, zespół i rozliczenia",
-            "pages": [
-              "biuro/nadzor",
-              "biuro/zespol",
-              "biuro/harmonogramy",
-              "biuro/czas-pracy",
-              "biuro/fakturowanie",
-              "biuro/cenniki",
-              "biuro/katalog-uslug",
-              "biuro/ustawienia"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "KSeF",
-        "groups": [
-          {
-            "group": "KSeF",
-            "pages": [
-              "ksef/overview",
-              "ksef/permissions",
-              "ksef/connect",
-              "ksef/invoices",
-              "ksef/costs",
-              "ksef/faq"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Rozwiązywanie problemów",
-        "groups": [
-          {
-            "group": "Pomoc i diagnostyka",
-            "pages": [
-              "pomoc/index",
-              "pomoc/przycisk-zablokowany",
-              "pomoc/slownik-statusow",
-              "pomoc/slownik-pojec",
-              "pomoc/bledy-ksef",
-              "pomoc/niezgodny-nabywca",
-              "pomoc/ocr-i-pdf",
-              "pomoc/bledy-banku-i-rozrachunkow",
-              "pomoc/bledy-platnosci",
-              "pomoc/bledy-eksportu",
-              "pomoc/powiadomienia-nie-przychodza",
-              "pomoc/skrzynka-biura",
-              "pomoc/logowanie",
-              "pomoc/brak-modulu-lub-akcji",
-              "faq/howto/missing-document",
-              "faq/howto/duplicate-cost"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Integracje i API",
-        "groups": [
-          {
-            "group": "Integracje",
-            "pages": [
-              "integrations/integracja-ksiegowa",
-              "integrations/symfonia-fk",
-              "integrations/enova",
-              "integrations/mapowanie-i-duplikaty",
-              "integrations/swift-settle",
+            "tab": "Dla firm",
+            "groups": [
               {
-                "group": "Pilot MCP (DEV)",
-                "hidden": true,
+                "group": "Zacznij tutaj",
                 "pages": [
-                  "integrations/financial-mcp-pl",
-                  "integrations/financial-mcp-en"
+                  "faq/index",
+                  "start/pierwsze-15-minut-wlasciciel",
+                  "start/pierwsze-15-minut-pracownik",
+                  "start/pierwsze-ustawienia-firmy",
+                  "faq/intro/onboarding",
+                  "faq/intro/welcome",
+                  "faq/intro/creating-company",
+                  "faq/intro/your-dashboard"
+                ]
+              },
+              {
+                "group": "Konto i dostęp",
+                "pages": [
+                  "start/przelaczanie-firm-i-kont",
+                  "start/uzytkownicy-i-uprawnienia",
+                  "start/logowanie-i-mfa",
+                  "start/pakiety-i-subskrypcja",
+                  "start/aplikacja-mobilna",
+                  "start/instalacja-na-telefonie",
+                  "start/skanowanie-i-udostepnianie",
+                  "start/wyglad-i-nawigacja",
+                  "start/usuniecie-konta",
+                  "start/zgloszenia-i-kontakt"
+                ]
+              },
+              {
+                "group": "Zadania, wiadomości i powiadomienia",
+                "pages": [
+                  "zadania/przeglad",
+                  "zadania/serie-i-automatyzacje",
+                  "zadania/terminy-i-zamkniecie-miesiaca",
+                  "wiadomosci/przeglad",
+                  "wiadomosci/komentarze-do-dokumentow",
+                  "wiadomosci/asystent-ai",
+                  "faq/howto/notifications"
+                ]
+              },
+              {
+                "group": "Sprzedaż",
+                "pages": [
+                  "faq/modules/sales",
+                  "faq/intro/first-invoice",
+                  "sprzedaz/szkice",
+                  "sprzedaz/zamowienia-i-zaliczki",
+                  "faq/howto/advance-invoice",
+                  "faq/howto/multiple-advances",
+                  "faq/howto/final-invoice",
+                  "faq/howto/proforma",
+                  "sprzedaz/korekty-i-anulowanie",
+                  "faq/howto/correction",
+                  "sprzedaz/faktury-cykliczne",
+                  "faq/howto/recurring-invoices",
+                  "sprzedaz/rozliczenia-na-fakturze",
+                  "sprzedaz/zwolnienie-z-vat",
+                  "sprzedaz/faktura-w-walucie",
+                  "sprzedaz/nota-obciazeniowa",
+                  "sprzedaz/wysylka-i-przypomnienia",
+                  "sprzedaz/pdf-w-innym-jezyku",
+                  "faq/intro/partial-payment",
+                  "sprzedaz/produkty-i-kategorie",
+                  "faq/howto/invoice-export"
+                ]
+              },
+              {
+                "group": "Koszty i e-Obieg",
+                "pages": [
+                  "faq/modules/expenses",
+                  "faq/intro/add-expense",
+                  "koszty/pobierz-z-ksef",
+                  "faq/howto/pdf-split",
+                  "koszty/kategorie-i-projekty",
+                  "koszty/zalaczniki",
+                  "koszty/faktury-poufne",
+                  "koszty/weryfikacja-kontrahenta",
+                  "koszty/akceptacja-i-komentarze",
+                  "koszty/zbiorcze-zatwierdzanie",
+                  "koszty/autoryzacja-platnosci",
+                  "koszty/rozliczenia-i-wplaty",
+                  "koszty/podsumowanie-vat",
+                  "koszty/eksport",
+                  "faq/howto/reject-cost",
+                  "faq/howto/cost-to-settlement",
+                  "faq/howto/eobieg",
+                  "faq/howto/email"
+                ]
+              },
+              {
+                "group": "Płatności i rozrachunki",
+                "pages": [
+                  "faq/modules/payments",
+                  "platnosci/kody-qr",
+                  "platnosci/paczki-przelewow",
+                  "platnosci/reczne-i-import",
+                  "rozrachunki/przeglad",
+                  "rozrachunki/reczne-dopasowanie",
+                  "rozrachunki/waluty",
+                  "rozrachunki/automatyzacja-i-wyjatki",
+                  "rozrachunki/wyciagi",
+                  "faq/howto/openBanking"
+                ]
+              },
+              {
+                "group": "Finanse i projekty",
+                "pages": [
+                  "faq/modules/finance",
+                  "finanse/ksiegowosc-i-kadry",
+                  "faq/howto/project-result",
+                  "faq/howto/projects-create",
+                  "faq/howto/cost-category-summary"
+                ]
+              },
+              {
+                "group": "Pliki",
+                "pages": [
+                  "faq/modules/files",
+                  "faq/howto/files-search-restore",
+                  "faq/howto/files-metadata",
+                  "faq/howto/files-confirm-read",
+                  "faq/howto/doc-export"
+                ]
+              },
+              {
+                "group": "Listy i ustawienia",
+                "pages": [
+                  "kontrahenci/przeglad",
+                  "kontrahenci/podmiot3",
+                  "faq/howto/search-filters",
+                  "faq/howto/table-columns",
+                  "faq/intro/advanced-settings",
+                  "faq/howto/invoice-defaults-check",
+                  "faq/howto/invoice-numbering-check",
+                  "ustawienia/dziennik-zdarzen",
+                  "ustawienia/jpk-fa"
                 ]
               }
             ]
           },
           {
-            "group": "OpenAPI",
-            "openapi": "/openapi/openapi.json",
-            "pages": [
-              "openapi/quickstart"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Co nowego",
-        "groups": [
-          {
-            "group": "Historia zmian",
-            "pages": [
-              "changelog/pl",
-              "changelog/en"
+            "tab": "Dla biur rachunkowych",
+            "groups": [
+              {
+                "group": "Zacznij tutaj",
+                "pages": [
+                  "biuro/przeglad",
+                  "start/pierwsze-15-minut-ksiegowy",
+                  "biuro/dodawanie-firmy"
+                ]
+              },
+              {
+                "group": "Codzienna praca i firmy",
+                "pages": [
+                  "biuro/moja-praca",
+                  "biuro/podatki",
+                  "biuro/import-podatkow",
+                  "biuro/zamykanie-miesiaca",
+                  "biuro/firmy",
+                  "biuro/karta-firmy",
+                  "biuro/koszty-firm",
+                  "biuro/komunikacja",
+                  "biuro/skrzynki-biura"
+                ]
+              },
+              {
+                "group": "Nadzór, zespół i rozliczenia",
+                "pages": [
+                  "biuro/nadzor",
+                  "biuro/zespol",
+                  "biuro/harmonogramy",
+                  "biuro/czas-pracy",
+                  "biuro/fakturowanie",
+                  "biuro/cenniki",
+                  "biuro/katalog-uslug",
+                  "biuro/ustawienia"
+                ]
+              }
             ]
           },
           {
-            "group": "Informacje i archiwum",
-            "pages": [
-              "about-us",
-              "roadmap/pl",
-              "roadmap/en",
-              "news/2026-02-09"
+            "tab": "KSeF",
+            "groups": [
+              {
+                "group": "KSeF",
+                "pages": [
+                  "ksef/overview",
+                  "ksef/permissions",
+                  "ksef/connect",
+                  "ksef/invoices",
+                  "ksef/costs",
+                  "ksef/faq"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Rozwiązywanie problemów",
+            "groups": [
+              {
+                "group": "Pomoc i diagnostyka",
+                "pages": [
+                  "pomoc/index",
+                  "pomoc/przycisk-zablokowany",
+                  "pomoc/slownik-statusow",
+                  "pomoc/slownik-pojec",
+                  "pomoc/bledy-ksef",
+                  "pomoc/niezgodny-nabywca",
+                  "pomoc/ocr-i-pdf",
+                  "pomoc/bledy-banku-i-rozrachunkow",
+                  "pomoc/bledy-platnosci",
+                  "pomoc/bledy-eksportu",
+                  "pomoc/powiadomienia-nie-przychodza",
+                  "pomoc/skrzynka-biura",
+                  "pomoc/logowanie",
+                  "pomoc/brak-modulu-lub-akcji",
+                  "faq/howto/missing-document",
+                  "faq/howto/duplicate-cost"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Integracje i API",
+            "groups": [
+              {
+                "group": "Integracje",
+                "pages": [
+                  "integrations/integracja-ksiegowa",
+                  "integrations/symfonia-fk",
+                  "integrations/enova",
+                  "integrations/mapowanie-i-duplikaty",
+                  "integrations/swift-settle",
+                  {
+                    "group": "Pilot MCP (DEV)",
+                    "hidden": true,
+                    "pages": [
+                      "integrations/financial-mcp-pl",
+                      "integrations/financial-mcp-en"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "OpenAPI",
+                "pages": [
+                  "openapi/quickstart",
+                  {
+                    "group": "Sales",
+                    "pages": [
+                      "openapi/sales/list-available-invoices",
+                      "openapi/sales/createupdate-invoice",
+                      "openapi/sales/get-invoice-data",
+                      "openapi/sales/set-the-project-on-selected-sales-invoices",
+                      "openapi/sales/mark-invoice-as-paid",
+                      "openapi/sales/mark-invoice-as-unpaid",
+                      "openapi/sales/generate-pdf-url",
+                      "openapi/sales/send-invoice-email-to-contractor",
+                      "openapi/sales/delete-invoice"
+                    ]
+                  },
+                  {
+                    "group": "Expenses",
+                    "pages": [
+                      "openapi/expenses/list-available-expenses",
+                      "openapi/expenses/generate-new-expense-reference",
+                      "openapi/expenses/read-an-expenses-ocr-status-and-assigned-tags",
+                      "openapi/expenses/set-the-cost-category-on-selected-expenses",
+                      "openapi/expenses/set-the-project-on-selected-expenses"
+                    ]
+                  },
+                  {
+                    "group": "Configuration",
+                    "pages": [
+                      "openapi/configuration/list-active-cost-categories",
+                      "openapi/configuration/addmodify-contractor",
+                      "openapi/configuration/addmodify-products-category",
+                      "openapi/configuration/addmodify-a-product",
+                      "openapi/configuration/list-projects",
+                      "openapi/configuration/addmodify-a-project"
+                    ]
+                  },
+                  {
+                    "group": "Data export",
+                    "pages": [
+                      "openapi/data-export/export-invoice-information"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Co nowego",
+            "groups": [
+              {
+                "group": "Historia zmian",
+                "pages": [
+                  "changelog/pl",
+                  "changelog/en"
+                ]
+              },
+              {
+                "group": "Informacje i archiwum",
+                "pages": [
+                  "about-us",
+                  "roadmap/pl",
+                  "roadmap/en",
+                  "news/2026-02-09"
+                ]
+              }
             ]
           }
         ]
@@ -451,6 +540,111 @@
     {
       "source": "/roadmap/roadmap",
       "destination": "/roadmap/pl"
+    },
+    {
+      "source": "/api-reference/sales/list-available-invoices",
+      "destination": "/openapi/sales/list-available-invoices",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/sales/createupdate-invoice",
+      "destination": "/openapi/sales/createupdate-invoice",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/sales/get-invoice-data",
+      "destination": "/openapi/sales/get-invoice-data",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/sales/set-the-project-on-selected-sales-invoices",
+      "destination": "/openapi/sales/set-the-project-on-selected-sales-invoices",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/sales/mark-invoice-as-paid",
+      "destination": "/openapi/sales/mark-invoice-as-paid",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/sales/mark-invoice-as-unpaid",
+      "destination": "/openapi/sales/mark-invoice-as-unpaid",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/sales/generate-pdf-url",
+      "destination": "/openapi/sales/generate-pdf-url",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/sales/send-invoice-email-to-contractor",
+      "destination": "/openapi/sales/send-invoice-email-to-contractor",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/sales/delete-a-sales-invoice",
+      "destination": "/openapi/sales/delete-invoice",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/expenses/list-available-expenses",
+      "destination": "/openapi/expenses/list-available-expenses",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/expenses/generate-new-expense-reference",
+      "destination": "/openapi/expenses/generate-new-expense-reference",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/expenses/read-an-expenses-ocr-status-and-assigned-tags",
+      "destination": "/openapi/expenses/read-an-expenses-ocr-status-and-assigned-tags",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/expenses/set-the-cost-category-on-selected-expenses",
+      "destination": "/openapi/expenses/set-the-cost-category-on-selected-expenses",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/expenses/set-the-project-on-selected-expenses",
+      "destination": "/openapi/expenses/set-the-project-on-selected-expenses",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/configuration/list-active-cost-categories",
+      "destination": "/openapi/configuration/list-active-cost-categories",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/configuration/addmodify-contractor",
+      "destination": "/openapi/configuration/addmodify-contractor",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/configuration/addmodify-products-category",
+      "destination": "/openapi/configuration/addmodify-products-category",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/configuration/addmodify-a-product",
+      "destination": "/openapi/configuration/addmodify-a-product",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/configuration/list-projects",
+      "destination": "/openapi/configuration/list-projects",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/configuration/addmodify-a-project",
+      "destination": "/openapi/configuration/addmodify-a-project",
+      "permanent": true
+    },
+    {
+      "source": "/api-reference/data-export/export-invoice-information",
+      "destination": "/openapi/data-export/export-invoice-information",
+      "permanent": true
     }
   ]
 }
