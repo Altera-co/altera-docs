@@ -3,6 +3,27 @@ title: PL - Dziennik Zmian
 description: "Pełna historia wydań Altera: nowe funkcje, usprawnienia KSeF, integracje bankowe, poprawki w aplikacji webowej i mobilnej. Sprawdź, co się zmieniło."
 ---
 
+### 3.4.0 - 2026-12-31 - Niezawodność na słabym łączu, rozliczenia korekt i Altera Wrapped 2026
+W Altera 3.4 poprawiliśmy odporność aplikacji na przerwy w sieci, uporządkowaliśmy rozliczanie korekt ujemnych i obsługę faktur KSeF w procedurze marży oraz przyspieszyliśmy start w przeglądarce. Dodaliśmy też podsumowanie roku Altera Wrapped 2026 i przygotowaliśmy domyślne ustawienia przelewów z numerem KSeF na 2027 rok.
+
+- Rozliczenia, koszty, KSeF i płatności
+    - Przywróciliśmy pole „Faktura jest już opłacona” w sekcji płatności zapisanych kosztów i faktur sprzedaży (także bez wybranego rodzaju płatności lub przy błędzie kosztu) wraz z informacją, gdy cofnięcia nie pozwala wykonać np. wpłata z banku.
+    - Uporządkowaliśmy nierozliczone korekty z ujemną kwotą: pokazują status „Do rozliczenia” zamiast „Po terminie” lub „Nieopłacona”, nie zawyżają zaległości na Pulpicie, a ich rozliczenie tworzy wpis zwrotu i poprawnie przelicza pasek wpływów i wydatków.
+    - Dodaliśmy obsługę przychodzących faktur z KSeF w procedurze marży z czytelnym polem „Procedury VAT” w szczegółach kosztu oraz jaśniejsze komunikaty błędów walidacji KSeF (ze stawkami VAT zamiast nazw pól XML).
+    - W oknie generowania płatności domyślnie zaznaczyliśmy opcję „Użyj numeru KSeF, jeśli jest dostępny” (wymaganą od 1 stycznia 2027 r.) oraz poprawiliśmy dobór rachunków i MPP przy przelewach wielowalutowych.
+    - W szczegółach zamówienia pokazujemy teraz kwoty zafakturowane, wpłaty i saldo powiązanych faktur, a na pro formach można rejestrować wpłaty częściowe i kompensaty.
+    - Koszty bez rozpoznanego kraju sprzedawcy (np. faktury w USD bez adresu i NIP-u) nie dostają już domyślnie Polski: aplikacja prosi o wybór lokalizacji i ponawia weryfikację zaufania przy zmianie kraju. Rozszerzyliśmy też automatyczną klasyfikację i podpowiedzi zbiorcze w Rozrachunkach (US/ZUS, przelewy VAT, opłaty bankowe i przewalutowania własne).
+
+- Niezawodność przy słabym połączeniu i szybkość
+    - Zabezpieczyliśmy zapis faktur sprzedaży i wysyłkę wiadomości przed duplikatami po zerwaniu połączenia: ponowna próba nie tworzy drugiej faktury z kolejnym numerem ani drugiej takiej samej wiadomości.
+    - Usprawniliśmy przesyłanie i pobieranie plików: dłuższa ważność linków wysyłki, automatyczne wznawianie po zerwaniu sieci, lżejsze zdjęcia z aparatu (ok. 0,5-1,5 MB) i wznawianie pobierania PDF od miejsca przerwania.
+    - Zmniejszyliśmy główny pakiet w przeglądarce z ok. 16 MB do 3 MB, wyeliminowaliśmy narastające zużycie pamięci i dodaliśmy automatyczne przechodzenie na nową wersję w bezpiecznym momencie bez utraty filtrów i niezapisanych zmian.
+    - Przyspieszyliśmy wpisywanie w formularzach i długich fakturach, podpowiedzi NIP, stronicowanie dużego planu kont, przełącznik firm oraz zbiorcze operacje w Moim Biurze (w tym równoległe wczytywanie w oknach „Wpisz kwoty” i „Dopisz usługi”).
+
+- Altera Wrapped 2026 i drobne poprawki
+    - Dodaliśmy Altera Wrapped 2026, czyli podsumowanie roku dla firm i biur rachunkowych zakończone paragonem do zapisania lub udostępnienia bez kwot i nazw klientów (dostępne do końca stycznia 2027).
+    - Naprawiliśmy kopiowanie sformatowanego tekstu w Wiadomościach, pasek akcji podglądu faktury na telefonie, wyliczanie terminu płatności przy zmianie czasu oraz dodaliśmy linki do instrukcji przy błędach KSeF, banku i zablokowanych akcjach.
+
 ### 3.3.0 - 2026-12-24 - Wyraźnie szybsza aplikacja, rozliczenia faktur i nowe Wiadomości
 W Altera 3.3 skupiliśmy się przede wszystkim na szybkości i płynności codziennej pracy. Aplikacja szybciej startuje, Pulpit oraz listy faktur wczytują się wyraźnie krócej, a powrót do otwartych wcześniej widoków działa bez czekania na ponowne ładowanie. Do tego dodajemy rozliczenia i wpłaty częściowe na fakturach, nowe Wiadomości oraz odświeżone Ustawienia i Powiadomienia.
 
