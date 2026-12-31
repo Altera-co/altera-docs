@@ -1,6 +1,7 @@
 ---
-openapi: get /company/projects
-description: "List company projects for sales invoice and expense assignments."
+title: "List projects"
+description: "List company projects for sales invoice and expense assignments via the Altera OpenAPI."
+openapi: "/openapi/openapi.json get /company/projects"
 ---
 
 The endpoint returns projects for the company associated with your `Authorization` API key. You do not need to send a `companyId`.
