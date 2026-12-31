@@ -3,6 +3,27 @@ title: EN - Changelog
 description: Track every Altera release with detailed notes on new features, improvements, KSeF updates, and bug fixes shipped across web and mobile apps.
 ---
 
+### 3.4.0 - 2026-12-31 - Weak-network reliability, negative-document settlements, and Altera Wrapped 2026
+In Altera 3.4, we strengthened resilience on unstable connections, refined negative-correction settlements and KSeF VAT margin handling, and sped up web startup. We also added Altera Wrapped 2026 and enabled KSeF numbers in bank transfers by default ahead of 2027 requirements.
+
+- Settlements, Expenses, KSeF, and Payments
+    - We restored the "Invoice is already paid" checkbox in the payment section of saved expenses and sales invoices (even when payment method is unset or an expense has an error), showing a clear reason whenever unmarking is blocked, e.g. by a bank payment.
+    - Unsettled negative corrections now display "To settle" instead of "Overdue" or "Unpaid", no longer inflate overdue totals on the Dashboard, record refund entries on settlement, and render accurately on the cash-flow bar.
+    - We added support for incoming KSeF VAT margin invoices with a readable "VAT procedures" field in expense details and clearer KSeF validation messages showing VAT rates instead of raw XML field names.
+    - In the payment generator, "Use KSeF number when available" is now checked by default for 2027 compliance, and multi-currency transfers pick accounts per currency without disabling PLN split payment (MPP).
+    - Sales orders now display invoiced amounts, payments, and balances of linked invoices, and pro forma invoices support partial payments and compensations.
+    - Expenses with an unrecognized seller country (such as USD invoices without an address or tax ID) no longer default to Poland; the app asks for the location and revalidates contractor trust on country changes. We also expanded automatic classification and bulk suggestions in Reconciliation (tax/ZUS, technical VAT legs, bank fees, and own FX conversions).
+
+- Reliability on weak networks and performance
+    - Sales invoice saves and message replies are now protected against duplicates after dropped connections: retrying safely reuses the original operation without creating a second invoice number or duplicate message.
+    - File uploads and downloads are more resilient: longer upload-link validity, automatic retries on network drops, lighter in-app camera photos (~0.5-1.5 MB), and resumable PDF downloads.
+    - We reduced the main web bundle from ~16 MB to ~3 MB, fixed gradual browser memory growth, and added automatic updates at safe moments without losing active filters or unsaved edits.
+    - We sped up typing in forms and large invoices, tax-ID contractor suggestions, large chart-of-accounts pagination, the company switcher, and bulk My Office actions (including parallel loading in "Enter amounts" and "Add services").
+
+- Altera Wrapped 2026 and polish
+    - We added Altera Wrapped 2026, a year-in-review story for companies and accounting offices ending in a shareable receipt without amounts or client names (available through the end of January 2027).
+    - We fixed copying formatted text in Messages, mobile invoice preview action labels, due-date calculation across DST transitions, and added contextual help links on KSeF, banking, and blocked-action prompts.
+
 ### 3.3.0 - 2026-12-24 - Faster app experience, invoice settlements, and redesigned Messages
 In Altera 3.3, our main focus is everyday speed and responsiveness. The app starts faster, the Dashboard and invoice lists load noticeably quicker, and returning to previously viewed lists is instant without waiting for full reloads. We also add invoice settlements and partial payments, redesigned Messages, and refreshed Settings and Notifications.
 
